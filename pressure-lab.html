@@ -1,0 +1,1150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1824"><title>Pressure Lab | Mariana Trench</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1622;--panel:#13283a;--panel2:#192f43;--ink:#edf6fc;--muted:#adc4d3;--line:#4e6b80;--accent:#8ce7ea;--blue:#a6c9ff;--gold:#ffd199;--radius:18px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 16% -8%,#164253 0,transparent 54%),radial-gradient(ellipse at 98% 85%,#172b47 0,transparent 58%),var(--bg);min-height:100vh;color:var(--ink);font:16px/1.45 Arial,sans-serif}
+button,input,select{font:inherit}button,select{min-height:46px;border:1px solid #62869e;border-radius:11px;color:var(--ink);background:#172e42;padding:8px 12px}button{font-weight:700;cursor:pointer;touch-action:manipulation}button.primary{background:var(--accent);border-color:var(--accent);color:#09262c}button.secondary{background:#1b3549}button.quiet{background:transparent;border-color:#627f9a;color:var(--blue);font-size:.88rem}button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#234653}button:disabled{cursor:not-allowed;opacity:.52}button:hover:enabled{filter:brightness(1.12)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:710px;margin:auto;padding:0 clamp(12px,4vw,27px) 26px}p{margin:.4em 0}h1,h2,h3{line-height:1.12;margin:0}h1{font-size:clamp(2rem,7vw,3.1rem);letter-spacing:-.042em}h2{font-size:clamp(1.5rem,5vw,2.05rem);letter-spacing:-.025em}h3{font-size:1rem}
+.brand{display:flex;justify-content:space-between;align-items:center;min-height:50px;gap:10px;border-bottom:1px solid #6d8e9f42;margin-bottom:12px}.brand-name{display:flex;align-items:center;gap:8px;font-size:.9rem;letter-spacing:.02em}.brand-name svg{width:22px;height:22px}.brand-theory{color:#bfd5e7;font-size:.76rem;border:1px solid #6c93aa90;padding:2px 8px;border-radius:30px;white-space:nowrap}
+.card{background:linear-gradient(142deg,#254459b2,#14283ce5);border:1px solid #5d8499b0;border-radius:var(--radius);padding:clamp(13px,3.7vw,22px);box-shadow:inset 0 1px #dfebff22,0 9px 30px #07132652}.hero{margin-bottom:9px;overflow:hidden}.kicker,.label{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.lead{color:#d6e7ee;max-width:49ch;font-size:.99rem;margin:9px 0 12px}.muted,.tiny{color:var(--muted)}.tiny{font-size:.85rem}.wide{width:100%}.home-actions{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:8px;margin-top:13px}.home-actions button{font-size:.93rem}
+.mission-list{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none}.mission-list li{display:flex;align-items:center;gap:9px;border:1px solid #476476;border-radius:10px;background:#162c3d;padding:8px 10px;font-size:.88rem}.badge{border:1px solid #5d8295;border-radius:6px;min-width:25px;text-align:center;color:var(--blue);font-size:.79rem;font-weight:700;padding:1px 3px}.badge.done{color:#b0f4db;border-color:#6aab99}.hero-art{position:relative;margin-bottom:12px}.hero-art svg{width:100%;height:auto;display:block;max-height:130px}.hero-art::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 1px #d6f3ff23,inset 0 -8px 35px #10192a55;pointer-events:none}
+.mission-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.mission-top h2{margin:2px 0}.mission-top button{min-height:40px}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 12px;padding:0;list-style:none}.steps li{color:#b2c9da;padding:5px;text-align:center;border:1px solid #53708a;border-radius:8px;background:#13293a;font-size:.81rem}.steps li[aria-current=step]{font-weight:700;color:var(--accent);border-color:#84cad4;background:#234354}.steps li.done{color:#bdf2e3}
+.prompt{font-size:clamp(1.1rem,3.9vw,1.28rem);line-height:1.35;font-weight:700;margin:6px 0 12px}.options,.row{display:grid;gap:8px}.options{margin:10px 0}.options button{text-align:left}.options button small{color:inherit}.row{grid-template-columns:1fr 1fr}.prediction-foot{margin:10px 0 0}
+.lab{padding:10px 11px;margin-top:8px;background:linear-gradient(137deg,#233c53,#162b41)}.lab-note{font-size:.86rem;color:#c8dce9;margin:2px 0 7px}.measure{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 2px 5px}.value{font-size:clamp(1.42rem,5vw,2.1rem);font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.035em;color:var(--accent);line-height:1.08}.measure-right{text-align:right;color:#d6e9f1;font-size:.86rem}.tank-wrap{border:1px solid #6e95ab99;border-radius:14px;background:#101d31;overflow:hidden}.tank-wrap svg{display:block;width:100%;height:auto;max-height:238px}.probe-grab{cursor:ns-resize;touch-action:none}
+.depth-row{display:flex;justify-content:space-between;align-items:center;margin-top:5px}.depth-row label{font-weight:700;font-size:.93rem}.depth-row output{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}input[type=range]{display:block;width:100%;height:36px;margin:0;accent-color:var(--accent);cursor:pointer;touch-action:pan-y}input[type=number]{min-width:0;width:100%;height:49px;border:1px solid #7899b0;border-radius:10px;background:#102538;color:var(--ink);padding:8px 10px;font-size:18px}
+.lab-picks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.lab-picks label{font-size:.78rem;color:var(--muted);display:block;margin:0 0 2px}.lab-picks select{width:100%;padding:5px 6px;font-size:.87rem}.lab-picks select:disabled{opacity:.8}
+.compare{margin-top:9px}.compare .row button{padding:7px 6px;font-size:.88rem}.obs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}.obs>div{min-width:0;border:1px solid #4e708a;border-radius:9px;background:#172d40;padding:5px 7px}.obs strong,.obs small{display:block}.obs strong{color:var(--accent);font-variant-numeric:tabular-nums}.obs small{color:#bed0dd;font-size:.76rem}
+.feedback{background:#142d40;border:1px solid #628294;border-radius:11px;color:#deedf5;padding:9px 10px;margin:8px 0;font-size:.88rem}.feedback.good{border-color:#5f9d8b;background:#183b3d}.feedback.try{border-color:#bd9469;background:#403429;color:#ffecd1}
+details.help {margin:10px 0;border:1px solid #638398;border-radius:11px;padding:7px 10px;background:#13283a}details.help summary{min-height:33px;display:list-item;align-content:center;font-weight:700;font-size:.87rem;cursor:pointer}details.help p{font-size:.88rem;color:#cbdde7}.entry{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:5px 0 9px}.entry label{grid-column:1/-1;font-size:.88rem;font-weight:700}.entry span{color:var(--accent);font-weight:700}.score-row{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.score-chip{padding:5px 9px;border:1px solid #527e90;border-radius:20px;color:#d4ebff;background:#15394b;font-size:.82rem}.separate{margin-top:10px}
+:focus-visible{outline-offset:2px}[tabindex="-1"]:focus{outline:none} @media(max-width:359px){.home-actions button{font-size:.85rem}.compare .row button{font-size:.80rem}.measure-right{font-size:.73rem}.brand{margin-bottom:9px}.tank-wrap svg{max-height:193px}.card{padding:11px}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.mission-top{display:block;margin:0 0 11px}.mission-title-row{display:flex;justify-content:space-between;align-items:center;gap:7px}.compare>button{margin-top:8px}</style><style>:root{--bg:#060f20;--panel:#101e35;--muted:#b0c6d7;--accent:#8deee0;--ink:#e9f6ff}
+body{background:radial-gradient(ellipse at 22% -16%,#1c5570 0,transparent 56%),radial-gradient(ellipse at 94% 84%,#1a2544 0,transparent 55%),#070f20}
+.home-hero{padding:0;overflow:hidden}
+.ocean-sleeve{position:relative;isolation:isolate;height:170px;background:#122844;overflow:hidden;border-bottom:1px solid #80aac57a}
+.ocean-sleeve svg{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover}
+.ocean-sticker{position:absolute;top:13px;left:13px;z-index:2;background:#08162bd9;border:1px solid #88beda87;color:#d7f5fa;border-radius:30px;padding:2px 8px;font-size:.68rem;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}
+.hero-copy{padding:12px clamp(12px,3vw,21px) 13px}
+.hero-copy h1{font-size:clamp(2.05rem,8vw,3.1rem);margin:.1em 0;color:#f0f9ff}
+.hero-copy .lead{font-size:.92rem;max-width:44ch;line-height:1.42}
+.hero-copy .home-actions{margin-top:12px;grid-template-columns:1fr 1fr}
+.hero-copy .home-actions button{min-width:0}
+#home .mission-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0}
+#home .mission-list li{font-size:.81rem;min-height:37px;padding:5px 7px}
+.training-summary{color:#b9d2df;font-size:.78rem;margin-top:6px}
+#trench .card{background:linear-gradient(145deg,#1b3049,#102034);border-color:#526c8d}
+.trench-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 9px}
+.trench-head h2{font-size:clamp(1.47rem,5.75vw,2.05rem)}
+.trench-head .kicker{font-size:.68rem;margin:0 0 3px}
+.trench-plate{padding:9px}
+.unit-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:1px 1px 7px}
+.meter-group{min-width:0}
+.meter-group .kicker{font-size:.68rem;letter-spacing:.09em;margin:0}
+.ocean-reading{display:block;font-size:clamp(1.34rem,5.4vw,2rem);font-weight:bold;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.pressure-alt{font-size:.76rem;color:#cadbed;font-variant-numeric:tabular-nums}
+.ocean-units{display:flex;gap:4px;flex:none}
+.ocean-units button{font-size:.78rem;padding:4px 7px;min-height:42px;min-width:41px;border-color:#6c88a3}
+.trench-frame{position:relative;background:#0a152b;border:1px solid #486d90;border-radius:12px;overflow:hidden}
+.trench-frame svg{width:100%;height:auto;display:block;max-height:260px}
+.trench-plate .caps{color:#b9cee0;font-size:.63rem;letter-spacing:.05em;text-transform:uppercase;margin:3px 0 0}
+.meter-depth{display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-top:6px}
+.meter-depth label{font-size:.85rem;font-weight:700}
+.meter-depth output{font-size:.87rem;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.depth-secondary{font-size:.72rem;color:#bfd0e3;font-weight:400}
+#oceanDepth{height:32px}
+.stop-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:2px}
+.stop-row button{min-height:46px;display:grid;gap:1px;align-content:center;padding:4px 2px;line-height:1.02;font-size:.78rem;text-align:center}
+.stop-row button small{font-size:.66rem;font-weight:400;color:#d5e7f5}
+.stop-row button.logged{border-color:#6ac5b0}
+.stop-row button[aria-current=true]{background:#225355;border-color:#8ee1d5}
+.dive-status{color:#c8dfec;font-size:.79rem;margin:7px 1px 0;line-height:1.3}
+.task-card{margin-top:9px;padding:11px}
+.task-card .challengeTitle{font-size:1.05rem;margin:2px 0 7px}
+.task-card form{margin:0}
+.task-card .entry{grid-template-columns:minmax(0,1fr) auto auto;margin-bottom:0}
+.task-card .entry label{font-size:.81rem}
+.task-card .entry button{min-width:81px}
+.task-card .entry input{height:46px;min-width:55px}
+.chip-win{display:inline-block;margin:4px 0;color:#b2f0dc;background:#1c4445;border:1px solid #69a895;border-radius:20px;padding:3px 9px;font-size:.76rem;font-weight:bold}
+.trench-reference a{color:var(--accent)}
+.trench-reference summary{min-height:43px!important}
+#oceanSub{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+#oceanDarkness{transition:opacity .35s linear}
+@media(max-width:359px){.ocean-sleeve{height:145px}.ocean-units button{min-width:36px;font-size:.73rem}.meter-depth label{font-size:.77rem}.meter-depth output{font-size:.8rem}.depth-secondary{font-size:.65rem}.trench-plate{padding:8px}#trench button.quiet{min-height:44px}.trench-head h2{font-size:1.42rem}}
+@media(min-width:680px){.ocean-sleeve{height:188px}.trench-plate{padding:13px}.stop-row button{font-size:.9rem}.stop-row button small{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){#oceanSub,#oceanDarkness{transition:none}}
+</style><style>.quick-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px}
+.quick-top h1{font-size:clamp(1.75rem,7vw,2.5rem);margin:0}.quick-title p{font-size:.68rem;margin:0 0 2px}
+.quick-top .quiet{padding:4px 8px;min-height:44px;white-space:nowrap}
+.quick-card{padding:9px}
+.quick-telemetry{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.quick-telemetry>div{border:1px solid #507188;background:#132a3d;border-radius:9px;padding:5px 7px;min-width:0}
+.quick-telemetry .label{display:block;font-size:.68rem;letter-spacing:.07em;margin:0}
+.quick-telemetry output{display:block;font-size:clamp(1.16rem,5vw,1.65rem);font-weight:bold;white-space:nowrap;color:#eaf9ff;font-variant-numeric:tabular-nums;line-height:1.13}
+.quick-telemetry div:nth-child(2) output{color:#9debe5}
+.quick-scene{margin:0}.quick-scene svg{max-height:222px}
+#quickVehicle{transition:transform .48s cubic-bezier(.22,.61,.36,1)}
+#quickTint{transition:opacity .45s linear}
+.quick-stop{margin:7px 0 0;font-size:.88rem;color:#d6e6f0;line-height:1.35;min-height:2.7em}
+.quick-dots{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.quick-dots li{background:#36536b;border-radius:15px;height:4px}.quick-dots li[aria-current]{background:#9cebe3}
+.quick-advance{margin:9px 0 0}.quick-advance button{min-height:49px}
+.quick-quiz{margin-top:9px;padding:10px}.quick-quiz h2{font-size:1.05rem;line-height:1.27;margin:3px 0 6px}
+.quick-quiz .label{font-size:.72rem;letter-spacing:.09em}
+.quick-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:7px}
+.quick-options button{min-height:47px;font-size:.86rem;padding:6px 3px}
+.quick-end{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 0}
+.quick-quiz .feedback{padding:7px 8px;margin:7px 0 0}
+.quick-note{font-size:.78rem;color:#bcd0e1;margin:5px 0 0}
+.quick-tech summary{min-height:44px!important}
+.quick-tools{margin-top:6px}.quick-tools .row{gap:7px}
+@media(max-width:359px){.quick-card{padding:8px}.quick-scene svg{max-height:162px}.quick-top .quiet{font-size:.76rem}.quick-dots{margin-top:5px}.quick-stop{font-size:.82rem}.quick-quiz{padding:9px}.quick-options button{font-size:.77rem}}
+.quick-dots{grid-template-columns:repeat(4,1fr)}
+.quick-telemetry .label{letter-spacing:.04em}
+#quickHint:empty,#quickCalcFeedback:empty,.quick-advance:has(button[hidden]){display:none}
+.quick-extra{margin-top:10px}
+.quick-extra p{font-size:.91rem;line-height:1.4}
+.quick-formula{margin:5px 0 10px}
+.quick-formula summary{font-size:.86rem}
+.quick-check-row{display:flex;gap:6px;align-items:stretch;margin-top:5px}
+.quick-check-row input{min-width:0;width:100%;min-height:44px;padding:6px 9px}
+.quick-response{color:#a9f0e9}
+.quick-density-readings{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.quick-density-readings p{border:1px solid #507188;background:#132a3d;border-radius:8px;padding:7px 9px;margin:0}
+.quick-density-readings strong{display:block;color:#9debe5}
+@media(max-width:359px){.quick-telemetry .label{font-size:.61rem;letter-spacing:.025em}}
+</style><style>.simple-card{padding:9px}
+.simple-card .quick-scene svg{max-height:275px}
+.simple-action{padding:10px 0 2px}
+.simple-action h2{margin:0 0 5px;font-size:clamp(1.02rem,4.8vw,1.3rem)}
+.simple-action p{margin:0 0 7px;font-size:.9rem;color:#d6e6f0}
+.simple-practice{display:block;margin:9px auto;color:#c0d1e2}
+#quickDive{min-height:50px}
+#quickRestart{padding-inline:3px}
+@media(max-width:359px){.simple-card .quick-scene svg{max-height:189px}}
+</style><style>.explore-card .quick-scene svg{max-height:280px}
+.explore-control{padding:10px 3px 2px}
+.explore-control label{display:block;font-size:.92rem;font-weight:bold;color:#ecfaff}
+#exploreSlider{display:block;appearance:none;width:100%;height:44px;margin:0;cursor:pointer;accent-color:#9debe5;background:transparent;padding:0}
+#exploreSlider::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:linear-gradient(to right,#9debe5 var(--fill,0%),#3c5b72 var(--fill,0%))}
+#exploreSlider::-moz-range-track{height:6px;border-radius:5px;background:linear-gradient(to right,#9debe5 var(--fill,0%),#3c5b72 var(--fill,0%))}
+#exploreSlider::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#9debe5;border:2px solid #17364b;box-shadow:0 0 0 1px #9debe5}
+#exploreSlider::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:#9debe5;border:2px solid #17364b;box-shadow:0 0 0 1px #9debe5}
+.explore-endpoints{display:flex;justify-content:space-between;gap:10px;font-size:.77rem;color:#c5dbea;margin-top:-3px}
+.explore-secondary{display:flex;justify-content:center;gap:8px;margin-top:9px}
+.explore-secondary button{padding-inline:8px;white-space:nowrap;font-size:.83rem}
+.explore-model{color:#b7cbdc;margin-top:8px;font-size:.8rem}
+.explore-model summary{cursor:pointer;padding:8px 0;min-height:44px}
+.explore-model p{margin:0 0 8px}
+@media(max-width:359px){.explore-card .quick-scene svg{max-height:190px}}
+#exploreSlider:focus-visible{outline-offset:-2px;border-radius:8px}
+.explore-endpoints{margin-top:2px}
+</style><style>.field-card .quick-scene svg{max-height:220px}
+.field-task{padding:9px 0 2px}
+.field-task h2{font-size:clamp(1.03rem,4.6vw,1.26rem);line-height:1.25;margin:3px 0 7px}
+.field-task .label{margin:0;font-size:.68rem;letter-spacing:.07em}
+.field-task p:not(.label){color:#d6e6f0;font-size:.88rem;margin:5px 0 8px}
+#fieldPilotLabel{font-size:1rem;font-weight:bold;display:block;margin-top:5px}
+#fieldSlider{display:block;appearance:none;width:100%;height:44px;margin:0;padding:0;cursor:pointer;accent-color:#9debe5;background:transparent}
+#fieldSlider::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:linear-gradient(to right,#9debe5 var(--fill,0%),#3c5b72 var(--fill,0%))}
+#fieldSlider::-moz-range-track{height:6px;border-radius:5px;background:linear-gradient(to right,#9debe5 var(--fill,0%),#3c5b72 var(--fill,0%))}
+#fieldSlider::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#9debe5;border:2px solid #17364b;box-shadow:0 0 0 1px #9debe5}
+#fieldSlider::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:#9debe5;border:2px solid #17364b}
+#fieldSlider:focus-visible{outline-offset:-2px;border-radius:8px}
+#fieldResultTitle{color:#a7ede7}
+@media(max-width:359px){.field-card .quick-scene svg{max-height:156px}}
+</style><style>.menu-hero{margin:0 0 9px}
+.menu-hero .trench-frame svg{max-height:168px}
+.menu-hero p{color:#e0eef7;margin:8px 0 0;font-size:.96rem;line-height:1.4}
+.mode-list{display:grid;gap:6px}
+.mode-option{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;padding:9px 12px;background:#132b40;border:1px solid #4b728a;border-radius:11px}
+.mode-option strong,.mode-option small{display:block}
+.mode-option strong{font-size:1rem;color:#ecfaff}
+.mode-option small{color:#c2d8e7;font-size:.81rem;font-weight:normal;line-height:1.3;margin-top:3px}
+.mode-option b{color:#a4e5dc;font-size:1.25rem}
+.mode-option:hover{background:#1b3b54}
+.bank-card{padding:clamp(12px,3vw,20px)}
+.bank-card .label{margin:0;color:#a7e9e1;font-size:.72rem}
+.bank-card h2{font-size:clamp(1.17rem,4.9vw,1.38rem);line-height:1.3;margin:6px 0 10px}
+.bank-card p:not(.label){font-size:.91rem;color:#d1e3ef;line-height:1.4;margin:4px 0 10px}
+#bankOptions{display:grid;gap:6px;margin-bottom:9px}
+#bankOptions button{font-weight:normal;text-align:left}
+#bankOptions button[aria-pressed=true]{border-color:#92e7dc;background:#255459;color:#fff}
+#bankOptions button[disabled]{opacity:.73}
+#bankNumber input{width:100%;margin:5px 0 10px;min-height:44px}
+#bankNumber label{font-size:.9rem;font-weight:bold}
+#bankFeedback{border:1px solid #5c817f;background:#153538;border-radius:8px;padding:9px 11px;margin:9px 0}
+#bankFeedback h3{margin:0;font-size:1rem;color:#a7e9e1}
+#bankFeedback p{margin:4px 0 0}
+#bankRestart{margin-top:6px}
+@media(max-width:359px){.menu-hero .trench-frame svg{max-height:126px}.mode-option{padding:8px 9px}}
+</style></head><body><main>
+<header class="brand"><strong class="brand-name"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#173b50" stroke="#8ce7ea" d="M14 2C11 7 5 13 5 18a9 9 0 0 0 18 0c0-5-6-11-9-16Z"/><path fill="none" stroke="#a5eaff" stroke-width="1.4" d="M9 18c0 3 2 5 4 5"/></svg>Pressure Lab</strong><span class="brand-theory">Physics · Liquids</span></header>
+<section id="modeMenu" hidden>
+ <header class="quick-top"><div class="quick-title"><p class="kicker">Mariana Trench</p><h1 id="menuHeading">Pressure Lab</h1></div></header>
+ <div class="menu-hero"><figure class="trench-frame quick-scene"><svg id="menu-oceanArt" viewBox="0 0 440 220" role="img" aria-label="Side view of the submersible’s route from the ocean surface to the trench floor. Depth scale is schematic.">
+<defs>
+ <linearGradient id="menu-waterColumn" x2="0" y2="1"><stop stop-color="#266484"/><stop offset=".35" stop-color="#15365b"/><stop offset=".73" stop-color="#141c3a"/><stop offset="1" stop-color="#080f24"/></linearGradient>
+ <linearGradient id="menu-streak" x2="0" y2="1"><stop stop-color="#a6f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#baf6ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="menu-rockLeft" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#526184"/><stop offset=".38" stop-color="#2b3655"/><stop offset=".78" stop-color="#222740"/><stop offset="1" stop-color="#3e3558"/></linearGradient>
+ <linearGradient id="menu-rockRight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a5074"/><stop offset=".47" stop-color="#303757"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+ <linearGradient id="menu-floorHaze"><stop stop-color="#646181" stop-opacity="0"/><stop offset=".5" stop-color="#a093b2" stop-opacity=".28"/><stop offset="1" stop-color="#646181" stop-opacity="0"/></linearGradient>
+ <linearGradient id="menu-lampBeam"><stop stop-color="#fcf5c790"/><stop offset="1" stop-color="#f6ebcb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="menu-yellowHull" x2="0" y2="1"><stop stop-color="#fff5a7"/><stop offset=".35" stop-color="#ffd171"/><stop offset=".7" stop-color="#a96732"/><stop offset="1" stop-color="#724332"/></linearGradient>
+ <radialGradient id="menu-port" cx=".34" cy=".30"><stop stop-color="#d0fff7"/><stop offset=".38" stop-color="#69c5d7"/><stop offset="1" stop-color="#0c3b52"/></radialGradient>
+ <pattern id="menu-grain" width="54" height="38" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r=".7" fill="#b0def1" opacity=".4"/><circle cx="24" cy="29" r=".64" fill="#d0dcff" opacity=".22"/><circle cx="46" cy="16" r=".72" fill="#c8deff" opacity=".22"/><path d="M33 7h1 M13 23h1" stroke="#d9eafd" stroke-opacity=".24"/></pattern>
+</defs>
+<rect width="440" height="220" fill="url(#menu-waterColumn)"/>
+<path d="M0 16Q36 13 73 16T146 16T221 16T295 16T369 16T440 16" stroke="#b4f0fb" stroke-width="1.4" opacity=".62" fill="none"/>
+<path d="M48 15l16 0 67 89L89 76ZM112 14h19l59 110-29-38ZM275 14h11l-21 115-8-24Z" fill="url(#menu-streak)" opacity=".65"/>
+<rect x="0" y="18" width="440" height="202" fill="url(#menu-grain)" opacity=".62"/>
+<path d="M0 117l38-1 31 5 28-2 23 6 15 10 18 23 13 10 14 28 16 8h17l17-3 22 4v15H0Z" fill="url(#menu-rockLeft)" stroke="#7791af" stroke-width="1.45"/>
+<path d="M440 107l-32 4-33 1-24 6-18 11-24 8-11 17-17 10-8 14-20 23-14 4h-13l-16 1-14 4v10H440Z" fill="url(#menu-rockRight)" stroke="#748bab" stroke-width="1.45"/>
+<path d="M0 139l45-2 41 9 21-4 29 22 33 13 17 22M0 157l61 1 31-3 29 18 20 2 21 17 33 15M0 177l80 4 20-8 32 17 34 5 M440 134l-68 1-35 14-30 8-18 19-14 4-18 18m183-43-81 4-23 13-28 8-18 16-19 4m171-26-64 3-26 6-30 13-31 3" stroke="#9eb1cc" stroke-opacity=".25" fill="none"/>
+<path d="M0 119l42 1 17 3 31-3 25 5 20 11 9 9M326 134l18-10 22-8 26 1 48-7" stroke="#d7c5ab" stroke-opacity=".37" fill="none"/>
+<ellipse cx="223" cy="206" rx="90" ry="12" fill="url(#menu-floorHaze)"/>
+<path d="M108 33v170" stroke="#b0e7f8" stroke-opacity=".37" stroke-dasharray="2.5 5" fill="none"/>
+<g font-family="Arial" font-size="10" fill="#b9d2e8"><text x="119" y="26">Surface</text><text x="116" y="123">Abyssal plain</text><text x="113" y="200">Trench floor</text></g>
+<rect id="menuTint" width="440" height="220" fill="#070c24" opacity=".05" pointer-events="none"/>
+<g id="menuVehicle" style="transform:translate(220px,113px)" style="transform:translate(226px,34px)">
+ <path d="M22-3L92-18v35L22 3Z" fill="url(#menu-lampBeam)"/>
+ <path d="M-10 10v4H9l5-3H21m-7-12h5" fill="none" stroke="#b5c1c9" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-17 3l-7 5-5-3V-5l5-3 7 5Z" fill="#77a0af" stroke="#162c46" stroke-width="1.25"/>
+ <path d="M-21,-6Q-19,-12 -8,-12H9Q22,-12 24,-1Q25,8 13,11H-9Q-21,10 -21,-6Z" fill="url(#menu-yellowHull)" stroke="#fff0b4" stroke-width="1.1"/>
+ <path d="M-8-12v-4H6l3 4" fill="#b6b787" stroke="#fff5af" stroke-width="1"/>
+ <path d="M-8-7h20" stroke="#fff1bc" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="9" cy="0" r="6" fill="#203a52" stroke="#e1ebe6" stroke-width="1.4"/><circle cx="9" cy="0" r="4" fill="url(#menu-port)"/>
+ <circle cx="22" cy="0" r="1.7" fill="#fff5c8"/><path d="M-15 6h6m-2-11v3" stroke="#705345" stroke-width="1.15"/><circle cx="-13" cy="6" r="1" fill="#ffe49a"/>
+</g>
+</svg>
+</figure><p>If you dive twice as deep, what happens to the pressure?</p></div>
+ <div class="mode-list">
+  <button id="menuMissions" class="mode-option" type="button"><span><strong>Pressure missions</strong><small>Make two predictions and pilot the sub to test them.</small></span><b aria-hidden="true">›</b></button>
+  <button id="menuExplore" class="mode-option" type="button"><span><strong>Free dive</strong><small>Explore to the trench floor. No questions.</small></span><b aria-hidden="true">›</b></button>
+  <button id="menuPractice" class="mode-option" type="button"><span><strong>Physics practice</strong><small>24 questions · Allow 20–25 min with working.</small></span><b aria-hidden="true">›</b></button>
+ </div>
+</section>
+<section id="practiceBank" hidden>
+ <header class="quick-top"><div class="quick-title"><p class="kicker">Pressure Lab</p><h1 id="bankHeading">Physics practice</h1></div><button id="bankMenu" class="quiet">Menu</button></header>
+ <div class="card bank-card">
+  <div id="bankQuiz">
+   <p id="bankProgress" class="label"></p>
+   <h2 id="bankPrompt"></h2>
+   <p id="bankGiven"></p>
+   <form id="bankForm" novalidate>
+    <div id="bankOptions" role="group" aria-labelledby="bankPrompt"></div>
+    <div id="bankNumber" hidden><p class="bank-instruction">Work it out on paper, then enter your answer.</p><label for="bankInput">Answer (<span id="bankUnit"></span>)</label><input id="bankInput" autocomplete="off" inputmode="decimal" placeholder="Enter a number"></div>
+    <button id="bankCheck" type="submit" class="primary wide" disabled>Check answer</button>
+   </form>
+   <div id="bankFeedback" hidden><h3 id="bankFeedbackTitle"></h3><p id="bankExplanation"></p></div>
+   <button id="bankNext" class="primary wide" hidden>Next question</button>
+  </div>
+  <div id="bankDone" hidden>
+   <h2 id="bankDoneHeading">Practice complete</h2><p id="bankScore"></p>
+   <button id="bankRetry" class="primary wide" hidden>Retry missed questions</button>
+   <button id="bankRestart" class="quiet wide">Restart all 24</button>
+  </div>
+ </div>
+ <button id="bankExtra" class="quiet wide separate">Open the training lab and examples</button>
+</section>
+<section id="field" hidden>
+ <header class="quick-top"><div class="quick-title"><p class="kicker">Mariana Trench</p><h1 id="fieldHeading">Pressure Missions</h1></div><button id="fieldMenu" class="quiet">Menu</button></header>
+ <div class="card quick-card field-card">
+  <div class="quick-telemetry"><div><span class="label">Depth</span><output id="fieldDepth" aria-live="off"></output></div><div><span class="label">Pressure due to water</span><output id="fieldPressure" aria-live="off"></output></div></div>
+  <figure class="trench-frame quick-scene"><svg id="field-oceanArt" viewBox="0 0 440 220" role="img" aria-label="Side view of the submersible’s route from the ocean surface to the trench floor. Depth scale is schematic.">
+<defs>
+ <linearGradient id="field-waterColumn" x2="0" y2="1"><stop stop-color="#266484"/><stop offset=".35" stop-color="#15365b"/><stop offset=".73" stop-color="#141c3a"/><stop offset="1" stop-color="#080f24"/></linearGradient>
+ <linearGradient id="field-streak" x2="0" y2="1"><stop stop-color="#a6f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#baf6ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="field-rockLeft" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#526184"/><stop offset=".38" stop-color="#2b3655"/><stop offset=".78" stop-color="#222740"/><stop offset="1" stop-color="#3e3558"/></linearGradient>
+ <linearGradient id="field-rockRight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a5074"/><stop offset=".47" stop-color="#303757"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+ <linearGradient id="field-floorHaze"><stop stop-color="#646181" stop-opacity="0"/><stop offset=".5" stop-color="#a093b2" stop-opacity=".28"/><stop offset="1" stop-color="#646181" stop-opacity="0"/></linearGradient>
+ <linearGradient id="field-lampBeam"><stop stop-color="#fcf5c790"/><stop offset="1" stop-color="#f6ebcb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="field-yellowHull" x2="0" y2="1"><stop stop-color="#fff5a7"/><stop offset=".35" stop-color="#ffd171"/><stop offset=".7" stop-color="#a96732"/><stop offset="1" stop-color="#724332"/></linearGradient>
+ <radialGradient id="field-port" cx=".34" cy=".30"><stop stop-color="#d0fff7"/><stop offset=".38" stop-color="#69c5d7"/><stop offset="1" stop-color="#0c3b52"/></radialGradient>
+ <pattern id="field-grain" width="54" height="38" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r=".7" fill="#b0def1" opacity=".4"/><circle cx="24" cy="29" r=".64" fill="#d0dcff" opacity=".22"/><circle cx="46" cy="16" r=".72" fill="#c8deff" opacity=".22"/><path d="M33 7h1 M13 23h1" stroke="#d9eafd" stroke-opacity=".24"/></pattern>
+</defs>
+<rect width="440" height="220" fill="url(#field-waterColumn)"/>
+<path d="M0 16Q36 13 73 16T146 16T221 16T295 16T369 16T440 16" stroke="#b4f0fb" stroke-width="1.4" opacity=".62" fill="none"/>
+<path d="M48 15l16 0 67 89L89 76ZM112 14h19l59 110-29-38ZM275 14h11l-21 115-8-24Z" fill="url(#field-streak)" opacity=".65"/>
+<rect x="0" y="18" width="440" height="202" fill="url(#field-grain)" opacity=".62"/>
+<path d="M0 117l38-1 31 5 28-2 23 6 15 10 18 23 13 10 14 28 16 8h17l17-3 22 4v15H0Z" fill="url(#field-rockLeft)" stroke="#7791af" stroke-width="1.45"/>
+<path d="M440 107l-32 4-33 1-24 6-18 11-24 8-11 17-17 10-8 14-20 23-14 4h-13l-16 1-14 4v10H440Z" fill="url(#field-rockRight)" stroke="#748bab" stroke-width="1.45"/>
+<path d="M0 139l45-2 41 9 21-4 29 22 33 13 17 22M0 157l61 1 31-3 29 18 20 2 21 17 33 15M0 177l80 4 20-8 32 17 34 5 M440 134l-68 1-35 14-30 8-18 19-14 4-18 18m183-43-81 4-23 13-28 8-18 16-19 4m171-26-64 3-26 6-30 13-31 3" stroke="#9eb1cc" stroke-opacity=".25" fill="none"/>
+<path d="M0 119l42 1 17 3 31-3 25 5 20 11 9 9M326 134l18-10 22-8 26 1 48-7" stroke="#d7c5ab" stroke-opacity=".37" fill="none"/>
+<ellipse cx="223" cy="206" rx="90" ry="12" fill="url(#field-floorHaze)"/>
+<path d="M108 33v170" stroke="#b0e7f8" stroke-opacity=".37" stroke-dasharray="2.5 5" fill="none"/>
+<g font-family="Arial" font-size="10" fill="#b9d2e8"><text x="119" y="26">Surface</text><text x="116" y="123">Abyssal plain</text><text x="113" y="200">Trench floor</text></g>
+<rect id="fieldTint" width="440" height="220" fill="#070c24" opacity=".05" pointer-events="none"/>
+<g id="fieldVehicle" style="transform:translate(226px,34px)">
+ <path d="M22-3L92-18v35L22 3Z" fill="url(#field-lampBeam)"/>
+ <path d="M-10 10v4H9l5-3H21m-7-12h5" fill="none" stroke="#b5c1c9" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-17 3l-7 5-5-3V-5l5-3 7 5Z" fill="#77a0af" stroke="#162c46" stroke-width="1.25"/>
+ <path d="M-21,-6Q-19,-12 -8,-12H9Q22,-12 24,-1Q25,8 13,11H-9Q-21,10 -21,-6Z" fill="url(#field-yellowHull)" stroke="#fff0b4" stroke-width="1.1"/>
+ <path d="M-8-12v-4H6l3 4" fill="#b6b787" stroke="#fff5af" stroke-width="1"/>
+ <path d="M-8-7h20" stroke="#fff1bc" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="9" cy="0" r="6" fill="#203a52" stroke="#e1ebe6" stroke-width="1.4"/><circle cx="9" cy="0" r="4" fill="url(#field-port)"/>
+ <circle cx="22" cy="0" r="1.7" fill="#fff5c8"/><path d="M-15 6h6m-2-11v3" stroke="#705345" stroke-width="1.15"/><circle cx="-13" cy="6" r="1" fill="#ffe49a"/>
+</g>
+</svg>
+</figure>
+  <div class="field-task">
+   <p id="fieldProgress" class="label"></p>
+   <div id="fieldPredict">
+    <h2 id="fieldQuestion"></h2>
+    <div class="quick-options" id="fieldChoices" role="group" aria-labelledby="fieldQuestion">
+     <button type="button"></button><button type="button"></button><button type="button"></button>
+    </div>
+   </div>
+   <div id="fieldPilot" hidden>
+    <label id="fieldPilotLabel" for="fieldSlider"></label>
+    <input type="range" id="fieldSlider" step="250">
+    <div class="explore-endpoints"><span id="fieldMin"></span><span id="fieldMax"></span></div>
+    <p id="fieldGuess"></p>
+   </div>
+   <div id="fieldResult" hidden>
+    <h2 id="fieldResultTitle"></h2>
+    <p id="fieldReason"></p>
+    <button type="button" id="fieldNext" class="primary wide"></button>
+   </div>
+  </div>
+ </div>
+ <div class="explore-secondary" hidden><button type="button" id="fieldExplore" class="quiet">Free dive</button><button type="button" id="fieldPractice" class="quiet">More practice</button></div>
+</section>
+<section id="explore" hidden>
+ <header class="quick-top"><div class="quick-title"><p class="kicker">Mariana Trench</p><h1 id="exploreHeading">Explore the trench</h1></div><button id="exploreMenu" class="quiet">Menu</button></header>
+ <div class="card quick-card explore-card">
+  <div class="quick-telemetry"><div><span class="label" id="exploreDepthLabel">Depth</span><output id="exploreDepth" aria-labelledby="exploreDepthLabel" aria-live="off">0 m</output></div><div><span class="label" id="explorePressureLabel">Pressure due to water</span><output id="explorePressure" aria-labelledby="explorePressureLabel" aria-live="off">0 MPa</output></div></div>
+  <figure class="trench-frame quick-scene"><svg id="explore-oceanArt" viewBox="0 0 440 220" role="img" aria-label="Side view of the submersible’s route from the ocean surface to the trench floor. Depth scale is schematic.">
+<defs>
+ <linearGradient id="explore-waterColumn" x2="0" y2="1"><stop stop-color="#266484"/><stop offset=".35" stop-color="#15365b"/><stop offset=".73" stop-color="#141c3a"/><stop offset="1" stop-color="#080f24"/></linearGradient>
+ <linearGradient id="explore-streak" x2="0" y2="1"><stop stop-color="#a6f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#baf6ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="explore-rockLeft" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#526184"/><stop offset=".38" stop-color="#2b3655"/><stop offset=".78" stop-color="#222740"/><stop offset="1" stop-color="#3e3558"/></linearGradient>
+ <linearGradient id="explore-rockRight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a5074"/><stop offset=".47" stop-color="#303757"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+ <linearGradient id="explore-floorHaze"><stop stop-color="#646181" stop-opacity="0"/><stop offset=".5" stop-color="#a093b2" stop-opacity=".28"/><stop offset="1" stop-color="#646181" stop-opacity="0"/></linearGradient>
+ <linearGradient id="explore-lampBeam"><stop stop-color="#fcf5c790"/><stop offset="1" stop-color="#f6ebcb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="explore-yellowHull" x2="0" y2="1"><stop stop-color="#fff5a7"/><stop offset=".35" stop-color="#ffd171"/><stop offset=".7" stop-color="#a96732"/><stop offset="1" stop-color="#724332"/></linearGradient>
+ <radialGradient id="explore-port" cx=".34" cy=".30"><stop stop-color="#d0fff7"/><stop offset=".38" stop-color="#69c5d7"/><stop offset="1" stop-color="#0c3b52"/></radialGradient>
+ <pattern id="explore-grain" width="54" height="38" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r=".7" fill="#b0def1" opacity=".4"/><circle cx="24" cy="29" r=".64" fill="#d0dcff" opacity=".22"/><circle cx="46" cy="16" r=".72" fill="#c8deff" opacity=".22"/><path d="M33 7h1 M13 23h1" stroke="#d9eafd" stroke-opacity=".24"/></pattern>
+</defs>
+<rect width="440" height="220" fill="url(#explore-waterColumn)"/>
+<path d="M0 16Q36 13 73 16T146 16T221 16T295 16T369 16T440 16" stroke="#b4f0fb" stroke-width="1.4" opacity=".62" fill="none"/>
+<path d="M48 15l16 0 67 89L89 76ZM112 14h19l59 110-29-38ZM275 14h11l-21 115-8-24Z" fill="url(#explore-streak)" opacity=".65"/>
+<rect x="0" y="18" width="440" height="202" fill="url(#explore-grain)" opacity=".62"/>
+<path d="M0 117l38-1 31 5 28-2 23 6 15 10 18 23 13 10 14 28 16 8h17l17-3 22 4v15H0Z" fill="url(#explore-rockLeft)" stroke="#7791af" stroke-width="1.45"/>
+<path d="M440 107l-32 4-33 1-24 6-18 11-24 8-11 17-17 10-8 14-20 23-14 4h-13l-16 1-14 4v10H440Z" fill="url(#explore-rockRight)" stroke="#748bab" stroke-width="1.45"/>
+<path d="M0 139l45-2 41 9 21-4 29 22 33 13 17 22M0 157l61 1 31-3 29 18 20 2 21 17 33 15M0 177l80 4 20-8 32 17 34 5 M440 134l-68 1-35 14-30 8-18 19-14 4-18 18m183-43-81 4-23 13-28 8-18 16-19 4m171-26-64 3-26 6-30 13-31 3" stroke="#9eb1cc" stroke-opacity=".25" fill="none"/>
+<path d="M0 119l42 1 17 3 31-3 25 5 20 11 9 9M326 134l18-10 22-8 26 1 48-7" stroke="#d7c5ab" stroke-opacity=".37" fill="none"/>
+<ellipse cx="223" cy="206" rx="90" ry="12" fill="url(#explore-floorHaze)"/>
+<path d="M108 33v170" stroke="#b0e7f8" stroke-opacity=".37" stroke-dasharray="2.5 5" fill="none"/>
+<g font-family="Arial" font-size="10" fill="#b9d2e8"><text x="119" y="26">Surface</text><text x="116" y="123">Abyssal plain</text><text x="113" y="200">Trench floor</text></g>
+<rect id="exploreTint" width="440" height="220" fill="#070c24" opacity=".05" pointer-events="none"/>
+<g id="exploreVehicle" style="transform:translate(226px,34px)">
+ <path d="M22-3L92-18v35L22 3Z" fill="url(#explore-lampBeam)"/>
+ <path d="M-10 10v4H9l5-3H21m-7-12h5" fill="none" stroke="#b5c1c9" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-17 3l-7 5-5-3V-5l5-3 7 5Z" fill="#77a0af" stroke="#162c46" stroke-width="1.25"/>
+ <path d="M-21,-6Q-19,-12 -8,-12H9Q22,-12 24,-1Q25,8 13,11H-9Q-21,10 -21,-6Z" fill="url(#explore-yellowHull)" stroke="#fff0b4" stroke-width="1.1"/>
+ <path d="M-8-12v-4H6l3 4" fill="#b6b787" stroke="#fff5af" stroke-width="1"/>
+ <path d="M-8-7h20" stroke="#fff1bc" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="9" cy="0" r="6" fill="#203a52" stroke="#e1ebe6" stroke-width="1.4"/><circle cx="9" cy="0" r="4" fill="url(#explore-port)"/>
+ <circle cx="22" cy="0" r="1.7" fill="#fff5c8"/><path d="M-15 6h6m-2-11v3" stroke="#705345" stroke-width="1.15"/><circle cx="-13" cy="6" r="1" fill="#ffe49a"/>
+</g>
+</svg>
+</figure>
+  <div class="explore-control">
+   <label id="exploreControlLabel" for="exploreSlider">Move the sub</label>
+   <input id="exploreSlider" type="range" min="0" max="10935" step="5" value="0" aria-describedby="exploreScale">
+   <div class="explore-endpoints" id="exploreScale"><span>Surface</span><span>Trench floor · 10.935 km</span></div>
+  </div>
+ </div>
+ <div class="explore-secondary" hidden><button id="exploreQuick" class="quiet">Back to missions</button><button id="explorePractice" class="quiet">More practice</button></div>
+ <details class="explore-model"><summary>About the readings</summary><p>The display shows pressure due to water only, not atmospheric pressure. This classroom model uses seawater with a constant density of 1,025 kg/m³ and <i>g</i> = 10 N/kg. The pressure increases in proportion to depth. The drawing is a schematic, not a scale cross-section.</p></details>
+</section>
+<section id="quick" hidden>
+ <header class="quick-top"><div class="quick-title"><p class="kicker">Mariana Trench</p><h1 id="quickHeading">Quick Dive</h1></div><button id="quickBack" class="quiet">Back to trench</button></header>
+ <div class="card quick-card simple-card">
+  <div class="quick-telemetry"><div><span class="label">Depth</span><output id="quickDepthDisplay"></output></div><div><span class="label">Pressure due to water</span><output id="quickReading"></output></div></div>
+  <figure class="trench-frame quick-scene"><svg id="quick-oceanArt" viewBox="0 0 440 220" role="img" aria-label="Side view of the submersible’s route from the ocean surface to the trench floor. Depth scale is schematic.">
+<defs>
+ <linearGradient id="quick-waterColumn" x2="0" y2="1"><stop stop-color="#266484"/><stop offset=".35" stop-color="#15365b"/><stop offset=".73" stop-color="#141c3a"/><stop offset="1" stop-color="#080f24"/></linearGradient>
+ <linearGradient id="quick-streak" x2="0" y2="1"><stop stop-color="#a6f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#baf6ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="quick-rockLeft" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#526184"/><stop offset=".38" stop-color="#2b3655"/><stop offset=".78" stop-color="#222740"/><stop offset="1" stop-color="#3e3558"/></linearGradient>
+ <linearGradient id="quick-rockRight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a5074"/><stop offset=".47" stop-color="#303757"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+ <linearGradient id="quick-floorHaze"><stop stop-color="#646181" stop-opacity="0"/><stop offset=".5" stop-color="#a093b2" stop-opacity=".28"/><stop offset="1" stop-color="#646181" stop-opacity="0"/></linearGradient>
+ <linearGradient id="quick-lampBeam"><stop stop-color="#fcf5c790"/><stop offset="1" stop-color="#f6ebcb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="quick-yellowHull" x2="0" y2="1"><stop stop-color="#fff5a7"/><stop offset=".35" stop-color="#ffd171"/><stop offset=".7" stop-color="#a96732"/><stop offset="1" stop-color="#724332"/></linearGradient>
+ <radialGradient id="quick-port" cx=".34" cy=".30"><stop stop-color="#d0fff7"/><stop offset=".38" stop-color="#69c5d7"/><stop offset="1" stop-color="#0c3b52"/></radialGradient>
+ <pattern id="quick-grain" width="54" height="38" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r=".7" fill="#b0def1" opacity=".4"/><circle cx="24" cy="29" r=".64" fill="#d0dcff" opacity=".22"/><circle cx="46" cy="16" r=".72" fill="#c8deff" opacity=".22"/><path d="M33 7h1 M13 23h1" stroke="#d9eafd" stroke-opacity=".24"/></pattern>
+</defs>
+<rect width="440" height="220" fill="url(#quick-waterColumn)"/>
+<path d="M0 16Q36 13 73 16T146 16T221 16T295 16T369 16T440 16" stroke="#b4f0fb" stroke-width="1.4" opacity=".62" fill="none"/>
+<path d="M48 15l16 0 67 89L89 76ZM112 14h19l59 110-29-38ZM275 14h11l-21 115-8-24Z" fill="url(#quick-streak)" opacity=".65"/>
+<rect x="0" y="18" width="440" height="202" fill="url(#quick-grain)" opacity=".62"/>
+<path d="M0 117l38-1 31 5 28-2 23 6 15 10 18 23 13 10 14 28 16 8h17l17-3 22 4v15H0Z" fill="url(#quick-rockLeft)" stroke="#7791af" stroke-width="1.45"/>
+<path d="M440 107l-32 4-33 1-24 6-18 11-24 8-11 17-17 10-8 14-20 23-14 4h-13l-16 1-14 4v10H440Z" fill="url(#quick-rockRight)" stroke="#748bab" stroke-width="1.45"/>
+<path d="M0 139l45-2 41 9 21-4 29 22 33 13 17 22M0 157l61 1 31-3 29 18 20 2 21 17 33 15M0 177l80 4 20-8 32 17 34 5 M440 134l-68 1-35 14-30 8-18 19-14 4-18 18m183-43-81 4-23 13-28 8-18 16-19 4m171-26-64 3-26 6-30 13-31 3" stroke="#9eb1cc" stroke-opacity=".25" fill="none"/>
+<path d="M0 119l42 1 17 3 31-3 25 5 20 11 9 9M326 134l18-10 22-8 26 1 48-7" stroke="#d7c5ab" stroke-opacity=".37" fill="none"/>
+<ellipse cx="223" cy="206" rx="90" ry="12" fill="url(#quick-floorHaze)"/>
+<path d="M108 33v170" stroke="#b0e7f8" stroke-opacity=".37" stroke-dasharray="2.5 5" fill="none"/>
+<g font-family="Arial" font-size="10" fill="#b9d2e8"><text x="119" y="26">Surface</text><text x="116" y="123">Abyssal plain</text><text x="113" y="200">Trench floor</text></g>
+<rect id="quickTint" width="440" height="220" fill="#070c24" opacity=".05" pointer-events="none"/>
+<g id="quickVehicle" style="transform:translate(226px,34px)">
+ <path d="M22-3L92-18v35L22 3Z" fill="url(#quick-lampBeam)"/>
+ <path d="M-10 10v4H9l5-3H21m-7-12h5" fill="none" stroke="#b5c1c9" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-17 3l-7 5-5-3V-5l5-3 7 5Z" fill="#77a0af" stroke="#162c46" stroke-width="1.25"/>
+ <path d="M-21,-6Q-19,-12 -8,-12H9Q22,-12 24,-1Q25,8 13,11H-9Q-21,10 -21,-6Z" fill="url(#quick-yellowHull)" stroke="#fff0b4" stroke-width="1.1"/>
+ <path d="M-8-12v-4H6l3 4" fill="#b6b787" stroke="#fff5af" stroke-width="1"/>
+ <path d="M-8-7h20" stroke="#fff1bc" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="9" cy="0" r="6" fill="#203a52" stroke="#e1ebe6" stroke-width="1.4"/><circle cx="9" cy="0" r="4" fill="url(#quick-port)"/>
+ <circle cx="22" cy="0" r="1.7" fill="#fff5c8"/><path d="M-15 6h6m-2-11v3" stroke="#705345" stroke-width="1.15"/><circle cx="-13" cy="6" r="1" fill="#ffe49a"/>
+</g>
+</svg>
+</figure>
+  <div class="simple-action">
+   <button id="quickDive" class="primary wide">Dive to 4 km</button>
+   <section id="quickQuiz" hidden>
+    <h2 id="quickQuestion">What will the pressure be at 8 km?</h2>
+    <div class="quick-options" id="quickOptions" role="group" aria-labelledby="quickQuestion"><button type="button" data-answer="20.5">20.5 MPa</button><button type="button" data-answer="41">41 MPa</button><button type="button" data-answer="82">82 MPa</button></div>
+   </section>
+   <section id="quickFinish" hidden>
+    <h2 id="quickWin">82 MPa</h2>
+    <p id="quickResult">Double the depth, double the pressure due to the water.</p>
+    <button type="button" id="quickRestart" class="quiet">Dive again</button>
+   </section>
+  </div>
+ </div>
+ <button type="button" id="quickMore" class="quiet simple-practice">More practice</button>
+</section>
+<section id="quickPractice" hidden>
+ <header class="quick-top"><h1 id="practiceHeading">Practice</h1><button type="button" id="practiceBack" class="quiet">Back to trench</button></header>
+ <div class="card quick-quiz">
+   <details class="help quick-extra" id="quickCalc">
+   <summary>Exam practice · Calculate a pressure difference</summary>
+   <p><strong>Calculate</strong> the pressure difference between two sensors, at depths of 12 m and 20 m in fresh water. Give your answer in Pa.</p>
+   <p>Water density = 1,000 kg/m³. Use <i>g</i> = 10 N/kg.</p>
+   <details class="quick-formula"><summary>Show formula</summary><p>Δp = ρgΔh</p></details>
+   <form id="quickCalcForm" novalidate><label for="quickAnswer">Pressure difference (Pa)</label><div class="quick-check-row"><input id="quickAnswer" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Enter a number"><button class="secondary" type="submit">Check</button></div></form>
+   <p id="quickCalcFeedback" class="quick-response" role="status"></p>
+  </details>
+  <details class="help quick-extra" id="quickDensity">
+   <summary>Explore · Compare two liquids</summary>
+   <p>Two sensors are both 2.0 m below the surface: one in oil (800 kg/m³), one in fresh water (1,000 kg/m³).</p>
+   <p><strong>Predict</strong> which sensor measures the greater pressure due to the liquid.</p>
+   <button type="button" id="quickCompare" class="secondary wide" aria-controls="quickDensityResult" aria-expanded="false">Compare readings</button>
+   <div id="quickDensityResult" hidden>
+    <div class="quick-density-readings"><p>Oil <strong>16 kPa</strong></p><p>Fresh water <strong>20 kPa</strong></p></div>
+    <p>At the same depth, the denser liquid produces greater pressure. Only the liquid density changed.</p>
+   </div>
+  </details>
+
+ <button type="button" id="quickTrain" class="secondary wide separate">Training lab</button>
+ <details class="help quick-tech"><summary>About the model and units</summary><p>Pressure shown is gauge pressure: only the contribution from the water. This classroom model uses a constant seawater density of 1,025 kg/m³ and g = 10 N/kg. The scene is a schematic; the depths near the surface are spread out so you can see the stops.</p><div class="quick-tools"><div class="row"><button type="button" id="quickOpenFree">Explore to the trench floor</button></div></div></details>
+ </div>
+</section>
+<section id="home" hidden>
+ <div class="card home-hero">
+  <div class="ocean-sleeve"><span class="ocean-sticker">Mariana Trench expedition</span><svg id="poster-oceanArt" viewBox="0 0 440 220" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="poster-waterColumn" x2="0" y2="1"><stop stop-color="#266484"/><stop offset=".35" stop-color="#15365b"/><stop offset=".73" stop-color="#141c3a"/><stop offset="1" stop-color="#080f24"/></linearGradient>
+ <linearGradient id="poster-streak" x2="0" y2="1"><stop stop-color="#a6f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#baf6ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="poster-rockLeft" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#526184"/><stop offset=".38" stop-color="#2b3655"/><stop offset=".78" stop-color="#222740"/><stop offset="1" stop-color="#3e3558"/></linearGradient>
+ <linearGradient id="poster-rockRight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a5074"/><stop offset=".47" stop-color="#303757"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+ <linearGradient id="poster-floorHaze"><stop stop-color="#646181" stop-opacity="0"/><stop offset=".5" stop-color="#a093b2" stop-opacity=".28"/><stop offset="1" stop-color="#646181" stop-opacity="0"/></linearGradient>
+ <linearGradient id="poster-lampBeam"><stop stop-color="#fcf5c790"/><stop offset="1" stop-color="#f6ebcb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="poster-yellowHull" x2="0" y2="1"><stop stop-color="#fff5a7"/><stop offset=".35" stop-color="#ffd171"/><stop offset=".7" stop-color="#a96732"/><stop offset="1" stop-color="#724332"/></linearGradient>
+ <radialGradient id="poster-port" cx=".34" cy=".30"><stop stop-color="#d0fff7"/><stop offset=".38" stop-color="#69c5d7"/><stop offset="1" stop-color="#0c3b52"/></radialGradient>
+ <pattern id="poster-grain" width="54" height="38" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r=".7" fill="#b0def1" opacity=".4"/><circle cx="24" cy="29" r=".64" fill="#d0dcff" opacity=".22"/><circle cx="46" cy="16" r=".72" fill="#c8deff" opacity=".22"/><path d="M33 7h1 M13 23h1" stroke="#d9eafd" stroke-opacity=".24"/></pattern>
+</defs>
+<rect width="440" height="220" fill="url(#poster-waterColumn)"/>
+<path d="M0 16Q36 13 73 16T146 16T221 16T295 16T369 16T440 16" stroke="#b4f0fb" stroke-width="1.4" opacity=".62" fill="none"/>
+<path d="M48 15l16 0 67 89L89 76ZM112 14h19l59 110-29-38ZM275 14h11l-21 115-8-24Z" fill="url(#poster-streak)" opacity=".65"/>
+<rect x="0" y="18" width="440" height="202" fill="url(#poster-grain)" opacity=".62"/>
+<path d="M0 117l38-1 31 5 28-2 23 6 15 10 18 23 13 10 14 28 16 8h17l17-3 22 4v15H0Z" fill="url(#poster-rockLeft)" stroke="#7791af" stroke-width="1.45"/>
+<path d="M440 107l-32 4-33 1-24 6-18 11-24 8-11 17-17 10-8 14-20 23-14 4h-13l-16 1-14 4v10H440Z" fill="url(#poster-rockRight)" stroke="#748bab" stroke-width="1.45"/>
+<path d="M0 139l45-2 41 9 21-4 29 22 33 13 17 22M0 157l61 1 31-3 29 18 20 2 21 17 33 15M0 177l80 4 20-8 32 17 34 5 M440 134l-68 1-35 14-30 8-18 19-14 4-18 18m183-43-81 4-23 13-28 8-18 16-19 4m171-26-64 3-26 6-30 13-31 3" stroke="#9eb1cc" stroke-opacity=".25" fill="none"/>
+<path d="M0 119l42 1 17 3 31-3 25 5 20 11 9 9M326 134l18-10 22-8 26 1 48-7" stroke="#d7c5ab" stroke-opacity=".37" fill="none"/>
+<ellipse cx="223" cy="206" rx="90" ry="12" fill="url(#poster-floorHaze)"/>
+<path d="M108 33v170" stroke="#b0e7f8" stroke-opacity=".37" stroke-dasharray="2.5 5" fill="none"/>
+
+<rect id="poster-oceanDarkness" width="440" height="220" fill="#070c24" opacity=".05" pointer-events="none"/>
+<g id="poster-oceanSub" style="transform:translate(232px,138px)">
+ <path d="M22-3L92-18v35L22 3Z" fill="url(#poster-lampBeam)"/>
+ <path d="M-10 10v4H9l5-3H21m-7-12h5" fill="none" stroke="#b5c1c9" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-17 3l-7 5-5-3V-5l5-3 7 5Z" fill="#77a0af" stroke="#162c46" stroke-width="1.25"/>
+ <path d="M-21,-6Q-19,-12 -8,-12H9Q22,-12 24,-1Q25,8 13,11H-9Q-21,10 -21,-6Z" fill="url(#poster-yellowHull)" stroke="#fff0b4" stroke-width="1.1"/>
+ <path d="M-8-12v-4H6l3 4" fill="#b6b787" stroke="#fff5af" stroke-width="1"/>
+ <path d="M-8-7h20" stroke="#fff1bc" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="9" cy="0" r="6" fill="#203a52" stroke="#e1ebe6" stroke-width="1.4"/><circle cx="9" cy="0" r="4" fill="url(#poster-port)"/>
+ <circle cx="22" cy="0" r="1.7" fill="#fff5c8"/><path d="M-15 6h6m-2-11v3" stroke="#705345" stroke-width="1.15"/><circle cx="-13" cy="6" r="1" fill="#ffe49a"/>
+</g>
+</svg>
+</div>
+  <div class="hero-copy">
+   <h1>Pressure Lab: Descent</h1>
+   <p class="lead">Take a research submersible from the surface to Challenger Deep. Log three readings and learn how much pressure changes with depth.</p>
+   <div class="home-actions"><button id="quickOpen" class="primary">Explore the trench</button><button id="start" class="secondary">Training missions</button></div>
+   <p class="training-summary">Training uses metres and kPa. The trench adds kilometres and MPa.</p>
+  </div>
+ </div>
+ <details class="help"><summary>More practice options</summary><ul id="missionList" class="mission-list" aria-label="Four shallow-water missions"></ul><button id="free" class="wide secondary separate">Open the free tank lab</button><button id="trenchStart" class="quiet wide separate">Free trench controls</button></details>
+</section>
+<section id="play" hidden>
+ <div class="mission-top"><p class="kicker" id="missionNumber"></p><div class="mission-title-row"><h2 id="missionTitle"></h2><button class="quiet" id="homeBtn">Menu</button></div></div>
+<ol class="steps" id="steps"><li>1 · Predict</li><li>2 · Test</li><li>3 · Apply</li></ol>
+ <div id="predict" class="card" hidden>
+  <p class="label">Your prediction</p><p class="prompt" id="predictPrompt"></p><div id="predictionOptions" class="options"></div>
+  <button id="testBtn" class="primary wide" disabled>Test my prediction</button>
+  <p class="tiny prediction-foot">You can change your mind after measuring.</p>
+ </div>
+ <div id="test" hidden>
+  <p id="experimentPrompt" class="lab-note"></p>
+  <div class="card lab" aria-label="Pressure probe experiment">
+   <div class="measure"><div><p class="label" id="pressureLabel">Gauge pressure</p><output class="value" id="reading">0.0 kPa</output></div><span class="measure-right" id="modelSetup"></span></div>
+   <div class="tank-wrap">
+    <svg id="tank" viewBox="0 0 360 180" role="img" aria-label="Pressure probe in a cross-section of a tank. Use the depth slider to change its position.">
+     <defs>
+      <linearGradient id="tankBack" x2="0" y2="1"><stop stop-color="#23465b"/><stop offset="1" stop-color="#0c1f37"/></linearGradient>
+      <linearGradient id="tankLiquid" x2="0" y2="1"><stop id="liquidTop" stop-color="#4abdd5" stop-opacity=".92"/><stop offset="1" id="liquidBottom" stop-color="#17547a"/></linearGradient>
+      <linearGradient id="reflections"><stop stop-color="#dffaff" stop-opacity=".55"/><stop offset=".18" stop-color="#c4f6ff" stop-opacity=".08"/><stop offset=".78" stop-color="#cff7ff" stop-opacity=".06"/><stop offset="1" stop-color="#bedfff" stop-opacity=".38"/></linearGradient>
+      <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#afdbec" stroke-opacity=".12"/></pattern>
+      <clipPath id="tankClip"><path id="tankInterior"/></clipPath>
+      <marker id="tip" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#ffe6b1"/></marker>
+     </defs>
+     <rect width="360" height="180" fill="url(#tankBack)"/><rect width="360" height="180" fill="url(#grid)"/>
+     <g clip-path="url(#tankClip)"><rect x="15" y="32" width="310" height="132" fill="url(#tankLiquid)"/><path d="M10 32H332" stroke="#dbfdff" opacity=".87" stroke-width="3"/><rect x="16" y="30" width="306" height="144" fill="url(#reflections)"/><g id="depthTicks" stroke="#d0f1ff" stroke-opacity=".35"><path d="M20 65H328 M20 98H328 M20 131H328 M20 164H328"/></g></g>
+     <path id="tankGlass" fill="none" stroke="#c5e8f4" stroke-opacity=".82" stroke-width="2.7" stroke-linejoin="round"/>
+     <path d="M160 7h43" stroke="#a1c6d9" stroke-width="3.2" stroke-linecap="round"/><path id="cable" d="M181 7v58" stroke="#dcefff" stroke-width="1.7" stroke-opacity=".8"/>
+     <path d="M250 32H309" stroke="#d8f6fe" stroke-width="1" stroke-dasharray="3 4"/><text x="304" y="23" fill="#dbeefa" font-family="Arial" font-size="13" text-anchor="middle">Surface</text>
+     <path id="depthArrow" d="M305 35V65" fill="none" stroke="#ffe6b1" stroke-width="1.65" marker-start="url(#tip)" marker-end="url(#tip)"/>
+     <path id="pointGuide" d="M203 65H305" fill="none" stroke="#ffe6b1" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+     <text id="svgH" x="320" y="56" fill="#ffe6b1" font-family="Arial" font-size="14" font-weight="bold">h</text>
+     <g id="probe" class="probe-grab"><rect x="154" y="-11" width="54" height="22" rx="8" fill="#112b43" stroke="#d5f7fe" stroke-width="2"/><path d="M162 0h12" stroke="#8abbda" stroke-width="2" stroke-linecap="round"/><circle cx="196" r="4.2" fill="#9ef5ef"/><rect x="149" y="-19" width="64" height="38" rx="9" fill="transparent"/></g>
+    </svg>
+   </div>
+   <div class="depth-row"><label for="depth">Depth below surface</label><output for="depth" id="depthValue">1.00 m</output></div>
+   <input id="depth" type="range" min="0" max="4" step="0.05" value="1" aria-valuetext="1 metre">
+   <div id="labOptions" class="lab-picks separate"><div><label for="liquid">Liquid</label><select id="liquid"><option value="water">Water · 1000</option><option value="oil">Oil · 800</option><option value="brine">Brine · 1200</option></select></div><div><label for="shape">Tank shape</label><select id="shape"><option value="standard">Straight</option><option value="narrow">Narrow</option><option value="wide">Wide</option><option value="flared">Flared</option></select></div></div>
+   <details id="freeMode" class="help" hidden><summary>Pressure display and worked reading</summary><label><input type="checkbox" id="absolute"> Add atmospheric pressure (101 kPa)</label><p id="formulaReading"></p></details>
+  </div>
+  <div id="comparison" class="compare">
+   <div class="row"><button id="take0"></button><button id="take1"></button></div><div class="obs" aria-live="polite"><div><small id="name0"></small><strong id="measure0"></strong></div><div><small id="name1"></small><strong id="measure1"></strong></div></div><p class="feedback good" id="experimentFeedback" role="status" hidden></p>
+   <button id="applyBtn" class="primary wide separate" disabled>Try the challenge</button>
+  </div>
+ </div>
+ <section id="apply" class="card" hidden>
+  <p class="label">Apply what you found</p><p class="prompt" id="challengePrompt"></p>
+  <form id="challengeForm"><div class="entry" id="numeric"><label for="numericAnswer" id="answerLabel">Your answer</label><input id="numericAnswer" type="number" inputmode="decimal" step="any" min="0" autocomplete="off"><span id="answerUnit"></span></div>
+   <div id="challengeOptions" class="options" hidden></div>
+   <button id="check" class="wide primary" type="submit">Check answer</button>
+  </form>
+  <p id="challengeFeedback" class="feedback" role="status" hidden></p>
+  <details class="help" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+  <button id="next" class="wide primary" hidden></button>
+ </section>
+</section>
+<section id="complete" class="card" hidden>
+ <p class="kicker">Missions complete</p><h1 id="completeHeading" tabindex="-1">Probe certified</h1>
+ <p class="lead">You’ve tested depth, density and tank shape, and used pressure to work out depth.</p>
+ <div class="score-row"><span class="score-chip">4 of 4 missions cleared</span><span class="score-chip">No timer, no penalties</span></div>
+ <p class="feedback good"><strong>The rule:</strong> At the same depth in the same liquid, gauge pressure is the same whatever the shape of the tank. In a stationary liquid of uniform density, p = ρgh.</p>
+ <div class="home-actions"><button id="trenchAfter" class="primary">Enter the trench</button><button id="restart" class="secondary">Restart missions</button></div><button id="homeResult" class="quiet wide separate">Back to menu</button><button id="finishFree" class="quiet wide separate">Explore the free tank lab</button>
+</section>
+<section id="trench" hidden>
+ <header class="trench-head"><div><p class="kicker">Field expedition</p><h2 id="trenchTitle">Mariana Trench</h2></div><button type="button" id="trenchBack" class="quiet">Menu</button></header>
+ <div class="card trench-plate">
+  <div class="unit-strip">
+   <div class="meter-group"><p class="kicker">Water pressure · gauge</p><output id="oceanMeter" class="ocean-reading">0.00 MPa</output><span id="pressureOther" class="pressure-alt">0 kPa</span></div>
+   <div class="ocean-units" role="group" aria-label="Pressure unit"><button id="unitMPa" type="button" aria-pressed="true">MPa</button><button id="unitKPa" type="button" aria-pressed="false">kPa</button></div>
+  </div>
+  <div class="trench-frame"><svg id="oceanArt" viewBox="0 0 440 220" role="img" aria-label="Schematic cutaway of a submersible descending through the Mariana Trench, with an abyssal plain above the trench floor">
+<defs>
+ <linearGradient id="waterColumn" x2="0" y2="1"><stop stop-color="#266484"/><stop offset=".35" stop-color="#15365b"/><stop offset=".73" stop-color="#141c3a"/><stop offset="1" stop-color="#080f24"/></linearGradient>
+ <linearGradient id="streak" x2="0" y2="1"><stop stop-color="#a6f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#baf6ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="rockLeft" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#526184"/><stop offset=".38" stop-color="#2b3655"/><stop offset=".78" stop-color="#222740"/><stop offset="1" stop-color="#3e3558"/></linearGradient>
+ <linearGradient id="rockRight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a5074"/><stop offset=".47" stop-color="#303757"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+ <linearGradient id="floorHaze"><stop stop-color="#646181" stop-opacity="0"/><stop offset=".5" stop-color="#a093b2" stop-opacity=".28"/><stop offset="1" stop-color="#646181" stop-opacity="0"/></linearGradient>
+ <linearGradient id="lampBeam"><stop stop-color="#fcf5c790"/><stop offset="1" stop-color="#f6ebcb" stop-opacity="0"/></linearGradient>
+ <linearGradient id="yellowHull" x2="0" y2="1"><stop stop-color="#fff5a7"/><stop offset=".35" stop-color="#ffd171"/><stop offset=".7" stop-color="#a96732"/><stop offset="1" stop-color="#724332"/></linearGradient>
+ <radialGradient id="port" cx=".34" cy=".30"><stop stop-color="#d0fff7"/><stop offset=".38" stop-color="#69c5d7"/><stop offset="1" stop-color="#0c3b52"/></radialGradient>
+ <pattern id="grain" width="54" height="38" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r=".7" fill="#b0def1" opacity=".4"/><circle cx="24" cy="29" r=".64" fill="#d0dcff" opacity=".22"/><circle cx="46" cy="16" r=".72" fill="#c8deff" opacity=".22"/><path d="M33 7h1 M13 23h1" stroke="#d9eafd" stroke-opacity=".24"/></pattern>
+</defs>
+<rect width="440" height="220" fill="url(#waterColumn)"/>
+<path d="M0 16Q36 13 73 16T146 16T221 16T295 16T369 16T440 16" stroke="#b4f0fb" stroke-width="1.4" opacity=".62" fill="none"/>
+<path d="M48 15l16 0 67 89L89 76ZM112 14h19l59 110-29-38ZM275 14h11l-21 115-8-24Z" fill="url(#streak)" opacity=".65"/>
+<rect x="0" y="18" width="440" height="202" fill="url(#grain)" opacity=".62"/>
+<path d="M0 117l38-1 31 5 28-2 23 6 15 10 18 23 13 10 14 28 16 8h17l17-3 22 4v15H0Z" fill="url(#rockLeft)" stroke="#7791af" stroke-width="1.45"/>
+<path d="M440 107l-32 4-33 1-24 6-18 11-24 8-11 17-17 10-8 14-20 23-14 4h-13l-16 1-14 4v10H440Z" fill="url(#rockRight)" stroke="#748bab" stroke-width="1.45"/>
+<path d="M0 139l45-2 41 9 21-4 29 22 33 13 17 22M0 157l61 1 31-3 29 18 20 2 21 17 33 15M0 177l80 4 20-8 32 17 34 5 M440 134l-68 1-35 14-30 8-18 19-14 4-18 18m183-43-81 4-23 13-28 8-18 16-19 4m171-26-64 3-26 6-30 13-31 3" stroke="#9eb1cc" stroke-opacity=".25" fill="none"/>
+<path d="M0 119l42 1 17 3 31-3 25 5 20 11 9 9M326 134l18-10 22-8 26 1 48-7" stroke="#d7c5ab" stroke-opacity=".37" fill="none"/>
+<ellipse cx="223" cy="206" rx="90" ry="12" fill="url(#floorHaze)"/>
+<path d="M108 33v170" stroke="#b0e7f8" stroke-opacity=".37" stroke-dasharray="2.5 5" fill="none"/>
+<g font-family="Arial" font-size="10" fill="#b9d2e8"><text x="121" y="30">0</text><text x="121" y="55">200 m</text><text x="112" y="123">4 km</text><text x="111" y="198">10.935 km</text></g>
+<rect id="oceanDarkness" width="440" height="220" fill="#070c24" opacity=".05" pointer-events="none"/>
+<g id="oceanSub" style="transform:translate(226px,34px)">
+ <path d="M22-3L92-18v35L22 3Z" fill="url(#lampBeam)"/>
+ <path d="M-10 10v4H9l5-3H21m-7-12h5" fill="none" stroke="#b5c1c9" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-17 3l-7 5-5-3V-5l5-3 7 5Z" fill="#77a0af" stroke="#162c46" stroke-width="1.25"/>
+ <path d="M-21,-6Q-19,-12 -8,-12H9Q22,-12 24,-1Q25,8 13,11H-9Q-21,10 -21,-6Z" fill="url(#yellowHull)" stroke="#fff0b4" stroke-width="1.1"/>
+ <path d="M-8-12v-4H6l3 4" fill="#b6b787" stroke="#fff5af" stroke-width="1"/>
+ <path d="M-8-7h20" stroke="#fff1bc" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="9" cy="0" r="6" fill="#203a52" stroke="#e1ebe6" stroke-width="1.4"/><circle cx="9" cy="0" r="4" fill="url(#port)"/>
+ <circle cx="22" cy="0" r="1.7" fill="#fff5c8"/><path d="M-15 6h6m-2-11v3" stroke="#705345" stroke-width="1.15"/><circle cx="-13" cy="6" r="1" fill="#ffe49a"/>
+</g>
+</svg>
+</div><p class="caps">Schematic · depth scale expanded near surface</p>
+  <div class="meter-depth"><label for="oceanDepth">Depth below surface</label><div><output id="oceanDepthValue" for="oceanDepth">0 m</output><span id="oceanDepthOther" class="depth-secondary"></span></div></div>
+  <input id="oceanDepth" type="range" min="0" max="10935" step="5" value="0">
+  <div class="stop-row" aria-label="Log a dive reading">
+   <button id="stopShelf" type="button">200 m<small>Upper ocean</small></button>
+   <button id="stopPlain" type="button">4.00 km<small>Abyssal plain</small></button>
+   <button id="stopDeep" type="button">10.935 km<small>Challenger Deep</small></button>
+  </div>
+  <p id="diveStatus" class="dive-status" aria-live="polite"></p>
+ </div>
+ <div class="card task-card" id="diveChallenge" hidden>
+  <p class="kicker">Field report</p>
+  <h3 class="challengeTitle">At 4 km, the screen reads 41.00 MPa. What is that in kPa?</h3>
+  <form id="diveForm"><div class="entry"><label for="diveAnswer">1 MPa = 1,000 kPa</label><input type="number" min="0" step="any" inputmode="decimal" id="diveAnswer" autocomplete="off"><span>kPa</span><button class="primary" type="submit">Check</button></div></form>
+  <p id="diveComplete" class="chip-win" tabindex="-1" hidden>Expedition logged</p>
+  <p id="diveFeedback" class="feedback" role="status" hidden></p>
+ </div>
+ <details class="help trench-reference"><summary>Model and units</summary><p><strong>p = ρgh.</strong> Enter depth in metres for the calculation. The model uses fixed seawater density 1,025 kg/m³ and g = 10 N/kg. Its gauges are estimates, not measured trench pressures or dive-planning values. Real seawater density varies and rises with pressure.</p><p id="oceanFormula"></p><p>1 km = 1,000 m. 1 MPa = 1,000 kPa. 1 kPa = 1,000 Pa. All expedition readings are gauge pressure, excluding atmospheric pressure.</p><p><a href="https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/" target="_blank" rel="noopener">NOAA: the depth of Challenger Deep</a>. The scale and the cross-section are teaching illustrations.</p></details>
+</section>
+<details class="help" id="guide"><summary>Reference: gauge pressure</summary><p><strong>p = ρgh.</strong> Use density ρ in kg/m³, g = 10 N/kg in this model, and vertical depth h in metres from the liquid surface. The result is in pascals (Pa); 1000 Pa = 1 kPa.</p><p>Gauge pressure is the pressure due to the liquid. It is 0 kPa at the surface; total (absolute) pressure includes the atmosphere. This model uses a single stationary liquid in an open tank.</p></details>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), storage='pressure-lab-v1';
+const gravity=10, atm=101;
+const fluids={water:{name:'Water',rho:1000,top:'#48a9d4',base:'#15577e'},oil:{name:'Oil',rho:800,top:'#d9af55',base:'#805621'},brine:{name:'Brine',rho:1200,top:'#79d9c6',base:'#216a73'}};
+const tankShapes={
+ standard:{name:'Straight',wall:'M75 22V153Q75 164 87 164H274Q286 164 286 153V22',inside:'M75 21H286V153Q286 164 274 164H87Q75 164 75 153Z'},
+ narrow:{name:'Narrow',wall:'M119 22V153Q119 164 130 164H231Q242 164 242 153V22',inside:'M119 21H242V153Q242 164 231 164H130Q119 164 119 153Z'},
+ wide:{name:'Wide',wall:'M40 22V153Q40 164 52 164H307Q319 164 319 153V22',inside:'M40 21H319V153Q319 164 307 164H52Q40 164 40 153Z'},
+ flared:{name:'Flared',wall:'M43 22L96 154Q100 164 109 164H252Q261 164 265 154L318 22',inside:'M43 21H318L265 154Q261 164 252 164H109Q100 164 96 154Z'}
+};
+const model=(h,liquid='water',shape='standard')=>({h,liquid,shape});
+const missions=[
+ {title:'Go deeper',predict:'Your probe is in water. Which reading will be greater: 0.50 m or 1.50 m below the surface?',choices:['0.50 m','1.50 m','The readings will be equal'],prediction:1,
+  instruction:'Change depth only. Take both readings in the same tank of water.',cases:[{name:'0.50 m',data:model(.5)},{name:'1.50 m',data:model(1.5)}],
+  conclusion:'Tripling depth tripled gauge pressure. With the same liquid, pressure is directly proportional to depth.',
+  challenge:'Move the probe to 2.40 m below the surface of fresh water. Calculate the gauge pressure. Water density = 1000 kg/m³.',value:24,unit:'kPa',
+  hint:'Multiply 1000 × 10 × 2.40 to get pascals. Divide by 1000 to give kilopascals.',
+  why:'p = 1000 × 10 × 2.40 = 24 000 Pa = 24.0 kPa.',
+  wrong(v){return v===24000?'That is the pressure in pascals. The answer box asks for kilopascals.':v>90?'Use gauge pressure here. Do not add atmospheric pressure.':'Keep density and gravity fixed. Use the new depth of 2.40 m.'}},
+ {title:'Swap the liquid',predict:'At a depth of 2.00 m in the same tank, which liquid gives the higher gauge pressure?',choices:['Oil (800 kg/m³)','Water (1000 kg/m³)','Neither: depth is the same'],prediction:1,
+  instruction:'Hold depth at 2.00 m. Take a reading in each liquid so density is the only variable you change.',cases:[{name:'Oil at 2.00 m',data:model(2,'oil')},{name:'Water at 2.00 m',data:model(2)}],
+  conclusion:'At the same depth, denser water gives more pressure than oil. There is more liquid mass per unit volume above the probe.',
+  challenge:'The probe is 2.00 m below the surface of model brine, density 1200 kg/m³. Calculate the gauge pressure.',value:24,unit:'kPa',
+  hint:'Keep the depth and g the same, but replace the density of water with 1200 kg/m³.',
+  why:'p = 1200 × 10 × 2.00 = 24 000 Pa = 24.0 kPa.',
+  wrong(v){return v===24000?'That is in pascals. Divide by 1000 to give kPa.':v===20?'20 kPa is the water reading. This time the liquid is denser.':'Use the brine density: 1200 kg/m³.'}},
+ {title:'Change the tank',predict:'Two tanks contain the same liquid. One is much wider. The probes are both 1.50 m below the surface. Which gauge pressure is higher?',choices:['The narrow tank','The wide tank','The two pressures are equal'],prediction:2,
+  instruction:'Change the tank shape, not the liquid or the depth. Compare both readings.',cases:[{name:'Narrow tank',data:model(1.5,'water','narrow')},{name:'Wide tank',data:model(1.5,'water','wide')}],
+  conclusion:'Both read the same. The wider tank holds more water, but gauge pressure at a point depends on vertical depth, liquid density and g.',
+  challenge:'Two differently shaped tanks hold stationary water. The probes are at depths of 0.80 m and 1.20 m below their respective surfaces. Which has the higher gauge pressure?',choice:['The probe at 0.80 m','The probe at 1.20 m','Both have the same pressure'],correct:1,
+  hint:'Compare depth from each surface. Ignore which tank looks wider or holds more water.',
+  why:'The 1.20 m probe reads 12 kPa; the 0.80 m probe reads 8 kPa. Shape does not change either reading.',
+  wrong(){return 'The probes are not at the same depth this time. Compare 0.80 m with 1.20 m.'}},
+ {title:'Match a reading',predict:'You want the same gauge pressure in water and in denser brine. Where should the probe be shallower?',choices:['In water','In brine','At the same depth in both'],prediction:1,
+  instruction:'Collect two readings that match. Compare the depths required in water and brine.',cases:[{name:'Water at 2.40 m',data:model(2.4)},{name:'Brine at 2.00 m',data:model(2,'brine')}],
+  conclusion:'Both readings are 24 kPa. You need less depth in a denser liquid to reach the same pressure.',
+  challenge:'A probe in freshwater reads 18.0 kPa gauge pressure. Calculate its depth below the surface. Density = 1000 kg/m³.',value:1.8,unit:'m',
+  hint:'Convert 18.0 kPa to Pa, then rearrange to h = p ÷ (ρg).',
+  why:'h = 18 000 ÷ (1000 × 10) = 1.80 m.',
+  wrong(v){return Math.abs(v-.0018)<1e-6?'That uses 18 Pa. The reading is 18 kPa, or 18 000 Pa.':'Divide the pressure in pascals by density × gravity.'}}
+];
+const fresh=()=>({index:0,phase:'predict',pred:null,observed:[false,false],solved:false,wrong:0,answer:null});
+function restore(){
+ try{
+  const x=JSON.parse(localStorage.getItem(storage));
+  if(!x||!Number.isInteger(x.index)||x.index<0||x.index>=missions.length||!['predict','test','apply','complete'].includes(x.phase))return fresh();
+  return {...fresh(),...x,pred:Number.isInteger(x.pred)&&x.pred>=0&&x.pred<=2?x.pred:null,observed:[!!x.observed?.[0],!!x.observed?.[1]],wrong:Number.isFinite(x.wrong)?x.wrong:0,solved:!!x.solved};
+ }catch(_){return fresh();}
+}
+let state=restore(), scene=model(1), mode='home', answerChoice=null, dragging=null;
+function save(){try{localStorage.setItem(storage,JSON.stringify(state));}catch(_){}}
+function pval(d){return d.h*fluids[d.liquid].rho*gravity/1000;}
+function kpa(x){return x.toFixed(1)+' kPa';}
+function depthFmt(x){return x.toFixed(2)+' m';}
+function focus(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(name){for(const k of ['home','play','complete','trench','quick','quickPractice','explore','field','modeMenu','practiceBank'])$(k).hidden=k!==name;$('guide').hidden=name==='trench'||name==='quick'||name==='quickPractice'||name==='explore'||name==='field'||name==='modeMenu'||name==='practiceBank';window.scrollTo(0,0);}
+function showHome(){
+ mode='home';show('home');
+ $('start').textContent=state.phase==='complete'?'Training results':state.index||state.phase!=='predict'||state.pred!==null?'Resume training':'Training missions';
+ const ul=$('missionList');
+ if(ul){
+   ul.replaceChildren();
+   for(const [i,m] of missions.entries()){
+    const li=document.createElement('li'),b=document.createElement('span');
+    const done=state.phase==='complete'||i<state.index||i===state.index&&state.solved;
+    b.className='badge'+(done?' done':'');b.textContent=done?'Done':String(i+1);
+    li.append(b,document.createTextNode(m.title));ul.append(li);
+   }
+ }
+ focus(document.querySelector('#home h1'));
+}
+function optionButtons(container,options,selected,cb){
+ container.replaceChildren();
+ for(const [i,t] of options.entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(i===selected));
+  b.onclick=()=>{for(const n of container.children)n.setAttribute('aria-pressed',String(n===b));cb(i);};
+  container.append(b);
+ }
+}
+function current(){return missions[state.index];}
+function processScene(){
+ const d=scene,f=fluids[d.liquid],s=tankShapes[d.shape];
+ const y=32+132*d.h/4;
+ $('depth').value=String(d.h);$('depth').setAttribute('aria-valuetext',depthFmt(d.h)+' below the surface');
+ $('depthValue').textContent=depthFmt(d.h);
+ $('liquid').value=d.liquid;$('shape').value=d.shape;
+ const total=mode==='free'&&$('absolute').checked;
+ $('pressureLabel').textContent=total?'Absolute pressure':'Gauge pressure';
+ $('reading').textContent=kpa(pval(d)+(total?atm:0));
+ $('modelSetup').textContent=f.name+' · '+f.rho+' kg/m³';
+ $('formulaReading').textContent=f.rho+' × '+gravity+' × '+d.h.toFixed(2)+' = '+Math.round(pval(d)*1000).toLocaleString('en')+' Pa = '+kpa(pval(d))+(total?'; + 101 kPa atmosphere = '+kpa(pval(d)+atm):'.');
+ $('tankInterior').setAttribute('d',s.inside);$('tankGlass').setAttribute('d',s.wall);
+ $('heroSea'); const grad=$('tank').querySelectorAll('#tankLiquid stop');grad[0].setAttribute('stop-color',f.top);grad[1].setAttribute('stop-color',f.base);
+ $('probe').setAttribute('transform','translate(0 '+y+')');$('cable').setAttribute('d','M181 7V'+y);
+ $('depthArrow').setAttribute('d','M305 34V'+Math.max(34,y));
+ $('pointGuide').setAttribute('d','M208 '+y+'H305');
+ $('svgH').setAttribute('y',String(Math.max(48,(32+y)/2+4)));
+ $('depthArrow').style.visibility=d.h<.2?'hidden':'visible';
+}
+function setScene(d){scene={...d};processScene();}
+function phaseView(phase){
+ for(const x of ['predict','test','apply'])$(x).hidden=x!==phase;
+ for(const [i,li] of Array.from($('steps').children).entries()){
+  let n=['predict','test','apply'].indexOf(phase);
+  if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+  li.classList.toggle('done',i<n);
+ }
+}
+function missionTop(){
+ show('play');
+ $('missionTitle').textContent=current().title;
+ $('missionNumber').textContent='Mission '+(state.index+1)+' of '+missions.length;
+ $('steps').hidden=false;$('comparison').hidden=false;$('freeMode').hidden=true;$('labOptions').hidden=true;$('absolute').checked=false;
+}
+function loadMission(){
+ mode='missions';
+ if(state.phase==='complete'){showComplete();return;}
+ missionTop();
+ if(state.phase==='predict')renderPredict();
+ else if(state.phase==='test')renderTest(true);
+ else renderApply();
+}
+function renderPredict(){
+ const m=current();phaseView('predict');$('predictPrompt').textContent=m.predict;
+ $('testBtn').disabled=state.pred===null;
+ optionButtons($('predictionOptions'),m.choices,state.pred,i=>{state.pred=i;save();$('testBtn').disabled=false;});
+ window.scrollTo(0,0);focus($('predictPrompt'));
+}
+function renderTest(reset=false){
+ const m=current();
+ phaseView('test');
+ $('experimentPrompt').textContent=m.instruction;
+ if(reset){
+  const n=state.observed[1]?1:0;setScene(m.cases[n].data);
+ }
+ for(let i=0;i<2;i++){
+  $('take'+i).textContent='Read: '+m.cases[i].name;
+  $('measure'+i).textContent=state.observed[i]?kpa(pval(m.cases[i].data)):'Not recorded';
+  $('name'+i).textContent=m.cases[i].name;
+ }
+ const complete=state.observed.every(Boolean);
+ $('experimentFeedback').hidden=!complete;$('applyBtn').disabled=!complete;
+ if(complete)$('experimentFeedback').textContent=(state.pred===m.prediction?'Your prediction matched. ':'The readings give a different result. ')+m.conclusion;
+}
+function renderApply(){
+ const m=current();phaseView('apply');
+ $('challengePrompt').textContent=m.challenge;$('numeric').hidden=!!m.choice;$('challengeOptions').hidden=!m.choice;
+ $('answerUnit').textContent=m.unit||'';
+ $('numericAnswer').value=typeof state.answer==='number'?String(state.answer):'';
+ $('numericAnswer').disabled=state.solved;answerChoice=m.choice&&Number.isInteger(state.answer)?state.answer:null;
+ if(m.choice){
+  optionButtons($('challengeOptions'),m.choice,answerChoice,i=>{answerChoice=i;state.answer=i;save();$('check').disabled=false;});
+  if(state.solved)for(const n of $('challengeOptions').children)n.disabled=true;
+ }
+ $('check').hidden=state.solved;$('check').disabled=!!m.choice&&answerChoice===null;
+ $('challengeFeedback').hidden=!state.solved;
+ if(state.solved){$('challengeFeedback').className='feedback good';$('challengeFeedback').textContent=m.why;}
+ $('hintText').textContent=m.hint;$('hint').open=false;
+ $('next').hidden=!state.solved;$('next').textContent=state.index===missions.length-1?'See results':'Next mission';
+ window.scrollTo(0,0);focus($('challengePrompt'));
+}
+function submit(e){
+ e.preventDefault();if(state.solved)return;
+ const m=current();
+ const answer=m.choice?answerChoice:$('numericAnswer').value===''?null:Number($('numericAnswer').value);
+ if(answer===null||!Number.isFinite(answer)){ $('challengeFeedback').hidden=false;$('challengeFeedback').className='feedback try';$('challengeFeedback').textContent='Enter an answer first.';return;}
+ state.answer=answer;
+ const ok=m.choice?answer===m.correct:Math.abs(answer-m.value)<=.05;
+ if(ok){
+  state.solved=true;save();renderApply();focus($('challengeFeedback'));
+ }else{
+  state.wrong++;save();
+  $('challengeFeedback').hidden=false;$('challengeFeedback').className='feedback try';$('challengeFeedback').textContent=m.wrong(answer)+' Try again.';
+  if(state.wrong>1)$('hint').open=true;
+ }
+}
+function showFree(){
+ mode='free';show('play');
+ $('missionTitle').textContent='Free lab';$('missionNumber').textContent='Explore at your own pace';
+ $('steps').hidden=true;phaseView('test');$('comparison').hidden=true;$('freeMode').hidden=false;$('labOptions').hidden=false;
+ $('experimentPrompt').textContent='Move the same probe up and down. Change one variable at a time and compare its readings.';
+ setScene(model(1));focus($('missionTitle'));
+}
+function showComplete(){mode='complete';show('complete');focus($('completeHeading'));}
+$('start').onclick=loadMission;$('free').onclick=showFree;$('finishFree').onclick=showFree;$('homeResult').onclick=showHome;$('homeBtn').onclick=showHome;
+$('restart').onclick=()=>{state=fresh();save();loadMission();};
+$('testBtn').onclick=()=>{if(state.pred===null)return;state.phase='test';save();renderTest(true);focus($('experimentPrompt'));};
+for(let i=0;i<2;i++)$('take'+i).onclick=()=>{setScene(current().cases[i].data);state.observed[i]=true;save();renderTest();};
+$('applyBtn').onclick=()=>{if(!state.observed.every(Boolean))return;state.phase='apply';save();renderApply();};
+$('challengeForm').onsubmit=submit;
+$('next').onclick=()=>{if(!state.solved)return;if(state.index===missions.length-1){state.phase='complete';save();showComplete();return;}const nextI=state.index+1;state=fresh();state.index=nextI;save();loadMission();};
+$('depth').oninput=e=>{scene.h=Number(e.target.value);processScene();};
+$('liquid').onchange=e=>{scene.liquid=e.target.value;processScene();};
+$('shape').onchange=e=>{scene.shape=e.target.value;processScene();};
+$('absolute').onchange=processScene;
+const probe=$('probe');
+function moveProbe(e){
+ const svg=$('tank'), rect=svg.getBoundingClientRect();
+ // On wide screens the SVG meet rule centres the viewBox vertically when needed.
+ const scale=Math.min(rect.width/360,rect.height/180), top=rect.top+(rect.height-scale*180)/2;
+ const raw=((e.clientY-top)/scale-32)*4/132;
+ scene.h=Math.max(0,Math.min(4,Math.round(raw*20)/20));processScene();
+}
+probe.addEventListener('pointerdown',e=>{dragging=e.pointerId;probe.setPointerCapture(e.pointerId);});
+probe.addEventListener('pointermove',e=>{if(dragging===e.pointerId)moveProbe(e);});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])probe.addEventListener(type,()=>{dragging=null;});
+const oceanMax=10935, seaDensity=1025, oceanG=10;
+const visits=[{id:'stopShelf',h:200,band:'Upper ocean'},{id:'stopPlain',h:4000,band:'Abyssal plain'},{id:'stopDeep',h:10935,band:'Challenger Deep'}];
+const oceanKey='pressure-lab-trench-v1';
+function restoreDive(){
+ try{
+  const r=JSON.parse(localStorage.getItem(oceanKey));
+  if(r && Number.isFinite(r.depth))return {depth:Math.max(0,Math.min(oceanMax,Math.round(r.depth/5)*5)),unit:r.unit==='kPa'?'kPa':'MPa',logged:visits.map((_,i)=>!!r.logged?.[i]),cleared:!!r.cleared};
+ }catch(_){}
+ return {depth:0,unit:'MPa',logged:[false,false,false],cleared:false};
+}
+let dive=restoreDive();
+function saveDive(){try{localStorage.setItem(oceanKey,JSON.stringify(dive));}catch(_){}}
+function spaced(n){return Math.round(n).toLocaleString('en-GB').replace(/,/g,'\u202f');}
+function bodyDepth(h){return h<1000?spaced(h)+' m':(h/1000).toFixed(h===10935?3:2)+' km';}
+function oceanPascals(h){return seaDensity*oceanG*h;}
+function gaugeLabel(p,u){return u==='kPa'?spaced(p/1000)+' kPa':(p/1e6).toFixed(2)+' MPa';}
+function graphicY(h){
+ // Piecewise position with deliberately expanded upper-ocean section.
+ const stops=[[0,30],[200,52],[4000,120],[10935,191]];
+ for(let i=1;i<stops.length;i++){const [a,y]=stops[i-1],[b,z]=stops[i];if(h<=b)return y+(z-y)*(h-a)/(b-a);}
+ return 191;
+}
+function renderOcean(){
+ const h=dive.depth,p=oceanPascals(h), other=dive.unit==='kPa'?'MPa':'kPa';
+ $('oceanDepth').value=String(h);$('oceanDepth').setAttribute('aria-valuetext',spaced(h)+' metres below the surface');
+ $('oceanDepthValue').textContent=bodyDepth(h);$('oceanDepthOther').textContent=h>=1000?' · '+spaced(h)+' m':'';
+ $('oceanMeter').textContent=gaugeLabel(p,dive.unit);
+ $('pressureOther').textContent=p===0?'0 '+other:'≈ '+gaugeLabel(p,other);
+ if(p>0 && p<5000 && dive.unit==='MPa')$('oceanMeter').textContent=(p/1e6).toFixed(3)+' MPa';
+ if(p>0 && p<5000 && other==='MPa')$('pressureOther').textContent='≈ '+(p/1e6).toFixed(3)+' MPa';
+ $('unitMPa').setAttribute('aria-pressed',String(dive.unit==='MPa'));
+ $('unitKPa').setAttribute('aria-pressed',String(dive.unit==='kPa'));
+ $('oceanSub').style.transform='translate('+Math.round(207+31*Math.sin(h/oceanMax*Math.PI))+'px, '+graphicY(h).toFixed(1)+'px)';
+ $('oceanDarkness').setAttribute('opacity',(h/oceanMax*.24).toFixed(2));
+ for(const [i,v] of visits.entries()){
+  $(v.id).classList.toggle('logged',dive.logged[i]);
+  $(v.id).setAttribute('aria-current',String(h===v.h));
+  $(v.id).dataset.logged=String(dive.logged[i]);
+ }
+ const n=dive.logged.filter(Boolean).length;
+ $('diveStatus').textContent=n<3?'Log stops by tapping their depth. '+n+' of 3 recorded.':'All three readings logged. Convert the abyssal-plain reading to finish.';
+ $('diveChallenge').hidden=n<3&&!dive.cleared;
+ $('diveComplete').hidden=!dive.cleared;
+ $('diveForm').hidden=dive.cleared;
+ $('oceanFormula').textContent=seaDensity+' × '+oceanG+' × '+spaced(h)+' = '+spaced(p)+' Pa. Divide by 1,000 for kPa or 1,000,000 for MPa.';
+}
+function showTrench(){
+ mode='trench';show('trench');$('diveFeedback').hidden=true;renderOcean();focus($('trenchTitle'));
+}
+$('trenchStart').onclick=showTrench;
+$('trenchAfter').onclick=showTrench;
+$('trenchBack').onclick=showHome;
+$('oceanDepth').oninput=e=>{dive.depth=Number(e.target.value);renderOcean();};
+$('oceanDepth').onchange=saveDive;
+for(const [i,v] of visits.entries()){
+ $(v.id).onclick=()=>{dive.depth=v.h;dive.logged[i]=true;saveDive();renderOcean();};
+}
+$('unitMPa').onclick=()=>{dive.unit='MPa';saveDive();renderOcean();};
+$('unitKPa').onclick=()=>{dive.unit='kPa';saveDive();renderOcean();};
+$('diveForm').onsubmit=e=>{
+ e.preventDefault();
+ const raw=$('diveAnswer').value.trim(),v=Number(raw),msg=$('diveFeedback');
+ msg.hidden=false;
+ if(raw&&v===41000){dive.cleared=true;saveDive();renderOcean();msg.className='feedback good';msg.textContent='41.00 MPa = 41,000 kPa. The pressure did not change when you changed units.';focus($('diveComplete'));}
+ else {msg.className='feedback try';msg.textContent=raw?'Not yet. One MPa is 1,000 kPa. Multiply the reading in MPa by 1,000 and try again.':'Enter a reading in kPa first.';}
+};
+
+const quickKey='pressure-quick-dive-simple';
+const quickDepths=[0,4000,8000];
+let quick={step:0,guess:null};
+try{
+ const q=JSON.parse(localStorage.getItem(quickKey));
+ if(q&&[0,1,2].includes(q.step))quick=q;
+}catch(_){}
+function quickSave(){try{localStorage.setItem(quickKey,JSON.stringify(quick));}catch(_){}}
+function quickShow(){
+ mode='quick';show('quick');quickRender();focus($('quickHeading'));
+}
+function quickRender(){
+ const n=quick.step,h=quickDepths[n],p=oceanPascals(h);
+ const mpa=q=>Number((q/1e6).toPrecision(3))+' MPa';
+ $('quickReading').textContent=mpa(p);
+ $('quickDepthDisplay').textContent=h?(h/1000)+' km':'0 m';
+ $('quickVehicle').style.transform='translate('+Math.round(207+31*Math.sin(h/oceanMax*Math.PI))+'px, '+graphicY(h).toFixed(1)+'px)';
+ $('quickTint').setAttribute('opacity',(h/oceanMax*.23).toFixed(2));
+ $('quickDive').hidden=n!==0;
+ $('quickQuiz').hidden=n!==1;
+ $('quickFinish').hidden=n!==2;
+ if(n===2){
+  $('quickWin').textContent=quick.guess===82?'You got it: 82 MPa':'The pressure is 82 MPa';
+  $('quickResult').textContent='At 8 km, the depth is twice what it was at 4 km. In the same water, the pressure doubles from 41 MPa to 82 MPa.';
+ }
+}
+$('quickDive').onclick=()=>{if(quick.step===0){quick.step=1;quickSave();quickRender();focus($('quickQuestion'));}};
+$('quickOptions').onclick=e=>{
+ const a=e.target.closest('button[data-answer]');if(!a||quick.step!==1)return;
+ quick.guess=Number(a.dataset.answer);quick.step=2;quickSave();quickRender();focus($('quickWin'));
+};
+$('quickRestart').onclick=()=>{quick={step:0,guess:null};quickSave();quickRender();focus($('quickDive'));};
+$('quickCalcForm').onsubmit=e=>{
+ e.preventDefault();
+ const raw=$('quickAnswer').value.trim().replace(/[\s,]/g,'');
+ const valid=/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw);
+ const x=Number(raw), result=$('quickCalcFeedback');
+ if(!valid)result.textContent='Enter a number in Pa, without the unit.';
+ else if(x===80000)result.textContent='Correct. Δh = 20 − 12 = 8 m, so Δp = 1,000 × 10 × 8 = 80,000 Pa (80 kPa).';
+ else if(x===80)result.textContent='80 kPa is right. Convert it to Pa: 1 kPa = 1,000 Pa.';
+ else if(x===200000||x===120000)result.textContent='That uses the depth of just one sensor. Use the vertical difference between the two depths.';
+ else if(x===8)result.textContent='8 m is the depth difference. Now multiply by the density and g to find Δp.';
+ else result.textContent='First subtract the shallower depth from the deeper one. Then use Δp = ρgΔh.';
+};
+$('quickCompare').onclick=()=>{
+ const next=$('quickDensityResult').hidden;
+ $('quickDensityResult').hidden=!next;
+ $('quickCompare').setAttribute('aria-expanded',String(next));
+ $('quickCompare').textContent=next?'Hide readings':'Compare readings';
+};
+$('quickMore').onclick=()=>{show('quickPractice');focus($('practiceHeading'));};$('practiceBack').onclick=fieldShow;$('quickOpen').onclick=exploreShow;
+$('quickOpenFree').onclick=showTrench;$('quickTrain').onclick=loadMission;
+
+function exploreRender(){
+ const slider=$('exploreSlider'), h=Number(slider.value), p=oceanPascals(h);
+ $('exploreDepth').textContent=h<1000?h+' m':(h/1000)+' km';
+ $('explorePressure').textContent=Number((p/1e6).toPrecision(3))+' MPa';
+ slider.setAttribute('aria-valuetext',h.toLocaleString('en')+' metres; '+$('explorePressure').textContent+' due to water');
+ slider.style.setProperty('--fill',((h/oceanMax)*100)+'%');
+ $('exploreVehicle').style.transform='translate('+Math.round(207+31*Math.sin(h/oceanMax*Math.PI))+'px, '+graphicY(h).toFixed(1)+'px)';
+ $('exploreTint').setAttribute('opacity',(h/oceanMax*.23).toFixed(2));
+}
+function exploreShow(){
+ mode='explore';show('explore');exploreRender();focus($('exploreHeading'));
+}
+$('exploreSlider').oninput=exploreRender;
+$('exploreQuick').onclick=fieldShow;
+$('explorePractice').onclick=$('quickMore').onclick;
+$('quickBack').onclick=exploreShow;
+
+const fieldTasks=[
+ {from:4000,to:8000,title:'Double the depth',question:'Predict the water pressure at 8 km.',options:[20.5,41,82],answer:82,
+ explain:'At 4 km: 41 MPa. At 8 km: 82 MPa. In the same water, doubling the depth doubles the pressure due to water.',
+ hint:'Compare 8 km with your starting depth of 4 km.'},
+ {from:2000,to:6000,title:'Compare two depths',question:'Calculate the increase in water pressure as the sub moves from 2 km to 6 km.',options:[20.5,41,61.5],answer:41,
+ explain:'The gauge rises from 20.5 MPa to 61.5 MPa. The increase is 61.5 − 20.5 = 41 MPa, for a depth change of 4 km.',
+ hint:'61.5 MPa is the final reading, not the increase.'}
+];
+const fieldKey='pressure-missions-v1';
+const fieldFresh=()=>({i:0,phase:'predict',guess:null,depth:4000});
+let field=fieldFresh();
+try{
+ const s=JSON.parse(localStorage.getItem(fieldKey));
+ if(s&&[0,1].includes(s.i)&&['predict','pilot','result'].includes(s.phase)&&Number.isFinite(s.depth))field=s;
+}catch(_){}
+function fieldSave(){try{localStorage.setItem(fieldKey,JSON.stringify(field));}catch(_){}}
+const fieldKm=h=>h/1000+' km';
+function fieldTelemetry(){
+ const p=Number((oceanPascals(field.depth)/1e6).toPrecision(4))+' MPa';
+ $('fieldDepth').textContent=fieldKm(field.depth);$('fieldPressure').textContent=p;
+ $('fieldSlider').setAttribute('aria-valuetext',fieldKm(field.depth)+', '+p+' due to water');
+ const h=field.depth;
+ $('fieldVehicle').style.transform='translate('+Math.round(207+31*Math.sin(h/oceanMax*Math.PI))+'px, '+graphicY(h).toFixed(1)+'px)';
+ $('fieldTint').setAttribute('opacity',(h/oceanMax*.23).toFixed(2));
+ const m=fieldTasks[field.i];
+ $('fieldSlider').style.setProperty('--fill',(100*(h-m.from)/(m.to-m.from))+'%');
+}
+function fieldDraw(){
+ const m=fieldTasks[field.i], last=field.i===fieldTasks.length-1;
+ $('fieldProgress').textContent=(field.i+1)+' of '+fieldTasks.length+' · '+(last&&field.phase==='result'?'Missions complete':m.title);
+ $('fieldPredict').hidden=field.phase!=='predict';
+ $('fieldPilot').hidden=field.phase!=='pilot';
+ $('fieldResult').hidden=field.phase!=='result';
+ $('fieldQuestion').textContent=m.question;
+ [...$('fieldChoices').children].forEach((b,i)=>{b.textContent=m.options[i]+' MPa';b.dataset.value=m.options[i];});
+ const r=$('fieldSlider');
+ r.min=m.from;r.max=m.to;r.value=field.depth;
+ $('fieldPilotLabel').textContent='Slide to '+fieldKm(m.to)+' to check';
+ $('fieldMin').textContent=fieldKm(m.from);$('fieldMax').textContent=fieldKm(m.to);
+ $('fieldGuess').textContent='Your '+(field.i?'estimate for the increase':'prediction')+': '+field.guess+' MPa';
+ const correct=field.guess===m.answer;
+ $('fieldResultTitle').textContent=(correct?'Correct: ':field.i?'The increase is ':'The reading is ')+m.answer+' MPa';
+ $('fieldReason').textContent=m.explain+(!correct&&field.i===1&&field.guess===61.5?' '+m.hint:'');
+ $('fieldNext').textContent=last?'Replay missions':'Next mission';
+ fieldTelemetry();
+}
+function fieldShow(){mode='field';show('field');fieldDraw();focus($('fieldHeading'));}
+$('fieldChoices').onclick=e=>{
+ const b=e.target.closest('button[data-value]');if(!b||field.phase!=='predict')return;
+ field.guess=Number(b.dataset.value);field.phase='pilot';fieldSave();fieldDraw();
+ $('fieldSlider').focus({preventScroll:true});
+};
+$('fieldSlider').oninput=()=>{
+ if(field.phase!=='pilot')return;
+ field.depth=Number($('fieldSlider').value);fieldTelemetry();
+};
+$('fieldSlider').onchange=()=>{
+ if(field.phase!=='pilot')return;
+ if(field.depth===fieldTasks[field.i].to){field.phase='result';fieldDraw();focus($('fieldResultTitle'));}
+ fieldSave();
+};
+$('fieldNext').onclick=()=>{
+ if(field.phase!=='result')return;
+ if(field.i===0)field={i:1,phase:'predict',guess:null,depth:fieldTasks[1].from};
+ else field=fieldFresh();
+ fieldSave();fieldDraw();focus($('fieldQuestion'));
+};
+$('fieldExplore').onclick=exploreShow;
+$('fieldPractice').onclick=$('quickMore').onclick;
+
+const bank=[
+ {name:'Depth and density',q:[
+  C('A sensor is moved deeper in still water. What happens to the pressure due to water?',['It increases','It decreases','It stays the same'],0,'A deeper sensor has a taller column of water above it.'),
+  C('Two sensors are both 2 m below the surface. One is in oil and one is in denser fresh water. Which has the greater pressure due to the liquid?',['The sensor in oil','The sensor in fresh water','The pressures are equal'],1,'At the same depth, the denser liquid produces greater pressure.'),
+  C('Two sensors are at the same depth in the same still liquid. One tank is wide; the other is narrow. Compare their pressures due to the liquid.',['Greater in the wide tank','Greater in the narrow tank','The same'],2,'Liquid pressure depends on vertical depth and density, not tank width.'),
+  C('What depth belongs in the liquid pressure equation?',['Distance travelled by the sub','Vertical distance below the surface','Distance from the seabed'],1,'Measure vertically down from the liquid surface.'),
+  C('The water pressure reading is zero at the surface of an open tank. What does that mean?',['There is no pressure of any kind','The air pressure has doubled','The reading excludes atmospheric pressure'],2,'The gauge shows the pressure due to water. Air still exerts pressure at the surface.'),
+  C('A sub travels horizontally through still seawater at constant depth. What happens to the pressure due to water?',['It stays the same','It grows with distance travelled','It falls as the sub approaches the wall'],0,'The vertical depth and water density have not changed.')
+ ]},
+ {name:'Calculate and convert',q:[
+  N('Calculate the pressure due to fresh water at 3 m.','ρ = 1,000 kg/m³; g = 10 N/kg.','Pa',30000,'p = ρgh = 1,000 × 10 × 3 = 30,000 Pa.'),
+  N('Calculate the pressure due to oil at a depth of 2.5 m.','ρ = 800 kg/m³; g = 10 N/kg.','Pa',20000,'p = 800 × 10 × 2.5 = 20,000 Pa.'),
+  N('Calculate the pressure difference between sensors 12 m and 20 m below the surface of fresh water.','ρ = 1,000 kg/m³; g = 10 N/kg.','Pa',80000,'Δh = 20 − 12 = 8 m. Δp = 1,000 × 10 × 8 = 80,000 Pa.'),
+  N('Calculate the pressure due to fresh water at 45 cm below the surface.','ρ = 1,000 kg/m³; g = 10 N/kg.','Pa',4500,'Convert 45 cm to 0.45 m first. Then p = 1,000 × 10 × 0.45 = 4,500 Pa.'),
+  N('A gauge reads 35 kPa due to fresh water. Calculate the depth of the sensor.','ρ = 1,000 kg/m³; g = 10 N/kg.','m',3.5,'35 kPa = 35,000 Pa. h = p ÷ (ρg) = 35,000 ÷ 10,000 = 3.5 m.'),
+  N('At 4 m below the surface of an unknown liquid, the pressure due to the liquid is 32 kPa. Calculate its density.','g = 10 N/kg.','kg/m³',800,'32 kPa = 32,000 Pa. ρ = p ÷ (gh) = 32,000 ÷ 40 = 800 kg/m³.'),
+  N('Calculate the pressure increase as the sub moves from 4 km to 6 km below the seawater surface.','ρ = 1,025 kg/m³; g = 10 N/kg. Give your answer in MPa.','MPa',20.5,'Δh = 2,000 m. Δp = 1,025 × 10 × 2,000 = 20,500,000 Pa = 20.5 MPa.'),
+  N('Find the difference between the pressures due to fresh water and oil at a depth of 3 m.','Fresh water: 1,000 kg/m³. Oil: 800 kg/m³. Use g = 10 N/kg.','kPa',6,'At 3 m the readings would be 30 kPa and 24 kPa. The difference is 6 kPa.'),
+  N('At 6 m depth a gauge reads 60 kPa. At what depth in the same liquid would it read 25 kPa?','The readings show pressure due to the liquid only.','m',2.5,'The reading increases by 10 kPa per metre. 25 ÷ 10 = 2.5 m.'),
+  N('At 0.6 m below the surface of a liquid, the pressure due to it is 7.2 kPa. Calculate the pressure due to that liquid at 1.5 m.','The liquid is stationary and its density is constant.','kPa',18,'1.5 ÷ 0.6 = 2.5. With the same liquid, the pressure is 7.2 × 2.5 = 18 kPa.')
+ ]},
+ {name:'Apply and explain',q:[
+  C('A student draws a graph of pressure due to water against depth. Which graph should they get?',['A straight line through the origin','A horizontal line above zero','A curve that gets steeper'],0,'In the model, each extra metre adds the same pressure. At zero depth, pressure due to water is zero.'),
+  C('Two graphs show pressure due to a liquid against depth. Liquid A’s line is steeper than liquid B’s. What does that show?',['Liquid A is less dense','Liquid A is denser','The two liquids have equal density'],1,'A steeper gradient means a larger pressure increase per metre. For a given g, that means greater density.'),
+  C('A pressure gauge shows 20 kPa at 2 m and 40 kPa at 4 m. Which new reading fits the same model?',['50 kPa at 6 m','60 kPa at 8 m','70 kPa at 7 m'],2,'The readings increase by 10 kPa per metre, so 7 m gives 70 kPa.'),
+  C('One diver descends from 1 m to 3 m. Another descends from 7 m to 9 m in the same water. Compare the pressure increases.',['The first diver has the greater increase','The increases are equal','The second diver has the greater increase'],1,'Both changes in depth are 2 m. The second diver ends at a higher pressure, but the increase is the same.'),
+  C('Which test best shows how liquid density affects pressure?',['Different liquids at the same depth','The same liquid at different depths','Different liquids and different depths'],0,'Change the liquid density but keep depth the same, so the pressure difference can be attributed to density.'),
+  C('A sub moves along a 5 m-long sloping route and finishes 3 m deeper. Which pressure increase should you use in fresh water?',['50 kPa','80 kPa','30 kPa'],2,'Its vertical depth increased by 3 m, not 5 m. At 10 kPa per metre, that is 30 kPa.'),
+  N('At 1 m a gauge reads 12 kPa. At 3 m it reads 36 kPa. Calculate the pressure increase per metre.','Assume the graph of pressure against depth is a straight line.','kPa/m',12,'Gradient = change in pressure ÷ change in depth = (36 − 12) ÷ (3 − 1) = 12 kPa/m.'),
+  N('A sensor in fresh water reads 30 kPa due to the water. At what depth would a sensor in oil give the same reading?','Oil: 800 kg/m³. Use g = 10 N/kg.','m',3.75,'Use the density of oil: h = 30,000 ÷ (800 × 10) = 3.75 m.')
+ ]}
+];
+function C(prompt,options,answer,why){return {prompt,options,answer,why};}
+function N(prompt,given,unit,answer,why){return {prompt,given,unit,answer,why};}
+
+const bankItems=bank.flatMap(g=>g.q.map(q=>({...q,group:g.name})));
+const bankKey='pressure-lab-practice-v1';
+const bankFresh=()=>({order:bankItems.map((_,i)=>i),i:0,marked:{},checked:false,retry:false});
+let bankState=bankFresh(), bankPick=null;
+try{
+ const q=JSON.parse(localStorage.getItem(bankKey));
+ if(q&&Array.isArray(q.order)&&q.order.length&&q.order.every(x=>Number.isInteger(x)&&x>=0&&x<bankItems.length)&&Number.isInteger(q.i)&&q.i>=0&&q.i<=q.order.length&&q.marked)bankState=q;
+}catch(_){}
+function bankSave(){try{localStorage.setItem(bankKey,JSON.stringify(bankState));}catch(_){}}
+function modeMenuShow(){
+ mode='menu';show('modeMenu');
+ $('menuPractice').querySelector('small').textContent=bankState.i<bankState.order.length&&(bankState.i>0||bankState.checked)
+ ?'Resume your practice · progress is saved on this device.':'24 questions · Allow 20–25 min with working.';
+ focus($('menuHeading'));
+}
+function bankShow(){mode='bank';show('practiceBank');bankRender();focus($('bankHeading'));}
+function bankQuestion(){return bankItems[bankState.order[bankState.i]];}
+function bankRender(){
+ const done=bankState.i>=bankState.order.length;
+ $('bankDone').hidden=!done;$('bankQuiz').hidden=done;
+ if(done){
+  const n=bankItems.filter((_,i)=>bankState.marked[i]?.correct).length;
+  $('bankScore').textContent=n+' of '+bankItems.length+' correct so far. '+(n===bankItems.length?'All questions checked.':'You can retry just the questions you missed.');
+  $('bankRetry').hidden=n===bankItems.length;
+  return;
+ }
+ const item=bankQuestion(), mark=bankState.marked[bankState.order[bankState.i]], checked=bankState.checked;
+ $('bankProgress').textContent=(bankState.retry?'Retry · ':'')+(bankState.i+1)+' of '+bankState.order.length+' · '+item.group;
+ $('bankPrompt').textContent=item.prompt;
+ $('bankGiven').textContent=item.given||'';$('bankGiven').hidden=!item.given;
+ $('bankOptions').replaceChildren();
+ $('bankOptions').hidden=!item.options;$('bankNumber').hidden=!!item.options;
+ if(item.options)item.options.forEach((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String(checked?mark?.value===i:bankPick===i));
+  b.disabled=checked;
+  b.onclick=()=>{bankPick=i;[...$('bankOptions').children].forEach((opt,j)=>opt.setAttribute('aria-pressed',String(i===j)));$('bankCheck').disabled=false;};
+  $('bankOptions').append(b);
+ });
+ if(item.unit){$('bankUnit').textContent=item.unit;$('bankInput').value=checked?(mark?.raw||''):'';$('bankInput').disabled=checked;}
+ $('bankCheck').hidden=checked;$('bankCheck').disabled=true;
+ $('bankNext').hidden=!checked;$('bankNext').textContent=bankState.i+1===bankState.order.length?'Finish practice':'Next question';
+ $('bankFeedback').hidden=!checked;
+ if(checked){
+  $('bankFeedbackTitle').textContent=mark?.correct?'Correct':item.options?'Answer: '+item.options[item.answer]:'Answer: '+item.answer.toLocaleString('en')+' '+item.unit;
+  $('bankExplanation').textContent=item.why;
+ }
+}
+function bankNumber(raw){
+ let s=raw.trim().replace(/[\s\u00a0\u202f]/g,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ const powers=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(powers)return Number(powers[1])*10**Number(powers[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('bankInput').oninput=()=>{$('bankCheck').disabled=!$('bankInput').value.trim();$('bankInput').setCustomValidity('');};
+$('bankForm').onsubmit=e=>{
+ e.preventDefault();
+ if(bankState.checked||bankState.i>=bankState.order.length)return;
+ const item=bankQuestion(), raw=$('bankInput').value, value=item.options?bankPick:bankNumber(raw);
+ if(value===null||!Number.isFinite(value)){
+  if(!item.options){$('bankInput').setCustomValidity('Enter a number without units.');$('bankInput').reportValidity();}
+  return;
+ }
+ const correct=Math.abs(value-item.answer)<1e-8;
+ bankState.marked[bankState.order[bankState.i]]={value,raw:item.options?'':raw,correct};
+ bankState.checked=true;bankSave();bankRender();focus($('bankFeedbackTitle'));
+};
+$('bankNext').onclick=()=>{
+ if(!bankState.checked)return;
+ bankState.i++;bankState.checked=false;bankPick=null;bankSave();bankRender();
+ focus($(bankState.i>=bankState.order.length?'bankDoneHeading':'bankPrompt'));
+};
+$('bankRetry').onclick=()=>{
+ const order=bankItems.map((_,i)=>i).filter(i=>!bankState.marked[i]?.correct);
+ if(!order.length)return;
+ bankState={order,i:0,marked:bankState.marked,checked:false,retry:true};bankPick=null;bankSave();bankRender();focus($('bankPrompt'));
+};
+$('bankRestart').onclick=()=>{bankState=bankFresh();bankPick=null;bankSave();bankRender();focus($('bankPrompt'));};
+$('fieldMenu').onclick=$('exploreMenu').onclick=$('bankMenu').onclick=modeMenuShow;
+$('menuMissions').onclick=fieldShow;
+$('menuExplore').onclick=exploreShow;
+$('menuPractice').onclick=bankShow;
+$('bankExtra').onclick=$('quickMore').onclick;
+$('practiceBack').onclick=bankShow;
+$('homeBtn').onclick=$('homeResult').onclick=$('trenchBack').onclick=modeMenuShow;
+
+modeMenuShow();
+</script></body></html>
