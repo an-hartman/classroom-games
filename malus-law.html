@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Polarisation Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+.bench-card .tag{margin:0 0 11px}.bench-diagram{display:flex;align-items:center;justify-content:space-around;gap:3px;text-align:center;padding:6px 0}.optic{min-width:59px;max-width:110px;flex:1;font-size:.82rem}.optic small,.optic strong{display:block}.optic small{color:var(--dim);margin-top:2px}.optic svg{display:block;width:min(100%,77px);margin:0 auto 5px}.optic-rim{fill:#0e2036;stroke:#7397bf;stroke-width:1.4}.optic-axis{stroke:#e8fafc;stroke-width:2.9;stroke-linecap:round}.wave-line{stroke:#53ddc4;stroke-width:1.25}.beam{flex:1;min-width:8px;height:6px;background:#65ffe3;opacity:var(--brightness,1);border-radius:4px;margin-top:-30px;filter:drop-shadow(0 0 4px #6dcbb8)}.beam::after{content:'›';line-height:0;display:block;text-align:right;margin-top:2px;color:#eafaff}
+.bench-result{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:6px;padding:9px 0 4px}.bench-result output{font-size:1.32rem;font-weight:bold;color:#a4f1dd}.bench-result span{font-size:.86rem;color:var(--dim)}.rotator{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin-top:6px}.rotator label,.rotator output{font-weight:bold;font-size:.9rem}.rotator input{grid-column:1 / -1;width:100%;margin:0;min-height:44px;accent-color:#8ce8d1}.bench-actions{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 7px}.bench-actions .quiet{font-size:.8rem;padding:5px 8px}.bench-card p:not(.tag){color:var(--dim);font-size:.88rem;margin:6px 0 10px}.malus-plot{display:block;width:100%;height:auto;max-height:185px}.plot-grid{stroke:#3a5673;fill:none}.plot-axis{stroke:#add0e8;fill:none;stroke-width:1.3}.plot-label{font:11px Arial;fill:#eff7ff}#malusCurve{stroke:#83ead5;stroke-width:2.4;fill:none}#benchDot{fill:#ffe1a1;stroke:#302412;stroke-width:1.2}
+@media(max-width:355px){.bench-card{padding:10px}.bench-diagram{gap:2px}.optic{font-size:.73rem}.optic svg{width:min(100%,57px)}.bench-actions .quiet{font-size:.74rem;padding:4px 6px}#bench h1{font-size:1.53rem}}
+.optic strong{white-space:nowrap}.optic{min-width:62px}
+</style></head><body><main>
+<section id="bench" hidden>
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="benchTitle">Polarisation Lab</h1></div><button id="benchPractice" type="button" class="quiet">Practice menu</button></header>
+<div class="card bench-card">
+<p class="tag">Optical bench · Already plane-polarised input</p>
+<div class="bench-diagram" aria-label="Transmission axes viewed along the beam">
+<div id="benchSource" class="optic"></div><div class="beam" id="beam1" aria-hidden="true"></div><div id="benchFirst" class="optic"></div><div class="beam" id="beam2" hidden aria-hidden="true"></div><div id="benchC" class="optic" hidden></div>
+</div>
+<div class="bench-result"><span>Final intensity (% of input)</span><output id="benchFinal"></output></div>
+<div class="rotator"><label for="benchA">Analyser 1 axis</label><output for="benchA" id="benchReadA"></output><input id="benchA" type="range" min="0" max="180" step="1"></div>
+<div class="rotator" id="benchBt" hidden><label for="benchB">Analyser 2 axis</label><output for="benchB" id="benchReadB"></output><input id="benchB" type="range" min="0" max="180" step="1"></div>
+<div class="bench-actions"><button id="toggleB" type="button" class="quiet">Add second analyser</button><button id="crossed" type="button" class="quiet">Crossed axes</button><button id="sandwich" type="button" class="quiet">Insert 45° analyser</button></div>
+<p id="benchExplanation"></p>
+<details class="hint" id="curveDetail"><summary>View the transmission graph</summary>
+<svg class="malus-plot" viewBox="0 0 322 187" role="img" aria-label="Malus law transmission falls from 100 percent at zero degrees to 50 percent at 45 degrees and zero at 90 degrees">
+<path class="plot-grid" d="M44 33H294M44 87H294M44 141H294M44 33V141M169 33V141M294 33V141"/>
+<path class="plot-axis" d="M44 33V141H294"/><g class="plot-label" text-anchor="middle"><text x="44" y="159">0°</text><text x="169" y="159">45°</text><text x="294" y="159">90°</text><text x="169" y="177">Relative angle</text></g>
+<g class="plot-label" text-anchor="end"><text x="39" y="37">100%</text><text x="39" y="91">50%</text><text x="39" y="145">0%</text></g>
+<path id="malusCurve"/><circle id="benchDot" r="5"/></svg>
+<p id="graphKey"></p></details>
+</div>
+<p class="footer">Ideal filters. Axes are viewed along the beam; the light does not travel along those axes.</p>
+</section>
+<section id="home" hidden>
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Polarisation Lab</h1></div></header>
+<div class="menu">
+<button id="toBench" class="mode" type="button"><span><strong>Optical bench</strong><small>Rotate analysers and watch the transmission.</small></span><b aria-hidden="true">›</b></button>
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode primary full" data-topic="0"><span><strong>One analyser</strong><small>Polarisation and Malus’s law</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Filters in series</strong><small>Apply the law to each successive stage</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Graphs and model checks</strong><small>Interpret patterns and real measurements</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>Follow the method before you try it.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Polarisation Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Polarisation Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Worked examples</h2>
+<details class="ref" open><summary>One stage · Use the relative angle</summary><p>Take the angle between the polarisation entering the analyser and its transmission axis. I = I₀ cos²θ. At 60° with I₀ = 80 W m⁻², I = 80 × 0.25 = 20 W m⁻².</p></details>
+<details class="ref"><summary>Find an angle · Work backwards</summary><p>If I/I₀ = 0.75, cosθ = √0.75. In the range 0° to 90°, θ = 30°. Use the square root before inverse cosine.</p></details>
+<details class="ref"><summary>Two stages · Change the reference axis</summary><p>Input at 0°, analysers at 45° then 90°: each successive angle is 45°. The first filter passes 1/2 of the input. The second passes 1/2 of that, so 1/4 remains. This never adds energy; the 45° element changes the direction reaching the last analyser.</p></details>
+<details class="ref"><summary>Graph · Change the horizontal axis</summary><p>I against θ curves. I against cos²θ is ideally straight through the origin, with gradient I₀. A non-zero measured reading when crossed could reflect background light, alignment or non-ideal filters.</p></details></section>
+<section class="card"><h2>Teacher checklist</h2><p>Original items cover transverse-only polarisation, applying and reversing Malus’s law, successive relative angles, and graphical or practical interpretation. The incident light is already plane-polarised. Calculation for incident unpolarised light is not required for 9702 §7.5 and is not assessed here.</p><p><a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=21">9702 2025–27 §7.5</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=21">9702 2028–30 §7.5</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf#page=10">June 2023 examiner report, Q24</a></p></section>
+</section>
+</main><script>const M=(q,o,a,w,h,f='')=>({q,o,a,w,h,f,t:'pick'});
+const N=(q,a,label,w,h,f='')=>({q,a,label,w,h,f,t:'number'});
+const data=[
+{name:'One analyser',tag:'Concepts and calculations',q:[
+M('How does the electric field oscillate in plane-polarised light?',['A single fixed direction perpendicular to travel','Along the direction of travel','Every direction perpendicular to travel'],0,'The electric field oscillates along a fixed transverse direction. This does not mean that the wave propagates along that direction.','Distinguish oscillation from propagation.'),
+M('Which type of wave can be plane-polarised?',['Only longitudinal waves','Transverse waves','Both transverse and longitudinal waves'],1,'Polarisation selects between directions of oscillation perpendicular to propagation. A longitudinal wave oscillates along propagation.','Which type has a choice of transverse oscillation direction?'),
+M('Which two directions define θ in Malus’s law?',['The direction of travel and the filter axis','The polarisation direction entering the filter and its transmission axis','The emitted wave and observer’s line of sight'],1,'θ is between the incident polarisation direction and the filter’s transmission axis. It is not a beam incidence angle.','Look at the axes head-on, along the beam.'),
+N('Plane-polarised light of intensity 60 W m⁻² enters an ideal analyser whose axis is parallel to its polarisation. Find the transmitted intensity.',60,'W m⁻²','At θ = 0°, cos²θ = 1. The analyser passes all the incident intensity in the ideal model.','Use θ = 0°.'),
+N('An ideal analyser is at 45° to plane-polarised input of intensity 40 W m⁻². Find the output intensity.',20,'W m⁻²','I = 40 cos²45° = 40 × 0.50 = 20 W m⁻².','Square the cosine; do not use cos(2θ).'),
+N('The incident plane-polarised intensity is 88 W m⁻². The analyser is at 60°. Find the transmitted intensity.',22,'W m⁻²','cos60° = 0.5, so cos²60° = 0.25. Therefore 88 × 0.25 = 22 W m⁻².','Square 0.5 before multiplying.'),
+N('An analyser at 30° transmits 36 W m⁻². Find the incident plane-polarised intensity.',48,'W m⁻²','cos²30° = 0.75. Therefore I₀ = 36 / 0.75 = 48 W m⁻².','Solve backwards by dividing by the transmission fraction.'),
+N('An ideal analyser transmits 25% of incident plane-polarised intensity. Find the angle between the axes in the range 0° to 90°.',60,'degrees','cos²θ = 0.25, so cosθ = 0.50 and θ = 60°.','Take the square root before using inverse cosine.'),
+M('Plane-polarised light passes an analyser 90° away. What does the ideal model predict?',['Half the incident intensity','Zero transmitted intensity','The incident intensity, but polarised along a new axis'],1,'A crossed analyser is perpendicular to the incident electric field. In the ideal model there is no component along its transmission axis.','Evaluate cos²90°.'),
+M('What is the polarisation direction after ideal transmission through a filter?',['Along that filter’s transmission axis','Along the incident beam’s previous polarisation axis','Always vertical'],0,'Any non-zero transmitted light is polarised along the transmission axis of the filter it has just passed.','This is the new reference when another filter follows.')
+]},
+{name:'Filters in series',tag:'Relative angles and intensity',q:[
+N('The source polarisation is 0°. Two analyser axes are 45° then 90°. Find the final percentage of the incident intensity.',25,'%','Each step changes the axis by 45° and passes half its own input: 0.5 × 0.5 = 0.25.','The 90° filter receives light polarised at 45°.'),
+N('Plane-polarised light starts at 0°. Ideal analyser axes are 30° and 60° in that order. Input intensity is 64 W m⁻². Find the output intensity.',36,'W m⁻²','Each relative turn is 30°. I = 64 × 0.75 × 0.75 = 36 W m⁻².','Work out the angle at each stage separately.'),
+N('Plane-polarised input is at 0°. Ideal analysers have axes 60° and 30° in that order. Input intensity is 64 W m⁻². Find the output.',12,'W m⁻²','The relative turns are 60° and 30°. I = 64 × 0.25 × 0.75 = 12 W m⁻².','Reversing the filters can change the relative angle of the first stage.'),
+N('Plane-polarised light at 0° meets ideal analysers at 45° and 45°. Input intensity is 40 W m⁻². Find the final output.',20,'W m⁻²','The first transmits half. The second is aligned with the polarisation it receives, so it passes all of that 20 W m⁻².','For stage two use a relative angle of 0°, not 45°.'),
+M('Why can inserting a 45° analyser before a crossed 90° analyser increase the final intensity?',['It adds light energy','It changes the transmitted polarisation direction so the last analyser is not crossed with its input','Each filter always removes 50%'],1,'The intermediate analyser loses some intensity but re-polarises the remainder along its own axis. The final analyser now acts on this new direction.','Does the last analyser receive the original polarisation?'),
+N('The first stage transmits 40% of its input, then the second transmits 75% of its input. Find the final percentage of the original.',30,'%','Multiply the stage fractions: 0.40 × 0.75 = 0.30, so 30% remains.','The percentages act on different input intensities.'),
+M('Light at 0° goes through a 90° analyser and then a 45° analyser. What is the final intensity in the ideal model?',['Half the initial intensity','One quarter of the initial intensity','Zero'],2,'The first filter blocks all the light in this ideal crossed configuration. A later filter cannot restore a beam of zero intensity.','Find what reaches the second filter.'),
+N('Plane-polarised light at 20° passes analysers at 50° then 110°. Initial intensity is 80 W m⁻². Find the final intensity.',15,'W m⁻²','The axis changes are 30° and 60°. Multiply 80 by 0.75 and 0.25 to get 15 W m⁻².','Subtract successive axis directions, not the original direction each time.'),
+N('The source is at 0°. The first analyser is at 45°. The total transmission after a second analyser is 12.5%. Find the angle between the analyser axes, within 0° to 90°.',60,'degrees','The first stage transmits 50%. The second therefore transmits 0.125/0.50 = 0.25. Solve cos²θ = 0.25 to obtain 60°.','Undo the first stage to find the fraction at the second stage.'),
+M('Which middle axis gives the most output with an initial axis of 0° and final axis of 90°?',['0°','45°','90°'],1,'The output fraction is cos²θ sin²θ = ¼sin²(2θ), maximised at θ = 45°. Either end choice gives zero.','An extreme orientation crosses one of the two stages.')
+]},
+{name:'Graphs and model checks',tag:'Data interpretation',q:[
+M('Which pair of analyser angles gives the same single-stage intensity for the same 0° incident polarisation?',['30° and 60°','30° and 150°','45° and 90°'],1,'cos150° = −cos30°, so their squares are equal. Transmission axes have no arrow direction.','Squaring removes the sign of cosine.'),
+M('A student plots I against cos²θ. Which ideal result is expected?',['A straight line through the origin, gradient I₀','A horizontal line at I₀','A straight line through (0, I₀), gradient cos²θ'],0,'I = I₀ cos²θ has the form y = mx, with x = cos²θ and m = I₀.','Choose the variable that absorbs the angular dependence.'),
+N('The graph of I against cos²θ passes through (0.25, 18 W m⁻²). It is an ideal straight line through the origin. Find the incident intensity.',72,'W m⁻²','I₀ is the gradient: 18 / 0.25 = 72 W m⁻².','The slope has the same units as intensity.'),
+M('Measured intensity at 90° is slightly above zero. Which is a defensible first check?',['Check for ambient light or imperfect extinction','Conclude that cos²90° is non-zero','Divide every measured angle by two'],0,'Measure background with the source off; also check analyser alignment and whether the filters are ideal. One non-zero reading does not identify a unique cause.','Real equipment can add a background or leak light.'),
+M('A student claims “double the analyser angle, and transmission halves”. Which test disproves it?',['From 45° to 90°, intensity changes from half to zero','From 0° to 0°, intensity stays the same','From 30° to 60°, input intensity stays constant'],0,'The relation is cosine squared, not inverse proportionality. Doubling 45° gives a crossed setup with zero intensity, not one quarter.','Use an angle pair with a simple cosine.'),
+N('An ideal analyser transmits 75% of the incident plane-polarised intensity. Find the angle between the axes in the range 0° to 90°.',30,'degrees','cosθ = √0.75 ≈ 0.866. Taking inverse cosine in degrees gives 30°.','Do not apply inverse cosine to 0.75 directly.')
+]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='malus-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples','bench'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);focus(title);
+}
+function home(){
+ show('home','homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:q.a.toLocaleString('en-GB')+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions across all three sets.';
+setupPowers();home();
+
+const bench={a:0,b:90,two:false};
+const rad=Math.PI/180;
+const trans=angle=>{const x=Math.cos(angle*rad)**2;return x<1e-12?0:x;};
+const angleDiff=(a,b)=>{const d=Math.abs(a-b)%180;return Math.min(d,180-d);};
+const pct=x=>Number((x*100).toFixed(1))+'%';
+function stage(theta,light,title){
+ let beams='';
+ for(let y=17;y<=53;y+=7)beams+='<line class="wave-line" x1="17" y1="'+y+'" x2="53" y2="'+y+'"/>';
+ return '<svg viewBox="0 0 70 70" aria-hidden="true"><circle class="optic-rim" cx="35" cy="35" r="33"/><g opacity="'+(0.94*light)+'" transform="rotate('+(-theta)+' 35 35)">'+beams+'</g><line class="optic-axis" x1="7" y1="35" x2="63" y2="35" transform="rotate('+(-theta)+' 35 35)"/></svg><strong>'+title+'</strong><small>'+theta+'° · '+pct(light)+'</small>';
+}
+function benchDraw(){
+ const d1=angleDiff(0,bench.a),d2=angleDiff(bench.a,bench.b);
+ const i1=trans(d1),i2=bench.two?i1*trans(d2):i1;
+ $('benchA').value=bench.a;$('benchB').value=bench.b;
+ $('benchReadA').textContent=bench.a+'°';$('benchReadB').textContent=bench.b+'°';
+ $('benchBt').hidden=!bench.two;$('benchC').hidden=!bench.two;$('beam2').hidden=!bench.two;
+ $('toggleB').textContent=bench.two?'Remove second analyser':'Add second analyser';
+ $('toggleB').setAttribute('aria-pressed',String(bench.two));
+ $('benchSource').innerHTML=stage(0,1,'Input');
+ $('benchFirst').innerHTML=stage(bench.a,i1,'Analyser 1');
+ $('benchC').innerHTML=stage(bench.b,i2,'Analyser 2');
+ $('beam1').style.setProperty('--brightness',0.12+0.85*i1);
+ $('beam2').style.setProperty('--brightness',0.12+0.85*i2);
+ $('benchFinal').textContent=pct(i2);
+ $('benchExplanation').textContent=bench.two
+  ?'0° → '+bench.a+'° → '+bench.b+'°. Relative angles: '+d1+'° and '+d2+'°. '+pct(i1)+' passes filter 1; filter 2 passes '+pct(trans(d2))+' of that.'
+  :'The input axis is 0°. At a relative angle of '+d1+'°, cos²θ = '+pct(i1)+'. The transmitted light, if any, is aligned to the analyser.';
+ $('graphKey').textContent=bench.two?'Marker: second analyser’s transmission relative to its own input.':'Marker: analyser 1.';
+ const theta=bench.two?d2:d1, p=trans(theta);$('benchDot').setAttribute('cx',44+250*theta/90);$('benchDot').setAttribute('cy',141-108*p);
+}
+function drawCurve(){
+ let s='';for(let i=0;i<=90;i++)s+=(i?' L ':'M ')+(44+250*i/90)+' '+(141-108*trans(i));$('malusCurve').setAttribute('d',s);
+}
+function showBench(){show('bench','benchTitle');benchDraw();}
+$('benchA').oninput=e=>{bench.a=Number(e.target.value);benchDraw();};
+$('benchB').oninput=e=>{bench.b=Number(e.target.value);benchDraw();};
+$('toggleB').onclick=()=>{bench.two=!bench.two;benchDraw();};
+$('crossed').onclick=()=>{bench.two=false;bench.a=90;benchDraw();};
+$('sandwich').onclick=()=>{bench.two=true;bench.a=45;bench.b=90;benchDraw();};
+$('toBench').onclick=showBench;
+$('benchPractice').onclick=home;
+drawCurve();showBench();
+</script></body></html>

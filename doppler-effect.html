@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Doppler Effect Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+.scope-tip{margin:0 0 8px;line-height:1.4;font-size:.93rem}.scope-stage{border:1px solid #446084;border-radius:10px;overflow:hidden}.scope-stage svg{display:block;width:100%;height:auto;max-height:264px}.scope-stage .detector{fill:#172c48;stroke:#ace9f0;stroke-width:2.5}.scope-stage .pulse{fill:#9cf0db;opacity:0}.scope-stage text{fill:#effaff;text-anchor:middle;dominant-baseline:middle;font-size:25px;font-weight:700;font-family:Arial,sans-serif}.scope-stage .sourcehalo{fill:#ee9a47;opacity:.24}.scope-stage .source-core{fill:#ffbc75;stroke:#482e20;stroke-width:2}.legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0 10px;color:var(--dim);font-size:.78rem}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffbc75;margin-right:4px}.legend span+span i{background:#78aee5}.readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.readouts>div{display:grid;gap:3px;padding:8px 9px;border-radius:9px;border:1px solid #3d5e83;background:#12243e}.readouts span,.readouts small{font-size:.75rem;color:var(--soft)}.readouts strong{font-size:clamp(1.07rem,4.7vw,1.45rem);color:#a9eff2;white-space:nowrap;font-variant-numeric:tabular-nums}.scope-controls{display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr;gap:6px;margin:8px 0 9px}.scope-controls button{padding-inline:6px;min-width:0}.scope-config{padding:6px 2px 0}.scope-config label{display:flex;justify-content:space-between;gap:8px;font-weight:bold;font-size:.83rem}.scope-config output{color:var(--accent)}.scope-config input{width:100%;height:38px;margin:0;accent-color:#a8ccff}.micro{font-size:.77rem;color:var(--dim);line-height:1.38;margin:4px 0 9px}
+
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Doppler Effect Lab</h1></div></header>
+<div class="hero card"><h2>Why does the pitch drop as a siren passes?</h2><p class="summary">Follow the same sound across two fixed detectors, then practise choosing the right sign.</p></div>
+<div class="menu">
+<button id="openScope" class="mode primary full"><span><strong>Wavefront simulation</strong><small>Play the pass and compare the two detector readings.</small></span><b aria-hidden="true">›</b></button>
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="0"><span><strong>Read the wavefronts</strong><small>Spacing, pitch, direction and wave speed.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Calculate the shift</strong><small>Choose a sign, convert and rearrange.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Interpret the evidence</strong><small>Use a pair of readings to work out what happened.</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>See the sign rule step by step.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Doppler Effect Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="scope" hidden>
+<header><div><p class="kicker">Doppler Effect Lab</p><h1 id="scopeTitle">Wavefront simulation</h1></div><button class="quiet back" type="button">Menu</button></header>
+<div class="card scope-card">
+<p class="scope-tip"><strong>Watch B.</strong> Predict its pitch after the source goes past, then play.</p>
+<div class="scope-stage">
+<svg id="scopeSvg" viewBox="0 0 720 264" role="img" aria-label="Sound wavefronts emitted by a moving source on the line joining fixed detectors A and B.">
+<defs>
+<pattern id="scopeGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#223958" stroke-width="1"/></pattern>
+<linearGradient id="scopeFade" x2="0" y2="1"><stop stop-color="#14263e"/><stop offset="1" stop-color="#0c182a"/></linearGradient>
+</defs>
+<rect width="720" height="264" fill="url(#scopeFade)"/><rect width="720" height="264" fill="url(#scopeGrid)"/>
+<path d="M0 132H720" stroke="#6486a7" stroke-width="2" stroke-dasharray="6 8"/>
+<g id="scopeFronts" stroke="#78aee5" fill="none" stroke-width="2.1"></g>
+<g id="scopeA" transform="translate(95 132)"><circle class="pulse" r="31"/><circle class="detector" r="19"/><text y="1">A</text></g>
+<g id="scopeB" transform="translate(530 132)"><circle class="pulse" r="31"/><circle class="detector" r="19"/><text y="1">B</text></g>
+<g id="scopeSource"><circle class="sourcehalo" r="22"/><circle class="source-core" r="12"/><path id="scopeArrow" d="M 18 -24 H 48 M 39 -31 L 48 -24 L 39 -17" fill="none" stroke="#ffbd79" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</svg>
+</div>
+<div class="legend"><span><i></i>Source: <strong id="emittedOut">600 Hz</strong></span><span><i></i>Expanding wavefronts</span></div>
+<div class="readouts"><div><span>Detector A</span><strong id="freqA"></strong><small id="phaseA"></small></div><div><span>Detector B</span><strong id="freqB"></strong><small id="phaseB"></small></div></div>
+<div class="scope-controls"><button id="scopePlay" class="primary" type="button">Play pass</button><button id="scopeStep" class="quiet" type="button">Step</button><button id="scopeReset" class="quiet" type="button">Reset</button></div>
+<div class="scope-config"><label for="sourceSpeed">Source speed <output id="speedOut"></output></label><input id="sourceSpeed" type="range" min="0" max="170" value="85" step="5"></div>
+<p class="micro">The motion and wave emissions are slowed together so you can see them. Sound still travels at 340 m s⁻¹ in the model, regardless of source motion. Changing source speed restarts the pass.</p>
+<details class="ref"><summary>Why the pitch changes</summary><p>Each wavefront starts where the source was at emission. It then expands at the same speed regardless of the source motion. The fronts are compressed ahead and spread out behind. The detectors flash when a wavefront reaches them; B changes from approach to recession when the source passes it.</p><p><strong>On-axis spacing:</strong> <span id="spacings"></span>. The readouts show the model frequencies, not a count of the slowed animation.</p></details>
+</div></section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Doppler Effect Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Choose the sign by predicting first</h2><p class="intro">The observer is stationary and along the line of the source’s motion. Only the source moves. The speed of sound is v; vₛ is the positive speed of the source.</p>
+<div class="formula">fₒ = fₛv / (v ± vₛ)</div>
+<details class="ref" open><summary>Approach · subtract vₛ</summary><p>With fₛ = 600 Hz, v = 330 m s⁻¹ and vₛ = 30 m s⁻¹, fₒ = 600 × 330/(330 − 30) = 660 Hz. Approach compresses the fronts and raises the pitch.</p></details>
+<details class="ref"><summary>Recession · add vₛ</summary><p>Using the same source and medium, fₒ = 600 × 330/(330 + 30) = 550 Hz. Recession stretches the fronts and lowers the pitch. A pass drops by 110 Hz, from 660 to 550 Hz.</p></details>
+<details class="ref"><summary>Work backwards · find source speed and direction</summary><p>If a source emits 700 Hz and a stationary detector reads 770 Hz, the source is approaching. With v = 330 m s⁻¹, vₛ = v(1 − fₛ/fₒ) = 30 m s⁻¹. If fₒ were below fₛ, choose the recession form instead.</p></details>
+<details class="ref"><summary>Connect wavelength to the drawing</summary><p>In one period, a front travels v/fₛ while the source travels vₛ/fₛ. The spacing ahead is (v − vₛ)/fₛ; behind it is (v + vₛ)/fₛ. At either fixed detector, divide v by the local spacing to get fₒ.</p></details></section>
+<section class="card"><h2>Teacher coverage</h2><p class="intro">AS sound scope: moving subsonic source, stationary observer, still medium. The moving-observer case and light/redshift are outside this workbook. The Doppler equation is supplied on the AS data sheet; students still need to select the sign, interpret results and rearrange confidently.</p><ul class="rules"><li>Explain how wavefront pattern, wavelength and observed frequency change while wave speed does not.</li><li>Calculate an observed frequency, wavelength, source frequency or speed; infer direction from the sign of a measured shift.</li><li>Interpret the jump during a pass and use two on-axis readings together.</li></ul><p class="footer">Original questions in representative Cambridge formats. See <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=21" target="_blank" rel="noopener">9702 (2025–27), §7.3</a>, <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=21" target="_blank" rel="noopener">9702 (2028–30), §7.3</a> and <a href="https://learning.cambridgeinternational.org/classroom/pluginfile.php/170232/mod_resource/content/2/9702_Topic_Questions.pdf#page=49" target="_blank" rel="noopener">Cambridge Topic Questions</a>. The AS data sheet is on PDF p. 58 in both syllabuses.</p></section>
+</section>
+</main><script>const N=(q,a,label,w,h,f='')=>({q,a,label,w,h,f,t:'number'});
+const M=(q,o,a,w,h,f='')=>({q,o,a,w,h,f,t:'pick'});
+const data=[
+ {name:'Read the wavefronts',tag:'Concepts and diagrams',q:[
+  M('A sound source moves towards a stationary listener. What changes at the listener?',['The sound travels faster','The observed frequency is higher','The source starts emitting at a higher frequency'],1,'Wavefronts arrive closer together in time. The emitted frequency and speed of sound in still air do not change.','Compare the spacing of wavefronts in front of a moving source.'),
+  M('The same source is now moving away. How does the observed frequency compare with the source frequency?',['Higher','Unchanged','Lower'],2,'The wavefronts behind the source are farther apart. At the same speed of sound, they pass the observer less often.','Look behind the moving source.'),
+  M('A moving loudspeaker emits pulses at equal time intervals. How do the circles in a wavefront diagram move?',['Each circle expands around the position where it was emitted','All circles stay centred on the current loudspeaker position','Each circle stops expanding after the next is emitted'],0,'Each circular front is anchored to its emission position and expands at the speed of sound in the medium.','After a pulse has been emitted its motion is set by the medium.'),
+  M('Which feature identifies the direction of motion on an unlabelled wavefront diagram?',['The side showing the widest gaps','The side where the wavefronts are closest together','The side furthest from a detector'],1,'The moving source advances between emissions, reducing the gap ahead and increasing it behind.','The next front starts from a point closer to the previous front ahead.'),
+  M('A moving source passes a stationary listener on its line of motion and continues at the same speed. What happens to the pitch?',['Higher than the source frequency, then lower','Lower than the source frequency, then higher','No change because the source speed does not change'],0,'The same listener is initially ahead of the source, then behind it. The motion switches from approach to recession.','Consider how the direction relative to the listener changes.'),
+  M('Which quantity must stay the same in a uniform medium at rest?',['The frequency at every detector','The wavelength everywhere','The speed at which each emitted wavefront expands'],2,'The medium sets the wave speed v. Motion of the source changes wavefront spacing, not expansion speed.','Do not confuse speed of sound with source speed.'),
+  M('Two stationary microphones sit along the source path, one ahead and one behind. Which hears higher pitch?',['The one in front','The one behind','They must hear the same pitch'],0,'The compressed fronts ahead give a higher arrival rate than the stretched fronts behind.','Pitch depends on the frequency at that particular microphone.'),
+  M('A source is at rest in still air. Which wavefront pattern should it produce?',['Circles with increasingly different centres','Equally spaced concentric circles','Circles closer together on the left'],1,'For a stationary emitter every front starts at the same position. Equal periods produce equal radial spacing.','Ask what changes about the emission position.'),
+  M('The source keeps the same emitted frequency. What happens to the frequency heard ahead if its approach speed is increased?',['It falls towards the source frequency','It remains unchanged','It rises further above the source frequency'],2,'A larger approach speed decreases v − vₛ and increases fₒ. The approaching wavefronts are more compressed.','Look at the denominator for approach.'),
+  M('Which expression gives the wavelength in front of a source moving towards a stationary observer?',['(v − vₛ)/fₛ','(v + vₛ)/fₛ','v/fₛ regardless of vₛ'],0,'In one period the front moves v/fₛ while the source advances vₛ/fₛ. Subtract these distances to get the front spacing ahead.','During one source period, the source and the front both move forwards.','Tₛ = 1/fₛ')
+ ]},
+ {name:'Calculate the shift',tag:'Choose a sign and calculate',q:[
+  N('A buzzer emits 600 Hz and approaches at 30 m s⁻¹. The speed of sound is 330 m s⁻¹. Calculate the observed frequency.',660,'Hz','Approach uses minus: 600 × 330/(330 − 30) = 660 Hz.','Before calculating, predict whether the result should exceed 600 Hz.','fₒ = fₛv/(v ± vₛ)'),
+  N('A whistle of 600 Hz moves away at 30 m s⁻¹ in air where sound travels at 330 m s⁻¹. Calculate the observed frequency.',550,'Hz','Recession uses plus: 600 × 330/(330 + 30) = 550 Hz.','The observer hears a lower frequency than the emitter.','fₒ = fₛv/(v ± vₛ)'),
+  N('The source frequency is 500 Hz, sound speed is 340 m s⁻¹ and source speed is 85 m s⁻¹. Calculate the frequency heard behind it.',400,'Hz','The source is receding from the rear observer: 500 × 340/(340 + 85) = 400 Hz.','Decide whether the distance to the rear observer is increasing.','fₒ = fₛv/(v ± vₛ)'),
+  N('A moving emitter has source frequency 450 Hz. It moves towards you at 36.0 km h⁻¹, and v = 340 m s⁻¹. Calculate the observed frequency to the nearest hertz.',464,'Hz','36.0 km h⁻¹ = 10.0 m s⁻¹. Then 450 × 340/(340 − 10) ≈ 463.6 Hz, or 464 Hz.','Convert the source speed before subtracting.','fₒ = fₛv/(v ± vₛ)'),
+  N('A source moving away at 40 m s⁻¹ emits a 720 Hz note. Find the wavelength behind it if v = 320 m s⁻¹.',0.5,'m','The rear spacing is (v + vₛ)/fₛ = (320 + 40)/720 = 0.50 m.','Use v/fₒ or the front spacing from one emission period.','v = fλ'),
+  N('A source emits 500 Hz and moves at 80 m s⁻¹ through air where v = 330 m s⁻¹. Find the wavelength in front of it.',0.5,'m','The front spacing is (v − vₛ)/fₛ = (330 − 80)/500 = 0.50 m.','Ahead, the source reduces the distance between consecutive fronts.','v = fλ'),
+  N('An observer hears 540 Hz as a source approaches at 30 m s⁻¹. Sound speed is 330 m s⁻¹. Calculate the emitted frequency to the nearest hertz.',491,'Hz','Rearrange to fₛ = fₒ(v − vₛ)/v. Substitution gives 540 × 300/330 ≈ 490.9 Hz.','The emitted frequency must be lower than the higher, observed frequency.','fₒ = fₛv/(v ± vₛ)'),
+  N('An emitter of 700 Hz is heard at 770 Hz while approaching. The speed of sound is 330 m s⁻¹. Find its speed.',30,'m s⁻¹','Rearrange to vₛ = v(1 − fₛ/fₒ). This is 330(1 − 700/770) = 30 m s⁻¹.','First isolate v − vₛ.','fₒ = fₛv/(v ± vₛ)'),
+  N('A source emits 600 Hz and is heard at 550 Hz while receding. The speed of sound is 330 m s⁻¹. Find its speed.',30,'m s⁻¹','For recession, vₛ = v(fₛ/fₒ − 1) = 330(600/550 − 1) = 30 m s⁻¹.','Keep the plus sign while rearranging the original expression.','fₒ = fₛv/(v ± vₛ)'),
+  N('A detector hears 660 Hz on approach and 550 Hz on recession. What is the total frequency drop between the two readings?',110,'Hz','The drop is 660 − 550 = 110 Hz. This is not the shift from either reading to the source frequency.','Subtract one observed frequency from the other.')
+ ]},
+ {name:'Interpret the evidence',tag:'Reason from measurements',q:[
+  M('A frequency graph shows 770 Hz before the source passes and 630 Hz after. Which value could be the source frequency?',['600 Hz','700 Hz','800 Hz'],1,'The source frequency must lie between the higher approaching reading and lower receding reading. This comparison alone does not determine it exactly.','An approaching reading is higher than emitted; a receding reading is lower.'),
+  M('A source emits 600 Hz. Two stationary on-axis microphones record 660 Hz and 550 Hz. Which reading is made behind the source?',['660 Hz','550 Hz','Either, because sound speed does not change'],1,'550 Hz is below 600 Hz, so it is the receding reading from behind the source.','Use the direction of the frequency change, not the sound speed.'),
+  M('A diagram shows a wavefront spacing ahead of 0.50 m and behind of 0.70 m. Which pair of statements is correct?',['Higher frequency ahead; equal wave speed both sides','Higher frequency behind; faster waves behind','Equal frequency; slower waves behind'],0,'The speed of sound is unchanged. A shorter spacing ahead means higher frequency by v = fλ.','At constant wave speed, frequency and wavelength are inversely proportional.'),
+  M('A learner uses plus for approach because “the sound and source move in the same direction”. What is wrong with the argument?',['There is no shift when they move in the same direction','Plus would predict a lower frequency despite compressed wavefronts','Plus is correct whenever the observer is stationary'],1,'The emitter moves towards the previous wavefront ahead. It reduces the spacing, so the denominator must be v − vₛ.','Check the prediction against the front spacing.'),
+  M('A 500 Hz source moves at nonzero speed. Which comparison is true for observers on opposite sides along the path?',['The increase on approach exactly equals the decrease on recession','The decrease on recession is larger','The increase on approach is larger'],2,'For the same vₛ, the approach shift has a smaller denominator, v − vₛ, than the recession shift with v + vₛ. The shifts are not symmetric.','Compare the denominators for the two shifts.','fₒ = fₛv/(v ± vₛ)'),
+  M('A detector records 480 Hz from a 540 Hz source. Sound speed is 320 m s⁻¹. What is the source’s speed and direction?',['40 m s⁻¹ towards the detector','40 m s⁻¹ away from the detector','36 m s⁻¹ away from the detector'],1,'The observed frequency is lower, so the source recedes. Rearrange the plus form: vₛ = 320(540/480 − 1) = 40 m s⁻¹.','Identify the direction before you choose the sign.','fₒ = fₛv/(v ± vₛ)'),
+  N('Fronts are 0.45 m apart ahead and 0.55 m apart behind. The source emits 600 Hz. Calculate the source speed.',30,'m s⁻¹','The spacing difference is 2vₛ/fₛ, so vₛ = 600(0.55 − 0.45)/2 = 30 m s⁻¹.','Subtract the ahead spacing from the behind spacing. What happens to v?','λahead = (v − vₛ)/fₛ; λbehind = (v + vₛ)/fₛ'),
+  N('The observed frequencies for equal-speed approach and recession are 660 Hz and 550 Hz. The speed of sound is 330 m s⁻¹. Find the emitted frequency.',600,'Hz','With fₐ=660 and fᵣ=550, 1/fₐ + 1/fᵣ = 2/fₛ. Thus fₛ = 2/(1/660 + 1/550) = 600 Hz, not the arithmetic mean.','Write the two equations in reciprocal form; add them to cancel the source-speed terms.','fₒ = fₛv/(v ± vₛ)')
+ ]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='doppler-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples','scope'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);if(title)focus(title);
+}
+function home(initial){
+ if(initial!==true)pauseScope();
+ show('home',initial===true?null:'homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:String(q.a)+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions · Allow about 20 min with working.';
+setupPowers();home(true);
+
+const WAVENV='http://www.w3.org/2000/svg', scaleV=125, emitPeriod=.4, soundV=340, sourceF=600, startX=340, stopX=687, centreY=132;
+const observers=[{x:95,id:'scopeA',freq:'freqA',phase:'phaseA'},{x:530,id:'scopeB',freq:'freqB',phase:'phaseB'}];
+const fronts=Array.from({length:18},()=>{
+ const item=document.createElementNS(WAVENV,'circle');item.setAttribute('cy',centreY);$('scopeFronts').append(item);return item;
+});
+const sim={time:0,speed:85,running:false,frame:null,lastFrame:null};
+const sceneSpeed=()=>scaleV*sim.speed/soundV;
+const sourceAt=t=>startX+sceneSpeed()*t;
+const simEnd=()=>sim.speed===0?16:(stopX-startX)/sceneSpeed();
+const hz=(phase,speed)=>sourceF*soundV/(soundV+(phase==='Approaching'?-speed:phase==='Receding'?speed:0));
+function changeText(id,s){if($(id).textContent!==s)$(id).textContent=s;}
+function renderScope(){
+ const {time,speed}=sim, x=sourceAt(time), edge=Math.floor(time/emitPeriod+1e-8);
+ $('scopeSource').setAttribute('transform','translate('+x+' '+centreY+')');
+ $('scopeArrow').style.display=speed===0?'none':'';
+ const wave=[];
+ for(let i=0;i<fronts.length;i++){
+  const t=(edge-i)*emitPeriod, centre=sourceAt(t), rad=Math.max(0,(time-t)*scaleV);
+  const f=fronts[i];
+  f.setAttribute('cx',centre);f.setAttribute('r',rad);
+  f.setAttribute('opacity',String(Math.max(.14,.72-i*.04)));
+  wave.push([t,centre]);
+ }
+ for(const o of observers){
+  const dx=o.x-x, phase=speed===0?'Source stationary':Math.abs(dx)<.01?'Passing detector':dx>0?'Approaching':'Receding';
+  changeText(o.freq,phase==='Passing detector'?'—':hz(phase,speed).toLocaleString('en',{maximumFractionDigits:1})+' Hz');changeText(o.phase,phase);
+  let strength=0;
+  for(const [t,centre] of wave){
+   const age=time-(t+Math.abs(o.x-centre)/scaleV); // Actual arrival at the fixed detector in the slowed geometry.
+   if(age>=0&&age<.15)strength=Math.max(strength,(1-age/.15)*.7);
+  }
+  $(o.id).querySelector('.pulse').style.opacity=String(strength);
+ }
+ changeText('speedOut',speed+' m s⁻¹');
+ changeText('spacings',((soundV-speed)/sourceF).toFixed(3)+' m ahead, '+((soundV+speed)/sourceF).toFixed(3)+' m behind');
+ const ended=time>=simEnd()-.0001;
+ changeText('scopePlay',sim.running?'Pause':ended?'Replay':'Play pass');
+ $('scopeStep').disabled=ended;
+}
+function pauseScope(){
+ if(sim.frame!==null)cancelAnimationFrame(sim.frame);
+ sim.running=false;sim.frame=null;sim.lastFrame=null;renderScope();
+}
+function resetScope(){
+ pauseScope();sim.time=0;renderScope();
+}
+function animateScope(stamp){
+ if(!sim.running)return;
+ if(sim.lastFrame!==null)sim.time=Math.min(simEnd(),sim.time+Math.min(.07,(stamp-sim.lastFrame)/1000));
+ sim.lastFrame=stamp;
+ if(sim.time>=simEnd()-.0001){pauseScope();return;}
+ renderScope();
+ sim.frame=requestAnimationFrame(animateScope);
+}
+$('scopePlay').onclick=()=>{
+ if(sim.running){pauseScope();return;}
+ if(sim.time>=simEnd()-.0001)sim.time=0;
+ sim.running=true;sim.lastFrame=null;renderScope();sim.frame=requestAnimationFrame(animateScope);
+};
+$('scopeStep').onclick=()=>{
+ pauseScope();sim.time=Math.min(simEnd(),sim.time+.25);renderScope();
+};
+$('scopeReset').onclick=resetScope;
+$('sourceSpeed').oninput=()=>{sim.speed=Number($('sourceSpeed').value);resetScope();};
+$('openScope').onclick=()=>{show('scope','scopeTitle');renderScope();};
+renderScope();
+</script></body></html>

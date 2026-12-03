@@ -1,0 +1,396 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Materials Testing Bench • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+.benchIntro{line-height:1.45;color:var(--dim);margin:0 0 10px}
+.rig{display:grid;grid-template-columns:minmax(86px,1fr) minmax(145px,1.5fr);gap:9px 8px;margin-bottom:8px}
+.benchVisual{display:grid;justify-items:center;align-content:center;border-radius:12px;background:#0b1d30;border:1px solid #375477}
+.benchVisual svg{max-width:140px;width:100%;max-height:134px}
+.benchVisual span{font-size:.67rem;color:var(--dim);padding:3px;text-align:center}
+.measurements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0}
+.measurements div{min-width:0;display:grid;gap:2px;align-content:center;background:#1d3653;padding:5px 7px;border-radius:8px}
+.measurements dt{font-size:.68rem;color:var(--dim);line-height:1.14}
+.measurements dd{margin:0;font-weight:700;font-size:clamp(.84rem,3vw,1.05rem);line-height:1.25}
+.controlStack{grid-column:1/-1}
+.region{font-size:.83rem;font-weight:bold;color:var(--accent);margin:2px 0 7px;min-height:1.1em}
+.controlStack label{font-size:.8rem}.controlStack input[type=range]{display:block;width:100%;min-height:36px;accent-color:#86baff;margin:0}
+.loadButtons,.graphBtns,.setupFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 5px}
+.graphBtns,.setupFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.graphBtns button,.loadButtons button{font-size:.79rem;padding:4px}
+.graphBtns [aria-pressed=true]{border-color:#8dc5ff;background:#243f67}
+.muted{font-size:.77rem;color:var(--dim);line-height:1.3;margin:5px 0 0}#recordStatus:empty{display:none}
+.graphCard{margin:8px 0}.graphCard svg{display:block;width:100%;max-width:540px;margin:auto;background:#0b192a;border-radius:8px}
+.fit{font-size:.88rem;color:#afe2ff;font-weight:bold;margin:8px 0}
+.setupFields label{display:grid;gap:4px;font-size:.82rem}.benchSetup{padding:10px 12px}.benchSetup summary{min-height:39px}
+table{width:100%;font-size:.75rem;text-align:center;border-collapse:collapse}th,td{padding:5px 2px;border-bottom:1px solid #3a5271}
+@media(max-width:359px){.benchVisual svg{max-height:110px}.rig{gap:5px}}
+#graph text{font:12px Arial,sans-serif;fill:#d9e9fb}
+
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Materials Testing Bench</h1></div></header>
+<div class="hero card"><h2>How stiff is a wire?</h2><p class="summary">Load a virtual wire and use the graph to find its Young modulus.</p><div class="equation-demo">E = <span>stress</span> ÷ <span>strain</span></div></div>
+<div class="menu">
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button id="benchOpen" class="mode primary full"><span><strong>Test a wire</strong><small>Add load, record readings and compare two graphs.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="0"><span><strong>Stress, strain and Young modulus</strong><small>Calculate and interpret material stiffness.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Hooke’s law, limits and energy</strong><small>Read loading curves and distinguish elastic from plastic changes.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Wire experiment</strong><small>Choose a method, analyse readings and explain improvements.</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>Follow the method before you try it.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Materials Testing Bench</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note" id="entryNote"></p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Materials Testing Bench</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Force changes length</h2><p>A tensile load pulls and can extend a specimen. A compressive force pushes and can shorten it. Extension x is the change in length, not the final length. In a one-dimensional Hooke’s-law region, the magnitude of extension (or compression) is proportional to the applied force: F = kx.</p></section>
+<section class="card"><h2>Material vs specimen</h2><p>Stress σ = F/A, in Pa. Strain ε = x/L, with no unit. Use the original cross-sectional area A = π(d/2)² and the original measured length L. Young modulus E = σ/ε in the proportional region, or the initial gradient of a stress–strain graph.</p><p>With <strong>force on the vertical axis</strong> and extension on the horizontal axis, the gradient is the specimen stiffness k = EA/L. A longer wire or a thinner wire stretches more for the same load while E stays the same for the same material.</p></section>
+<section class="card"><h2>Measure Young modulus in the lab</h2><ol class="rules"><li>Use a long, thin wire. Measure the original free length between the fixed support and the extension reference point.</li><li>Measure the wire diameter with a micrometer at multiple positions and orientations. Check its zero and calculate the mean. Convert the diameter to metres and use radius d/2 for the area.</li><li>Apply a small initial load to straighten the wire. Set the extension reading datum at that load; treat later loads as changes relative to it.</li><li>Increase the load in known steps and measure the corresponding extensions with a fine scale and a pointer, a travelling microscope, or a suitable extension sensor. Take readings when steady. A reference wire can compensate for support movement and common thermal changes.</li><li>Plot stress against strain and obtain E from the slope of the straight proportional region. Alternatively find k from the force–extension gradient and use E = kL/A. Record decreasing loads to check for returning to the datum.</li></ol><p>This page is a simplified classroom model. Practical equipment and loading limits require your teacher’s setup and risk assessment.</p></section>
+<section class="card"><h2>What the curves tell you</h2><p>At the limit of proportionality the graph ceases to be straight. Beyond that point the wire can still be elastic. Past the elastic limit, unloading leaves a non-zero permanent extension. Stress–strain graph slope is not a measure of strength.</p><p>The area under a <strong>force–extension</strong> loading curve is work done. Within the proportional region, the area is triangular and the elastic potential energy is ½Fx = ½kx². Outside that region, the triangle formula is not generally valid. The area under a <strong>stress–strain</strong> curve instead has units of energy per original volume (J m⁻³).</p></section>
+<section class="card"><h2>Teacher coverage</h2><ul class="rules"><li>§6.1: tensile/compressive force; load, extension and compression; proportionality; Hooke’s law and k; stress, strain and E; the wire method.</li><li>§6.2: elastic and plastic behaviour, elastic limit, work from graph area, and elastic energy via both forms in the proportional range.</li></ul><p>Original variants include modulus and endpoint calculations, the description of a stress–strain sketch, comparing wires, and calculating extra work over a specified change in extension.</p></section>
+<p class="footer">Cambridge 9702: <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=20">2025–27, §§6.1–6.2</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=20">2028–30, §§6.1–6.2</a> · <a href="https://www.cambridgeinternational.org/Images/567863-june-2024-mark-scheme-paper-21.pdf#page=11">June 2024 Paper 21, Q4 mark scheme</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf#page=10">June 2023 examiner report, force–extension work</a>.</p>
+</section>
+<section id="bench" hidden>
+<header><div><p class="kicker">Materials Testing Bench</p><h1 id="benchTitle">Test a wire</h1></div><button type="button" class="quiet back">Menu</button></header>
+<p class="benchIntro"><strong>Find the Young modulus.</strong> Add load and record three readings in the straight-line region. Then switch to the stress–strain graph.</p>
+<section class="card rig" aria-label="Virtual wire and measurements">
+ <div class="benchVisual">
+ <svg id="wireDrawing" viewBox="0 0 126 145" role="img" aria-label="Schematic of a clamped wire and a hanging load, with exaggerated extension">
+  <path d="M12 15h102M20 15l9-9m8 9 9-9m8 9 9-9m8 9 9-9m8 9 9-9" stroke="#7fa1c4" stroke-width="3" fill="none"/>
+  <path d="M81 37v84m0-81h11m-11 13h7m-7 13h11m-11 13h7m-7 13h11m-11 13h7m-7 13h11" stroke="#7289ac" stroke-width="1.5" fill="none"/>
+  <path d="M49 54h53" stroke="#67819f" stroke-width="1" stroke-dasharray="3 4"/>
+  <line id="wire" x1="62" y1="16" x2="62" y2="54" stroke="#cce3ff" stroke-width="3" />
+  <g id="wirePointer">
+   <path d="M57 54h24l-5-3v6l5-3" stroke="#ffd592" stroke-width="1.7" fill="#ffd592"/>
+   <rect x="47" y="59" width="30" height="20" rx="4" fill="#526fac" stroke="#9cc9ff"/>
+  </g>
+ </svg>
+ <span>Extension exaggerated</span>
+ </div>
+ <dl class="measurements"><div><dt>Load</dt><dd id="loadOut"></dd></div><div><dt>Extension</dt><dd id="extensionOut"></dd></div><div><dt>Stress</dt><dd id="stressOut"></dd></div><div><dt>Strain</dt><dd id="strainOut"></dd></div></dl>
+ <div class="controlStack">
+   <p id="region" class="region" role="status"></p>
+   <label for="wireLoad">Applied load / N</label>
+   <input type="range" id="wireLoad" min="0" step="0.1" value="0">
+   <div class="loadButtons"><button type="button" id="loadDown" class="quiet">−2 N</button><button type="button" id="loadUp" class="quiet">+2 N</button><button type="button" id="unload" class="quiet">Unload</button></div>
+   <button type="button" class="primary wide" id="log">Record reading</button>
+   <p id="recordStatus" class="muted" aria-live="polite"></p>
+ </div>
+</section>
+<section class="card graphCard">
+ <div class="graphBtns" role="group" aria-label="Graph axes"><button type="button" id="feGraph" aria-pressed="true">Force vs extension</button><button type="button" id="ssGraph" aria-pressed="false">Stress vs strain</button></div>
+ <svg id="graph" viewBox="0 0 410 255" role="img" aria-labelledby="graphTitle"></svg>
+ <p id="graphNote" class="muted"></p>
+ <p id="fit" class="fit" aria-live="polite"></p>
+ <details class="hint"><summary>See recorded data</summary><div class="tableScroll"><table><thead><tr><th scope="col">F / N</th><th scope="col">x / mm</th><th scope="col">σ / MPa</th><th scope="col">ε / 10⁻³</th></tr></thead><tbody id="measurementRows"></tbody></table></div></details>
+</section>
+<details class="card hint benchSetup"><summary>Wire size and model</summary>
+ <div class="setupFields"><label>Original length<select id="wireLength"><option value="1">1.00 m</option><option value="2" selected>2.00 m</option><option value="3">3.00 m</option></select></label><label>Diameter<select id="wireDiameter"><option value="0.4">0.40 mm</option><option value="0.5" selected>0.50 mm</option><option value="0.6">0.60 mm</option></select></label></div>
+ <p class="muted">Changing wire size resets this run. The model uses the same metal for each wire and exaggerates extension. It has a reversible curved portion above 100 MPa, permanent deformation if the load exceeds 140 MPa, and does not model breaking.</p><button type="button" class="quiet" id="resetWire">Reset wire and data</button>
+</details>
+</section>
+
+</main><script>const M=(q,o,a,w,h,f='')=>({q,o,a,w,h,f,t:'pick'});
+const N=(q,a,label,w,h,f='')=>({q,a,label,w,h,f,t:'number'});
+const data=[
+ {name:'Stress, strain and Young modulus',tag:'The material',q:[
+ M('Which force causes extension of a straight wire under tension?',['A tensile force','A compressive force','Neither force can deform a solid'],0,'A tensile force pulls the wire. A compressive force can shorten a specimen.', 'Which force pulls the ends apart?'),
+ N('Calculate the tensile stress.',40,'MPa','σ = F/A = 20/(5.0 × 10⁻⁷) = 4.0 × 10⁷ Pa = 40 MPa.','One MPa is 10⁶ Pa.','F = 20 N; original area = 5.0 × 10⁻⁷ m².'),
+ N('Calculate the tensile strain. Give the number, not a percentage.',.0008,'a dimensionless ratio','ε = x/L = 0.0012/1.5 = 0.00080.','Convert mm to m before taking the ratio.','Original length 1.5 m; extension 1.2 mm.'),
+ N('Calculate Young modulus in the proportional region.',200,'GPa','E = σ/ε = (80 × 10⁶)/(4.0 × 10⁻⁴) = 2.0 × 10¹¹ Pa = 200 GPa.','Stress is the numerator; strain is dimensionless.','σ = 80 MPa; ε = 4.0 × 10⁻⁴.'),
+ M('A circular wire has a diameter of 0.50 mm. Which radius should go into A = πr² in SI units?',['5.0 × 10⁻⁴ m','2.5 × 10⁻⁴ m','2.5 × 10⁻³ m'],1,'Halve the diameter and convert to metres: 0.25 mm = 2.5 × 10⁻⁴ m.','Use half the diameter, not the full diameter.'),
+ M('Young modulus has the same SI unit as which quantity?',['Stress','Strain','Spring constant'],0,'Strain is a ratio of two lengths, so E has the same unit as stress: Pa.','What happens to the units when dividing by strain?'),
+ N('Use these two points on the straight stress–strain trend line to calculate Young modulus.',160,'GPa','Gradient = (80 − 32) MPa ÷ (0.00050 − 0.00020) = 160,000 MPa = 160 GPa.','Use the change in stress over the change in strain.','(ε = 0.00020, σ = 32 MPa) and (ε = 0.00050, σ = 80 MPa).'),
+ M('Wire B is twice as long as wire A. Both are made from the same material with the same cross-sectional area. Compare results under the same tensile load, within the proportional limit.',['B stretches twice as far; E is unchanged','B stretches half as far; E is unchanged','B stretches twice as far; its E also doubles'],0,'Stress and strain are the same for both. With twice the original length, the same strain means twice the extension. E is a material property.','Compare σ and ε before comparing x.'),
+ M('The diameter of a wire is doubled while material, length and load are unchanged. How does the extension change within the proportional region?',['It doubles','It halves','It becomes one quarter'],2,'A = πd²/4, so area quadruples. The same force gives one quarter of the stress, strain and extension.','Area scales with diameter squared.'),
+ M('A sample is proportional up to strain 4.0 × 10⁻⁴, where its stress is 60 MPa. Which sketch description fits the proportional region?',['A line rising from the origin to (4.0 × 10⁻⁴, 60 MPa), with strain on the horizontal axis','A horizontal line at 60 MPa','A concave curve through the origin with stress horizontal'],0,'On stress against strain axes, proportional values lie on a straight line through the origin to the given endpoint.','Stress is the dependent, vertical variable.')
+ ]},
+ {name:'Hooke’s law, limits and energy',tag:'The loading curve',q:[
+ M('Which statement describes Hooke’s law for one-dimensional extension?',['Load is proportional to original length','Extension is proportional to applied force within the limit of proportionality','Extension is always proportional to force until the specimen breaks'],1,'F = kx applies in the proportional region, not to every force up to breaking.','Look for both variables and the condition.'),
+ N('Calculate the spring constant from the linear-region result.',500,'N m⁻¹','k = F/x = 4.0/0.0080 = 500 N m⁻¹.','Convert the extension from mm to m.','F = 4.0 N; x = 8.0 mm.'),
+ M('Within the proportional region, doubling the compressive load on a spring does what to the magnitude of its compression?',['Halves it','Leaves it unchanged','Doubles it'],2,'In the linear compression region the magnitude of F is proportional to the magnitude of the compression.','Compression is a shortening; use its magnitude.'),
+ M('A load–extension plot bends away from its first straight section, but unloading brings the wire back to its original length. What has happened?',['The wire is still below the proportional limit','The proportional limit has been passed, but the behaviour is still elastic','The wire must be permanently deformed'],1,'A reversible change can be nonlinear. The limit of proportionality and elastic limit need not coincide.','Judge elasticity from what happens after unloading.'),
+ M('The wire has 0.30 mm extension after the load has been removed. What does that show?',['The original length was restored','A constant force is still acting','Plastic deformation has occurred'],2,'Plastic deformation leaves a permanent change after removal of the load.','Read the extension at zero load.'),
+ N('Calculate the elastic potential energy stored in the spring.',.06,'J','Eₚ = ½Fx = ½ × 12 × 0.010 = 0.060 J. The force rises from zero along a straight line.','The area is triangular, not rectangular.','F = 12 N at x = 10 mm, within the proportional region.'),
+ N('Calculate the energy stored at this extension.',.16,'J','Eₚ = ½kx² = ½ × 200 × (0.040)² = 0.16 J.','Convert to metres before squaring.','k = 200 N m⁻¹; x = 4.0 cm, within the proportional region.'),
+ N('How much additional work is done moving from 2.0 cm to 6.0 cm on this straight force–extension line?',.32,'J','Use the trapezium between the two extensions: ½(4.0 + 12.0) × (0.060 − 0.020) = 0.32 J. Do not use the whole triangle from zero.','For a straight segment, use the mean force over the stated change in extension.','F = 4.0 N at 2.0 cm and 12.0 N at 6.0 cm.'),
+ M('Which graph’s area gives the work done stretching the whole specimen?',['Force against extension','Stress against strain','Neither'],0,'Force times distance gives joules. Stress–strain area instead gives work per original volume.','Compare what the axis units multiply to.'),
+ M('A force–extension curve bends outside its proportional region. How can you find the loading work over that region?',['Always use ½kx² with the original k','Estimate the area under the actual curve over that interval','Divide force by extension'],1,'The area under the actual force–extension curve represents loading work. The area is not generally triangular when the curve bends.','The whole shape matters.')
+ ]},
+ {name:'Wire experiment',tag:'The practical',q:[
+ M('Which arrangement gives a more measurable extension while keeping the wire in its proportional range?',['A short, thick test wire','A longer, suitably thin test wire with an appropriate load','A stiff block measured with a stopwatch'],1,'When F/A and material are fixed, extension is proportional to original length. A suitable thin wire also gives greater extension for the same force, provided the load stays in range.','Use x = FL/(EA).'),
+ M('How should the diameter be measured?',['Use a ruler at one point','Use a micrometer at several positions and orientations, check zero and take a mean','Use a stopwatch and divide by the wire length'],1,'A micrometer resolves a small diameter. Repeating readings at several positions/orientations reduces dependence on one point and can reveal variation.','Diameter enters the area squared.'),
+ M('Why should you establish a baseline after fitting a small initial tension?',['It straightens the wire before measuring extensions from a defined datum','It gives the wire a new elastic limit','It removes the need to measure area'],0,'Start with the wire just taut. Measure changes in load and extension relative to that defined baseline.','Do not include slack removal as stretching.'),
+ M('Which original length belongs in strain = extension/original length?',['The full supplied spool length','The distance over which the measured extension occurs, between the fixed point and the extension reference','The small gap between pointer and its reading scale'],1,'Use the original length of the test section whose extension was recorded.','Match the length to the section being stretched.'),
+ M('Why might a second, lightly loaded reference wire be helpful?',['It makes the test wire stiffer','It makes all errors zero','Comparing positions can help account for common support movement and thermal changes'],2,'A reference wire can share changes from the support or surroundings without sharing the test wire’s increased loading.','Think about changes that affect both wires.'),
+ M('Your graph plots load vertically and extension horizontally. How do you find E from the gradient k?',['E = kA/L','E = kL/A','E = k alone'],1,'Combining k = F/x with E = FL/(Ax) gives E = kL/A. The unadjusted gradient is specimen stiffness.','Substitute F/x into the Young modulus expression.'),
+ M('At what point should you measure the extension after adding a load?',['While the load is still oscillating','Wait until the load settles, then read the pointer consistently','Always before adding the load'],1,'Steady readings avoid variation caused by motion. Consistent viewing and a suitable instrument improve the measurement.','A changing pointer is not an equilibrium position.'),
+ M('Which optional check helps reveal permanent extension?',['Take unloading readings and check whether the wire returns to the original datum','Extrapolate the first line indefinitely','Treat any bending on the graph as proof of plasticity'],0,'Compare extension at the baseline before and after loading. A residual extension indicates plastic deformation.','Test whether the deformation reverses.')
+ ]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='young-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples','bench'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);focus(title);
+}
+function home(){
+ show('home','homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=!['number','format'].includes(q.t);
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'||q.t==='format'){
+  $('numberLabel').textContent=q.t==='format'?'Enter the number without the unit.':'Answer ('+q.label+')';
+  $('entryNote').textContent=q.t==='format'?(q.style==='sn'?'Use standard form, e.g. 4.50e-6 or 4.50 × 10^-6.':q.style==='dp'?'Use ordinary decimal notation and keep any zeros the format requires.':'Keep any zeros the precision requires. E.g. 2.50 has 3 significant figures.'):'Enter the count as a number.';
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:q.t==='format'?q.show:String(q.a)+' '+q.label;
+  $('result').textContent=mark.right?'Correct':mark.formatError?'Value correct; check the format':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=(mark.formatError?'Expected: '+answer+'. ':'')+q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+function notation(value){
+ const s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-')
+ .replace(/([x×*])10([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/gi,(_,op,x)=>op+'10^'+[...x].map(c=>c==='⁻'?'-':c==='⁺'?'+':String(sup.indexOf(c))).join(''))
+ .replace(/^[+]?/,'');
+ const split=s.match(/^(-?(?:\d*\.\d+|\d+\.?\d*))(?:e([+-]?\d+)|[x×*]10\^([+-]?\d+))?$/i);
+ if(!split)return null;
+ const coef=split[1].replace('-',''), science=split[2]!==undefined||split[3]!==undefined;
+ const mantissa=Number(split[1]), exponent=Number(split[2]??split[3]??0);
+ const valueNumber=mantissa*10**exponent;
+ const fixed=coef.includes('.');
+ let significant=coef.replace('.','').replace(/^0+/,'');
+ if(!fixed&&!science)significant=significant.replace(/0+$/,'');
+ return {valueNumber, sf:significant.length, dp:fixed?coef.split('.')[1].length:0, science, normalised:science&&Math.abs(mantissa)>=1&&Math.abs(mantissa)<10};
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right,formatError=false;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  const detail=q.t==='format'?notation(raw):null;
+  value=q.t==='format'?(detail?.valueNumber??NaN):parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+  if(right&&q.t==='format'){
+   const fits=q.style==='dp'?(!detail.science&&detail.dp===q.n):q.style==='sn'?(detail.normalised&&detail.sf===q.n):detail.sf===q.n;
+   formatError=!fits;right=fits;
+  }
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'||q.t==='format'?raw:'',right,formatError};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions · Allow about 20 min with working.';
+$('benchOpen').onclick=()=>{show('bench','benchTitle');drawBench();};
+setupPowers();home();
+
+const STEEL_E=200e9, PROPORTIONAL=100e6, ELASTIC=140e6;
+const stateBench={force:0,peak:0,points:[],graph:'force'};
+const youngLength=()=>Number($('wireLength').value);
+const diameter=()=>Number($('wireDiameter').value)*.001;
+const area=()=>Math.PI*(diameter()/2)**2;
+const recoverable=stress=>stress/STEEL_E+Math.max(0,stress-PROPORTIONAL)*1e-11;
+const residual=peak=>Math.max(0,peak-ELASTIC)*2e-11;
+function physical(force,peak){
+ const stress=force/area(), permanent=residual(peak), strain=recoverable(stress)+permanent;
+ return {force,stress,strain,permanent,extension:strain*youngLength(),proportional:stress<=PROPORTIONAL&&permanent===0};
+}
+function setForce(force){
+ stateBench.force=Math.min(Number($('wireLoad').max),Math.max(0,Math.round(force*10)/10));
+ stateBench.peak=Math.max(stateBench.peak,stateBench.force/area());drawBench();
+}
+function resetWire(){
+ stateBench.force=0;stateBench.peak=0;stateBench.points=[];$('wireLoad').max=Math.floor(area()*190e6*10)/10;
+ $('recordStatus').textContent='';drawBench();
+}
+function drawBench(){
+ const p=physical(stateBench.force,stateBench.peak);
+ $('wireLoad').value=p.force;
+ $('loadOut').textContent=p.force.toFixed(1)+' N';
+ $('extensionOut').textContent=(p.extension*1000).toFixed(2)+' mm';
+ $('stressOut').textContent=(p.stress*1e-6).toFixed(1)+' MPa';
+ $('strainOut').textContent=(p.strain*1000).toFixed(3)+' × 10⁻³';
+ const text=p.permanent?(p.force===0?'Unloaded · permanent extension remains':'Plastic extension present'):p.stress<=PROPORTIONAL?'Proportional region': 'Elastic, but not proportional';
+ if($('region').textContent!==text)$('region').textContent=text;
+ const exaggeration=Math.min(p.strain/.0028,1)*46;
+ $('wire').setAttribute('y2',54+exaggeration);
+ $('wirePointer').setAttribute('transform','translate(0 '+exaggeration+')');
+ $('loadDown').disabled=p.force===0;$('unload').disabled=p.force===0;
+ $('loadUp').disabled=p.force>=Number($('wireLoad').max);
+ drawGraph(p);
+}
+function plotFit(points){
+ const pool=points.filter(p=>p.proportional);
+ if(pool.length<3||new Set(pool.map(p=>p.force)).size<3)return null;
+ const mx=pool.reduce((a,p)=>a+p.strain,0)/pool.length,my=pool.reduce((a,p)=>a+p.stress,0)/pool.length;
+ const xx=pool.reduce((a,p)=>a+(p.strain-mx)**2,0);
+ return xx?pool.reduce((a,p)=>a+(p.strain-mx)*(p.stress-my),0)/xx:null;
+}
+function drawGraph(p){
+ const sigma=stateBench.graph==='stress', pressureMax=200e6, forceMax=pressureMax*area();
+ const max=physical(forceMax,pressureMax);
+ const maxX=sigma?.003:Math.ceil(max.extension*1000)*.001, maxY=sigma?pressureMax:Math.ceil(forceMax/10)*10;
+ const x=v=>50+v/maxX*338,y=v=>204-v/maxY*174;
+ const X=p=>x(sigma?p.strain:p.extension),Y=p=>y(sigma?p.stress:p.force);
+ const xTitle=sigma?'Strain / 10⁻³':'Extension / mm',yTitle=sigma?'Stress / MPa':'Force / N';
+ const svg=$('graph'), simple=n=>String(+n.toFixed(2));
+ let content='<title id="graphTitle">'+yTitle+' plotted against '+xTitle+'. Recorded readings are plotted as separate points. A ring marks the current reading.</title><defs><clipPath id="graphClip"><rect x="46" y="25" width="346" height="184"/></clipPath></defs>';
+ content+='<rect x="50" y="30" width="338" height="174" fill="#0f2239" stroke="#567291"/>';
+ for(let i=0;i<=4;i++){
+  const ax=50+338*i/4,ay=204-174*i/4;
+  content+='<path d="M'+ax+' 30v174 M50 '+ay+'h338" stroke="#2e4663" fill="none"/><text x="'+ax+'" y="221" text-anchor="middle">'+simple(maxX*i/4*1000)+'</text><text x="43" y="'+(ay+4)+'" text-anchor="end">'+simple(maxY*i/4/(sigma?1e6:1))+'</text>';
+ }
+ content+='<text x="219" y="243" text-anchor="middle">'+xTitle+'</text><text x="50" y="20">'+yTitle+'</text>';
+ const recorded=stateBench.points;
+ content+='<g clip-path="url(#graphClip)">';
+ recorded.forEach(q=>{content+='<circle cx="'+X(q)+'" cy="'+Y(q)+'" r="3.8" fill="#9fcefb" stroke="#101c2f"/>';});
+ content+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="6" fill="none" stroke="#ffdb9b" stroke-width="2"/>';svg.innerHTML=content+'</g>';
+ $('graphNote').textContent='Blue dots: recorded readings, not joined. Amber ring: live reading. The table keeps the order you recorded them.';
+ $('ssGraph').setAttribute('aria-pressed',String(sigma));$('feGraph').setAttribute('aria-pressed',String(!sigma));
+ const e=plotFit(recorded);
+ const fitText=e===null?'Record three distinct readings in the proportional region to estimate a gradient.':sigma?'Linear-region gradient, E ≈ '+(e*1e-9).toFixed(0)+' GPa':'Linear-region gradient, k ≈ '+Math.round(e*area()/youngLength()).toLocaleString('en')+' N m⁻¹. Switch graph to see E.';
+ if($('fit').textContent!==fitText)$('fit').textContent=fitText;
+}
+$('wireLoad').oninput=()=>setForce(+$('wireLoad').value);
+$('loadDown').onclick=()=>setForce(stateBench.force-2);$('loadUp').onclick=()=>setForce(stateBench.force+2);$('unload').onclick=()=>setForce(0);
+$('resetWire').onclick=$('wireLength').onchange=$('wireDiameter').onchange=()=>{resetWire();drawTable();};
+$('ssGraph').onclick=()=>{stateBench.graph='stress';drawBench();};
+$('feGraph').onclick=()=>{stateBench.graph='force';drawBench();};
+function drawTable(){
+ const rows=stateBench.points;
+ $('measurementRows').innerHTML=rows.length?rows.map(q=>'<tr><td>'+q.force.toFixed(1)+'</td><td>'+(q.extension*1000).toFixed(2)+'</td><td>'+(q.stress*1e-6).toFixed(1)+'</td><td>'+(q.strain*1000).toFixed(3)+'</td></tr>').join(''):'<tr><td colspan="4">No readings yet</td></tr>';
+}
+$('log').onclick=()=>{
+ const p=physical(stateBench.force,stateBench.peak);const q=stateBench.points.at(-1);
+ if(q&&p.force===q.force&&Math.abs(p.extension-q.extension)<1e-10){$('recordStatus').textContent='That reading is already the most recent. Change the load first.';return;}
+ if(stateBench.points.length>=60){$('recordStatus').textContent='The log has 60 readings. Reset the wire to begin a new run.';return;}
+ stateBench.points.push(p);$('recordStatus').textContent='Reading '+stateBench.points.length+' recorded.';drawTable();drawBench();
+};
+resetWire();drawTable();
+</script></body></html>
