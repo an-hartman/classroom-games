@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Microscope Lab</title>
+    <style>
+        :root {
+            --primary: #2b6cb0;
+            --primary-light: #ebf8ff;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --error: #e53e3e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            touch-action: manipulation;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .view-container {
+            flex: 0 0 45vh; 
+            min-height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a202c;
+            position: relative;
+            padding: 15px;
+            z-index: 5;
+            box-shadow: inset 0 -5px 15px rgba(0,0,0,0.3);
+            touch-action: none; 
+            overflow: hidden;
+        }
+
+        .gesture-hint {
+            position: absolute;
+            top: 15px; left: 15px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.75rem;
+            font-weight: 600;
+            pointer-events: none;
+            z-index: 10;
+            background: rgba(0,0,0,0.5);
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: opacity 0.5s ease;
+        }
+
+        .lens-wrapper {
+            position: relative;
+            width: 100%; height: 100%;
+            max-width: 40vh; max-height: 40vh;
+            border-radius: 50%;
+            background-color: #000;
+            box-shadow: 0 0 0 8px #2d3748, 0 10px 25px rgba(0,0,0,0.8);
+            overflow: hidden;
+            transform: translateZ(0); /* Hardware acceleration */
+        }
+
+        canvas {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            cursor: grab;
+            transition: filter 0.1s linear;
+        }
+        canvas:active { cursor: grabbing; }
+
+        .reticle {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: 
+                linear-gradient(to right, transparent 49.6%, rgba(0,0,0,0.5) 49.6%, rgba(0,0,0,0.5) 50.4%, transparent 50.4%),
+                linear-gradient(to bottom, transparent 49.6%, rgba(0,0,0,0.5) 49.6%, rgba(0,0,0,0.5) 50.4%, transparent 50.4%);
+        }
+        .reticle::after {
+            content: ''; position: absolute; top: 50%; left: 0;
+            width: 100%; height: 12px; transform: translateY(-50%);
+            background-image: repeating-linear-gradient(to right, transparent, transparent calc(10% - 1px), rgba(0,0,0,0.6) calc(10% - 1px), rgba(0,0,0,0.6) 10%);
+        }
+
+        .lens-reflection {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15) 0%, transparent 60%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.9); pointer-events: none;
+        }
+
+        .toast {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8); color: white;
+            padding: 10px 20px; border-radius: 20px;
+            font-weight: bold; font-size: 1.1rem;
+            pointer-events: none; opacity: 0;
+            transition: opacity 0.3s; z-index: 30;
+            white-space: nowrap;
+        }
+
+        .controls-container {
+            flex: 1; background-color: var(--bg);
+            padding: 15px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .panel-section {
+            background: var(--card-bg); padding: 15px;
+            border-radius: 10px; border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        label {
+            display: block; font-size: 0.8rem; font-weight: 700;
+            color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;
+        }
+
+        select, input[type="number"] {
+            width: 100%; padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px; font-size: 1rem; outline: none;
+        }
+
+        .focus-panel {
+            background: #2d3748;
+            border-color: #1a202c;
+            color: white;
+        }
+        .focus-panel label { color: #a0aec0; }
+        .focus-flex {
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 5px 0;
+        }
+        .knob-container {
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .knob-label {
+            font-size: 0.75rem; font-weight: bold; color: #e2e8f0;
+            letter-spacing: 0.5px;
+        }
+        
+        .wheel {
+            border-radius: 50%;
+            cursor: ns-resize; touch-action: none;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.2);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .wheel.coarse {
+            width: 70px; height: 70px;
+            background: conic-gradient(from 0deg, #1a202c, #4a5568, #1a202c, #4a5568, #1a202c);
+        }
+        .wheel.fine {
+            width: 55px; height: 55px;
+            background: conic-gradient(from 0deg, #718096, #cbd5e0, #718096, #cbd5e0, #718096);
+            border: 2px solid #1a202c;
+        }
+        .wheel::after {
+            content: ''; position: absolute; top: 0; left: 50%;
+            width: 4px; background: white; border-radius: 2px;
+            transform: translateX(-50%); box-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+        .wheel.coarse::after { height: 14px; }
+        .wheel.fine::after { height: 10px; background: #2d3748; }
+
+        .btn-group { display: flex; gap: 4px; flex-wrap: nowrap; }
+        .btn-group button {
+            flex: 1; padding: 10px 0;
+            border: 1.5px solid var(--primary); background-color: transparent;
+            color: var(--primary); border-radius: 6px; font-size: 0.85rem; font-weight: 700;
+            cursor: pointer; text-align: center;
+        }
+        .btn-group button.active { background-color: var(--primary); color: #fff; }
+
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; margin-top: 12px;
+        }
+        .info-item {
+            background: var(--primary-light); padding: 10px;
+            border-radius: 8px; text-align: center; font-size: 0.85rem; color: var(--text-muted);
+        }
+        .info-item strong { display: block; color: var(--primary); font-size: 1.15rem; }
+
+        .quiz-section { border: 2px solid var(--primary-light); }
+        .quiz-question { font-weight: 600; margin-bottom: 15px; font-size: 0.95rem; }
+        .input-wrapper { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+        .submit-btn {
+            width: 100%; padding: 14px; background-color: var(--primary); color: white;
+            border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
+        }
+        .feedback {
+            margin-top: 12px; padding: 12px; border-radius: 8px; text-align: center;
+            font-weight: 600; font-size: 0.9rem; display: none;
+        }
+        .feedback.correct { display: block; background-color: #f0fff4; color: var(--success); border: 1px solid #c6f6d5; }
+        .feedback.incorrect { display: block; background-color: #fff5f5; color: var(--error); border: 1px solid #fed7d7; }
+
+        @media (min-width: 768px) {
+            main { flex-direction: row; }
+            .view-container { flex: 1; height: 100%; max-height: none; }
+            .lens-wrapper { max-width: 600px; max-height: 600px; }
+            .controls-container { width: 380px; flex: none; border-left: 1px solid var(--border); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🔬 Advanced Microscope Lab</h1>
+    </header>
+
+    <main>
+        <div class="view-container">
+            <div id="gesture-hint" class="gesture-hint">Drag to pan • 2-finger twist to rotate</div>
+            
+            <div class="lens-wrapper" id="lens-turret">
+                <canvas id="microscope-canvas"></canvas>
+                <div class="reticle"></div>
+                <div class="lens-reflection"></div>
+                <div id="toast" class="toast">40x Objective</div>
+            </div>
+        </div>
+
+        <div class="controls-container">
+            <div class="panel-section">
+                <label>Specimen Slide</label>
+                <select id="slide-select">
+                    <option value="plant">Onion Epidermis (Plant Cells)</option>
+                    <option value="roothair">Radish Epidermis (Root Hairs)</option>
+                    <option value="stomata">Leaf Epidermis (Stomata Nodes)</option>
+                    <option value="stem">Dicot Stem Cross-Section</option>
+                    <option value="bacteria">Pond Water (Bacteria)</option>
+                    <option value="blood">Human Blood Smear (Wright Stain)</option>
+                </select>
+            </div>
+
+            <div class="panel-section focus-panel">
+                <label>Focus Controls (Drag Up/Down)</label>
+                <div class="focus-flex">
+                    <div class="knob-container">
+                        <div id="coarse-knob" class="wheel coarse"></div>
+                        <span class="knob-label">COARSE</span>
+                    </div>
+                    <div class="knob-container">
+                        <div id="fine-knob" class="wheel fine"></div>
+                        <span class="knob-label">FINE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <label>Objective Lens (Turret)</label>
+                <div class="btn-group" id="objective-btns">
+                    <button data-obj="4">4x</button>
+                    <button data-obj="10">10x</button>
+                    <button data-obj="40" class="active">40x</button>
+                    <button data-obj="100">100x</button>
+                    <button data-obj="500">500x</button>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">Total Mag.<strong id="total-mag">400x</strong></div>
+                    <div class="info-item">FOV Diameter<strong id="fov-display">400 µm</strong></div>
+                </div>
+            </div>
+
+            <div class="panel-section quiz-section">
+                <label>Measurement Challenge</label>
+                <div class="quiz-question" id="quiz-question">Estimate the average LENGTH (tip to tip) of a single elongated onion cell.</div>
+                <div class="input-wrapper">
+                    <input type="number" id="answer-input" placeholder="Enter value..." step="0.1">
+                    <span style="font-weight: 700; color: var(--text-muted);">µm</span>
+                </div>
+                <button class="submit-btn" id="submit-btn">Check Answer</button>
+                <div id="feedback" class="feedback"></div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    const canvas = document.getElementById('microscope-canvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const toastEl = document.getElementById('toast');
+    const coarseKnobEl = document.getElementById('coarse-knob');
+    const fineKnobEl = document.getElementById('fine-knob');
+
+    // --- STATE & PHYSICS ---
+    const OCULAR_MAG = 10;
+    const MAG_LEVELS = [4, 10, 40, 100, 500];
+    let currentObjIndex = 2; 
+    let objectiveMag = MAG_LEVELS[currentObjIndex];
+    
+    let cameraX = 0, cameraY = 0; 
+    let stageRotation = 0; 
+    
+    let isDragging = false, lastMouse = { x: 0, y: 0 };
+    let lastTapTime = 0; 
+    
+    let currentFocus = 25; // 0 is perfect focus
+    let coarseAngle = 0, fineAngle = 0;
+    let activeKnob = null; 
+    let lastKnobY = 0;
+    let initialTwistAngle = null;
+
+    let audioCtx = null;
+    let lastCoarseTickAngle = 0;
+    let lastFineTickAngle = 0;
+    const COARSE_TICK_DEG = 12; 
+    const FINE_TICK_DEG = 8;    
+
+    // Slides Data
+    const slides = {
+        plant: { id: 'plant', bg: '#f1f5f9', tissueBg: '#dcfce7', q: "Estimate the average LENGTH (tip to tip) of a single elongated onion cell.", ans: 120, tol: 20 },
+        roothair: { id: 'roothair', bg: '#fef3c7', tissueBg: '#fef9c3', q: "Estimate the maximum length of a fully extended root hair visible here.", ans: 300, tol: 75 },
+        stomata: { id: 'stomata', bg: '#f1f5f9', tissueBg: '#c6f6d5', q: "Estimate the total length (top to bottom) of a single stoma (guard cell pair).", ans: 24, tol: 5 },
+        stem: { id: 'stem', bg: '#f1f5f9', q: "Estimate the diameter of the largest red xylem vessels in the vascular bundle.", ans: 60, tol: 15 },
+        bacteria: { id: 'bacteria', bg: '#e2e8f0', q: "Estimate the average length of a single bacillus (rod) bacterium.", ans: 6, tol: 2 },
+        blood: { id: 'blood', bg: '#fff5f5', q: "Estimate the average diameter of a single red blood cell.", ans: 8, tol: 2 }
+    };
+    let currentSlide = slides.plant;
+    
+    // --- OPTIMIZATION: SPRITES & REDUCED ENTITIES ---
+    let microbes = [], bloodCells = [];
+    const FIELD_SIZE = 2000;
+    const MAX_ENTITIES = 1000;
+
+    // High Resolution Red Blood Cell Sprite (crisp even at 5000x mag)
+    const rbcSprite = document.createElement('canvas');
+    const RBC_SPRITE_SIZE = 64; 
+    rbcSprite.width = RBC_SPRITE_SIZE; rbcSprite.height = RBC_SPRITE_SIZE;
+    const rbcCtx = rbcSprite.getContext('2d');
+    const rbcHalf = RBC_SPRITE_SIZE / 2;
+    const grad = rbcCtx.createRadialGradient(rbcHalf, rbcHalf, 0, rbcHalf, rbcHalf, rbcHalf - 2);
+    grad.addColorStop(0, '#fecdd3'); 
+    grad.addColorStop(0.4, '#fb7185'); 
+    grad.addColorStop(0.85, '#e11d48');
+    grad.addColorStop(1, '#9f1239'); // Crisp darker red rim
+    rbcCtx.fillStyle = grad;
+    rbcCtx.beginPath(); rbcCtx.arc(rbcHalf, rbcHalf, rbcHalf - 2, 0, Math.PI*2); rbcCtx.fill();
+    
+    // Subtle inner biconcave highlight ring
+    rbcCtx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+    rbcCtx.lineWidth = 3;
+    rbcCtx.beginPath(); rbcCtx.arc(rbcHalf, rbcHalf, rbcHalf * 0.45, 0, Math.PI*2); rbcCtx.stroke();
+
+    function initEntities() {
+        microbes = []; bloodCells = [];
+        for (let i = 0; i < MAX_ENTITIES; i++) {
+            microbes.push({
+                type: Math.random() > 0.3 ? 'bacillus' : 'coccus',
+                x: (Math.random() - 0.5) * FIELD_SIZE, y: (Math.random() - 0.5) * FIELD_SIZE,
+                a: Math.random() * Math.PI * 2, speed: 0.5 + Math.random() * 1.5, length: 4 + Math.random() * 4
+            });
+        }
+        for (let i = 0; i < MAX_ENTITIES; i++) {
+            let r = Math.random(); let cellType = 'rbc';
+            if (r > 0.96) {
+                let wbcR = Math.random();
+                if (wbcR < 0.60) cellType = 'neutrophil'; else if (wbcR < 0.90) cellType = 'lymphocyte'; else cellType = 'monocyte';                     
+            } else if (r > 0.90) { cellType = 'platelet'; }
+            bloodCells.push({
+                type: cellType, x: (Math.random() - 0.5) * FIELD_SIZE, y: (Math.random() - 0.5) * FIELD_SIZE,
+                vx: (Math.random() - 0.5) * 0.015, vy: (Math.random() - 0.5) * 0.015, rotation: Math.random() * Math.PI * 2 
+            });
+        }
+    }
+    initEntities();
+
+    // --- AUDIO SYNTHESIZER ---
+    function initAudio() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    document.body.addEventListener('pointerdown', initAudio, { once: true });
+
+    function playKnobClick(type) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        
+        if (type === 'coarse') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(120, t); osc.frequency.exponentialRampToValueAtTime(40, t + 0.04);
+            gain.gain.setValueAtTime(0.4, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.04);
+            osc.start(t); osc.stop(t + 0.04);
+        } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, t); osc.frequency.exponentialRampToValueAtTime(200, t + 0.02);
+            gain.gain.setValueAtTime(0.2, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.02);
+            osc.start(t); osc.stop(t + 0.02);
+        }
+    }
+
+    // --- UTILS ---
+    function getFOV() { return 16000 / objectiveMag; }
+    function seededRandom(x, y) { let n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return n - Math.floor(n); }
+    function drawHexagon(ctx, cx, cy, w, h) {
+        ctx.beginPath(); ctx.moveTo(cx + w/4, cy); ctx.lineTo(cx + w*3/4, cy); ctx.lineTo(cx + w, cy + h/2);
+        ctx.lineTo(cx + w*3/4, cy + h); ctx.lineTo(cx + w/4, cy + h); ctx.lineTo(cx, cy + h/2); ctx.closePath();
+    }
+
+    // --- GPU-ACCELERATED BLUR ---
+    function applyGlobalFocus() {
+        const sensitivityMultiplier = objectiveMag / 10;
+        const blurAmount = Math.min(Math.abs(currentFocus) * 0.1 * sensitivityMultiplier, 25);
+        if (blurAmount < 0.5) canvas.style.filter = 'none';
+        else canvas.style.filter = `blur(${blurAmount.toFixed(1)}px)`;
+    }
+
+    // --- RENDER PIPELINE ---
+    function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function render() {
+        const rect = canvas.getBoundingClientRect();
+        const W = rect.width, H = rect.height;
+        const fov = getFOV();
+        const scale = W / fov; 
+        const viewRad = fov * 0.85; 
+
+        applyGlobalFocus();
+
+        ctx.fillStyle = currentSlide.bg; 
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(W/2, H/2);
+        ctx.scale(scale, scale);
+        ctx.rotate(stageRotation);
+        ctx.translate(-cameraX, -cameraY);
+
+        if (currentSlide.id === 'plant') {
+            ctx.lineWidth = 1.5; ctx.strokeStyle = '#4ade80';
+            const w = 120, h = 40;
+            const startC = Math.floor((cameraX - viewRad) / (w*0.75)) - 1;
+            const endC = Math.ceil((cameraX + viewRad) / (w*0.75)) + 1;
+            const startR = Math.floor((cameraY - viewRad) / h) - 1;
+            const endR = Math.ceil((cameraY + viewRad) / h) + 1;
+
+            for (let c = startC; c <= endC; c++) {
+                for (let r = startR; r <= endR; r++) {
+                    let actualX = c * w * 0.75, actualY = r * h + (Math.abs(c) % 2 === 1 ? h/2 : 0);
+                    ctx.fillStyle = currentSlide.tissueBg; 
+                    drawHexagon(ctx, actualX, actualY, w, h); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = '#22c55e'; ctx.beginPath();
+                    ctx.arc(actualX + w/2 + (seededRandom(c,r)-0.5)*40, actualY + h/2 + (seededRandom(r,c)-0.5)*10, 5, 0, Math.PI*2); ctx.fill(); 
+                }
+            }
+        }
+        else if (currentSlide.id === 'roothair') {
+            ctx.strokeStyle = '#a16207';
+            ctx.lineWidth = 2;
+            const cellW = 50, cellH = 40;
+            const rootRadius = 300; 
+
+            // Cortex (inner root)
+            if (cameraX > -viewRad - rootRadius && cameraX < viewRad + rootRadius) {
+                const startC = Math.max(0, Math.floor((cameraX - viewRad + rootRadius) / cellW));
+                const endC = Math.min(Math.floor((rootRadius*2) / cellW) - 1, Math.ceil((cameraX + viewRad + rootRadius) / cellW));
+                const startR = Math.floor((cameraY - viewRad) / cellH) - 1;
+                const endR = Math.ceil((cameraY + viewRad) / cellH) + 1;
+
+                for (let c = startC; c <= endC; c++) {
+                    for (let r = startR; r <= endR; r++) {
+                        let x = -rootRadius + c * cellW;
+                        let y = r * cellH;
+                        ctx.fillStyle = currentSlide.tissueBg; 
+                        ctx.fillRect(x, y, cellW, cellH); ctx.strokeRect(x, y, cellW, cellH);
+                        if(seededRandom(c, r) > 0.3) {
+                            ctx.fillStyle = '#ca8a04'; ctx.beginPath(); ctx.arc(x + cellW/2, y + cellH/2, 4, 0, Math.PI*2); ctx.fill();
+                        }
+                    }
+                }
+            }
+
+            // Epidermis + Hairs
+            const startR = Math.floor((cameraY - viewRad) / cellH) - 1;
+            const endR = Math.ceil((cameraY + viewRad) / cellH) + 1;
+            
+            for (let r = startR; r <= endR; r++) {
+                let y = r * cellH;
+                
+                // Left
+                if (cameraX - viewRad < -rootRadius && cameraX + viewRad > -rootRadius - 400) {
+                    let hasHairL = seededRandom(r, 1) > 0.2;
+                    let hairLenL = hasHairL ? 80 + seededRandom(r, 2) * 270 : 0;
+                    let curveL = (seededRandom(r, 3) - 0.5) * 40;
+                    ctx.fillStyle = '#fde047';
+                    drawRootHairCell(ctx, -rootRadius - cellW, y, cellW, cellH, -1, hairLenL, curveL);
+                    ctx.fillStyle = '#ca8a04'; ctx.beginPath(); ctx.arc(-rootRadius - cellW/2, y + cellH/2, 6, 0, Math.PI*2); ctx.fill();
+                }
+
+                // Right
+                if (cameraX - viewRad < rootRadius + 400 && cameraX + viewRad > rootRadius) {
+                    let hasHairR = seededRandom(r, 4) > 0.2;
+                    let hairLenR = hasHairR ? 80 + seededRandom(r, 5) * 270 : 0;
+                    let curveR = (seededRandom(r, 6) - 0.5) * 40;
+                    ctx.fillStyle = '#fde047';
+                    drawRootHairCell(ctx, rootRadius, y, cellW, cellH, 1, hairLenR, curveR);
+                    ctx.fillStyle = '#ca8a04'; ctx.beginPath(); ctx.arc(rootRadius + cellW/2, y + cellH/2, 6, 0, Math.PI*2); ctx.fill();
+                }
+            }
+        }
+        else if (currentSlide.id === 'stomata') {
+            const hexW = 80, hexH = 69.28; 
+            const startC = Math.floor((cameraX - viewRad)/(hexW*0.75))-1;
+            const endC = Math.ceil((cameraX + viewRad)/(hexW*0.75))+1;
+            const startR = Math.floor((cameraY - viewRad)/hexH)-1;
+            const endR = Math.ceil((cameraY + viewRad)/hexH)+1;
+
+            let vertices = new Map();
+            ctx.lineWidth = 1.5; ctx.strokeStyle = '#86efac'; 
+            
+            for (let c = startC; c <= endC; c++) {
+                for (let r = startR; r <= endR; r++) {
+                    let cx = c*hexW*0.75, cy = r*hexH + (Math.abs(c)%2===1?hexH/2:0);
+                    ctx.fillStyle = currentSlide.tissueBg;
+                    drawHexagon(ctx, cx, cy, hexW, hexH); ctx.fill(); ctx.stroke();
+                    
+                    // Add cell nucleus to Stomata regular epidermal cells
+                    ctx.fillStyle = 'rgba(34, 197, 94, 0.6)'; // Soft green
+                    ctx.beginPath();
+                    let nux = cx + hexW/2 + (seededRandom(c, r) - 0.5) * 30;
+                    let nuy = cy + hexH/2 + (seededRandom(r, c) - 0.5) * 20;
+                    ctx.arc(nux, nuy, 5, 0, Math.PI*2);
+                    ctx.fill();
+
+                    let pts = [{x: cx + hexW/4, y: cy}, {x: cx + hexW*3/4, y: cy}, {x: cx + hexW, y: cy + hexH/2}, {x: cx + hexW*3/4, y: cy + hexH}, {x: cx + hexW/4, y: cy + hexH}, {x: cx, y: cy + hexH/2}];
+                    pts.forEach(p => { let key = p.x.toFixed(1) + "," + p.y.toFixed(1); if (!vertices.has(key)) vertices.set(key, p); });
+                }
+            }
+            
+            for (let [key, p] of vertices) {
+                let rnd = seededRandom(Math.round(p.x), Math.round(p.y));
+                if (rnd < 0.15) drawStoma(ctx, p.x, p.y, rnd); 
+            }
+        }
+        else if (currentSlide.id === 'stem') {
+            if (Math.abs(cameraX) < 2000 && Math.abs(cameraY) < 2000) {
+                ctx.fillStyle = '#f7fafc'; ctx.beginPath(); ctx.arc(0, 0, 500, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#e6fffa'; ctx.beginPath(); ctx.arc(0, 0, 950, 0, Math.PI*2); ctx.arc(0, 0, 500, 0, Math.PI*2, true); ctx.fill();
+                for (let i = 0; i < 16; i++) {
+                    let a = (i/16)*Math.PI*2, bx = Math.cos(a)*580, by = Math.sin(a)*580;
+                    if (Math.abs(bx-cameraX)>fov*1.5 || Math.abs(by-cameraY)>fov*1.5) continue;
+                    ctx.save(); ctx.translate(bx, by); ctx.rotate(a);
+                    ctx.fillStyle = '#4299e1'; ctx.beginPath(); ctx.ellipse(35, 0, 30, 45, 0, 0, Math.PI*2); ctx.fill();
+                    ctx.fillStyle = '#9ae6b4'; ctx.fillRect(-5, -45, 15, 90);
+                    ctx.fillStyle = '#fff5f5'; ctx.strokeStyle = '#e53e3e'; ctx.lineWidth = 5;
+                    [{x:-15,y:-15,r:15}, {x:-15,y:15,r:15}, {x:-45,y:-25,r:25}, {x:-45,y:25,r:25}, {x:-80,y:0,r:30}].forEach(v => {
+                        ctx.beginPath(); ctx.arc(v.x, v.y, v.r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+                    });
+                    ctx.restore();
+                }
+                ctx.strokeStyle = '#38a169'; ctx.lineWidth = 15; ctx.beginPath(); ctx.arc(0, 0, 960, 0, Math.PI*2); ctx.stroke();
+            }
+        }
+        else if (currentSlide.id === 'bacteria') {
+            ctx.lineCap = 'round'; ctx.strokeStyle = '#6b46c1'; ctx.fillStyle = '#6b46c1';
+            const halfField = FIELD_SIZE / 2;
+            microbes.forEach(m => {
+                if(Math.abs(m.x - cameraX) < fov*1.5 && Math.abs(m.y - cameraY) < fov*1.5) {
+                    m.x += Math.cos(m.a)*m.speed*0.1; m.y += Math.sin(m.a)*m.speed*0.1;
+                    m.a += (Math.random()-0.5)*0.3;
+                    if (m.type === 'bacillus') {
+                        ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + Math.cos(m.a)*m.length, m.y + Math.sin(m.a)*m.length); ctx.stroke();
+                    } else {
+                        ctx.beginPath(); ctx.arc(m.x, m.y, 1, 0, Math.PI*2); ctx.fill();
+                    }
+                } else { m.x += 0.05; m.y += 0.05; }
+                if (m.x > halfField) m.x = -halfField; if (m.x < -halfField) m.x = halfField;
+                if (m.y > halfField) m.y = -halfField; if (m.y < -halfField) m.y = halfField;
+            });
+        }
+        else if (currentSlide.id === 'blood') {
+            const halfField = FIELD_SIZE / 2;
+            bloodCells.forEach(cell => {
+                if(Math.abs(cell.x - cameraX) < fov*1.2 && Math.abs(cell.y - cameraY) < fov*1.2) {
+                    cell.x += cell.vx; cell.y += cell.vy;
+                    if (cell.type === 'rbc') { 
+                        // High-res scaled down makes edges perfectly crisp
+                        ctx.drawImage(rbcSprite, cell.x - 6, cell.y - 6, 12, 12); 
+                    } 
+                    else if (cell.type === 'neutrophil') {
+                        ctx.fillStyle = 'rgba(235, 244, 255, 0.9)'; ctx.beginPath(); ctx.arc(cell.x, cell.y, 6.5, 0, Math.PI*2); ctx.fill();
+                        ctx.save(); ctx.translate(cell.x, cell.y); ctx.rotate(cell.rotation);
+                        ctx.fillStyle = '#4c1d95'; ctx.beginPath(); ctx.arc(-2.5, -1.5, 1.8, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(2.5, -1.5, 1.8, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(0, 2.5, 1.8, 0, Math.PI*2); ctx.fill();
+                        ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-2.5, -1.5); ctx.lineTo(2.5, -1.5); ctx.lineTo(0, 2.5); ctx.stroke(); ctx.restore();
+                    } else if (cell.type === 'lymphocyte') {
+                        ctx.fillStyle = '#c7d2fe'; ctx.beginPath(); ctx.arc(cell.x, cell.y, 5.5, 0, Math.PI*2); ctx.fill();
+                        ctx.fillStyle = '#3b0764'; ctx.beginPath(); ctx.arc(cell.x + Math.cos(cell.rotation)*0.8, cell.y + Math.sin(cell.rotation)*0.8, 4.2, 0, Math.PI*2); ctx.fill();
+                    } else if (cell.type === 'monocyte') {
+                        ctx.fillStyle = '#e0e7ff'; ctx.beginPath(); ctx.arc(cell.x, cell.y, 7.5, 0, Math.PI*2); ctx.fill();
+                        ctx.save(); ctx.translate(cell.x, cell.y); ctx.rotate(cell.rotation); ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 3.5, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();
+                        ctx.fillStyle = '#4c1d95'; ctx.beginPath(); ctx.arc(Math.cos(Math.PI * 0.8)*3.5, Math.sin(Math.PI * 0.8)*3.5, 1.8, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(Math.cos(Math.PI * 2.2)*3.5, Math.sin(Math.PI * 2.2)*3.5, 1.8, 0, Math.PI*2); ctx.fill(); ctx.restore();
+                    } else if (cell.type === 'platelet') { ctx.fillStyle = '#7e22ce'; ctx.beginPath(); ctx.arc(cell.x, cell.y, 1.2, 0, Math.PI*2); ctx.fill(); }
+                } else { cell.x += cell.vx; cell.y += cell.vy; }
+                if (cell.x > halfField) cell.x = -halfField; if (cell.x < -halfField) cell.x = halfField;
+                if (cell.y > halfField) cell.y = -halfField; if (cell.y < -halfField) cell.y = halfField;
+            });
+        }
+
+        ctx.restore();
+        requestAnimationFrame(render);
+    }
+
+    function drawRootHairCell(ctx, x, y, width, height, direction, hairLength, curve) {
+        ctx.beginPath();
+        if (direction === -1) { 
+            ctx.moveTo(x + width, y); ctx.lineTo(x, y);
+            if (hairLength > 0) {
+                ctx.quadraticCurveTo(x - hairLength/2, y + curve, x - hairLength, y + height/2 - 3);
+                ctx.arc(x - hairLength, y + height/2, 3, -Math.PI/2, Math.PI/2, true);
+                ctx.quadraticCurveTo(x - hairLength/2, y + height + curve, x, y + height);
+            } else { ctx.lineTo(x, y + height); }
+            ctx.lineTo(x + width, y + height); ctx.closePath();
+        } else { 
+            ctx.moveTo(x, y); ctx.lineTo(x + width, y);
+            if (hairLength > 0) {
+                ctx.quadraticCurveTo(x + width + hairLength/2, y + curve, x + width + hairLength, y + height/2 - 3);
+                ctx.arc(x + width + hairLength, y + height/2, 3, -Math.PI/2, Math.PI/2, false);
+                ctx.quadraticCurveTo(x + width + hairLength/2, y + height + curve, x + width, y + height);
+            } else { ctx.lineTo(x + width, y + height); }
+            ctx.lineTo(x, y + height); ctx.closePath();
+        }
+        ctx.fill(); ctx.stroke();
+    }
+
+    function drawStoma(ctx, x, y, rnd) {
+        let angle = rnd * Math.PI * 2, time = Date.now() * 0.0015;
+        // gap ranges from 0.5 (closed) to 5.5 (open)
+        let gap = ((Math.sin(time + rnd * 100) + 1) / 2) * 5 + 0.5;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+        
+        ctx.fillStyle = '#48bb78'; ctx.strokeStyle = '#22543d'; ctx.lineWidth = 1.5;
+        
+        // Left Guard Cell
+        ctx.beginPath(); ctx.moveTo(0, -12); ctx.bezierCurveTo(-16, -12, -16, 12, 0, 12); ctx.bezierCurveTo(-gap, 6, -gap, -6, 0, -12); ctx.fill(); ctx.stroke();
+        
+        // Right Guard Cell
+        ctx.beginPath(); ctx.moveTo(0, -12); ctx.bezierCurveTo(gap, -6, gap, 6, 0, 12); ctx.bezierCurveTo(16, 12, 16, -12, 0, -12); ctx.fill(); ctx.stroke();
+
+        // Vacuoles (inflate outwards as stoma closes)
+        let vacCenterX = 8 + gap/4; // Position adjusts naturally to fit the cell width
+        let vacWidth = (14 - gap) / 2; // Vacuoles get wider when the cell is closed (gap is small)
+        let vacHeight = 8;
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)'; // Semi-translucent vacuole interior
+        
+        // Left Vacuole
+        ctx.beginPath(); ctx.ellipse(-vacCenterX, 0, vacWidth, vacHeight, 0, 0, Math.PI*2); ctx.fill();
+        // Right Vacuole
+        ctx.beginPath(); ctx.ellipse(vacCenterX, 0, vacWidth, vacHeight, 0, 0, Math.PI*2); ctx.fill();
+
+        // Chloroplasts (drawn on top of the vacuoles)
+        ctx.fillStyle = '#1c4532'; 
+        [-7, -3, 3, 7].forEach(cy => { 
+            ctx.beginPath(); ctx.arc(-6 - (gap/5), cy, 1.2, 0, Math.PI*2); ctx.fill(); 
+            ctx.beginPath(); ctx.arc(6 + (gap/5), cy, 1.2, 0, Math.PI*2); ctx.fill(); 
+        });
+        
+        ctx.restore();
+    }
+
+    // --- UI CONTROLS & LOGIC ---
+    function showToast(msg) {
+        toastEl.innerText = msg; toastEl.style.opacity = '1';
+        clearTimeout(toastEl.timeout); toastEl.timeout = setTimeout(() => toastEl.style.opacity = '0', 1200);
+    }
+
+    function setObjectiveIndex(newIndex) {
+        if (newIndex === currentObjIndex || newIndex < 0 || newIndex >= MAG_LEVELS.length) return;
+        currentObjIndex = newIndex; objectiveMag = MAG_LEVELS[currentObjIndex];
+        
+        document.querySelectorAll('#objective-btns button').forEach(b => b.classList.remove('active'));
+        document.querySelector(`button[data-obj="${objectiveMag}"]`).classList.add('active');
+        
+        showToast(`${objectiveMag}x Objective`);
+        updateUI();
+    }
+
+    function updateUI() {
+        document.getElementById('total-mag').innerText = `${OCULAR_MAG * objectiveMag}x`;
+        document.getElementById('fov-display').innerText = `${getFOV()} µm`;
+        document.getElementById('quiz-question').innerText = currentSlide.q;
+        document.getElementById('feedback').style.display = 'none';
+    }
+
+    document.getElementById('slide-select').addEventListener('change', (e) => {
+        currentSlide = slides[e.target.value];
+        cameraX = 0; cameraY = 0; stageRotation = 0; 
+        currentFocus = 25; 
+        
+        let targetMag = 40; 
+        if (currentSlide.id === 'bacteria' || currentSlide.id === 'blood') targetMag = 100;
+        else if (currentSlide.id === 'stem' || currentSlide.id === 'roothair') targetMag = 10;
+        
+        const targetIndex = MAG_LEVELS.indexOf(targetMag);
+        if (currentObjIndex !== targetIndex) {
+            setObjectiveIndex(targetIndex); 
+        } else {
+            updateUI();
+        }
+    });
+
+    document.querySelectorAll('#objective-btns button').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            setObjectiveIndex(MAG_LEVELS.indexOf(parseInt(e.currentTarget.dataset.obj)));
+        });
+    });
+
+    // --- INTERACTION: KNOBS ---
+    function handleKnobPointerDown(e, type) {
+        activeKnob = type; lastKnobY = e.clientY;
+        e.stopPropagation(); e.preventDefault(); initAudio();
+    }
+
+    coarseKnobEl.addEventListener('pointerdown', e => handleKnobPointerDown(e, 'coarse'));
+    fineKnobEl.addEventListener('pointerdown', e => handleKnobPointerDown(e, 'fine'));
+
+    window.addEventListener('pointermove', e => {
+        if (!activeKnob) return;
+        const deltaY = e.clientY - lastKnobY; lastKnobY = e.clientY;
+
+        if (activeKnob === 'coarse') {
+            coarseAngle += deltaY * 2; currentFocus += deltaY * 1.5; 
+            currentFocus = Math.max(-100, Math.min(100, currentFocus));
+            coarseKnobEl.style.transform = `rotate(${coarseAngle}deg)`;
+            if (Math.abs(coarseAngle - lastCoarseTickAngle) >= COARSE_TICK_DEG) { playKnobClick('coarse'); lastCoarseTickAngle = coarseAngle; }
+        } else if (activeKnob === 'fine') {
+            fineAngle += deltaY * 3; currentFocus += deltaY * 0.15; 
+            currentFocus = Math.max(-100, Math.min(100, currentFocus));
+            fineKnobEl.style.transform = `rotate(${fineAngle}deg)`;
+            if (Math.abs(fineAngle - lastFineTickAngle) >= FINE_TICK_DEG) { playKnobClick('fine'); lastFineTickAngle = fineAngle; }
+        }
+    });
+
+    window.addEventListener('pointerup', () => activeKnob = null);
+
+    // --- INTERACTION: PAN, ROTATE & RECENTER ---
+    function getPinchAngle(touches) {
+        const dx = touches[1].clientX - touches[0].clientX, dy = touches[1].clientY - touches[0].clientY;
+        return Math.atan2(dy, dx) * 180 / Math.PI;
+    }
+
+    function recenterView() { cameraX = 0; cameraY = 0; stageRotation = 0; showToast("🎯 View Recentered"); }
+    function startDrag(clientX, clientY) { isDragging = true; lastMouse = { x: clientX, y: clientY }; }
+    function doDrag(clientX, clientY) {
+        if (!isDragging) return;
+        const umPerPixel = getFOV() / canvas.getBoundingClientRect().width;
+        const dx = clientX - lastMouse.x; const dy = clientY - lastMouse.y;
+        const rDx = dx * Math.cos(-stageRotation) - dy * Math.sin(-stageRotation);
+        const rDy = dx * Math.sin(-stageRotation) + dy * Math.cos(-stageRotation);
+        cameraX -= rDx * umPerPixel; cameraY -= rDy * umPerPixel; lastMouse = { x: clientX, y: clientY };
+    }
+
+    canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => { if(isDragging) doDrag(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', () => isDragging = false);
+    canvas.addEventListener('dblclick', (e) => { e.preventDefault(); recenterView(); });
+
+    canvas.addEventListener('touchstart', e => {
+        e.preventDefault(); document.getElementById('gesture-hint').style.opacity = 0; 
+        if (e.touches.length === 1) { 
+            const currentTime = Date.now();
+            if (currentTime - lastTapTime > 0 && currentTime - lastTapTime < 300) { recenterView(); isDragging = false; } 
+            else { startDrag(e.touches[0].clientX, e.touches[0].clientY); }
+            lastTapTime = currentTime;
+        } 
+        else if (e.touches.length === 2) { isDragging = false; initialTwistAngle = getPinchAngle(e.touches); }
+    }, {passive: false});
+
+    canvas.addEventListener('touchmove', e => {
+        e.preventDefault();
+        if (e.touches.length === 1 && isDragging) { doDrag(e.touches[0].clientX, e.touches[0].clientY); } 
+        else if (e.touches.length === 2 && initialTwistAngle !== null) {
+            const currentAngle = getPinchAngle(e.touches);
+            let delta = currentAngle - initialTwistAngle;
+            if (delta > 180) delta -= 360; if (delta < -180) delta += 360;
+            stageRotation += delta * (Math.PI / 180); initialTwistAngle = currentAngle; 
+        }
+    }, {passive: false});
+
+    window.addEventListener('touchend', () => { isDragging = false; initialTwistAngle = null; });
+    canvas.addEventListener('touchcancel', () => { isDragging = false; initialTwistAngle = null; });
+
+    document.getElementById('submit-btn').addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('answer-input').value), fb = document.getElementById('feedback');
+        if (isNaN(val)) { fb.innerText = "Please enter a number."; fb.className = 'feedback incorrect'; fb.style.display = 'block'; return; }
+        if (Math.abs(val - currentSlide.ans) <= currentSlide.tol) {
+            fb.innerHTML = `Correct! 🎉 Target is ~${currentSlide.ans} µm.`; fb.className = 'feedback correct';
+        } else {
+            fb.innerHTML = `Incorrect. Estimate is ${val < currentSlide.ans ? "too low" : "too high"}. Remember to use the objective lens FOV data!`; fb.className = 'feedback incorrect';
+        }
+        fb.style.display = 'block';
+    });
+
+    resizeCanvas(); updateUI(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vektor</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --cyan: #00FFFF;
+            --magenta: #FF00FF;
+            --lime: #00FF00;
+            --yellow: #FFFF00;
+            --white: #FFFFFF;
+            --red: #FF3333;
+            --orange: #FF5F1F;
+            --panel-bg: rgba(0, 15, 20, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--white);
+            font-family: 'Press Start 2P', monospace;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .ui-layer {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .interactive {
+            pointer-events: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Menus */
+        #main-menu, #game-over-screen {
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 50;
+        }
+
+        h1 {
+            color: var(--cyan);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: neonBreathe 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonBreathe {
+            0% { 
+                text-shadow: 0 0 5px var(--cyan), 0 0 10px var(--cyan), 0 0 15px rgba(0, 255, 255, 0.5);
+                transform: translateY(0px) scale(1);
+            }
+            100% { 
+                text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan), 0 0 30px rgba(0, 255, 255, 0.8);
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+
+        button {
+            background: transparent;
+            color: var(--magenta);
+            border: 2px solid var(--magenta);
+            padding: 15px 20px;
+            font-family: inherit;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 10px;
+            text-shadow: 0 0 5px var(--magenta);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5), inset 0 0 10px rgba(255, 0, 255, 0.3);
+            transition: all 0.2s;
+        }
+
+        button:hover, button:active {
+            background: var(--magenta);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--magenta);
+        }
+
+        /* HUD */
+        #hud {
+            top: 10px; left: 10px; right: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .hud-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        #timer-display {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        #timer-display.warning {
+            color: var(--red);
+            animation: pulse 0.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 5px var(--red); }
+            to { text-shadow: 0 0 20px var(--red); }
+        }
+
+        #lives-display {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .life-icon {
+            width: 15px; height: 15px;
+            background: var(--orange);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            box-shadow: 0 0 5px var(--orange);
+        }
+
+        #sensor-readout {
+            top: 80px; left: 10px;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            max-width: 250px;
+        }
+        
+        #sensor-readout h3 { margin: 0 0 10px 0; color: var(--yellow); }
+
+        /* Input Area */
+        #input-area {
+            bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            background: var(--panel-bg);
+            padding: 15px;
+            border: 1px solid var(--cyan);
+            border-radius: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            color: var(--cyan);
+        }
+
+        input[type="number"] {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--magenta);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1.2rem;
+            padding: 10px;
+            width: 100px;
+            text-align: center;
+            outline: none;
+        }
+        input[type="number"]:focus {
+            box-shadow: 0 0 10px var(--magenta);
+        }
+
+        /* Dial UI */
+        #dial-container {
+            position: relative;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            border: 2px dashed var(--cyan);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        #dial-pointer {
+            position: absolute;
+            width: 50%; height: 2px;
+            background: var(--lime);
+            top: 50%; left: 50%;
+            transform-origin: 0% 50%;
+            box-shadow: 0 0 5px var(--lime);
+        }
+
+        #dial-value {
+            position: absolute;
+            bottom: -35px;
+            font-size: 0.8rem;
+            color: var(--lime);
+            background: var(--panel-bg);
+            padding: 4px 8px;
+            border: 1px solid var(--lime);
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+            white-space: nowrap;
+        }
+
+        #btn-launch {
+            height: 100%;
+            background: rgba(255, 95, 31, 0.2);
+            color: var(--orange);
+            border-color: var(--orange);
+            box-shadow: inset 0 0 10px rgba(255, 95, 31, 0.5);
+            padding: 20px;
+        }
+        #btn-launch:hover, #btn-launch:active {
+            background: var(--orange);
+            color: var(--bg-color);
+        }
+
+        /* Overlays */
+        #message-overlay {
+            top: 40%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem; /* Made text smaller */
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .msg-correct { color: var(--lime); text-shadow: 0 0 15px var(--lime); }
+        .msg-wrong { color: var(--red); text-shadow: 0 0 15px var(--red); }
+
+        #go-stats { margin: 20px 0; font-size: 1.2rem; }
+        #go-solution { margin-bottom: 30px; color: var(--lime); font-size: 0.9rem; line-height: 1.5; text-align: center; }
+
+    </style>
+<style>@media(max-width:520px){#input-area{width:calc(100% - 16px);box-sizing:border-box;justify-content:space-around;align-items:center;gap:8px;padding:8px;bottom:max(env(safe-area-inset-bottom),8px)}#input-area .input-group{gap:5px;min-width:0;margin:0!important}#input-area input[type=number]{width:clamp(56px,20vw,92px);box-sizing:border-box;padding:8px;font-size:1rem}#input-area label{font-size:.65rem;text-align:center}#input-area #dial-container{width:58px;height:58px}#input-area button{padding:8px;font-size:.8rem;margin:0;min-height:44px}#sensor-readout{font-size:.7rem;padding:6px}}</style></head>
+<body>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlays -->
+    <div id="main-menu" class="ui-layer interactive">
+        <h1>VEKTOR</h1>
+        <button id="btn-normal">NORMAL MODE</button>
+        <button id="btn-hard">HARD MODE</button>
+    </div>
+
+    <div id="hud" class="ui-layer interactive hidden">
+        <div class="hud-panel">
+            <div id="level-display" style="color: var(--yellow); margin-bottom: 8px; font-size: 0.9rem;">LEVEL 1</div>
+            <div id="timer-display">T-MINUS: 90s</div>
+            <div id="lives-display"></div>
+        </div>
+        <button id="btn-hud-menu" style="padding: 5px 10px; font-size: 0.8rem; margin: 0;">ABORT</button>
+    </div>
+
+    <div id="sensor-readout" class="ui-layer hud-panel hidden">
+        <h3>THRUSTERS</h3>
+        <!-- Dynamic content goes here -->
+    </div>
+
+    <div id="input-area" class="ui-layer interactive hidden">
+        <div class="input-group">
+            <label>MAGNITUDE (N)</label>
+            <input type="number" id="answer-mag" step="0.1" autocomplete="off" placeholder="0.0">
+        </div>
+        
+        <div class="input-group" style="margin: 0 15px;">
+            <label>DIRECTION</label>
+            <div id="dial-container">
+                <div id="dial-pointer"></div>
+                <div id="dial-value">0°</div>
+            </div>
+        </div>
+
+        <button id="btn-launch">LAUNCH</button>
+    </div>
+
+    <div id="message-overlay" class="ui-layer position-absolute"></div>
+
+    <div id="game-over-screen" class="ui-layer interactive hidden">
+        <h1>SYSTEM FAILURE</h1>
+        <div id="go-stats"></div>
+        <div id="go-solution"></div>
+        <button id="btn-menu">RETURN TO BASE</button>
+    </div>
+
+<script>
+    // --- Global Variables & DOM Elements ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    const mainMenu = document.getElementById('main-menu');
+    const hud = document.getElementById('hud');
+    const sensorReadout = document.getElementById('sensor-readout');
+    const inputArea = document.getElementById('input-area');
+    const gameOverScreen = document.getElementById('game-over-screen');
+    const messageOverlay = document.getElementById('message-overlay');
+    
+    const levelDisplay = document.getElementById('level-display');
+    const timerDisplay = document.getElementById('timer-display');
+    const livesDisplay = document.getElementById('lives-display');
+    const answerMag = document.getElementById('answer-mag');
+    const btnLaunch = document.getElementById('btn-launch');
+    const btnHudMenu = document.getElementById('btn-hud-menu');
+    const goStats = document.getElementById('go-stats');
+    const goSolution = document.getElementById('go-solution');
+    
+    const dialContainer = document.getElementById('dial-container');
+    const dialPointer = document.getElementById('dial-pointer');
+    const dialValue = document.getElementById('dial-value');
+
+    // State Variables
+    let gameState = 'MENU'; // 'MENU', 'PLAYING', 'TRANSITION', 'DYING', 'GAMEOVER'
+    let level = 1;
+    let lives = 3;
+    let timeLeft = 90;
+    let timerInterval = null;
+    let currentProblem = null;
+    let currentDialAngle = 0;
+    let isDraggingDial = false;
+    let currentMode = 'NORMAL';
+
+    // --- Audio System (8-bit Synthesizer) ---
+    let audioCtx;
+    let masterGain;
+    let bgmInterval = null;
+    let arpStep = 0;
+    let audioInitialized = false;
+    let dialRumbleSource = null;
+    let dialRumbleFilter = null;
+    let dialRumbleGain = null;
+
+    // Initialize audio on first user interaction for the Title BGM
+    document.body.addEventListener('pointerdown', () => {
+        if (!audioInitialized) {
+            initAudio();
+            if (gameState === 'MENU') startBGM('MENU');
+        }
+    }, { once: true });
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.2; // Master volume
+            masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        audioInitialized = true;
+    }
+
+    function playTone(freq, type, duration, vol=1, slideFreq=null) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (slideFreq) osc.frequency.exponentialRampToValueAtTime(slideFreq, audioCtx.currentTime + duration);
+        
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playNoise(duration, vol=1) {
+        if (!audioCtx) return;
+        const bufferSize = audioCtx.sampleRate * duration;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        
+        noise.connect(gain);
+        gain.connect(masterGain);
+        noise.start();
+    }
+
+    function playRocketSound() {
+        playTone(300, 'sine', 0.5, 0.5, 800); // Cute ascending whistle
+        playTone(150, 'square', 0.6, 0.2, 400); // Engine hum
+        setTimeout(() => playNoise(0.6, 0.5), 50); // Thruster wash
+    }
+
+    function playCrashSound() {
+        playTone(150, 'sawtooth', 0.8, 0.5, 20); // Downward explosion crunch
+        playNoise(0.8, 0.8);
+        setTimeout(() => playNoise(0.6, 0.6), 150);
+    }
+
+    function startBGM(mode) {
+        stopBGM();
+        // Space Opera Melodies
+        let notes, bassNotes, speed, waveform;
+        
+        if (mode === 'MENU') {
+            notes = [261.6, 392.0, 493.88, 659.25, 587.33, 523.25, 392.0, 440.0, 
+                     329.63, 392.0, 261.6, 329.63, 493.88, 392.0, 523.25, 587.33]; // Serene C Lydian
+            bassNotes = [130.81, 130.81, 110.00, 110.00, 87.31, 87.31, 98.00, 98.00]; // C, A, F, G
+            speed = 800; // Slow, peaceful pace
+            waveform = 'sine'; // Smooth tone
+        } else if (mode === 'NORMAL') {
+            notes = [293.66, 440.0, 523.25, 587.33, 659.25, 523.25, 440.0, 349.23,
+                     293.66, 349.23, 440.0, 523.25, 659.25, 783.99, 659.25, 523.25]; // Relaxing D Dorian
+            bassNotes = [146.83, 146.83, 174.61, 174.61, 130.81, 130.81, 196.00, 196.00]; // D, F, C, G
+            speed = 600; // Gentle movement
+            waveform = 'triangle'; // Soft acoustic feel
+        } else {
+            notes = [329.63, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88,
+                     329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63, 261.63]; // Ethereal E Minor
+            bassNotes = [164.81, 164.81, 130.81, 130.81, 110.00, 110.00, 123.47, 123.47]; // E, C, A, B
+            speed = 700; // Deep space float
+            waveform = 'sine';
+        }
+        
+        arpStep = 0;
+        bgmInterval = setInterval(() => {
+            const freq = notes[arpStep % notes.length];
+            playTone(freq, waveform, speed/1000 * 0.9, mode === 'MENU' ? 0.08 : 0.06); // Melody
+            
+            // Bassline (plays slower, under the melody)
+            if (arpStep % 2 === 0) {
+                const bFreq = bassNotes[Math.floor(arpStep / 2) % bassNotes.length];
+                playTone(bFreq, 'sine', (speed * 2)/1000, 0.15); // Deep sine bass
+            }
+            arpStep++;
+        }, speed);
+    }
+
+    function stopBGM() {
+        if (bgmInterval) clearInterval(bgmInterval);
+    }
+
+    function startDialRumble() {
+        if (!audioCtx || dialRumbleSource) return;
+        
+        // Create continuous noise buffer for thruster sound
+        const bufferSize = audioCtx.sampleRate * 2; 
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        
+        dialRumbleSource = audioCtx.createBufferSource();
+        dialRumbleSource.buffer = buffer;
+        dialRumbleSource.loop = true;
+        
+        // Lowpass filter to muffle noise into "gentle air/thruster"
+        dialRumbleFilter = audioCtx.createBiquadFilter();
+        dialRumbleFilter.type = 'lowpass';
+        dialRumbleFilter.frequency.value = 350; 
+        
+        dialRumbleGain = audioCtx.createGain();
+        dialRumbleGain.gain.value = 0.8; // Volume of the thruster
+        
+        dialRumbleSource.connect(dialRumbleFilter);
+        dialRumbleFilter.connect(dialRumbleGain);
+        dialRumbleGain.connect(masterGain);
+        
+        dialRumbleSource.start();
+    }
+
+    function stopDialRumble() {
+        if (dialRumbleSource) {
+            dialRumbleSource.stop();
+            dialRumbleSource.disconnect();
+            if (dialRumbleFilter) dialRumbleFilter.disconnect();
+            if (dialRumbleGain) dialRumbleGain.disconnect();
+            dialRumbleSource = null;
+        }
+    }
+
+    // Rendering Entities
+    let shipOffsetX = 0;
+    let shipOffsetY = 0;
+    let shipRotation = 0;
+    let shipSpin = 0;
+    let isExploded = false;
+    let explosionParticles = [];
+    const cometColorPalette = ['#00FFFF', '#FF00FF', '#00FF00', '#FFFF00', '#FF5F1F'];
+
+    // Init Stars & Comets
+    const stars = Array.from({length: 200}, () => ({
+        x: (Math.random() - 0.5) * 3000,
+        y: (Math.random() - 0.5) * 3000,
+        z: Math.random() * 2000 + 1,
+        glitterOffset: Math.random() * Math.PI * 2,
+        glitterSpeed: 0.05 + Math.random() * 0.1
+    }));
+    const comets = [];
+
+    // --- Resize Canvas ---
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // --- Core Logic ---
+
+    // --- Vector Generation Helpers ---
+    function generate1DVectors() {
+        const axis = Math.random() < 0.5 ? 'X' : 'Y';
+        const angles = axis === 'X' ? [0, 180] : [90, 270];
+        return [
+            { mag: Math.floor(Math.random() * 5) + 3, ang: angles[Math.floor(Math.random() * 2)], color: '#00FFFF' },
+            { mag: Math.floor(Math.random() * 5) + 3, ang: angles[Math.floor(Math.random() * 2)], color: '#FF00FF' }
+        ];
+    }
+
+    function generateOrthogonalXYVectors() {
+        const xAng = Math.random() < 0.5 ? 0 : 180;
+        const yAng = Math.random() < 0.5 ? 90 : 270;
+        return [
+            { mag: Math.floor(Math.random() * 5) + 3, ang: xAng, color: '#00FFFF' },
+            { mag: Math.floor(Math.random() * 5) + 3, ang: yAng, color: '#FF00FF' }
+        ];
+    }
+
+    function generateMultiOrthogonalVectors() {
+        const num = Math.random() < 0.5 ? 3 : 4;
+        const possibleAngles = [0, 90, 180, 270];
+        const vecs = [];
+        for(let i=0; i<num; i++) {
+            vecs.push({
+                mag: Math.floor(Math.random() * 5) + 2,
+                ang: possibleAngles[Math.floor(Math.random() * 4)],
+                color: cometColorPalette[i % cometColorPalette.length]
+            });
+        }
+        return vecs;
+    }
+
+    function generateSymmetricalVectors() {
+        const mag = Math.floor(Math.random() * 4) + 4; // Magnitude 4-7
+        const symmetryAxis = Math.random() < 0.5 ? 'X' : 'Y';
+        // Angles from the axis to create V or Y shapes
+        const spread = [20, 30, 40, 45, 60][Math.floor(Math.random() * 5)];
+        let ang1, ang2;
+        
+        if (symmetryAxis === 'X') {
+            const base = Math.random() < 0.5 ? 0 : 180;
+            ang1 = (base + spread) % 360;
+            ang2 = (base - spread + 360) % 360;
+        } else {
+            const base = Math.random() < 0.5 ? 90 : 270;
+            ang1 = (base + spread) % 360;
+            ang2 = (base - spread + 360) % 360;
+        }
+        return [
+            { mag: mag, ang: ang1, color: '#00FFFF' },
+            { mag: mag, ang: ang2, color: '#FF00FF' }
+        ];
+    }
+
+    function startGame(mode) {
+        initAudio();
+        startBGM(mode);
+        currentMode = mode;
+        gameState = 'PLAYING';
+        level = 1;
+        lives = 3;
+        
+        mainMenu.classList.add('hidden');
+        gameOverScreen.classList.add('hidden');
+        hud.classList.remove('hidden');
+        sensorReadout.classList.remove('hidden');
+        inputArea.classList.remove('hidden');
+        
+        updateLivesUI();
+        loadLevel();
+    }
+
+    function returnToMenu() {
+        stopBGM();
+        clearInterval(timerInterval);
+        gameState = 'MENU';
+        if (audioInitialized) startBGM('MENU');
+        mainMenu.classList.remove('hidden');
+        hud.classList.add('hidden');
+        sensorReadout.classList.add('hidden');
+        inputArea.classList.add('hidden');
+        gameOverScreen.classList.add('hidden');
+    }
+
+    function loadLevel() {
+        gameState = 'PLAYING';
+        isExploded = false;
+        shipOffsetX = 0;
+        shipOffsetY = 0;
+        shipRotation = 0;
+        shipSpin = 0;
+        answerMag.value = '';
+        currentDialAngle = 0;
+        updateDialUI();
+
+        // Generate Vectors
+        let vecs = [];
+        
+        if (currentMode === 'NORMAL') {
+            if (level <= 5) {
+                vecs = generate1DVectors();
+            } else if (level <= 10) {
+                vecs = generateOrthogonalXYVectors();
+            } else {
+                vecs = generateMultiOrthogonalVectors();
+            }
+        } else { // HARD
+            if (level <= 5) {
+                vecs = generateSymmetricalVectors();
+            } else {
+                const numVectors = level > 10 ? 4 : 3;
+                for(let i=0; i < numVectors; i++) {
+                    vecs.push({
+                        mag: Math.floor(Math.random() * 8) + 2,
+                        ang: Math.floor(Math.random() * 36) * 10,
+                        color: cometColorPalette[i % cometColorPalette.length]
+                    });
+                }
+            }
+        }
+
+        // Calculate exact answer
+        let rx = 0, ry = 0;
+        vecs.forEach(v => {
+            const rad = v.ang * Math.PI / 180;
+            rx += v.mag * Math.cos(rad);
+            ry += v.mag * Math.sin(rad); // Math logic: Y is up
+        });
+
+        let ansMag = Math.sqrt(rx*rx + ry*ry);
+        let ansAng = Math.atan2(ry, rx) * 180 / Math.PI;
+        if (ansAng < 0) ansAng += 360;
+
+        currentProblem = { vectors: vecs, answerMag: ansMag, answerAngle: ansAng };
+
+        // Render UI Data
+        levelDisplay.textContent = `LEVEL ${level}`;
+        sensorReadout.innerHTML = `<h3>THRUSTERS</h3>`;
+        vecs.forEach((v, i) => {
+            sensorReadout.innerHTML += `<div style="color:${v.color}; font-weight:bold; margin-bottom:5px;">V${i+1}: ${v.mag}N @ ${v.ang}°</div>`;
+        });
+
+        // Setup Timer
+        timeLeft = Math.max(10, 90 - (level * 2));
+        if (currentMode === 'HARD') timeLeft = Math.max(8, 90 - (level * 3));
+        updateTimerUI();
+        
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (gameState !== 'PLAYING') return;
+            timeLeft--;
+            updateTimerUI();
+            if (timeLeft <= 0) {
+                handleIncorrect("OUT OF TIME!");
+            }
+        }, 1000);
+    }
+
+    // --- Dial Logic ---
+    function updateDialAngle(e) {
+        if (!isDraggingDial) return;
+        
+        const rect = dialContainer.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        
+        // Y inverted so moving mouse up decreases Y but increases math angle
+        let angle = Math.atan2(cy - clientY, clientX - cx) * 180 / Math.PI;
+        if (angle < 0) angle += 360;
+        
+        currentDialAngle = Math.round(angle);
+        updateDialUI();
+    }
+
+    function updateDialUI() {
+        // CSS rotate goes clockwise, math goes counter-clockwise.
+        dialPointer.style.transform = `translate(0, -50%) rotate(${-currentDialAngle}deg)`;
+        dialValue.textContent = `${currentDialAngle}°`;
+    }
+
+    dialContainer.addEventListener('mousedown', () => { isDraggingDial = true; startDialRumble(); });
+    window.addEventListener('mouseup', () => { isDraggingDial = false; stopDialRumble(); });
+    window.addEventListener('mousemove', updateDialAngle);
+
+    dialContainer.addEventListener('touchstart', (e) => { isDraggingDial = true; startDialRumble(); updateDialAngle(e); }, {passive: false});
+    window.addEventListener('touchend', () => { isDraggingDial = false; stopDialRumble(); });
+    window.addEventListener('touchmove', updateDialAngle, {passive: false});
+
+    // --- Previous Code Snippet Integration ---
+
+    function updateTimerUI() {
+        timerDisplay.textContent = `T-MINUS: ${timeLeft}s`;
+        if (timeLeft <= 5) {
+            timerDisplay.classList.add('warning');
+        } else {
+            timerDisplay.classList.remove('warning');
+        }
+    }
+
+    function updateLivesUI() {
+        livesDisplay.innerHTML = '';
+        for (let i = 0; i < lives; i++) {
+            const div = document.createElement('div');
+            div.className = 'life-icon';
+            livesDisplay.appendChild(div);
+        }
+    }
+
+    function submitAnswer() {
+        if (gameState !== 'PLAYING') return;
+        
+        const userMag = parseFloat(answerMag.value);
+        if (isNaN(userMag)) {
+            showMessage("ENTER MAGNITUDE!", 'msg-wrong');
+            answerMag.focus();
+            return;
+        }
+
+        const magDiff = Math.abs(userMag - currentProblem.answerMag);
+        
+        // Shortest angular difference
+        let angleDiff = Math.abs((currentDialAngle - currentProblem.answerAngle + 540) % 360 - 180);
+
+        const magTolerance = 1.0;
+        const angleTolerance = 3.0;
+
+        if (magDiff <= magTolerance && angleDiff <= angleTolerance) {
+            handleCorrect();
+        } else {
+            let msg = "WRONG!";
+            if (magDiff > magTolerance && angleDiff <= angleTolerance) msg = "WRONG MAGNITUDE!";
+            else if (magDiff <= magTolerance && angleDiff > angleTolerance) msg = "WRONG DIRECTION!";
+            handleIncorrect(msg);
+        }
+    }
+
+    function handleCorrect() {
+        gameState = 'TRANSITION';
+        clearInterval(timerInterval);
+        playRocketSound();
+        showMessage("LAUNCH SEQUENCE INITIATED!", 'msg-correct');
+        
+        // Ship flies away for 1.8 seconds
+        setTimeout(() => {
+            level++;
+            loadLevel();
+        }, 1800);
+    }
+
+    function handleIncorrect(msg) {
+        if (gameState === 'DYING' || gameState === 'GAMEOVER') return;
+        
+        gameState = 'DYING';
+        clearInterval(timerInterval);
+        lives--;
+        updateLivesUI();
+        shipSpin = 0.3; // Start spiraling
+        
+        playTone(100, 'sawtooth', 0.3, 0.2, 50); // Wrong answer buzz
+        showMessage(msg, 'msg-wrong');
+        
+        setTimeout(() => {
+            isExploded = true;
+            playCrashSound();
+            const originX = canvas.width / 2;
+            const originY = canvas.height / 3;
+            createExplosion(originX + shipOffsetX, originY + shipOffsetY);
+            
+            setTimeout(() => {
+                if (lives > 0) {
+                    timeLeft = Math.max(10, timeLeft - 10);
+                    updateTimerUI();
+                    loadLevel();
+                } else {
+                    gameState = 'GAMEOVER';
+                    setTimeout(() => showGameOver(), 500);
+                }
+            }, 1000);
+        }, 1500);
+    }
+
+    function createExplosion(x, y) {
+        for(let i = 0; i < 40; i++) {
+            explosionParticles.push({
+                x, y, 
+                vx: (Math.random() - 0.5) * 12, 
+                vy: (Math.random() - 0.5) * 12, 
+                life: 1.0, 
+                col: Math.random() > 0.5 ? '#FF5F1F' : '#FFFF00'
+            });
+        }
+    }
+
+    function showMessage(text, className) {
+        messageOverlay.textContent = text;
+        messageOverlay.className = 'ui-layer position-absolute ' + className;
+        messageOverlay.style.opacity = '1';
+        
+        setTimeout(() => {
+            messageOverlay.style.opacity = '0';
+        }, 1500);
+    }
+
+    function showGameOver() {
+        stopBGM();
+        hud.classList.add('hidden');
+        sensorReadout.classList.add('hidden');
+        inputArea.classList.add('hidden');
+        
+        goStats.textContent = `YOU REACHED LEVEL ${level}`;
+        
+        const ansM = currentProblem.answerMag.toFixed(1);
+        const ansA = currentProblem.answerAngle.toFixed(1);
+        goSolution.innerHTML = `Correct Solution:<br><br>Mag: ${ansM} N &nbsp;&nbsp; Dir: ${ansA}°`;
+        
+        gameOverScreen.classList.remove('hidden');
+    }
+
+    // --- Rendering ---
+    
+    function drawArrow(fromx, fromy, tox, toy, color) {
+        const headlen = 15;
+        const dx = tox - fromx;
+        const dy = toy - fromy;
+        const angle = Math.atan2(dy, dx);
+        
+        ctx.beginPath();
+        ctx.moveTo(fromx, fromy);
+        ctx.lineTo(tox, toy);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(tox, toy);
+        ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.lineTo(tox, toy);
+        ctx.fillStyle = color;
+        ctx.fill();
+    }
+
+    function drawShip(x, y, rotation, isThrusting) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        
+        // Ship Body
+        ctx.beginPath();
+        ctx.moveTo(0, -15);    // Nose
+        ctx.lineTo(10, 15);    // Bottom Right
+        ctx.lineTo(0, 8);      // Bottom indent
+        ctx.lineTo(-10, 15);   // Bottom Left
+        ctx.closePath();
+        
+        ctx.strokeStyle = '#FF5F1F'; // Neon Orange
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = '#FF5F1F';
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Engine Thrust Flame
+        if (isThrusting) {
+            ctx.beginPath();
+            ctx.moveTo(-6, 12);
+            ctx.lineTo(0, 25 + Math.random() * 15); // Dynamic flicker
+            ctx.lineTo(6, 12);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'; // Faintly glowing white
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#FFFFFF';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        ctx.restore();
+    }
+
+    function drawAxes(cx, cy) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        
+        ctx.beginPath();
+        ctx.moveTo(0, cy);
+        ctx.lineTo(canvas.width, cy);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, canvas.height);
+        ctx.stroke();
+        
+        ctx.setLineDash([]);
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.font = '10px "Press Start 2P"';
+        ctx.fillText('+X (0°)', canvas.width - 60, cy - 10);
+        ctx.fillText('+Y (90°)', cx + 10, 20);
+    }
+
+    function render() {
+        ctx.fillStyle = '#000000'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const fov = 400;
+        
+        // Dynamically increase star speed based on the current level
+        const starSpeed = 4 + (level * 0.5);
+
+        // Render 3D Warping & Glittering Stars
+        stars.forEach(star => {
+            star.z -= starSpeed; // Move towards viewer
+            if (star.z <= 0) {
+                star.z = 2000;
+                star.x = (Math.random() - 0.5) * 3000;
+                star.y = (Math.random() - 0.5) * 3000;
+            }
+            
+            const sx = (star.x / star.z) * fov + cx;
+            const sy = (star.y / star.z) * fov + cy;
+            const size = Math.max(0.5, (1 - star.z / 2000) * 3.5);
+
+            // Glitter effect
+            star.glitterOffset += star.glitterSpeed;
+            const alpha = 0.3 + 0.7 * Math.abs(Math.sin(star.glitterOffset));
+
+            if (sx >= 0 && sx <= canvas.width && sy >= 0 && sy <= canvas.height) {
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = (Math.random() > 0.98) ? '#00FFFF' : '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(sx, sy, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        });
+
+        // Handle Random Comets
+        if (Math.random() < 0.005 && comets.length < 2) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 15 + Math.random() * 10;
+            const dist = Math.max(canvas.width, canvas.height);
+            
+            // Change color every 5 levels
+            const colorIndex = Math.floor((level - 1) / 5) % cometColorPalette.length;
+            
+            comets.push({
+                x: cx - Math.cos(angle) * dist,
+                y: cy - Math.sin(angle) * dist,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                length: 80 + Math.random() * 150,
+                alpha: 0.2 + Math.random() * 0.3,
+                color: cometColorPalette[colorIndex]
+            });
+        }
+
+        comets.forEach((comet, index) => {
+            comet.x += comet.vx;
+            comet.y += comet.vy;
+            
+            const vel = Math.hypot(comet.vx, comet.vy);
+            const tailX = comet.x - (comet.vx / vel) * comet.length;
+            const tailY = comet.y - (comet.vy / vel) * comet.length;
+            
+            ctx.globalAlpha = comet.alpha;
+            ctx.strokeStyle = comet.color || '#FFFFFF';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(comet.x, comet.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.stroke();
+
+            // Remove if far off screen
+            const distFromCenter = Math.hypot(comet.x - cx, comet.y - cy);
+            if (distFromCenter > Math.max(canvas.width, canvas.height) * 2) {
+                comets.splice(index, 1);
+            }
+        });
+        
+        ctx.globalAlpha = 1;
+
+        if ((gameState === 'PLAYING' || gameState === 'TRANSITION' || gameState === 'DYING') && currentProblem) {
+            const originX = canvas.width / 2;
+            const originY = canvas.height / 3; // Shifted up to avoid UI overlap
+
+            drawAxes(originX, originY);
+
+            let isThrusting = false;
+            
+            // Real physics angle in radians
+            const trueAngleRad = currentProblem.answerAngle * Math.PI / 180;
+            
+            if (gameState === 'TRANSITION') {
+                isThrusting = true;
+                // Net Force determines velocity module
+                const launchVelocity = Math.max(5, currentProblem.answerMag * 0.4); 
+                
+                shipOffsetX += launchVelocity * Math.cos(trueAngleRad);
+                shipOffsetY -= launchVelocity * Math.sin(trueAngleRad); // inverted Y
+                
+                // Canvas rotation to point ship in travel direction. 0 is UP (-y).
+                shipRotation = -trueAngleRad + Math.PI / 2;
+            } else if (gameState === 'DYING') {
+                shipRotation += shipSpin;
+                shipOffsetY += 4; // spiral downward
+                shipOffsetX += Math.sin(Date.now() / 150) * 3; // wobble effect
+            } else {
+                // Point in direction user is dialing
+                const userRad = currentDialAngle * Math.PI / 180;
+                shipRotation = -userRad + Math.PI / 2;
+            }
+
+            const objX = originX + shipOffsetX;
+            const objY = originY + shipOffsetY;
+
+            if (!isExploded) {
+                // Draw Vectors attached to ship origin
+                const maxMag = Math.max(...currentProblem.vectors.map(v => v.mag));
+                const maxDrawLength = Math.min(canvas.width, canvas.height) * 0.25;
+                const scale = maxDrawLength / (maxMag || 1);
+
+                // Make arrows semi-transparent
+                ctx.globalAlpha = 0.6;
+                currentProblem.vectors.forEach(v => {
+                    const rad = v.ang * (Math.PI / 180);
+                    const drawLen = v.mag * scale;
+                    const tox = objX + Math.cos(rad) * drawLen;
+                    const toy = objY - Math.sin(rad) * drawLen;
+                    
+                    drawArrow(objX, objY, tox, toy, v.color);
+                });
+                ctx.globalAlpha = 1.0;
+
+                // Draw Ship
+                drawShip(objX, objY, shipRotation, isThrusting);
+            }
+        }
+        
+        // Render Explosion Particles
+        explosionParticles.forEach((p, i) => {
+            p.x += p.vx; 
+            p.y += p.vy; 
+            p.life -= 0.02;
+            ctx.fillStyle = p.col; 
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillRect(p.x, p.y, 4, 4);
+            if(p.life <= 0) explosionParticles.splice(i, 1);
+        });
+        ctx.globalAlpha = 1.0;
+
+        requestAnimationFrame(render);
+    }
+
+    // --- Event Listeners Setup ---
+    document.getElementById('btn-normal').addEventListener('click', () => startGame('NORMAL'));
+    document.getElementById('btn-hard').addEventListener('click', () => startGame('HARD'));
+    document.getElementById('btn-menu').addEventListener('click', returnToMenu);
+    btnHudMenu.addEventListener('click', returnToMenu);
+    btnLaunch.addEventListener('click', submitAnswer);
+
+    answerMag.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitAnswer();
+    });
+
+    requestAnimationFrame(render);
+
+</script>
+</body>
+</html>

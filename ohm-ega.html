@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohm-ega</title>
+    <style>
+        :root {
+            --neon-red: #ff1111;
+            --surge-orange: #ff7700;
+            --danger-red: #ff3333;
+            --volt-blue: #00e5ff;
+            --wire-color: #e0e0ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+        }
+
+        body {
+            background-color: #050000;
+            color: var(--wire-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -3;
+        }
+
+        .interference {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: repeating-linear-gradient(to bottom, transparent 0px, transparent 1px, rgba(255, 17, 17, 0.03) 1px, rgba(255, 17, 17, 0.03) 2px);
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        #screen-title, #screen-game {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .hidden { display: none !important; opacity: 0; }
+
+        .game-title {
+            font-size: 5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+            margin-bottom: 40px;
+            animation: titleGlow 4s infinite alternate;
+            text-align: center;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red); }
+            50% { text-shadow: 0 0 20px var(--surge-orange), 0 0 40px var(--surge-orange); }
+        }
+
+        .menu-options { display: flex; flex-direction: column; gap: 20px; }
+
+        .btn {
+            background: rgba(255, 17, 17, 0.05);
+            border: 2px solid var(--neon-red);
+            color: var(--neon-red);
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+            border-radius: 0;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .btn:hover {
+            background: var(--neon-red);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-red);
+            transform: translateX(10px);
+        }
+
+        .btn-surge { 
+            border-color: var(--surge-orange); 
+            color: var(--surge-orange); 
+            clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+        }
+        .btn-surge:hover { 
+            background: var(--surge-orange); 
+            box-shadow: 0 0 30px var(--surge-orange); 
+        }
+
+        #game-container { position: relative; max-width: 900px; width: 95%; z-index: 10; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: rgba(10, 0, 0, 0.85);
+            border: 1px solid var(--neon-red);
+            border-bottom: none;
+            backdrop-filter: blur(10px);
+        }
+
+        canvas#circuitCanvas {
+            background: rgba(5, 0, 0, 0.9);
+            border: 1px solid var(--neon-red);
+            width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: 0 0 50px rgba(255, 17, 17, 0.05);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            background: rgba(10, 0, 0, 0.85);
+            padding: 25px;
+            border: 1px solid var(--neon-red);
+            border-top: none;
+            backdrop-filter: blur(10px);
+        }
+
+        input[type="number"] {
+            background: #000;
+            border: 1px solid var(--surge-orange);
+            color: #fff;
+            padding: 10px;
+            font-size: 1.8rem;
+            width: 160px;
+            text-align: center;
+            outline: none;
+            box-shadow: 0 0 15px rgba(255, 119, 0, 0.2);
+        }
+
+        #message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 100;
+            text-shadow: 0 0 30px currentColor;
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .timer-box {
+            color: #fff;
+            font-size: 1.5rem;
+            padding: 0 10px;
+        }
+
+        .timer-warning { color: var(--danger-red); animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; }
+        }
+
+        .surge-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .smolder {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            background: radial-gradient(circle, rgba(255,17,17,0.2) 0%, transparent 80%);
+            mix-blend-mode: screen;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+<style>@media(max-width:600px){.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px}.controls #prompt,.controls button{grid-column:1/-1;width:auto!important}.controls input{width:100%;box-sizing:border-box;min-width:0}.controls #target-unit{width:auto!important}header{padding:8px}.timer-box{font-size:1.15rem}}</style></head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="interference"></div>
+
+    <div id="screen-title">
+        <h1 class="game-title">OHM-EGA</h1>
+        <div class="menu-options">
+            <button class="btn" onclick="initGame(false)">SINGLE LOOP</button>
+            <button class="btn btn-surge" onclick="initGame(true)">MULTI-LOOP</button>
+        </div>
+    </div>
+
+    <div id="screen-game" class="hidden">
+        <div id="game-container">
+            <header>
+                <button class="btn" style="padding: 5px 15px; font-size: 0.8rem; clip-path:none" onclick="backToMenu()">QUIT</button>
+                <div class="timer-box" id="timer">05:00</div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                    <div style="color: var(--neon-red); font-size: 1.1rem;">SCORE: <span id="score">0</span></div>
+                    <div style="color: var(--surge-orange); font-size: 1.1rem;">LEVEL: <span id="level-display">1</span></div>
+                </div>
+            </header>
+            
+            <div style="position: relative;">
+                <canvas id="circuitCanvas" width="900" height="450"></canvas>
+                <div id="smolder-overlay" class="smolder"></div>
+                <div id="message"></div>
+            </div>
+
+            <div class="controls">
+                <div id="prompt" style="font-size: 1.1rem; color: var(--neon-red); width: 280px;">SOLVE FOR: <br><span id="target-var" style="color: #fff; font-size: 1.3rem;">?</span></div>
+                <input type="number" id="ans" step="0.01" placeholder="0.00">
+                <span id="target-unit" style="color: var(--surge-orange); font-size: 1.5rem; width: 40px;">A</span>
+                <button class="btn btn-surge" style="padding: 10px 20px; font-size: 1.2rem; clip-path:none" onclick="checkAnswer()">FLIP SWITCH</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const C_RED = "#ff1111", C_SURGE = "#ff7700", C_WHITE = "#ffffff", C_ORANGE = "#ff4500", C_GREEN = "#39ff14", C_CYAN = "#00e5ff";
+
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+        const ansInput = document.getElementById('ans');
+        const scoreEl = document.getElementById('score');
+        const levelEl = document.getElementById('level-display');
+        const messageEl = document.getElementById('message');
+        const timerEl = document.getElementById('timer');
+        const smolderOverlay = document.getElementById('smolder-overlay');
+        const targetVarEl = document.getElementById('target-var');
+        const targetUnitEl = document.getElementById('target-unit');
+
+        let isHard = false, score = 0, level = 1, circuit = {}, gameState = 'IDLE', gameTimer = null, timeLeft = 300;
+        let particles = [];
+        let nodes = [], bolts = [];
+
+        function initBackground() {
+            nodes = [];
+            bolts = [];
+            for (let i = 0; i < 35; i++) {
+                nodes.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    vx: (Math.random() - 0.5) * 0.2,
+                    vy: (Math.random() - 0.5) * 0.2
+                });
+            }
+        }
+
+        function createBolt(start, end) {
+            const points = [];
+            const segments = 12;
+            for(let i=0; i<=segments; i++) {
+                const t = i / segments;
+                const targetX = start.x + (end.x - start.x) * t;
+                const targetY = start.y + (end.y - start.y) * t;
+                if (i === 0 || i === segments) {
+                    points.push({x: targetX, y: targetY});
+                } else {
+                    const offset = 15;
+                    points.push({
+                        x: targetX + (Math.random() - 0.5) * offset * 2,
+                        y: targetY + (Math.random() - 0.5) * offset * 2
+                    });
+                }
+            }
+            return { points, life: 1.0, width: Math.random() * 2 + 1 };
+        }
+
+        function drawBackground() {
+            bgCtx.fillStyle = "#050000";
+            bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            bgCtx.globalAlpha = 0.3;
+            for (let n of nodes) {
+                n.x += n.vx; n.y += n.vy;
+                if (n.x < 0 || n.x > bgCanvas.width) n.vx *= -1;
+                if (n.y < 0 || n.y > bgCanvas.height) n.vy *= -1;
+                
+                bgCtx.fillStyle = "#e0e0e0";
+                bgCtx.beginPath(); bgCtx.arc(n.x, n.y, 1, 0, Math.PI*2); bgCtx.fill();
+
+                if (Math.random() < 0.002 && bolts.length < 6) {
+                    const target = nodes[Math.floor(Math.random() * nodes.length)];
+                    if (target !== n && Math.hypot(n.x - target.x, n.y - target.y) < 500) {
+                        bolts.push(createBolt(n, target));
+                    }
+                }
+            }
+
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const b = bolts[i];
+                b.life -= 0.07;
+                if (b.life <= 0) { bolts.splice(i, 1); continue; }
+
+                bgCtx.save();
+                bgCtx.globalAlpha = b.life;
+                bgCtx.strokeStyle = C_RED;
+                bgCtx.lineWidth = b.width;
+                bgCtx.shadowBlur = 15;
+                bgCtx.shadowColor = C_RED;
+                
+                bgCtx.beginPath();
+                bgCtx.moveTo(b.points[0].x, b.points[0].y);
+                for(let p of b.points) bgCtx.lineTo(p.x, p.y);
+                bgCtx.stroke();
+                
+                bgCtx.strokeStyle = "#fff";
+                bgCtx.lineWidth = b.width / 2;
+                bgCtx.stroke();
+                bgCtx.restore();
+            }
+
+            requestAnimationFrame(drawBackground);
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.vx = (Math.random() - 0.5) * 6;
+                this.vy = -Math.random() * 6 - 2;
+                this.life = 1.0;
+            }
+            update() { this.x += this.vx; this.y += this.vy; this.life -= 0.015; }
+            draw(c) {
+                if (this.life <= 0) return; // Prevent negative math errors
+                c.globalAlpha = this.life;
+                c.fillStyle = this.life > 0.5 ? C_ORANGE : "#555";
+                // Math.max guarantees the radius never falls below 0, which would crash the canvas
+                c.beginPath(); c.arc(this.x, this.y, Math.max(0.1, 6 * this.life), 0, Math.PI * 2); c.fill();
+                c.globalAlpha = 1;
+            }
+        }
+
+        function resize() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            initBackground();
+        }
+        window.addEventListener('resize', resize); 
+        resize();
+        drawBackground();
+
+        function updateTimer() {
+            const displayTime = Math.max(0, timeLeft);
+            const m = Math.floor(displayTime / 60);
+            const s = displayTime % 60;
+            timerEl.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            
+            if (displayTime < 30) timerEl.classList.add('timer-warning');
+            else timerEl.classList.remove('timer-warning');
+            
+            if (timeLeft <= 0 && gameState !== 'GAMEOVER') gameOver("SYSTEM SHUTDOWN");
+        }
+
+        function initGame(hardMode) {
+            isHard = hardMode; score = 0; level = 1;
+            scoreEl.innerText = '0'; levelEl.innerText = '1';
+            timeLeft = 300;
+            
+            // Clean up visual states from previous runs
+            messageEl.style.opacity = 0;
+            smolderOverlay.style.opacity = 0;
+            document.getElementById('game-container').classList.remove('surge-shake');
+            timerEl.classList.remove('timer-warning');
+
+            document.getElementById('screen-title').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            
+            if (gameTimer) clearInterval(gameTimer);
+            gameTimer = setInterval(() => { 
+                if (gameState !== 'BURN' && gameState !== 'GAMEOVER') {
+                    timeLeft--; updateTimer(); 
+                }
+            }, 1000);
+            updateTimer();
+            newProblem();
+        }
+
+        function backToMenu() {
+            clearInterval(gameTimer);
+            gameState = 'IDLE'; // Cancel any pending background timeouts
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-title').classList.remove('hidden');
+            
+            // Instantly clear overlays for the next run
+            messageEl.style.opacity = 0;
+            smolderOverlay.style.opacity = 0;
+            document.getElementById('game-container').classList.remove('surge-shake');
+        }
+
+        function newProblem() {
+            smolderOverlay.style.opacity = "0";
+            particles = [];
+            gameState = 'PLAYING';
+            ansInput.value = '';
+            ansInput.focus();
+
+            if (!isHard) generateSingleLoop();
+            else generateMultiLoop();
+        }
+
+        function generateSingleLoop() {
+            const type = ['I', 'V', 'R'][Math.floor(Math.random() * 3)];
+            const rCount = Math.min(4, Math.floor(Math.random() * (level/2)) + 2);
+            let totalR = 0;
+            const components = [];
+
+            for (let i = 0; i < rCount; i++) {
+                if (Math.random() > 0.7 && i < rCount - 1) {
+                    const r1 = Math.floor(Math.random() * 8) + 2;
+                    const r2 = Math.floor(Math.random() * 8) + 2;
+                    const req = (r1 * r2) / (r1 + r2);
+                    components.push({ type: 'parallel', r1, r2, req });
+                    totalR += req;
+                    i++;
+                } else {
+                    const r = Math.floor(Math.random() * 12) + 2;
+                    components.push({ type: 'resistor', r });
+                    totalR += r;
+                }
+            }
+
+            const current = Math.floor(Math.random() * 4) + 1;
+            const voltage = Number((current * totalR).toFixed(1));
+            circuit = { mode: 'single', v: voltage, components, totalR, i: current };
+
+            if (type === 'I') {
+                circuit.target = current;
+                targetVarEl.innerText = "Current (I)"; targetUnitEl.innerText = "A";
+            } else if (type === 'V') {
+                circuit.target = voltage;
+                targetVarEl.innerText = "Supply Voltage"; targetUnitEl.innerText = "V";
+            } else {
+                circuit.target = Number(totalR.toFixed(1));
+                targetVarEl.innerText = "Total Resistance"; targetUnitEl.innerText = "Ω";
+            }
+        }
+
+        function generateMultiLoop() {
+            const typeOptions = level <= 3 ? ['I', 'V'] : ['I', 'V', 'R', 'E'];
+            const type = typeOptions[Math.floor(Math.random() * typeOptions.length)];
+            const i1 = Math.floor(Math.random() * 3) + 1;
+            const i2 = Math.floor(Math.random() * 3) + 1;
+            const r1 = Math.floor(Math.random() * 4) + 2;
+            const r2 = Math.floor(Math.random() * 4) + 2;
+            const r3 = Math.floor(Math.random() * 4) + 2;
+            const im = i1 + i2;
+            const v1 = i1 * r1 + im * r3;
+            const v2 = i2 * r2 + im * r3;
+            circuit = { mode: 'mesh2', v1, v2, r1, r2, r3, i1, i2, im };
+
+            if (type === 'I') { circuit.target = i1; targetVarEl.innerText = "Current I₁"; targetUnitEl.innerText = "A"; }
+            else if (type === 'V') { circuit.target = Number((im * r3).toFixed(1)); targetVarEl.innerText = "PD across R₃"; targetUnitEl.innerText = "V"; }
+            else if (type === 'E') { circuit.target = v2; targetVarEl.innerText = "EMF Source V₂"; targetUnitEl.innerText = "V"; }
+            else { circuit.target = r1; targetVarEl.innerText = "Resistor R₁"; targetUnitEl.innerText = "Ω"; }
+        }
+
+        /**
+         * Enhanced Drawing Helper
+         * Ensures component labels (V, R) and current labels (I) are always on opposite sides.
+         */
+        function drawComp(type, x, y, horiz, val, labelPrefix = "", isQuestion = false, labelSide = null) {
+            ctx.save();
+            const color = isQuestion ? C_RED : C_SURGE;
+            const w = 44, h = 18;
+
+            ctx.shadowBlur = isQuestion ? 15 : 4; 
+            ctx.shadowColor = color;
+            ctx.strokeStyle = color; 
+            ctx.lineWidth = 2;
+            ctx.font = "bold 14px Share Tech Mono";
+            
+            if (type === 'R') {
+                ctx.fillStyle = "#050000";
+                const rx = horiz ? x - w/2 : x - h/2;
+                const ry = horiz ? y - h/2 : y - w/2;
+                const rw = horiz ? w : h;
+                const rh = horiz ? h : w;
+                ctx.fillRect(rx, ry, rw, rh);
+                ctx.strokeRect(rx, ry, rw, rh);
+                
+                ctx.fillStyle = color; 
+                if (horiz) {
+                    ctx.textAlign = "center";
+                    ctx.fillText(isQuestion ? "?" : `${labelPrefix}${val}Ω`, x, labelSide === 'bottom' ? y + 35 : y - 22);
+                } else {
+                    if (labelSide === 'left') {
+                        ctx.textAlign = "right";
+                        ctx.fillText(isQuestion ? "?" : `${labelPrefix}${val}Ω`, x - 20, y + 5);
+                    } else {
+                        ctx.textAlign = "left";
+                        ctx.fillText(isQuestion ? "?" : `${labelPrefix}${val}Ω`, x + 25, y + 5);
+                    }
+                }
+            } else {
+                ctx.fillStyle = "#050000";
+                if (horiz) {
+                    ctx.fillRect(x - 8, y - 4, 16, 8);
+                } else {
+                    ctx.fillRect(x - 4, y - 8, 8, 16);
+                }
+
+                if (horiz) {
+                    ctx.beginPath(); ctx.moveTo(x-5, y-10); ctx.lineTo(x-5, y+10); ctx.stroke();
+                    ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x+5, y-15); ctx.lineTo(x+5, y+15); ctx.stroke();
+                    ctx.fillStyle = color; ctx.textAlign = "center";
+                    ctx.fillText(isQuestion ? "?" : `${labelPrefix}${val}V`, x, labelSide === 'bottom' ? y + 35 : y - 25);
+                } else {
+                    ctx.beginPath(); ctx.moveTo(x-10, y+5); ctx.lineTo(x+10, y+5); ctx.stroke();
+                    ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x-15, y-5); ctx.lineTo(x+15, y-5); ctx.stroke();
+                    
+                    ctx.fillStyle = color; 
+                    if (labelSide === 'right') {
+                        ctx.textAlign = "left";
+                        ctx.fillText(isQuestion ? "?" : `${labelPrefix}${val}V`, x + 25, y + 5);
+                    } else {
+                        ctx.textAlign = "right";
+                        ctx.fillText(isQuestion ? "?" : `${labelPrefix}${val}V`, x - 30, y + 5);
+                    }
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawCurrent(x, y, dir, label, isTarget, axis = 'vertical', side = 'opposite') {
+            ctx.save();
+            const color = isTarget ? C_RED : C_WHITE;
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.font = "14px Share Tech Mono";
+
+            // If component label is LEFT, current goes RIGHT. If ABOVE, current goes BELOW.
+            const offset = 40;
+            ctx.beginPath();
+
+            if (axis === 'vertical') {
+                // Determine placement based on component label defaults
+                // Left wires (V1) have labels on the LEFT, so I1 goes RIGHT.
+                // Center wire (R3) has label on the RIGHT, so I3 goes LEFT.
+                const ax = side === 'right' ? x + offset : x - offset;
+                
+                if (dir === 'up') {
+                    ctx.moveTo(ax, y + 15); ctx.lineTo(ax, y - 15);
+                    ctx.lineTo(ax - 4, y - 8); ctx.moveTo(ax, y - 15); ctx.lineTo(ax + 4, y - 8);
+                } else {
+                    ctx.moveTo(ax, y - 15); ctx.lineTo(ax, y + 15);
+                    ctx.lineTo(ax - 4, y + 8); ctx.moveTo(ax, y + 15); ctx.lineTo(ax + 4, y + 8);
+                }
+                ctx.textAlign = side === 'right' ? "left" : "right"; 
+                ctx.fillText(label, side === 'right' ? ax + 10 : ax - 10, y + 5);
+            } else {
+                // Horizontal: labels are ABOVE, current goes BELOW
+                const ay = y + offset;
+                if (dir === 'right') {
+                    ctx.moveTo(x - 15, ay); ctx.lineTo(x + 15, ay);
+                    ctx.lineTo(x + 8, ay - 4); ctx.moveTo(x + 15, ay); ctx.lineTo(x + 8, ay + 4);
+                } else {
+                    ctx.moveTo(x + 15, ay); ctx.lineTo(x - 15, ay);
+                    ctx.lineTo(x - 8, ay - 4); ctx.moveTo(x - 15, ay); ctx.lineTo(x - 8, ay + 4);
+                }
+                ctx.textAlign = "center"; ctx.fillText(label, x, ay + 20);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawLoop() {
+            ctx.clearRect(0, 0, 900, 450);
+            ctx.strokeStyle = "#ffffff"; // White circuit wires
+            ctx.lineWidth = 2;
+
+            if (gameState === 'BURN' || gameState === 'GAMEOVER') {
+                if (Math.random() > 0.3) particles.push(new Particle(450 + (Math.random()-0.5)*800, 225 + (Math.random()-0.5)*400));
+                
+                // Iterate backwards to prevent skipping items when splicing
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    let p = particles[i];
+                    p.update();
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                    } else {
+                        p.draw(ctx);
+                    }
+                }
+            }
+
+            if (circuit.mode === 'single') {
+                const L = 200, T = 100, W = 500, H = 250;
+                ctx.strokeRect(L, T, W, H);
+                drawComp('V', L, T + H/2, false, circuit.v, "V:", targetVarEl.innerText.includes("Voltage"), 'left');
+                
+                const step = W / (circuit.components.length + 1);
+                circuit.components.forEach((c, i) => {
+                    const x = L + step * (i+1);
+                    if (c.type === 'resistor') {
+                        drawComp('R', x, T, true, c.r, "", targetVarEl.innerText.includes("Resistance") && circuit.components.length === 1);
+                    } else {
+                        ctx.fillStyle = "#050000";
+                        ctx.fillRect(x + 2, T - 3, 76, 6);
+
+                        ctx.beginPath();
+                        ctx.moveTo(x, T); ctx.lineTo(x, T - 60); ctx.lineTo(x + 80, T - 60); ctx.lineTo(x + 80, T);
+                        ctx.moveTo(x, T); ctx.lineTo(x, T + 60); ctx.lineTo(x + 80, T + 60); ctx.lineTo(x + 80, T);
+                        ctx.stroke();
+                        drawComp('R', x+40, T-60, true, c.r1);
+                        drawComp('R', x+40, T+60, true, c.r2);
+                    }
+                });
+                const curLabel = targetVarEl.innerText.includes("Current") ? "I = ?" : `I = ${circuit.i}A`;
+                // V is on LEFT wire with label on LEFT side. Force Current to RIGHT side of wire.
+                drawCurrent(L, T + H/2, 'up', curLabel, targetVarEl.innerText.includes("Current"), 'vertical', 'right');
+            } else if (circuit.mode === 'mesh2') {
+                const L = 150, R = 750, M = 450, T = 100, B = 350;
+                ctx.strokeRect(L, T, 600, 250);
+                ctx.beginPath(); ctx.moveTo(M, T); ctx.lineTo(M, B); ctx.stroke();
+                
+                // Labels explicitly set to oppose the currents
+                drawComp('V', L, 225, false, circuit.v1, "V₁:", targetVarEl.innerText.includes("V₁"), 'left');
+                drawComp('V', R, 225, false, circuit.v2, "V₂:", targetVarEl.innerText.includes("V₂"), 'right');
+                drawComp('R', 300, T, true, circuit.r1, "R₁:", targetVarEl.innerText.includes("R₁"), 'top');
+                drawComp('R', 600, T, true, circuit.r2, "R₂:", false, 'top');
+                drawComp('R', M, 225, false, circuit.r3, "R₃:", false, 'right');
+
+                // Current I1: Comp label is on LEFT of wire L. Force I1 to RIGHT.
+                drawCurrent(L, 250, 'up', targetVarEl.innerText.includes("I₁") ? "I₁=?" : `I₁=${circuit.i1}A`, targetVarEl.innerText.includes("I₁"), 'vertical', 'right');
+                
+                // Current I2: Comp label is on RIGHT of wire R. Force I2 to LEFT.
+                drawCurrent(R, 250, 'up', `I₂=${circuit.i2}A`, false, 'vertical', 'left');
+
+                // Current I3: Comp label is on RIGHT of wire M. Force I3 to LEFT.
+                const imLabel = targetVarEl.innerText.includes("PD") ? "I₃=?" : `I₃=${circuit.im}A`;
+                drawCurrent(M, 280, 'down', imLabel, targetVarEl.innerText.includes("PD"), 'vertical', 'left');
+            }
+
+            requestAnimationFrame(drawLoop);
+        }
+        drawLoop();
+
+        function checkAnswer() {
+            if (gameState !== 'PLAYING') return;
+            const val = parseFloat(ansInput.value);
+            if (Math.abs(val - circuit.target) < 0.11) {
+                gameState = 'SUCCESS'; score += isHard ? 100 : 25; level++;
+                scoreEl.innerText = score; levelEl.innerText = level;
+                messageEl.innerText = "CIRCUIT STABLE"; messageEl.style.color = C_GREEN; messageEl.style.opacity = 1;
+                setTimeout(() => { 
+                    if (gameState === 'SUCCESS') {
+                        messageEl.style.opacity = 0; 
+                        newProblem(); 
+                    }
+                }, 1200);
+            } else {
+                gameState = 'BURN';
+                timeLeft -= 15; // Time penalty for wrong answer
+                updateTimer();
+                
+                if (gameState !== 'GAMEOVER') {
+                    smolderOverlay.style.opacity = "1";
+                    document.getElementById('game-container').classList.add('surge-shake');
+                    messageEl.innerText = "VOLTAGE SURGE (-15s)"; messageEl.style.color = C_RED; messageEl.style.opacity = 1;
+                    setTimeout(() => { 
+                        messageEl.style.opacity = 0; 
+                        document.getElementById('game-container').classList.remove('surge-shake'); 
+                        if (gameState === 'BURN') newProblem(); 
+                    }, 2000);
+                }
+            }
+        }
+
+        function gameOver(reason) {
+            clearInterval(gameTimer);
+            gameState = 'GAMEOVER';
+            messageEl.innerText = reason; messageEl.style.color = C_RED; messageEl.style.opacity = 1;
+            setTimeout(backToMenu, 3000);
+        }
+
+        ansInput.onkeydown = (e) => { if(e.key === 'Enter') checkAnswer(); };
+    </script>
+</body>
+</html>

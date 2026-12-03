@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuclear Stability & Beta Decay Simulation</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.z-10{z-index:10}.m-0{margin:0}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mr-2{margin-right:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-3{height:.75rem}.h-full{height:100%}.h-screen{height:100vh}.w-0{width:0}.w-3{width:.75rem}.w-80{width:20rem}.w-full{width:100%}.w-screen{width:100vw}.flex-grow{flex-grow:1}.flex-grow-0{flex-grow:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-blue-700\/50{border-color:rgba(29,78,216,.5)}.border-green-700\/50{border-color:rgba(21,128,61,.5)}.border-indigo-500\/50{border-color:rgba(99,102,241,.5)}.border-orange-700\/50{border-color:rgba(194,65,12,.5)}.border-purple-700\/50{border-color:rgba(126,34,206,.5)}.border-red-700\/50{border-color:rgba(185,28,28,.5)}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-yellow-700\/50{border-color:rgba(161,98,7,.5)}.bg-\[\#00DDFF\]{--tw-bg-opacity:1;background-color:rgb(0 221 255/var(--tw-bg-opacity,1))}.bg-\[\#00FF44\]{--tw-bg-opacity:1;background-color:rgb(0 255 68/var(--tw-bg-opacity,1))}.bg-\[\#AA00FF\]{--tw-bg-opacity:1;background-color:rgb(170 0 255/var(--tw-bg-opacity,1))}.bg-\[\#FF0055\]{--tw-bg-opacity:1;background-color:rgb(255 0 85/var(--tw-bg-opacity,1))}.bg-\[\#FF6600\]{--tw-bg-opacity:1;background-color:rgb(255 102 0/var(--tw-bg-opacity,1))}.bg-\[\#FF9900\]{--tw-bg-opacity:1;background-color:rgb(255 153 0/var(--tw-bg-opacity,1))}.bg-\[\#FFD500\]{--tw-bg-opacity:1;background-color:rgb(255 213 0/var(--tw-bg-opacity,1))}.bg-\[\#FFFFFF\]{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-900\/40{background-color:rgba(30,58,138,.4)}.bg-green-900\/40{background-color:rgba(20,83,45,.4)}.bg-indigo-900\/40{background-color:rgba(49,46,129,.4)}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.bg-orange-900\/40{background-color:rgba(124,45,18,.4)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-900\/40{background-color:rgba(88,28,135,.4)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-900\/40{background-color:rgba(127,29,29,.4)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800\/30{background-color:rgba(30,41,59,.3)}.bg-slate-800\/50{background-color:rgba(30,41,59,.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8/var(--tw-bg-opacity,1))}.bg-yellow-900\/40{background-color:rgba(113,63,18,.4)}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:.5rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-\[\#00DDFF\]{--tw-text-opacity:1;color:rgb(0 221 255/var(--tw-text-opacity,1))}.text-\[\#FF0055\]{--tw-text-opacity:1;color:rgb(255 0 85/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.shadow-\[0_0_15px_rgba\(99\2c 102\2c 241\2c 0\.5\)\]{--tw-shadow:0 0 15px rgba(99,102,241,.5);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_5px_\#00DDFF\]{--tw-shadow:0 0 5px #0df;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#00DDFF\],.shadow-\[0_0_5px_\#00FF44\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_5px_\#00FF44\]{--tw-shadow:0 0 5px #0f4;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#AA00FF\]{--tw-shadow:0 0 5px #a0f;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#AA00FF\],.shadow-\[0_0_5px_\#FF0055\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_5px_\#FF0055\]{--tw-shadow:0 0 5px #f05;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#FF6600\]{--tw-shadow:0 0 5px #f60;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#FF6600\],.shadow-\[0_0_5px_\#FF9900\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_5px_\#FF9900\]{--tw-shadow:0 0 5px #f90;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#FFD500\]{--tw-shadow:0 0 5px #ffd500;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_5px_\#FFD500\],.shadow-\[0_0_5px_\#FFFFFF\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_5px_\#FFFFFF\]{--tw-shadow:0 0 5px #fff;--tw-shadow-colored:0 0 5px var(--tw-shadow-color)}.shadow-\[0_0_8px_rgba\(239\2c 68\2c 68\2c 0\.8\)\]{--tw-shadow:0 0 8px rgba(239,68,68,.8);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_0_24px_rgba\(0\2c 0\2c 0\2c 0\.5\)\]{--tw-shadow:4px 0 24px rgba(0,0,0,.5);--tw-shadow-colored:4px 0 24px var(--tw-shadow-color)}.shadow-\[4px_0_24px_rgba\(0\2c 0\2c 0\2c 0\.5\)\],.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-75{transition-duration:75ms}.last\:border-0:last-child{border-width:0}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}</style>
+    <style>
+        body {
+            background-color: #0f172a; /* Dark slate background */
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevent scrolling, full app feel */
+        }
+        
+        /* Custom scrollbar for the log box */
+        #logBox::-webkit-scrollbar {
+            width: 8px;
+        }
+        #logBox::-webkit-scrollbar-track {
+            background: #1e293b; 
+            border-radius: 4px;
+        }
+        #logBox::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 4px;
+        }
+        #logBox::-webkit-scrollbar-thumb:hover {
+            background: #64748b; 
+        }
+
+        /* Neon button effects */
+        .btn-neon {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .btn-neon:hover {
+            transform: translateY(-2px);
+        }
+        .btn-proton { border-color: #FF0055; color: #FF0055; }
+        .btn-proton:hover { background-color: #FF0055; color: white; box-shadow: 0 0 15px #FF0055; }
+        
+        .btn-alpha { border-color: #FF9900; color: #FF9900; }
+        .btn-alpha:hover { background-color: #FF9900; color: white; box-shadow: 0 0 15px #FF9900; }
+        
+        .btn-neutron { border-color: #00DDFF; color: #00DDFF; }
+        .btn-neutron:hover { background-color: #00DDFF; color: white; box-shadow: 0 0 15px #00DDFF; border-color: #00DDFF;}
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background-color: #0f172a;
+            /* Subtle grid pattern to anchor the dark background */
+            background-image: radial-gradient(#334155 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+<style>@media(max-width:640px){html,body{width:100%;height:auto;min-height:100vh;overflow:auto}body{flex-direction:column}body>div:first-of-type{width:100%;height:auto}body>div:has(> #simCanvas){order:-1;width:100%;height:clamp(210px,37vh,340px);min-height:210px;flex:none;position:sticky;top:0;z-index:20}#logBox{max-height:220px}}</style></head>
+<body class="flex h-screen w-screen m-0">
+
+    <!-- UI Panel -->
+    <div class="w-80 h-full bg-slate-900 shadow-[4px_0_24px_rgba(0,0,0,0.5)] z-10 flex flex-col relative border-r border-slate-800">
+        
+        <!-- Header -->
+        <div class="p-6 pb-4 border-b border-slate-800">
+            <h1 class="text-2xl font-bold text-slate-100 tracking-tight">Nucleus Sim</h1>
+            <p class="text-sm text-slate-400 mt-1">Stability & Beta Decay</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="p-6 border-b border-slate-800 space-y-4">
+            <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Shoot Particles</h2>
+            <button onclick="shoot('proton')" class="btn-neon btn-proton w-full py-2 px-4 border-2 rounded-lg font-bold flex justify-between items-center bg-slate-800/50">
+                <span>Proton</span> <span class="font-mono text-sm">p⁺</span>
+            </button>
+            <button onclick="shoot('alpha')" class="btn-neon btn-alpha w-full py-2 px-4 border-2 rounded-lg font-bold flex justify-between items-center bg-slate-800/50">
+                <span>Alpha Particle</span> <span class="font-mono text-sm">α</span>
+            </button>
+            <button onclick="shoot('neutron')" class="btn-neon btn-neutron w-full py-2 px-4 border-2 rounded-lg font-bold flex justify-between items-center bg-slate-800/50">
+                <span>Neutron</span> <span class="font-mono text-sm">n⁰</span>
+            </button>
+            <div class="pt-2">
+                <button onclick="resetSim()" class="btn-neon w-full py-2 px-4 border-2 border-slate-600 text-slate-400 rounded-lg font-bold flex justify-center items-center bg-slate-800/50 hover:bg-slate-700 hover:text-white hover:border-slate-500 transition-colors">
+                    <span>Reset to Hydrogen</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="p-6 border-b border-slate-800 bg-slate-800/30 flex-grow-0">
+            <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Isotope Status</h2>
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="text-5xl font-black text-slate-100" id="elementSymbol">C</div>
+                    <div class="text-md font-medium text-slate-400 mt-1" id="elementName">Carbon-12</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm"><span class="font-bold text-[#FF0055]">Z (Protons):</span> <span id="valZ" class="font-mono text-slate-200">6</span></div>
+                    <div class="text-sm"><span class="font-bold text-[#00DDFF]">N (Neutrons):</span> <span id="valN" class="font-mono text-slate-200">6</span></div>
+                    <div class="text-sm text-slate-500"><span class="font-bold">A (Mass):</span> <span id="valA" class="font-mono">12</span></div>
+                </div>
+            </div>
+            
+            <div id="stabilityBadge" class="mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-green-900/40 text-green-400 border border-green-700/50 transition-colors">
+                STABLE
+            </div>
+            <div id="decayTimerContainer" class="w-full bg-slate-700 h-1 mt-2 rounded overflow-hidden hidden">
+                <div id="decayTimerBar" class="bg-red-500 h-full w-0 transition-all duration-75 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="p-4 border-b border-slate-800 grid grid-cols-2 gap-2 text-xs font-medium text-slate-300">
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#FF0055] inline-block mr-2 shadow-[0_0_5px_#FF0055]"></span> Proton (p⁺)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#00DDFF] inline-block mr-2 shadow-[0_0_5px_#00DDFF]"></span> Neutron (n⁰)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#AA00FF] inline-block mr-2 shadow-[0_0_5px_#AA00FF]"></span> Positron (e⁺)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#FFD500] inline-block mr-2 shadow-[0_0_5px_#FFD500]"></span> Electron (e⁻)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#00FF44] inline-block mr-2 shadow-[0_0_5px_#00FF44]"></span> Neutrino (ν)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#FF6600] inline-block mr-2 shadow-[0_0_5px_#FF6600]"></span> Anti-ν (ν̄)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#FFFFFF] border border-slate-400 inline-block mr-2 shadow-[0_0_5px_#FFFFFF]"></span> Gamma Ray (γ)</div>
+            <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#FF9900] inline-block mr-2 shadow-[0_0_5px_#FF9900]"></span> Alpha Emitted (α)</div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="flex-grow p-4 overflow-y-auto bg-slate-900/50" id="logBox">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Event Log</div>
+            <ul id="eventLog" class="space-y-2 text-xs text-slate-400">
+                <li class="py-1">Simulation started with stable Hydrogen-1.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Canvas -->
+    <div class="flex-grow relative h-full">
+        <canvas id="simCanvas"></canvas>
+    </div>
+
+    <script>
+        // -- Constants & Colors (Neon on White) --
+        const COLORS = {
+            proton: '#FF0055',       // Bright Red-Pink
+            neutron: '#00DDFF',      // Bright Cyan
+            electron: '#FFD500',     // Neon Yellow
+            positron: '#AA00FF',     // Neon Purple
+            neutrino: '#00FF44',     // Neon Green
+            antineutrino: '#FF6600', // Neon Orange
+            alpha: '#FF9900',        // Orange-Yellow for the cluster wrapper
+            gamma: '#FFFFFF'         // Pure white for gamma photon
+        };
+
+        const ELEMENTS = [
+            'Neutronium', 'Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 
+            'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium', 'Aluminum', 'Silicon', 'Phosphorus', 
+            'Sulfur', 'Chlorine', 'Argon', 'Potassium', 'Calcium', 'Scandium', 'Titanium', 'Vanadium', 
+            'Chromium', 'Manganese', 'Iron', 'Cobalt', 'Nickel', 'Copper', 'Zinc', 'Gallium', 'Germanium',
+            'Arsenic', 'Selenium', 'Bromine', 'Krypton', 'Rubidium', 'Strontium', 'Yttrium', 'Zirconium',
+            'Niobium', 'Molybdenum', 'Technetium', 'Ruthenium', 'Rhodium', 'Palladium', 'Silver', 'Cadmium',
+            'Indium', 'Tin', 'Antimony', 'Tellurium', 'Iodine', 'Xenon', 'Cesium', 'Barium', 'Lanthanum',
+            'Cerium', 'Praseodymium', 'Neodymium', 'Promethium', 'Samarium', 'Europium', 'Gadolinium',
+            'Terbium', 'Dysprosium', 'Holmium', 'Erbium', 'Thulium', 'Ytterbium', 'Lutetium', 'Hafnium',
+            'Tantalum', 'Tungsten', 'Rhenium', 'Osmium', 'Iridium', 'Platinum', 'Gold', 'Mercury',
+            'Thallium', 'Lead', 'Bismuth', 'Polonium', 'Astatine', 'Radon', 'Francium', 'Radium',
+            'Actinium', 'Thorium', 'Protactinium', 'Uranium', 'Neptunium', 'Plutonium', 'Americium',
+            'Curium', 'Berkelium', 'Californium', 'Einsteinium', 'Fermium', 'Mendelevium', 'Nobelium',
+            'Lawrencium', 'Rutherfordium', 'Dubnium', 'Seaborgium', 'Bohrium', 'Hassium', 'Meitnerium',
+            'Darmstadtium', 'Roentgenium', 'Copernicium', 'Nihonium', 'Flerovium', 'Moscovium',
+            'Livermorium', 'Tennessine', 'Oganesson'
+        ];
+
+        const SYMBOLS = [
+            'n', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 
+            'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn',
+            'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh',
+            'Pd', 'Ag', 'Cd', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba', 'La', 'Ce', 'Pr', 'Nd',
+            'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu', 'Hf', 'Ta', 'W', 'Re',
+            'Os', 'Ir', 'Pt', 'Au', 'Hg', 'Tl', 'Pb', 'Bi', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Th',
+            'Pa', 'U', 'Np', 'Pu', 'Am', 'Cm', 'Bk', 'Cf', 'Es', 'Fm', 'Md', 'No', 'Lr', 'Rf', 'Db',
+            'Sg', 'Bh', 'Hs', 'Mt', 'Ds', 'Rg', 'Cn', 'Nh', 'Fl', 'Mc', 'Lv', 'Ts', 'Og'
+        ];
+
+        // Magic numbers for shell model
+        const MAGIC_Z = [2, 8, 20, 28, 50, 82, 114];
+        const MAGIC_N = [2, 8, 20, 28, 50, 82, 126, 184];
+
+        // -- State Variables --
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width = canvas.width = canvas.parentElement.clientWidth;
+        let height = canvas.height = canvas.parentElement.clientHeight;
+        let centerX = width / 2;
+        let centerY = height / 2;
+
+        let nucleons = [];
+        let projectiles = [];
+        let emittedParticles = [];
+
+        let currentZ = 1;
+        let currentN = 0;
+        let currentStatus = 'stable'; // 'stable', 'beta+', 'beta-', 'alpha', 'gamma'
+        let isExcited = false;
+        let decayTimer = 0;
+        const DECAY_THRESHOLD = 150; // frames (~2.5 seconds)
+
+        // -- Initialization --
+        function initNucleus() {
+            nucleons = [];
+            for (let i = 0; i < currentZ; i++) addNucleonToCenter('proton');
+            for (let i = 0; i < currentN; i++) addNucleonToCenter('neutron');
+            updateUI();
+        }
+
+        function resetSim() {
+            currentZ = 1;
+            currentN = 0;
+            currentStatus = 'stable';
+            isExcited = false;
+            decayTimer = 0;
+            nucleons = [];
+            projectiles = [];
+            emittedParticles = [];
+            
+            document.getElementById('eventLog').innerHTML = ''; 
+            logEvent("Simulation reset to stable Hydrogen-1.");
+            
+            initNucleus();
+            checkStability();
+        }
+
+        function addNucleonToCenter(type) {
+            // Random scatter near center
+            let angle = Math.random() * Math.PI * 2;
+            let radius = Math.random() * 20;
+            nucleons.push(new Nucleon(centerX + Math.cos(angle)*radius, centerY + Math.sin(angle)*radius, type));
+        }
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = canvas.parentElement.clientWidth;
+            height = canvas.height = canvas.parentElement.clientHeight;
+            centerX = width / 2;
+            centerY = height / 2;
+        });
+
+        // -- Classes --
+        class Nucleon {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5);
+                this.vy = (Math.random() - 0.5);
+                this.type = type; // 'proton' or 'neutron'
+                this.radius = 14;
+            }
+
+            draw(ctx) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = COLORS[this.type];
+                
+                // Neon glow
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = COLORS[this.type];
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Border
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+
+                // Symbol
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.type === 'proton' ? '+' : '', this.x, this.y);
+            }
+        }
+
+        class Projectile {
+            constructor(type) {
+                this.type = type; // 'proton', 'neutron', 'alpha'
+                let angle = Math.random() * Math.PI * 2;
+                let startDist = Math.max(width, height) * 0.6;
+                this.x = centerX + Math.cos(angle) * startDist;
+                this.y = centerY + Math.sin(angle) * startDist;
+                
+                let speed = 8;
+                this.vx = -Math.cos(angle) * speed;
+                this.vy = -Math.sin(angle) * speed;
+                this.radius = this.type === 'alpha' ? 20 : 14;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+            }
+
+            draw(ctx) {
+                if (this.type === 'alpha') {
+                    // Draw a cluster of 4
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = COLORS.alpha;
+                    
+                    const drawSub = (ox, oy, c) => {
+                        ctx.beginPath();
+                        ctx.arc(this.x + ox, this.y + oy, 10, 0, Math.PI*2);
+                        ctx.fillStyle = c;
+                        ctx.fill();
+                    };
+                    drawSub(-6, -6, COLORS.proton);
+                    drawSub(6, 6, COLORS.proton);
+                    drawSub(-6, 6, COLORS.neutron);
+                    drawSub(6, -6, COLORS.neutron);
+                    ctx.shadowBlur = 0;
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = COLORS[this.type];
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = COLORS[this.type];
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(this.type === 'proton' ? 'p+' : 'n', this.x, this.y);
+                }
+            }
+        }
+
+        class EmittedParticle {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type; // 'electron', 'positron', 'neutrino', 'antineutrino', 'gamma', 'alpha_emitted', 'proton_emitted', 'neutron_emitted'
+                let angle = Math.random() * Math.PI * 2;
+                let speed = Math.random() * 4 + 6;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.radius = (type === 'neutrino' || type === 'antineutrino') ? 6 : (type === 'alpha_emitted' ? 15 : 8);
+                
+                if (type === 'proton_emitted' || type === 'neutron_emitted') this.radius = 12;
+
+                this.history = [];
+                this.life = 255;
+                this.phase = 0; // For gamma wave
+            }
+
+            update() {
+                this.history.push({x: this.x, y: this.y});
+                if (this.history.length > 15) this.history.shift();
+                
+                if (this.type === 'gamma') {
+                    // Wavy motion for photon
+                    this.phase += 0.5;
+                    let perpX = -this.vy;
+                    let perpY = this.vx;
+                    let len = Math.sqrt(perpX*perpX + perpY*perpY);
+                    perpX /= len; perpY /= len;
+                    let waveStr = Math.sin(this.phase) * 5;
+                    this.x += this.vx + perpX * waveStr;
+                    this.y += this.vy + perpY * waveStr;
+                } else {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                }
+                this.life -= 2;
+            }
+
+            draw(ctx) {
+                if (this.type === 'alpha_emitted') {
+                    // Draw alpha cluster
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = COLORS.alpha;
+                    const drawSub = (ox, oy, c) => {
+                        ctx.beginPath();
+                        ctx.arc(this.x + ox, this.y + oy, 8, 0, Math.PI*2);
+                        ctx.fillStyle = c;
+                        ctx.fill();
+                    };
+                    drawSub(-5, -5, COLORS.proton);
+                    drawSub(5, 5, COLORS.proton);
+                    drawSub(-5, 5, COLORS.neutron);
+                    drawSub(5, -5, COLORS.neutron);
+                    ctx.shadowBlur = 0;
+                    return;
+                }
+
+                let drawColor = COLORS[this.type];
+                if (this.type === 'proton_emitted') drawColor = COLORS.proton;
+                if (this.type === 'neutron_emitted') drawColor = COLORS.neutron;
+
+                if (this.history.length > 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.history[0].x, this.history[0].y);
+                    for(let i=1; i<this.history.length; i++) {
+                        ctx.lineTo(this.history[i].x, this.history[i].y);
+                    }
+                    ctx.strokeStyle = this.type === 'gamma' ? '#ccc' : drawColor;
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = 'round';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = drawColor;
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                }
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = drawColor;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = drawColor;
+                if (this.type === 'gamma') { ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1; ctx.stroke(); }
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Tiny Label
+                ctx.fillStyle = this.type === 'gamma' ? '#000' : '#fff';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                let label = '';
+                if(this.type==='electron') label = '-';
+                if(this.type==='positron') label = '+';
+                if(this.type==='neutrino') label = 'v';
+                if(this.type==='antineutrino') label = 'v̄';
+                if(this.type==='gamma') label = 'γ';
+                if(this.type==='proton_emitted') label = 'p⁺';
+                if(this.type==='neutron_emitted') label = 'n⁰';
+                ctx.fillText(label, this.x, this.y);
+            }
+        }
+
+        // -- Core Logic --
+
+        function shoot(type) {
+            projectiles.push(new Projectile(type));
+            logEvent(`Shot ${type} towards nucleus.`);
+        }
+
+        function checkStability() {
+            if (isExcited) {
+                currentStatus = 'gamma';
+                decayTimer = 0;
+                updateUI();
+                return;
+            }
+
+            if (currentZ === 0) {
+                currentStatus = currentN > 0 ? 'beta-' : 'stable'; 
+                updateUI();
+                return;
+            }
+            if (currentZ === 1 && currentN === 0) {
+                currentStatus = 'stable'; 
+                updateUI();
+                return;
+            }
+
+            const stableMap = {
+                1: [0, 1], 2: [1, 2], 3: [3, 4], 4: [5], 5: [5, 6], 
+                6: [6, 7], 7: [7, 8], 8: [8, 9, 10], 9: [10], 10: [10, 11, 12]
+            };
+
+            let isStable = false;
+            let isIsland = false;
+            let A = currentZ + currentN;
+            let pRatio = currentN / currentZ;
+
+            // Theoretical Island of Stability check (Z~114, N~184)
+            if (currentZ >= 110 && currentZ <= 126 && currentN >= 170 && currentN <= 196) {
+                let distToIslandCenter = Math.sqrt(Math.pow(currentZ - 114, 2) + Math.pow(currentN - 184, 2));
+                if (distToIslandCenter <= 8) {
+                    isIsland = true;
+                }
+            }
+
+            // Empirical ideal neutron curve incorporating mass formula
+            let idealN = Math.round(currentZ + Math.pow(currentZ, 2) / 170);
+            let nDiff = currentN - idealN;
+            
+            // Tolerance band (widens with mass, gets bonus from magic numbers)
+            let tolerance = 2 + Math.floor(currentZ / 20);
+            if (MAGIC_Z.includes(currentZ)) tolerance += 2;
+            if (MAGIC_N.includes(currentN)) tolerance += 2;
+
+            if (stableMap[currentZ] && stableMap[currentZ].includes(currentN)) {
+                isStable = true;
+            } else if (Math.abs(nDiff) <= tolerance) {
+                isStable = true;
+            }
+
+            // Drip Lines (Extreme imbalance)
+            if (currentZ >= 2 && currentN === 0) {
+                currentStatus = 'proton_emission';
+            } else if (currentZ > 2 && pRatio < 0.5) {
+                currentStatus = 'proton_emission';
+            } else if (currentZ > 0 && pRatio > 2.5 && currentN > 3) {
+                currentStatus = 'neutron_emission';
+            } 
+            else if (isIsland) {
+                currentStatus = 'island';
+                decayTimer = 0;
+            }
+            // Superheavies outside the island rapidly alpha decay
+            else if (currentZ > 82 && !isIsland && (!isStable || currentZ > 92)) {
+                if (nDiff < -tolerance) currentStatus = 'beta+'; // Prioritize fixing extreme ratio first
+                else currentStatus = 'alpha';
+            } 
+            else if (isStable) {
+                currentStatus = 'stable';
+                decayTimer = 0;
+            } 
+            else {
+                if (nDiff < 0) currentStatus = 'beta+';
+                else currentStatus = 'beta-';
+            }
+            updateUI();
+        }
+
+        function executeDecay() {
+            if (currentStatus === 'gamma') {
+                // Gamma Decay (Photon Emission)
+                isExcited = false;
+                emittedParticles.push(new EmittedParticle(centerX, centerY, 'gamma'));
+                logEvent(`Gamma Decay: Nucleus relaxed to ground state. Emitted Gamma Ray (γ).`);
+            } else if (currentStatus === 'alpha') {
+                // Alpha Decay
+                if (currentZ >= 2 && currentN >= 2) {
+                    // Remove 2 protons and 2 neutrons
+                    let pRemoved = 0, nRemoved = 0;
+                    for (let i = nucleons.length - 1; i >= 0; i--) {
+                        if (nucleons[i].type === 'proton' && pRemoved < 2) {
+                            nucleons.splice(i, 1);
+                            pRemoved++;
+                        } else if (nucleons[i].type === 'neutron' && nRemoved < 2) {
+                            nucleons.splice(i, 1);
+                            nRemoved++;
+                        }
+                    }
+                    currentZ -= 2;
+                    currentN -= 2;
+                    emittedParticles.push(new EmittedParticle(centerX, centerY, 'alpha_emitted'));
+                    isExcited = true; // Often leaves nucleus in excited state
+                    logEvent(`Alpha Decay: Emitted Alpha Particle (α). Nucleus is excited.`);
+                }
+            } else if (currentStatus === 'proton_emission') {
+                // Eject a proton because Coulomb force overpowered Strong force
+                let protons = nucleons.filter(n => n.type === 'proton');
+                if (protons.length > 0) {
+                    // Remove proton furthest from center
+                    protons.sort((a, b) => {
+                        let da = Math.pow(a.x - centerX, 2) + Math.pow(a.y - centerY, 2);
+                        let db = Math.pow(b.x - centerX, 2) + Math.pow(b.y - centerY, 2);
+                        return db - da;
+                    });
+                    let p = protons[0];
+                    nucleons.splice(nucleons.indexOf(p), 1);
+                    currentZ--;
+                    emittedParticles.push(new EmittedParticle(p.x, p.y, 'proton_emitted'));
+                    logEvent(`Proton Emission: Nucleus beyond drip line! Ejected a Proton (p⁺).`);
+                }
+            } else if (currentStatus === 'neutron_emission') {
+                // Eject a neutron due to extreme neutron excess
+                let neutrons = nucleons.filter(n => n.type === 'neutron');
+                if (neutrons.length > 0) {
+                    let n = neutrons[Math.floor(Math.random() * neutrons.length)];
+                    nucleons.splice(nucleons.indexOf(n), 1);
+                    currentN--;
+                    emittedParticles.push(new EmittedParticle(n.x, n.y, 'neutron_emitted'));
+                    logEvent(`Neutron Emission: Nucleus beyond drip line! Ejected a Neutron (n⁰).`);
+                }
+            } else if (currentStatus === 'beta+') {
+                // Beta Plus (Positron Emission): Proton turns into Neutron
+                let protons = nucleons.filter(n => n.type === 'proton');
+                if (protons.length > 0) {
+                    let p = protons[Math.floor(Math.random() * protons.length)];
+                    p.type = 'neutron'; // Transmute
+                    
+                    // Emit Positron and Neutrino
+                    emittedParticles.push(new EmittedParticle(p.x, p.y, 'positron'));
+                    emittedParticles.push(new EmittedParticle(p.x, p.y, 'neutrino'));
+                    
+                    currentZ--;
+                    currentN++;
+                    isExcited = Math.random() > 0.4; // Chance to be excited
+                    logEvent(`Beta+ Decay: A <span class="font-bold">bound</span> proton used binding energy to transform into a Neutron. Emitted Positron (e⁺) & Neutrino (ν).`);
+                }
+            } else if (currentStatus === 'beta-') {
+                // Beta Minus (Electron Emission): Neutron turns into Proton
+                let neutrons = nucleons.filter(n => n.type === 'neutron');
+                if (neutrons.length > 0) {
+                    let n = neutrons[Math.floor(Math.random() * neutrons.length)];
+                    n.type = 'proton'; // Transmute
+                    
+                    // Emit Electron and Antineutrino
+                    emittedParticles.push(new EmittedParticle(n.x, n.y, 'electron'));
+                    emittedParticles.push(new EmittedParticle(n.x, n.y, 'antineutrino'));
+                    
+                    currentZ++;
+                    currentN--;
+                    isExcited = Math.random() > 0.4; // Chance to be excited
+                    logEvent(`Beta- Decay: Neutron transformed into Proton. Emitted Electron (e⁻) & Antineutrino (ν̄).`);
+                }
+            }
+            
+            decayTimer = 0;
+            checkStability(); // Re-evaluate immediately
+            updateUI();
+        }
+
+        // -- UI Updates --
+        function updateUI() {
+            document.getElementById('valZ').innerText = currentZ;
+            document.getElementById('valN').innerText = currentN;
+            document.getElementById('valA').innerText = currentZ + currentN;
+            
+            let sym = SYMBOLS[Math.min(currentZ, SYMBOLS.length - 1)] || '???';
+            let name = ELEMENTS[Math.min(currentZ, ELEMENTS.length - 1)] || 'Unknown';
+            
+            let displayName = `${name}-${currentZ + currentN}`;
+            if (isExcited) {
+                sym += '^*';
+                displayName += ' (Excited)';
+            }
+
+            document.getElementById('elementSymbol').innerText = sym;
+            document.getElementById('elementName').innerText = displayName;
+
+            let badge = document.getElementById('stabilityBadge');
+            let timerContainer = document.getElementById('decayTimerContainer');
+
+            if (currentStatus === 'stable') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-green-900/40 text-green-400 border border-green-700/50";
+                badge.innerText = "STABLE ISOTOPE";
+                timerContainer.classList.add('hidden');
+            } else if (currentStatus === 'island') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-indigo-900/40 text-indigo-400 border border-indigo-500/50 shadow-[0_0_15px_rgba(99,102,241,0.5)] animate-pulse";
+                badge.innerText = "🌟 ISLAND OF STABILITY 🌟";
+                timerContainer.classList.add('hidden');
+            } else if (currentStatus === 'proton_emission' || currentStatus === 'neutron_emission') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-red-900/40 text-red-400 border border-red-700/50 animate-pulse";
+                badge.innerText = "CRITICAL: Immediate Emission Pending";
+                timerContainer.classList.remove('hidden');
+            } else if (currentStatus === 'gamma') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-blue-900/40 text-blue-400 border border-blue-700/50 animate-pulse";
+                badge.innerText = "EXCITED: Gamma Emission Pending";
+                timerContainer.classList.remove('hidden');
+            } else if (currentStatus === 'alpha') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-orange-900/40 text-orange-400 border border-orange-700/50 animate-pulse";
+                badge.innerText = "UNSTABLE: Alpha Decay Pending";
+                timerContainer.classList.remove('hidden');
+            } else if (currentStatus === 'beta+') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-purple-900/40 text-purple-400 border border-purple-700/50 animate-pulse";
+                badge.innerText = "UNSTABLE: Beta+ Decay Pending";
+                timerContainer.classList.remove('hidden');
+            } else if (currentStatus === 'beta-') {
+                badge.className = "mt-4 py-2 px-3 rounded text-center font-bold text-sm bg-yellow-900/40 text-yellow-400 border border-yellow-700/50 animate-pulse";
+                badge.innerText = "UNSTABLE: Beta- Decay Pending";
+                timerContainer.classList.remove('hidden');
+            }
+        }
+
+        function logEvent(msg) {
+            let ul = document.getElementById('eventLog');
+            let li = document.createElement('li');
+            li.className = "py-1 border-b border-slate-800 last:border-0";
+            
+            // Color code specific keywords
+            msg = msg.replace('Beta+', '<span class="text-purple-400 font-bold">Beta+</span>');
+            msg = msg.replace('Beta-', '<span class="text-yellow-400 font-bold">Beta-</span>');
+            msg = msg.replace('Alpha Decay', '<span class="text-orange-400 font-bold">Alpha Decay</span>');
+            msg = msg.replace('Gamma Decay', '<span class="text-blue-400 font-bold">Gamma Decay</span>');
+            msg = msg.replace('Positron', '<span class="text-purple-400 font-bold">Positron</span>');
+            msg = msg.replace('Electron', '<span class="text-yellow-400 font-bold">Electron</span>');
+            msg = msg.replace('Neutrino', '<span class="text-green-400 font-bold">Neutrino</span>');
+            msg = msg.replace('Antineutrino', '<span class="text-orange-400 font-bold">Antineutrino</span>');
+            msg = msg.replace('Gamma Ray', '<span class="text-slate-100 font-bold bg-slate-700 px-1 rounded shadow-sm border border-slate-600">Gamma Ray</span>');
+            msg = msg.replace('Absorbed', '<span class="text-blue-400 font-bold">Absorbed</span>');
+
+            li.innerHTML = msg;
+            ul.appendChild(li);
+            
+            // Keep only last 20 logs
+            if (ul.children.length > 20) {
+                ul.removeChild(ul.firstChild);
+            }
+            
+            let logBox = document.getElementById('logBox');
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        // -- Physics & Animation Loop --
+        function updatePhysics() {
+            // 1. Calculate Center of Mass
+            let cx = 0, cy = 0;
+            if (nucleons.length > 0) {
+                nucleons.forEach(n => { cx += n.x; cy += n.y; });
+                cx /= nucleons.length; cy /= nucleons.length;
+            }
+
+            // Screen centering vector (moves the whole nucleus smoothly to the center of the canvas)
+            let centerDriftX = (centerX - cx) * 0.05;
+            let centerDriftY = (centerY - cy) * 0.05;
+
+            // 2. Apply Soft Forces (Velocity Step)
+            // Proton-Proton Electrostatic Repulsion (Pushes protons towards the surface)
+            for (let i = 0; i < nucleons.length; i++) {
+                for (let j = i + 1; j < nucleons.length; j++) {
+                    let n1 = nucleons[i];
+                    let n2 = nucleons[j];
+                    if (n1.type === 'proton' && n2.type === 'proton') {
+                        let dx = n2.x - n1.x;
+                        let dy = n2.y - n1.y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist > 0.1) {
+                            // REDUCED: The strong force completely dominates at this scale.
+                            // This small force just ensures protons prefer the outer edge over time.
+                            let force = 1.0 / dist; 
+                            n1.vx -= (dx / dist) * force;
+                            n1.vy -= (dy / dist) * force;
+                            n2.vx += (dx / dist) * force;
+                            n2.vy += (dy / dist) * force;
+                        }
+                    }
+                }
+            }
+
+            nucleons.forEach(n => {
+                // Strong Nuclear Cohesion: Linear pull towards center of mass (acts like surface tension)
+                let dx = cx - n.x;
+                let dy = cy - n.y;
+                n.vx += dx * 0.01; 
+                n.vy += dy * 0.01;
+
+                // Screen Centering vector
+                n.vx += centerDriftX;
+                n.vy += centerDriftY;
+                
+                // Fluid Friction to bleed off excess kinetic energy
+                n.vx *= 0.85; 
+                n.vy *= 0.85;
+
+                // Move
+                n.x += n.vx;
+                n.y += n.vy;
+            });
+
+            // 3. Position-Based Dynamics (Constraint Solver) - ELIMINATES ALL JITTER
+            // This rigidly forces nucleons to not overlap, creating a perfect honeycomb packing instantly.
+            let targetDist = 26; // Nucleon radius is 14. 26 creates a 2px visual overlap so they look glued.
+            for (let iter = 0; iter < 4; iter++) { // 4 iterations guarantees solid rigidity
+                for (let i = 0; i < nucleons.length; i++) {
+                    for (let j = i + 1; j < nucleons.length; j++) {
+                        let n1 = nucleons[i];
+                        let n2 = nucleons[j];
+                        let dx = n1.x - n2.x;
+                        let dy = n1.y - n2.y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+                        
+                        if (dist < targetDist && dist > 0.001) {
+                            let overlap = targetDist - dist;
+                            let nx = dx / dist;
+                            let ny = dy / dist;
+                            
+                            // Instantly shift positions apart so they don't overlap (no velocity involved)
+                            let corrX = nx * overlap * 0.5;
+                            let corrY = ny * overlap * 0.5;
+                            
+                            n1.x += corrX;
+                            n1.y += corrY;
+                            n2.x -= corrX;
+                            n2.y -= corrY;
+                        }
+                    }
+                }
+            }
+
+            // 4. Update Projectiles & Check Collisions
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+                let p = projectiles[i];
+                p.update();
+                
+                // Distance to nucleus center
+                let dx = p.x - centerX;
+                let dy = p.y - centerY;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                
+                // Nucleus radius dynamically scales with 2D area (A^0.5)
+                let nucleusRadius = 20 + Math.pow(nucleons.length, 0.5) * 12;
+                
+                if (dist < nucleusRadius) {
+                    // Absorption!
+                    if (p.type === 'proton') {
+                        currentZ++;
+                        nucleons.push(new Nucleon(p.x, p.y, 'proton'));
+                        isExcited = true; // Absorption often excites the nucleus
+                        logEvent("Absorbed Proton.");
+                    } else if (p.type === 'neutron') {
+                        currentN++;
+                        nucleons.push(new Nucleon(p.x, p.y, 'neutron'));
+                        isExcited = true;
+                        logEvent("Absorbed Neutron.");
+                    } else if (p.type === 'alpha') {
+                        currentZ += 2;
+                        currentN += 2;
+                        nucleons.push(new Nucleon(p.x - 5, p.y - 5, 'proton'));
+                        nucleons.push(new Nucleon(p.x + 5, p.y + 5, 'proton'));
+                        nucleons.push(new Nucleon(p.x - 5, p.y + 5, 'neutron'));
+                        nucleons.push(new Nucleon(p.x + 5, p.y - 5, 'neutron'));
+                        isExcited = true;
+                        logEvent("Absorbed Alpha Particle (2p, 2n).");
+                    }
+                    projectiles.splice(i, 1);
+                    checkStability();
+                } else if (dist > Math.max(width, height) * 2) {
+                    // Missed / flew away
+                    projectiles.splice(i, 1);
+                }
+            }
+
+            // 5. Update Emitted Particles
+            for (let i = emittedParticles.length - 1; i >= 0; i--) {
+                let ep = emittedParticles[i];
+                ep.update();
+                if (ep.x < -100 || ep.x > width + 100 || ep.y < -100 || ep.y > height + 100 || ep.life <= 0) {
+                    emittedParticles.splice(i, 1);
+                }
+            }
+
+            // 6. Handle Decay Timer
+            if (currentStatus !== 'stable' && currentStatus !== 'island') {
+                decayTimer++;
+                let bar = document.getElementById('decayTimerBar');
+                bar.style.width = Math.min(100, (decayTimer / DECAY_THRESHOLD) * 100) + '%';
+                
+                // Color change based on decay type
+                if (currentStatus === 'beta+') bar.className = 'h-full transition-all duration-75 bg-purple-500';
+                else if (currentStatus === 'beta-') bar.className = 'h-full transition-all duration-75 bg-yellow-500';
+                else if (currentStatus === 'alpha') bar.className = 'h-full transition-all duration-75 bg-orange-500';
+                else if (currentStatus === 'gamma') bar.className = 'h-full transition-all duration-75 bg-blue-500';
+                else if (currentStatus === 'proton_emission' || currentStatus === 'neutron_emission') bar.className = 'h-full transition-all duration-75 bg-red-500';
+
+                if (decayTimer >= DECAY_THRESHOLD) {
+                    executeDecay();
+                }
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw emitted particles first (behind nucleus)
+            emittedParticles.forEach(ep => ep.draw(ctx));
+
+            // Draw Nucleons
+            nucleons.forEach(n => n.draw(ctx));
+
+            // Draw Projectiles
+            projectiles.forEach(p => p.draw(ctx));
+        }
+
+        function animate() {
+            updatePhysics();
+            draw();
+            requestAnimationFrame(animate);
+        }
+
+        // Start
+        initNucleus();
+        checkStability();
+        animate();
+
+    </script>
+</body>
+</html>

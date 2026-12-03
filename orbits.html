@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centripetal Force Simulation</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.absolute{position:absolute}.relative{position:relative}.left-0{left:0}.top-0{top:0}.z-10{z-index:10}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.flex{display:flex}.grid{display:grid}.h-1\/3{height:33.333333%}.h-4{height:1rem}.h-full{height:100%}.h-screen{height:100vh}.w-4{width:1rem}.w-full{width:100%}.w-screen{width:100vw}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-5{gap:1.25rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-blue-900\/50{border-color:rgba(30,58,138,.5)}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81/var(--tw-border-opacity,1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-blue-900\/20{background-color:rgba(30,58,138,.2)}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-gray-950{--tw-bg-opacity:1;background-color:rgb(3 7 18/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.pb-1{padding-bottom:.25rem}.pb-3{padding-bottom:.75rem}.pt-6{padding-top:1.5rem}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.outline{outline-style:solid}@media (min-width:768px){.md\:h-full{height:100%}.md\:w-80{width:20rem}.md\:flex-row{flex-direction:row}.md\:border-b-0{border-bottom-width:0}.md\:border-r{border-right-width:1px}}</style>
+    <style>
+        /* Custom range slider styling for a more immersive look */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #60A5FA;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.8);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #374151;
+            border-radius: 2px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white h-screen w-screen overflow-hidden flex flex-col md:flex-row font-sans">
+
+    <!-- Control Panel -->
+    <div class="w-full md:w-80 bg-gray-900 border-b md:border-b-0 md:border-r border-gray-800 p-6 flex flex-col z-10 shadow-2xl flex-shrink-0 overflow-y-auto h-1/3 md:h-full">
+        <h1 class="text-2xl font-bold mb-2 text-blue-400 tracking-tight">Orbit Physics</h1>
+        <p class="text-sm text-gray-400 mb-6">Adjust the parameters to see how they affect the centripetal force required to keep the moon in orbit.</p>
+
+        <!-- Live Readout Dashboard -->
+        <div class="bg-gray-800 rounded-xl p-4 mb-6 border border-gray-700 shadow-inner">
+            <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">Centripetal Force (F<sub>c</sub>)</div>
+            <div class="flex items-end gap-2">
+                <span id="forceDisplay" class="text-3xl font-mono font-bold text-red-400">0.00</span>
+                <span class="text-gray-400 pb-1">N</span>
+            </div>
+            <div class="mt-2 text-xs font-mono text-gray-500 pb-3 border-b border-gray-700">
+                F<sub>c</sub> = m × ω² × r
+            </div>
+            
+            <div class="mt-3 grid grid-cols-2 gap-3">
+                <div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Period (T)</div>
+                    <div class="font-mono text-sm text-gray-300"><span id="periodDisplay">0.00</span> s</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Frequency (f)</div>
+                    <div class="font-mono text-sm text-gray-300"><span id="freqDisplay">0.00</span> Hz</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="flex flex-col gap-5">
+            <!-- Radius -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-gray-300">Radius (r)</label>
+                    <span id="radiusVal" class="text-sm font-mono text-blue-300">150 m</span>
+                </div>
+                <input type="range" id="radiusSlider" min="50" max="300" value="150" step="1">
+            </div>
+
+            <!-- Angular Speed -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-gray-300">Angular Speed (ω)</label>
+                    <span id="omegaVal" class="text-sm font-mono text-blue-300">1.0 rad/s</span>
+                </div>
+                <input type="range" id="omegaSlider" min="0.1" max="15.0" value="1.0" step="0.1">
+            </div>
+
+            <!-- Linear Speed -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-gray-300">Linear Speed (v)</label>
+                    <span id="vVal" class="text-sm font-mono text-green-400">150 m/s</span>
+                </div>
+                <input type="range" id="vSlider" min="5" max="1500" value="150" step="1">
+            </div>
+
+            <!-- Mass -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-gray-300">Mass (m)</label>
+                    <span id="massVal" class="text-sm font-mono text-blue-300">10 kg</span>
+                </div>
+                <input type="range" id="massSlider" min="1" max="50" value="10" step="1">
+            </div>
+        </div>
+
+        <div class="mt-auto pt-6">
+            <div class="bg-blue-900/20 border border-blue-900/50 rounded-lg p-3">
+                <h3 class="text-xs font-bold text-blue-400 mb-1 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    The Radius Paradox
+                </h3>
+                <p class="text-xs text-gray-400">If you hold <em>linear velocity</em> constant, increasing radius decreases force. But here we control <em>angular speed (ω)</em>. Keeping the same RPM at a larger radius means the moon must travel much faster linearly, requiring <strong>more</strong> force!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulation Canvas Container -->
+    <div class="flex-1 relative bg-black" id="canvasContainer">
+        <canvas id="simCanvas" class="absolute top-0 left-0 w-full h-full"></canvas>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('simCanvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('canvasContainer');
+
+            // UI Elements
+            const radiusSlider = document.getElementById('radiusSlider');
+            const omegaSlider = document.getElementById('omegaSlider');
+            const massSlider = document.getElementById('massSlider');
+            
+            const radiusVal = document.getElementById('radiusVal');
+            const omegaVal = document.getElementById('omegaVal');
+            const massVal = document.getElementById('massVal');
+            const forceDisplay = document.getElementById('forceDisplay');
+
+            // New UI Elements
+            const vSlider = document.getElementById('vSlider');
+            const vVal = document.getElementById('vVal');
+            const periodDisplay = document.getElementById('periodDisplay');
+            const freqDisplay = document.getElementById('freqDisplay');
+
+            // Simulation Variables
+            let params = {
+                r: parseFloat(radiusSlider.value),
+                omega: parseFloat(omegaSlider.value),
+                m: parseFloat(massSlider.value)
+            };
+            
+            let angle = 0;
+            let stars = [];
+
+            // Safe upper bound for logarithmic scaling (covers high velocity edge cases)
+            const MAX_FORCE_LOG = Math.log10(15000000); 
+
+            // Handle Resize
+            function resizeCanvas() {
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+                initStars(); // Re-initialize stars to fit new screen
+            }
+            window.addEventListener('resize', resizeCanvas);
+
+            // Initialize Background Stars
+            function initStars() {
+                stars = [];
+                const numStars = Math.floor((canvas.width * canvas.height) / 2000);
+                for (let i = 0; i < numStars; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 1.5,
+                        opacity: Math.random(),
+                        twinkleSpeed: (Math.random() * 0.05) + 0.01
+                    });
+                }
+            }
+
+            // Update DOM text elements and calculate force
+            function updateDisplays() {
+                radiusVal.innerText = `${params.r} m`;
+                omegaVal.innerText = `${params.omega.toFixed(1)} rad/s`;
+                massVal.innerText = `${params.m} kg`;
+                
+                const v = params.omega * params.r;
+                vVal.innerText = `${Math.round(v)} m/s`;
+
+                // Calculate additional metrics
+                const freq = params.omega / (2 * Math.PI);
+                const period = (params.omega > 0) ? (1 / freq) : 0;
+
+                // Update new displays
+                freqDisplay.innerText = freq.toFixed(2);
+                periodDisplay.innerText = period === 0 ? "∞" : period.toFixed(2);
+
+                // Calculate Force: F_c = m * w^2 * r
+                const force = params.m * Math.pow(params.omega, 2) * params.r;
+                
+                // Format with commas for readability
+                forceDisplay.innerText = Math.round(force).toLocaleString();
+                
+                return force;
+            }
+
+            // Event Listeners for mutual slider updates
+            radiusSlider.addEventListener('input', (e) => {
+                params.r = parseFloat(e.target.value);
+                vSlider.value = params.omega * params.r;
+            });
+
+            omegaSlider.addEventListener('input', (e) => {
+                params.omega = parseFloat(e.target.value);
+                vSlider.value = params.omega * params.r;
+            });
+
+            vSlider.addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                params.omega = v / params.r;
+                
+                // Adjust max dynamically if needed so the slider thumb doesn't get stuck
+                if (params.omega > parseFloat(omegaSlider.max)) {
+                    omegaSlider.max = Math.ceil(params.omega);
+                }
+                omegaSlider.value = params.omega;
+            });
+
+            massSlider.addEventListener('input', (e) => {
+                params.m = parseFloat(e.target.value);
+            });
+
+            // Draw an arrow vector
+            function drawArrow(fromx, fromy, tox, toy, width, color) {
+                const headlen = 10 + width; // Elegant, elongated head
+                const dx = tox - fromx;
+                const dy = toy - fromy;
+                const angle = Math.atan2(dy, dx);
+                
+                ctx.save();
+                
+                // Add energy glow
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 8; // Softer, more elegant glow
+                
+                // Draw main line
+                ctx.beginPath();
+                ctx.moveTo(fromx, fromy);
+                ctx.lineTo(tox, toy);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = width;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                
+                // Arrow head (Elegant open V-shape instead of bulky filled triangle)
+                ctx.beginPath();
+                ctx.moveTo(tox - headlen * Math.cos(angle - Math.PI / 8), toy - headlen * Math.sin(angle - Math.PI / 8));
+                ctx.lineTo(tox, toy);
+                ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 8), toy - headlen * Math.sin(angle + Math.PI / 8));
+                ctx.stroke();
+                
+                ctx.restore();
+            }
+
+            // Main Animation Loop
+            let lastTime = 0;
+            function animate(timestamp) {
+                const dt = (timestamp - lastTime) / 1000 || 0; // Delta time in seconds
+                lastTime = timestamp;
+
+                const force = updateDisplays();
+
+                // Clear canvas
+                ctx.fillStyle = '#030712'; // Tailwind gray-950
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Draw Stars
+                ctx.save();
+                stars.forEach(star => {
+                    star.opacity += star.twinkleSpeed;
+                    if (star.opacity > 1 || star.opacity < 0) star.twinkleSpeed *= -1;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${Math.abs(star.opacity)})`;
+                    ctx.fill();
+                });
+                ctx.restore();
+
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+
+                // Update Moon Angle (Time scaled slightly down for visual comfort)
+                angle -= params.omega * dt * 0.5; 
+
+                const moonX = cx + params.r * Math.cos(angle);
+                const moonY = cy + params.r * Math.sin(angle);
+
+                // 1. Draw Orbit Path
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, params.r, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(55, 65, 81, 0.6)'; // gray-700
+                ctx.setLineDash([5, 5]);
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+
+                // 2. Draw Center Planet
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, 25, 0, Math.PI * 2);
+                const planetGradient = ctx.createRadialGradient(cx-5, cy-5, 2, cx, cy, 25);
+                planetGradient.addColorStop(0, '#60A5FA'); // blue-400
+                planetGradient.addColorStop(1, '#1E3A8A'); // blue-900
+                ctx.fillStyle = planetGradient;
+                ctx.shadowColor = '#3B82F6';
+                ctx.shadowBlur = 20;
+                ctx.fill();
+                ctx.restore();
+
+                // 3. Draw Force Vector (from Moon towards Planet)
+                // Use a capped logarithmic scale for visual proportion
+                const currentLog = Math.log10(force + 1);
+                const forceRatio = Math.min(1, currentLog / MAX_FORCE_LOG);
+                
+                // Dynamic length constraint so it NEVER hits the planet (leaves 35px gap)
+                const maxAllowedLength = Math.max(10, params.r - 35); 
+                const baseLength = Math.min(20, maxAllowedLength * 0.3);
+                const arrowLength = baseLength + (forceRatio * (maxAllowedLength - baseLength));
+                
+                // Sleek Color Gradient: Cyan (low) -> Yellow (mid) -> Red (high)
+                let arrowColor;
+                if (forceRatio < 0.5) {
+                    const mix = forceRatio * 2; // scales 0 to 1
+                    arrowColor = `rgb(${Math.round(255 * mix)}, 255, ${Math.round(255 * (1 - mix))})`;
+                } else {
+                    const mix = (forceRatio - 0.5) * 2; // scales 0 to 1
+                    arrowColor = `rgb(255, ${Math.round(255 * (1 - mix))}, 0)`;
+                }
+
+                const angleToPlanet = Math.atan2(cy - moonY, cx - moonX);
+                const arrowEndX = moonX + arrowLength * Math.cos(angleToPlanet);
+                const arrowEndY = moonY + arrowLength * Math.sin(angleToPlanet);
+
+                // Elegant width: base 1.5px, max 3.5px
+                drawArrow(moonX, moonY, arrowEndX, arrowEndY, 1.5 + (forceRatio * 2), arrowColor);
+
+                // 4. Draw Moon
+                ctx.save();
+                ctx.beginPath();
+                // Moon size scales slightly with mass
+                const moonSize = 8 + (params.m / 50) * 12; 
+                ctx.arc(moonX, moonY, moonSize, 0, Math.PI * 2);
+                
+                const moonGradient = ctx.createRadialGradient(moonX-2, moonY-2, 1, moonX, moonY, moonSize);
+                moonGradient.addColorStop(0, '#F3F4F6'); // gray-100
+                moonGradient.addColorStop(1, '#9CA3AF'); // gray-400
+                
+                ctx.fillStyle = moonGradient;
+                ctx.shadowColor = '#FFFFFF';
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.restore();
+
+                requestAnimationFrame(animate);
+            }
+
+            // Initial Setup
+            resizeCanvas();
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+</html>

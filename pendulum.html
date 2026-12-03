@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Pendulum Simulation</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.bottom-0{bottom:0}.left-0{left:0}.top-0{top:0}.z-10{z-index:10}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.flex{display:flex}.inline-flex{display:inline-flex}.h-1\.5{height:.375rem}.h-1\/3{height:33.333333%}.h-2{height:.5rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-full{height:100%}.h-screen{height:100vh}.w-2{width:.5rem}.w-9{width:2.25rem}.w-full{width:100%}.w-screen{width:100vw}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.translate-y-full{--tw-translate-y:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/50{border-color:rgba(51,65,85,.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-slate-800\/80{border-color:rgba(30,41,59,.8)}.bg-\[\#0B1120\]{--tw-bg-opacity:1;background-color:rgb(11 17 32/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-purple-400{--tw-bg-opacity:1;background-color:rgb(192 132 252/var(--tw-bg-opacity,1))}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/50{background-color:rgba(30,41,59,.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(16\2c 185\2c 129\2c 0\.3\)\]{--tw-shadow:0 0 15px rgba(16,185,129,.3);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(37\2c 99\2c 235\2c 0\.3\)\]{--tw-shadow:0 0 15px rgba(37,99,235,.3);--tw-shadow-colored:0 0 15px var(--tw-shadow-color)}.shadow-\[0_0_15px_rgba\(37\2c 99\2c 235\2c 0\.3\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-75{transition-duration:75ms}.selection\:bg-blue-500\/30 ::-moz-selection{background-color:rgba(59,130,246,.3)}.selection\:bg-blue-500\/30 ::selection{background-color:rgba(59,130,246,.3)}.selection\:bg-blue-500\/30::-moz-selection{background-color:rgba(59,130,246,.3)}.selection\:bg-blue-500\/30::selection{background-color:rgba(59,130,246,.3)}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-4:after{content:var(--tw-content);height:1rem}.after\:w-4:after{content:var(--tw-content);width:1rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:border:after{content:var(--tw-content);border-width:1px}.after\:border-slate-300:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.after\:bg-slate-300:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:after\:border-white:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.peer:focus~.peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width:768px){.md\:h-full{height:100%}.md\:w-80{width:20rem}.md\:flex-row{flex-direction:row}.md\:border-b-0{border-bottom-width:0}.md\:border-r{border-right-width:1px}}</style>
+    <style>
+        /* Custom range slider styling */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
+            background: #60A5FA; cursor: pointer; margin-top: -6px;
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px; cursor: pointer; background: #374151; border-radius: 2px;
+        }
+        input[type=range]:focus { outline: none; }
+        
+        /* Sidebar Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 h-screen w-screen overflow-hidden flex flex-col md:flex-row font-sans selection:bg-blue-500/30">
+
+    <!-- Control Panel -->
+    <div class="w-full md:w-80 bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 p-6 flex flex-col z-10 shadow-2xl flex-shrink-0 overflow-y-auto h-1/3 md:h-full">
+        <h1 class="text-2xl font-bold mb-1 text-blue-400 tracking-tight">Pendulum Physics</h1>
+        <p class="text-xs text-slate-400 mb-6 leading-relaxed">
+            A simple gravity pendulum. Note that mass affects the energy and tension, but does not change the period (speed) of the swing!
+        </p>
+
+        <!-- Controls -->
+        <div class="bg-slate-800/50 rounded-xl p-4 mb-6 border border-slate-700/50 shadow-inner">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Parameters</h3>
+            
+            <!-- Length -->
+            <div class="mb-5">
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-slate-300">String Length (L)</label>
+                    <span id="lengthVal" class="text-sm font-mono text-blue-300">1.50 m</span>
+                </div>
+                <input type="range" id="lengthSlider" min="0.5" max="3.0" value="1.5" step="0.05">
+            </div>
+
+            <!-- Mass -->
+            <div class="mb-5">
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-slate-300">Bob Mass (m)</label>
+                    <span id="massVal" class="text-sm font-mono text-blue-300">10 kg</span>
+                </div>
+                <input type="range" id="massSlider" min="1" max="50" value="10" step="1">
+            </div>
+
+            <!-- Starting Angle -->
+            <div class="mb-5">
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-slate-300">Start Angle (θ)</label>
+                    <span id="angleVal" class="text-sm font-mono text-blue-300">45°</span>
+                </div>
+                <input type="range" id="angleSlider" min="-179" max="179" value="45" step="1">
+            </div>
+
+            <!-- Gravity (Bonus) -->
+            <div class="mb-4 pt-4 border-t border-slate-700/50">
+                <div class="flex justify-between mb-1">
+                    <label class="text-xs font-medium text-slate-400">Gravity (g)</label>
+                    <span id="gravityVal" class="text-xs font-mono text-slate-400">9.81 m/s²</span>
+                </div>
+                <input type="range" id="gravitySlider" min="1" max="25" value="9.81" step="0.1">
+            </div>
+
+            <!-- Air Resistance Toggle -->
+            <div class="flex justify-between items-center pt-4 border-t border-slate-700/50">
+                <label class="text-sm font-medium text-slate-300">Air Resistance</label>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="airResistanceToggle" class="sr-only peer" checked>
+                    <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-500"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col gap-2 mb-6">
+            <div class="flex gap-2">
+                <button id="btnPlayPause" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-2 rounded font-bold text-sm transition-colors shadow-[0_0_15px_rgba(37,99,235,0.3)]">
+                    PAUSE
+                </button>
+                <button id="btnReset" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white py-2 rounded font-bold text-sm transition-colors">
+                    RESET DROP
+                </button>
+            </div>
+            <button id="btnToggleGraph" class="w-full bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 py-2 rounded font-bold text-xs transition-colors shadow-inner">
+                SHOW REAL-TIME GRAPHS
+            </button>
+        </div>
+
+        <!-- Live Metrics / Energy Bar -->
+        <div class="mt-auto bg-slate-900 border border-slate-800 rounded-lg p-4">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Energy Conservation</h3>
+            
+            <div class="mb-3">
+                <div class="flex justify-between text-xs mb-1">
+                    <span class="text-emerald-400">Kinetic (KE)</span>
+                    <span id="keVal" class="font-mono text-slate-400">0 J</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-1.5">
+                    <div id="keBar" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-75" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-xs mb-1">
+                    <span class="text-purple-400">Potential (PE)</span>
+                    <span id="peVal" class="font-mono text-slate-400">0 J</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-1.5">
+                    <div id="peBar" class="bg-purple-400 h-1.5 rounded-full transition-all duration-75" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-slate-800 flex justify-between text-xs">
+                <span class="text-slate-500">Total Energy</span>
+                <span id="teVal" class="font-mono text-slate-300">0 J</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Container -->
+    <div class="flex-1 relative bg-[#0B1120] flex justify-center items-center overflow-hidden" id="canvasContainer">
+        <!-- Trail Canvas (fades slowly) -->
+        <canvas id="trailCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none"></canvas>
+        <!-- Main Physics Canvas -->
+        <canvas id="mainCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none"></canvas>
+
+        <!-- Graph Overlay -->
+        <div id="graphOverlay" class="absolute bottom-0 left-0 w-full h-48 bg-slate-900/80 border-t border-slate-700 transition-transform duration-300 translate-y-full flex flex-col backdrop-blur-sm">
+            <div class="px-4 py-2 border-b border-slate-800/80 flex justify-between items-center text-xs">
+                <span class="font-bold text-slate-400 tracking-wider">REAL-TIME ENERGY</span>
+                <div class="flex gap-4">
+                    <span class="text-emerald-400 flex items-center gap-1.5"><div class="w-2 h-2 bg-emerald-400 rounded-full"></div> Kinetic</span>
+                    <span class="text-purple-400 flex items-center gap-1.5"><div class="w-2 h-2 bg-purple-400 rounded-full"></div> Potential</span>
+                    <span class="text-slate-400 flex items-center gap-1.5"><div class="w-2 h-2 bg-slate-400 rounded-full"></div> Total</span>
+                </div>
+            </div>
+            <div class="flex-1 relative w-full h-full">
+                <canvas id="graphCanvas" class="absolute top-0 left-0 w-full h-full"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- State & Physics Variables ---
+        let isRunning = true;
+        let lastTime = 0;
+        
+        let showGraph = false;
+        let energyHistory = [];
+        const maxGraphPoints = 600; // ~10 seconds of history at 60fps
+
+        // Physics constants & state
+        let g = 9.81;            // Gravity (m/s^2)
+        let L = 1.5;             // Length (m)
+        let M = 10;              // Mass (kg)
+        let startAngleDeg = 45;  // Initial angle in degrees
+        
+        let theta = startAngleDeg * (Math.PI / 180); // Current angle (radians)
+        let omega = 0;           // Angular velocity (rad/s)
+        let alpha = 0;           // Angular acceleration (rad/s^2)
+        
+        let useAirResistance = true;
+        const dampingAmount = 0.9995;  // Very slight air resistance
+        const pixelsPerMeter = 120; // Visual scale factor
+
+        // --- DOM Elements ---
+        const lengthSlider = document.getElementById('lengthSlider');
+        const massSlider = document.getElementById('massSlider');
+        const angleSlider = document.getElementById('angleSlider');
+        const gravitySlider = document.getElementById('gravitySlider');
+        const airResistanceToggle = document.getElementById('airResistanceToggle');
+        
+        const lengthVal = document.getElementById('lengthVal');
+        const massVal = document.getElementById('massVal');
+        const angleVal = document.getElementById('angleVal');
+        const gravityVal = document.getElementById('gravityVal');
+        
+        const btnPlayPause = document.getElementById('btnPlayPause');
+        const btnReset = document.getElementById('btnReset');
+        
+        const keBar = document.getElementById('keBar');
+        const peBar = document.getElementById('peBar');
+        const keVal = document.getElementById('keVal');
+        const peVal = document.getElementById('peVal');
+        const teVal = document.getElementById('teVal');
+
+        const container = document.getElementById('canvasContainer');
+        const mainCanvas = document.getElementById('mainCanvas');
+        const trailCanvas = document.getElementById('trailCanvas');
+        const graphCanvas = document.getElementById('graphCanvas');
+        const graphOverlay = document.getElementById('graphOverlay');
+        const btnToggleGraph = document.getElementById('btnToggleGraph');
+        
+        const ctx = mainCanvas.getContext('2d');
+        const trailCtx = trailCanvas.getContext('2d');
+        const graphCtx = graphCanvas.getContext('2d');
+
+        // --- Setup & Resizing ---
+        let originX, originY;
+
+        function resize() {
+            mainCanvas.width = container.clientWidth;
+            mainCanvas.height = container.clientHeight;
+            trailCanvas.width = container.clientWidth;
+            trailCanvas.height = container.clientHeight;
+            
+            // Set pivot point near the top center
+            originX = mainCanvas.width / 2;
+            originY = mainCanvas.height * 0.15;
+            
+            // Redraw immediately on resize so it doesn't blink out if paused
+            draw();
+        }
+
+        window.addEventListener('resize', resize);
+
+        // --- Event Listeners ---
+        function resetPendulum() {
+            theta = parseFloat(angleSlider.value) * (Math.PI / 180);
+            omega = 0;
+            alpha = 0;
+            energyHistory = []; // Reset graph data
+            trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+            if (!isRunning) draw(); // Force a draw update if paused
+        }
+
+        lengthSlider.addEventListener('input', (e) => {
+            L = parseFloat(e.target.value);
+            lengthVal.innerText = L.toFixed(2) + ' m';
+            if(!isRunning) draw();
+        });
+
+        massSlider.addEventListener('input', (e) => {
+            M = parseFloat(e.target.value);
+            massVal.innerText = M + ' kg';
+            if(!isRunning) draw();
+        });
+
+        angleSlider.addEventListener('input', (e) => {
+            startAngleDeg = parseFloat(e.target.value);
+            angleVal.innerText = startAngleDeg + '°';
+            resetPendulum();
+        });
+
+        gravitySlider.addEventListener('input', (e) => {
+            g = parseFloat(e.target.value);
+            gravityVal.innerText = g.toFixed(2) + ' m/s²';
+        });
+
+        airResistanceToggle.addEventListener('change', (e) => {
+            useAirResistance = e.target.checked;
+        });
+
+        btnToggleGraph.addEventListener('click', () => {
+            showGraph = !showGraph;
+            if (showGraph) {
+                graphOverlay.classList.remove('translate-y-full');
+                btnToggleGraph.innerText = "HIDE REAL-TIME GRAPHS";
+                btnToggleGraph.classList.add('bg-slate-700', 'text-white');
+            } else {
+                graphOverlay.classList.add('translate-y-full');
+                btnToggleGraph.innerText = "SHOW REAL-TIME GRAPHS";
+                btnToggleGraph.classList.remove('bg-slate-700', 'text-white');
+            }
+            if (!isRunning) draw(); // Update graph state if paused
+        });
+
+        btnReset.addEventListener('click', resetPendulum);
+
+        btnPlayPause.addEventListener('click', () => {
+            isRunning = !isRunning;
+            if (isRunning) {
+                btnPlayPause.innerText = "PAUSE";
+                btnPlayPause.className = "flex-1 bg-blue-600 hover:bg-blue-500 text-white py-2 rounded font-bold text-sm transition-colors shadow-[0_0_15px_rgba(37,99,235,0.3)]";
+                lastTime = performance.now();
+                animate(lastTime);
+            } else {
+                btnPlayPause.innerText = "PLAY";
+                btnPlayPause.className = "flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded font-bold text-sm transition-colors shadow-[0_0_15px_rgba(16,185,129,0.3)]";
+            }
+        });
+
+        // --- Physics Engine ---
+        function updatePhysics(dt) {
+            // dt is clamped to avoid instability if tab is out of focus
+            if (dt > 0.1) dt = 0.1;
+
+            // Simple Euler-Cromer integration for the pendulum
+            // Equation of motion: a = -(g/L) * sin(theta)
+            alpha = -(g / L) * Math.sin(theta);
+            
+            omega += alpha * dt;
+            if (useAirResistance) {
+                omega *= dampingAmount; // Apply slight air friction
+            }
+            theta += omega * dt;
+        }
+
+        // --- Rendering ---
+        function draw() {
+            // Clear main canvas
+            ctx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+
+            // Fade the trail canvas slightly to create motion blur history
+            trailCtx.fillStyle = 'rgba(11, 17, 32, 0.1)'; // Matches background color
+            trailCtx.fillRect(0, 0, trailCanvas.width, trailCanvas.height);
+
+            // Calculate Bob Position
+            // x = L * sin(theta), y = L * cos(theta)
+            const visualLength = L * pixelsPerMeter;
+            const bobX = originX + visualLength * Math.sin(theta);
+            const bobY = originY + visualLength * Math.cos(theta);
+
+            // Draw Trail (Dot at current bob position)
+            if (isRunning) {
+                trailCtx.beginPath();
+                trailCtx.arc(bobX, bobY, 2, 0, Math.PI * 2);
+                trailCtx.fillStyle = '#60A5FA'; // Blue trail
+                trailCtx.fill();
+            }
+
+            // Draw Pivot Bracket
+            ctx.beginPath();
+            ctx.moveTo(originX - 20, originY);
+            ctx.lineTo(originX + 20, originY);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#475569';
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.arc(originX, originY, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#94A3B8';
+            ctx.fill();
+
+            // Draw String
+            ctx.beginPath();
+            ctx.moveTo(originX, originY);
+            ctx.lineTo(bobX, bobY);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#64748B';
+            ctx.stroke();
+
+            // Draw Bob (Radius scales slightly with mass: r = cube_root(M) * factor)
+            const bobRadius = Math.pow(M, 1/3) * 6 + 4;
+            
+            // Bob Glow
+            ctx.beginPath();
+            ctx.arc(bobX, bobY, bobRadius * 1.5, 0, Math.PI * 2);
+            const gradient = ctx.createRadialGradient(bobX, bobY, bobRadius*0.5, bobX, bobY, bobRadius*1.5);
+            gradient.addColorStop(0, 'rgba(96, 165, 250, 0.4)');
+            gradient.addColorStop(1, 'rgba(96, 165, 250, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Bob Core
+            ctx.beginPath();
+            ctx.arc(bobX, bobY, bobRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#3B82F6';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#93C5FD';
+            ctx.stroke();
+
+            // --- Update UI Data (Energy) ---
+            // Kinetic Energy: 1/2 * m * v^2 ... v = omega * L
+            const v = omega * L;
+            const KE = 0.5 * M * (v * v);
+            
+            // Potential Energy: m * g * h ... h = L - L*cos(theta)
+            const h = L - L * Math.cos(theta);
+            const PE = M * g * h;
+            
+            const TotalEnergy = KE + PE;
+
+            // Save to graph history
+            energyHistory.push({ ke: KE, pe: PE, te: TotalEnergy });
+            if (energyHistory.length > maxGraphPoints) {
+                energyHistory.shift();
+            }
+
+            // Find Max potential energy for scaling the progress bars
+            const maxH = L - L * Math.cos(startAngleDeg * Math.PI / 180);
+            // If the pendulum swung higher than its start (e.g. via gravity change), re-evaluate max
+            let maxE = M * g * L * 2; // Absolute max possible if it does a full loop
+            let localMaxE = M * g * maxH; 
+            if (TotalEnergy > localMaxE) localMaxE = TotalEnergy;
+            if (localMaxE === 0) localMaxE = 1; // Prevent divide by zero
+            
+            // Update Bars
+            keVal.innerText = Math.round(KE) + ' J';
+            peVal.innerText = Math.round(PE) + ' J';
+            teVal.innerText = Math.round(TotalEnergy) + ' J';
+            
+            keBar.style.width = Math.min(100, (KE / localMaxE) * 100) + '%';
+            peBar.style.width = Math.min(100, (PE / localMaxE) * 100) + '%';
+            
+            // Draw live graph if enabled
+            if (showGraph) {
+                drawGraph(localMaxE);
+            }
+        }
+
+        function drawGraph(maxE) {
+            // Keep graph canvas dimensions matched to DOM dynamically
+            if (graphCanvas.width !== graphCanvas.clientWidth) graphCanvas.width = graphCanvas.clientWidth;
+            if (graphCanvas.height !== graphCanvas.clientHeight) graphCanvas.height = graphCanvas.clientHeight;
+
+            const w = graphCanvas.width;
+            const h = graphCanvas.height;
+            
+            graphCtx.clearRect(0, 0, w, h);
+            if (energyHistory.length === 0 || maxE === 0) return;
+
+            const paddingY = 15;
+            const drawH = h - paddingY * 2;
+            const stepX = w / maxGraphPoints;
+
+            // Helper to draw a single energy line
+            const drawLine = (key, color, thickness) => {
+                graphCtx.beginPath();
+                graphCtx.strokeStyle = color;
+                graphCtx.lineWidth = thickness;
+                graphCtx.lineJoin = 'round';
+                
+                for (let i = 0; i < energyHistory.length; i++) {
+                    const val = energyHistory[i][key];
+                    const x = w - (energyHistory.length - 1 - i) * stepX;
+                    const y = h - paddingY - (val / maxE) * drawH;
+                    
+                    if (i === 0) graphCtx.moveTo(x, y);
+                    else graphCtx.lineTo(x, y);
+                }
+                graphCtx.stroke();
+            };
+
+            // Draw order (Total in background, PE/KE on top)
+            drawLine('te', '#64748B', 2); // Total Energy (Slate)
+            drawLine('pe', '#C084FC', 2); // Potential (Purple)
+            drawLine('ke', '#34D399', 2); // Kinetic (Emerald)
+        }
+
+        // --- Main Loop ---
+        function animate(time) {
+            if (!isRunning) return;
+
+            // Calculate delta time in seconds
+            const dt = (time - lastTime) / 1000;
+            lastTime = time;
+
+            // Run physics step
+            if (dt > 0) {
+                // Run multiple sub-steps for better physics precision
+                const subSteps = 10;
+                const subDt = dt / subSteps;
+                for(let i = 0; i < subSteps; i++) {
+                    updatePhysics(subDt);
+                }
+            }
+
+            // Render
+            draw();
+
+            requestAnimationFrame(animate);
+        }
+
+        // Initialize
+        resize();
+        resetPendulum();
+        lastTime = performance.now();
+        requestAnimationFrame(animate);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Density Simulation</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-4{height:1rem}.w-4{width:1rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-none{border-style:none}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.border-white\/50{border-color:hsla(0,0%,100%,.5)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.bg-white\/40{background-color:hsla(0,0%,100%,.4)}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129/var(--tw-text-opacity,1))}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (min-width:768px){.md\:w-1\/2{width:50%}.md\:flex-row{flex-direction:row}}</style>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Pastel Animated Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #ffb3ba; /* Pastel Pink */
+            top: -100px;
+            left: -100px;
+        }
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #bae1ff; /* Pastel Blue */
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #baffc9; /* Pastel Green */
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border-radius: 24px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 3px rgba(186, 225, 255, 0.5);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, rgba(255,255,255,1), rgba(255,255,255,0.8));
+        }
+
+        /* Beaker Styles */
+        .beaker-container {
+            position: relative;
+            width: 140px;
+            height: 220px;
+            margin: 0 auto;
+        }
+        
+        .beaker {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* Glossy reflection on beaker */
+        .beaker::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 20%;
+            height: 90%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            border-radius: 50%;
+            transform: skewX(-10deg);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Measurement markings */
+        .beaker-marks {
+            position: absolute;
+            left: -15px;
+            bottom: 10px;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: rgba(100, 100, 100, 0.6);
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .liquid {
+            position: absolute;
+            width: 100%;
+            height: 0%; /* Default empty */
+            left: 0;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Liquid Wave Effect */
+        .liquid::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 200%;
+            height: 10px;
+            background: inherit;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: wave 3s infinite linear;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .liquid-p-color { background-color: #ffb3ba; }
+        .liquid-q-color { background-color: #bae1ff; }
+
+    </style>
+</head>
+<body class="text-gray-700 p-4">
+
+    <!-- Background decorative blobs -->
+    <div aria-hidden="true" style="position:fixed;inset:0;overflow:hidden;pointer-events:none"><div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div></div>
+
+    <!-- Main App Container -->
+    <div class="glass-panel w-full max-w-4xl p-8 flex flex-col md:flex-row gap-10">
+        
+        <!-- Left Panel: Controls -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <h1 class="text-3xl font-bold mb-2 text-gray-800 tracking-tight">Density Simulator</h1>
+            <p class="text-sm text-gray-600 mb-8 font-medium">Calculate density and observe how immiscible liquids settle. <br> <span class="text-indigo-500 bg-indigo-50 px-2 py-1 rounded-md mt-2 inline-block">Volume is fixed at 1 cm³</span></p>
+
+            <div class="space-y-6">
+                <!-- Liquid P Input -->
+                <div class="glass-panel p-5 border-none shadow-sm bg-white/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="font-semibold text-gray-800 flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full liquid-p-color shadow-inner"></div>
+                            Liquid P
+                        </label>
+                        <span class="text-xs font-bold text-gray-500">Mass (g)</span>
+                    </div>
+                    <input type="number" id="massP" value="2.5" step="0.1" min="0.1" 
+                           class="glass-input w-full p-3 rounded-xl text-lg font-medium text-gray-800" 
+                           placeholder="Enter mass for P">
+                </div>
+
+                <!-- Liquid Q Input -->
+                <div class="glass-panel p-5 border-none shadow-sm bg-white/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="font-semibold text-gray-800 flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full liquid-q-color shadow-inner"></div>
+                            Liquid Q
+                        </label>
+                        <span class="text-xs font-bold text-gray-500">Mass (g)</span>
+                    </div>
+                    <input type="number" id="massQ" value="1.2" step="0.1" min="0.1" 
+                           class="glass-input w-full p-3 rounded-xl text-lg font-medium text-gray-800" 
+                           placeholder="Enter mass for Q">
+                </div>
+
+                <button onclick="simulate()" class="glass-button w-full py-4 rounded-xl font-bold text-indigo-900 text-lg tracking-wide">
+                    Pour Liquids & Simulate
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Visualization -->
+        <div class="w-full md:w-1/2 flex flex-col items-center justify-center bg-white/20 rounded-2xl p-6 border border-white/40">
+            
+            <div class="mb-8 text-center h-16">
+                <h2 class="text-lg font-semibold text-gray-800">Observation</h2>
+                <p id="result-text" class="text-sm text-gray-600 mt-1">Awaiting simulation...</p>
+            </div>
+
+            <!-- Beaker Graphic -->
+            <div class="beaker-container">
+                <div class="beaker-marks">
+                    <span>-</span>
+                    <span>-</span>
+                    <span>-</span>
+                    <span>-</span>
+                    <span>-</span>
+                </div>
+                <div class="beaker" id="beaker">
+                    <!-- Liquids will be injected here via JS -->
+                    <div id="bottom-liquid" class="liquid" style="bottom: 0;"></div>
+                    <div id="top-liquid" class="liquid" style="bottom: 50%;"></div>
+                </div>
+            </div>
+
+            <!-- Legend/Data Display -->
+            <div class="mt-10 grid grid-cols-2 gap-4 w-full">
+                <div class="bg-white/40 p-3 rounded-lg text-center shadow-sm border border-white/50">
+                    <p class="text-xs text-gray-500 font-semibold mb-1">Density P</p>
+                    <p id="densityP-display" class="text-lg font-bold text-gray-800">-- g/cm³</p>
+                </div>
+                <div class="bg-white/40 p-3 rounded-lg text-center shadow-sm border border-white/50">
+                    <p class="text-xs text-gray-500 font-semibold mb-1">Density Q</p>
+                    <p id="densityQ-display" class="text-lg font-bold text-gray-800">-- g/cm³</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Constants
+        const VOLUME = 1; // Fixed volume = 1 cm^3
+
+        // Elements
+        const massPInput = document.getElementById('massP');
+        const massQInput = document.getElementById('massQ');
+        const densityPDisplay = document.getElementById('densityP-display');
+        const densityQDisplay = document.getElementById('densityQ-display');
+        const resultText = document.getElementById('result-text');
+        
+        const bottomLiquid = document.getElementById('bottom-liquid');
+        const topLiquid = document.getElementById('top-liquid');
+
+        function simulate() {
+            // Get values
+            const massP = parseFloat(massPInput.value);
+            const massQ = parseFloat(massQInput.value);
+
+            // Validation
+            if (isNaN(massP) || isNaN(massQ) || massP <= 0 || massQ <= 0) {
+                alert("Please enter valid positive numbers for mass.");
+                return;
+            }
+
+            // Calculate Density (Density = Mass / Volume)
+            const densityP = massP / VOLUME;
+            const densityQ = massQ / VOLUME;
+
+            // Update UI Data
+            densityPDisplay.textContent = densityP.toFixed(2) + ' g/cm³';
+            densityQDisplay.textContent = densityQ.toFixed(2) + ' g/cm³';
+
+            // Reset classes
+            bottomLiquid.className = 'liquid';
+            topLiquid.className = 'liquid';
+            
+            // Temporary empty height to trigger animation re-flow
+            bottomLiquid.style.height = '0%';
+            topLiquid.style.height = '0%';
+
+            // Small timeout to allow CSS transition to reset before filling
+            setTimeout(() => {
+                if (densityP > densityQ) {
+                    // P is heavier, P sinks
+                    fillBeaker('P', 'Q', densityP, densityQ);
+                    resultText.innerHTML = `Liquid P is denser (<span class="font-bold">${densityP.toFixed(2)}</span>) than Liquid Q (<span class="font-bold">${densityQ.toFixed(2)}</span>). <br/>Liquid P sinks to the bottom.`;
+                } else if (densityQ > densityP) {
+                    // Q is heavier, Q sinks
+                    fillBeaker('Q', 'P', densityQ, densityP);
+                    resultText.innerHTML = `Liquid Q is denser (<span class="font-bold">${densityQ.toFixed(2)}</span>) than Liquid P (<span class="font-bold">${densityP.toFixed(2)}</span>). <br/>Liquid Q sinks to the bottom.`;
+                } else {
+                    // Equal densities
+                    fillBeakerEqual();
+                    resultText.innerHTML = `Both liquids have the exact same density (<span class="font-bold">${densityP.toFixed(2)} g/cm³</span>). <br/>They remain suspended together.`;
+                }
+            }, 100);
+        }
+
+        function fillBeaker(bottomName, topName, bottomDensity, topDensity) {
+            // Set styles for bottom liquid
+            bottomLiquid.classList.add(`liquid-${bottomName.toLowerCase()}-color`);
+            bottomLiquid.style.height = '45%';
+            bottomLiquid.style.bottom = '0';
+            bottomLiquid.textContent = `Liq ${bottomName} (${bottomDensity.toFixed(1)})`;
+
+            // Set styles for top liquid
+            topLiquid.classList.add(`liquid-${topName.toLowerCase()}-color`);
+            topLiquid.style.height = '45%';
+            topLiquid.style.bottom = '45%';
+            topLiquid.textContent = `Liq ${topName} (${topDensity.toFixed(1)})`;
+        }
+
+        function fillBeakerEqual() {
+            // If equal, we'll split them vertically to show they mix or exist equally 
+            // but since they are immiscible, they might just form layers. 
+            // We'll stack them arbitrarily but note the equality.
+            bottomLiquid.classList.add('liquid-p-color');
+            bottomLiquid.style.height = '45%';
+            bottomLiquid.style.bottom = '0';
+            bottomLiquid.textContent = `Liquid P`;
+
+            topLiquid.classList.add('liquid-q-color');
+            topLiquid.style.height = '45%';
+            topLiquid.style.bottom = '45%';
+            topLiquid.textContent = `Liquid Q`;
+        }
+
+        // Run once on load to show initial state based on default HTML values
+        window.onload = () => {
+            simulate();
+        };
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projectile Wars</title>
+    
+    <!-- Tailwind CSS -->
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1\/2{left:50%}.left-4{left:1rem}.right-6{right:1.5rem}.top-1\/2{top:50%}.top-4{top:1rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0{margin-left:0}.mr-0{margin-right:0}.mt-1{margin-top:.25rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[2\/1\]{aspect-ratio:2/1}.h-56{height:14rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-56{width:14rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\[1000px\]{max-width:1000px}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-crosshair{cursor:crosshair}.cursor-not-allowed{cursor:not-allowed}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-\[\#115511\]{--tw-border-opacity:1;border-color:rgb(17 85 17/var(--tw-border-opacity,1))}.border-\[\#39ff14\]{--tw-border-opacity:1;border-color:rgb(57 255 20/var(--tw-border-opacity,1))}.border-\[\#ff3131\]{--tw-border-opacity:1;border-color:rgb(255 49 49/var(--tw-border-opacity,1))}.bg-\[\#020202\]{--tw-bg-opacity:1;background-color:rgb(2 2 2/var(--tw-bg-opacity,1))}.bg-\[\#050505\]{--tw-bg-opacity:1;background-color:rgb(5 5 5/var(--tw-bg-opacity,1))}.bg-\[\#115511\]{--tw-bg-opacity:1;background-color:rgb(17 85 17/var(--tw-bg-opacity,1))}.bg-\[\#39ff14\]{--tw-bg-opacity:1;background-color:rgb(57 255 20/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-black\/90{background-color:rgba(0,0,0,.9)}.bg-\[linear-gradient\(transparent_50\%\2c rgba\(0\2c 0\2c 0\2c 0\.25\)_50\%\)\]{background-image:linear-gradient(transparent 50%,rgba(0,0,0,.25) 0)}.bg-\[length\:100\%_4px\]{background-size:100% 4px}.object-cover{-o-object-fit:cover;object-fit:cover}.p-12{padding:3rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-12{padding-left:3rem;padding-right:3rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-12{padding-left:3rem}.pr-4{padding-right:1rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#39ff14\]{--tw-text-opacity:1;color:rgb(57 255 20/var(--tw-text-opacity,1))}.text-\[\#ff3131\]{--tw-text-opacity:1;color:rgb(255 49 49/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.placeholder-\[\#115511\]::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(17 85 17/var(--tw-placeholder-opacity,1))}.placeholder-\[\#115511\]::placeholder{--tw-placeholder-opacity:1;color:rgb(17 85 17/var(--tw-placeholder-opacity,1))}.opacity-5{opacity:.05}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.mix-blend-overlay{mix-blend-mode:overlay}.shadow-\[0_0_10px_\#115511\]{--tw-shadow:0 0 10px #151;--tw-shadow-colored:0 0 10px var(--tw-shadow-color)}.shadow-\[0_0_10px_\#115511\],.shadow-\[0_0_15px_\#ff3131_inset\2c 0_0_15px_\#ff3131\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_15px_\#ff3131_inset\2c 0_0_15px_\#ff3131\]{--tw-shadow:0 0 15px #ff3131 inset,0 0 15px #ff3131;--tw-shadow-colored:inset 0 0 15px var(--tw-shadow-color),0 0 15px var(--tw-shadow-color)}.shadow-\[0_0_15px_currentColor\]{--tw-shadow:0 0 15px currentColor;--tw-shadow-colored:0 0 15px var(--tw-shadow-color)}.shadow-\[0_0_15px_currentColor\],.shadow-\[0_0_20px_\#39ff14\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_20px_\#39ff14\]{--tw-shadow:0 0 20px #39ff14;--tw-shadow-colored:0 0 20px var(--tw-shadow-color)}.shadow-\[0_0_30px_\#000\]{--tw-shadow:0 0 30px #000;--tw-shadow-colored:0 0 30px var(--tw-shadow-color)}.shadow-\[0_0_30px_\#000\],.shadow-\[0_0_30px_\#ff3131\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_30px_\#ff3131\]{--tw-shadow:0 0 30px #ff3131;--tw-shadow-colored:0 0 30px var(--tw-shadow-color)}.shadow-\[0_0_30px_currentColor\]{--tw-shadow:0 0 30px currentColor;--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.drop-shadow-\[0_0_10px_currentColor\]{--tw-drop-shadow:drop-shadow(0 0 10px currentColor)}.drop-shadow-\[0_0_10px_currentColor\],.drop-shadow-\[0_0_15px_\#ff3131\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_15px_\#ff3131\]{--tw-drop-shadow:drop-shadow(0 0 15px #ff3131)}.drop-shadow-\[0_0_5px_currentColor\]{--tw-drop-shadow:drop-shadow(0 0 5px currentColor)}.drop-shadow-\[0_0_5px_currentColor\],.drop-shadow-\[0_0_8px_currentColor\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_8px_currentColor\]{--tw-drop-shadow:drop-shadow(0 0 8px currentColor)}.drop-shadow-\[0_0_8px_rgba\(57\2c 255\2c 20\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 0 8px rgba(57,255,20,.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-\[\#39ff14\] ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(57 255 20/var(--tw-bg-opacity,1))}.selection\:bg-\[\#39ff14\] ::selection{--tw-bg-opacity:1;background-color:rgb(57 255 20/var(--tw-bg-opacity,1))}.selection\:text-black ::-moz-selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:text-black ::selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:bg-\[\#39ff14\]::-moz-selection{--tw-bg-opacity:1;background-color:rgb(57 255 20/var(--tw-bg-opacity,1))}.selection\:bg-\[\#39ff14\]::selection{--tw-bg-opacity:1;background-color:rgb(57 255 20/var(--tw-bg-opacity,1))}.selection\:text-black::-moz-selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:bg-\[\#39ff14\]:hover{--tw-bg-opacity:1;background-color:rgb(57 255 20/var(--tw-bg-opacity,1))}.hover\:bg-\[\#ff3131\]:hover{--tw-bg-opacity:1;background-color:rgb(255 49 49/var(--tw-bg-opacity,1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:shadow-\[0_0_30px_currentColor\]:hover{--tw-shadow:0 0 30px currentColor;--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:shadow-\[0_0_15px_currentColor\]:focus{--tw-shadow:0 0 15px currentColor;--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}@media (min-width:768px){.md\:w-\[350px\]{width:350px}.md\:flex-row{flex-direction:row}.md\:border-b-0{border-bottom-width:0}.md\:border-r-2{border-right-width:2px}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-8xl{font-size:6rem;line-height:1}}</style>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="react-18.3.1.js"></script>
+    <script crossorigin src="react-dom-18.3.1.js"></script>
+    
+    <!-- Babel for in-browser JSX compilation -->
+    
+
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #020202; }
+        .retro-font { font-family: 'VT323', monospace; text-transform: uppercase; }
+        
+        /* CRT Overlay Effects */
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.25));
+            background-size: 100% 4px; pointer-events: none;
+        }
+        .crt-flicker { animation: flicker 0.15s infinite; pointer-events: none; }
+        @keyframes flicker { 0% { opacity: 0.95; } 100% { opacity: 1.0; } }
+
+        /* Retro Slider Track */
+        input[type=range] { -webkit-appearance: none; background: transparent; width: 100%; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 28px; width: 16px; background: #000; border: 2px solid #39ff14;
+            cursor: pointer; margin-top: -12px; box-shadow: 0 0 8px #39ff14;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px; cursor: pointer; background: #39ff14; box-shadow: 0 0 5px #39ff14;
+        }
+
+        /* Red Slider Overrides */
+        .slider-red::-webkit-slider-thumb { border-color: #ff3131 !important; box-shadow: 0 0 8px #ff3131 !important; }
+        .slider-red::-webkit-slider-runnable-track { background: #ff3131 !important; box-shadow: 0 0 5px #ff3131 !important; }
+        
+        .glow-text { text-shadow: 0 0 8px #39ff14; }
+        .glow-border { box-shadow: 0 0 10px #39ff14 inset, 0 0 10px #39ff14; }
+
+        /* Firing Button Flash Animations */
+        @keyframes flashGreen {
+            0%, 100% { background-color: #050505; color: #39ff14; box-shadow: 0 0 15px #39ff14; }
+            50% { background-color: #39ff14; color: #000; box-shadow: 0 0 30px #39ff14; }
+        }
+        @keyframes flashRed {
+            0%, 100% { background-color: #050505; color: #ff3131; box-shadow: 0 0 15px #ff3131; }
+            50% { background-color: #ff3131; color: #000; box-shadow: 0 0 30px #ff3131; }
+        }
+        .flash-green { animation: flashGreen 0.5s infinite !important; opacity: 1 !important; pointer-events: none; }
+        .flash-red { animation: flashRed 0.5s infinite !important; opacity: 1 !important; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+const {
+  useState,
+  useEffect,
+  useRef,
+  useCallback
+} = React;
+
+// --- INLINE ICONS ---
+const RocketIcon = ({
+  className
+}) => /*#__PURE__*/React.createElement("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "24",
+  height: "24",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: className
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"
+}));
+const TargetIcon = ({
+  className
+}) => /*#__PURE__*/React.createElement("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "24",
+  height: "24",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: className
+}, /*#__PURE__*/React.createElement("circle", {
+  cx: "12",
+  cy: "12",
+  r: "10"
+}), /*#__PURE__*/React.createElement("circle", {
+  cx: "12",
+  cy: "12",
+  r: "6"
+}), /*#__PURE__*/React.createElement("circle", {
+  cx: "12",
+  cy: "12",
+  r: "2"
+}));
+const CalculatorIcon = ({
+  className
+}) => /*#__PURE__*/React.createElement("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "24",
+  height: "24",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: className
+}, /*#__PURE__*/React.createElement("rect", {
+  width: "16",
+  height: "20",
+  x: "4",
+  y: "2",
+  rx: "2"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "8",
+  x2: "16",
+  y1: "6",
+  y2: "6"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "16",
+  x2: "16",
+  y1: "14",
+  y2: "18"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M16 10h.01"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M12 10h.01"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M8 10h.01"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M12 14h.01"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M8 14h.01"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M12 18h.01"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M8 18h.01"
+}));
+const RefreshCwIcon = ({
+  className
+}) => /*#__PURE__*/React.createElement("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "24",
+  height: "24",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: className
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M3 3v5h5"
+}));
+const TimerIcon = ({
+  className
+}) => /*#__PURE__*/React.createElement("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "24",
+  height: "24",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: className
+}, /*#__PURE__*/React.createElement("line", {
+  x1: "10",
+  x2: "14",
+  y1: "2",
+  y2: "2"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "12",
+  x2: "15",
+  y1: "14",
+  y2: "11"
+}), /*#__PURE__*/React.createElement("circle", {
+  cx: "12",
+  cy: "14",
+  r: "8"
+}));
+
+// --- SHARED CONSTANTS & PHYSICS ---
+const G = 9.81;
+const CANVAS_W = 1000;
+const CANVAS_H = 500;
+const GROUND_Y = 430;
+const HIT_TOLERANCE = 25;
+const TURN_TIME_LIMIT = 240; // 4 minutes
+
+const formatTime = seconds => {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${s.toString().padStart(2, '0')}`;
+};
+
+// --- WEB AUDIO ENGINE ---
+const AudioEngine = (() => {
+  let ctx = null;
+  const init = () => {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+  };
+  const playBeep = (val, type) => {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    // Choose synth type based on input
+    osc.type = type === 'power' ? 'square' : 'triangle';
+
+    // Map values to frequencies for a dynamic sweep
+    // Power (10-100) -> 150Hz - 600Hz
+    // Angle (0-180) -> 200Hz - 800Hz
+    let freq = type === 'power' ? 150 + (val - 10) / 90 * 450 : 200 + val / 180 * 600;
+    osc.frequency.setValueAtTime(freq, t);
+
+    // Quick envelope for a "blip"
+    gain.gain.setValueAtTime(0.05, t); // keep it relatively quiet
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.05);
+  };
+  const playShoot = () => {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(400, t);
+    osc.frequency.exponentialRampToValueAtTime(50, t + 0.3); // "pew" drop
+
+    gain.gain.setValueAtTime(0.1, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.3);
+  };
+  const playExplosion = isHit => {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+
+    // Create noise burst
+    const noise = ctx.createBufferSource();
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < buffer.length; i++) data[i] = Math.random() * 2 - 1;
+    noise.buffer = buffer;
+
+    // Filter to make it sound muffled/explosive
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = 'lowpass';
+    noiseFilter.frequency.setValueAtTime(isHit ? 1000 : 2000, t);
+    noiseFilter.frequency.exponentialRampToValueAtTime(isHit ? 100 : 200, t + 0.5);
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(isHit ? 0.6 : 0.3, t);
+    noiseGain.gain.exponentialRampToValueAtTime(0.01, t + (isHit ? 1.0 : 0.5));
+    noise.connect(noiseFilter).connect(noiseGain).connect(ctx.destination);
+    noise.start(t);
+
+    // Add a low bass "boom" on hits
+    if (isHit) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(100, t);
+      osc.frequency.exponentialRampToValueAtTime(20, t + 1.0);
+      const oscGain = ctx.createGain();
+      oscGain.gain.setValueAtTime(0.6, t);
+      oscGain.gain.exponentialRampToValueAtTime(0.01, t + 1.0);
+      osc.connect(oscGain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 1.0);
+    }
+  };
+  return {
+    init,
+    playBeep,
+    playShoot,
+    playExplosion
+  };
+})();
+
+// --- SHARED VFX & DRAWING FUNCTIONS ---
+const updateExplosions = (explosions, dt) => {
+  for (let i = explosions.length - 1; i >= 0; i--) {
+    let e = explosions[i];
+    e.life += dt;
+    e.radius = e.life / e.maxLife * e.maxRadius;
+    if (e.life >= e.maxLife) explosions.splice(i, 1);
+  }
+};
+const drawRetroExplosions = (ctx, explosions, isBg) => {
+  explosions.forEach(exp => {
+    const progress = exp.life / exp.maxLife;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, (1 - progress) * (isBg ? 0.3 : 1.0));
+    ctx.strokeStyle = exp.color;
+    ctx.lineWidth = isBg ? 1 : 2;
+
+    // Outer blast wave
+    ctx.beginPath();
+    ctx.arc(exp.x, exp.y, exp.radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Inner concentric waves for foreground explosions
+    if (!isBg && exp.radius > 5) {
+      ctx.beginPath();
+      ctx.arc(exp.x, exp.y, exp.radius * 0.6, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = exp.color;
+      ctx.globalAlpha = Math.max(0, (1 - progress) * 0.5);
+      ctx.beginPath();
+      ctx.arc(exp.x, exp.y, exp.radius * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+};
+const drawBattlezoneBackground = (ctx, width, height, originY, time = performance.now()) => {
+  ctx.fillStyle = '#020202';
+  ctx.fillRect(0, 0, width, height);
+  ctx.lineJoin = 'miter';
+  ctx.lineCap = 'butt';
+  ctx.strokeStyle = '#115511';
+  ctx.lineWidth = 1;
+  const cloudSpeed = 0.015;
+  const clouds = [{
+    y: originY - 320,
+    scale: 1,
+    offset: 0
+  }, {
+    y: originY - 250,
+    scale: 0.8,
+    offset: width * 0.3
+  }, {
+    y: originY - 360,
+    scale: 1.2,
+    offset: width * 0.7
+  }, {
+    y: originY - 290,
+    scale: 0.6,
+    offset: width * 0.5
+  }];
+  clouds.forEach((c, i) => {
+    const xPos = (time * cloudSpeed * (1 + i * 0.15) + c.offset) % (width + 400) - 200;
+    ctx.save();
+    ctx.translate(xPos, c.y);
+    ctx.scale(c.scale, c.scale);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(20, -10);
+    ctx.lineTo(40, -15);
+    ctx.lineTo(70, -10);
+    ctx.lineTo(90, 0);
+    ctx.lineTo(80, 15);
+    ctx.lineTo(50, 20);
+    ctx.lineTo(20, 15);
+    ctx.closePath();
+    ctx.moveTo(20, -10);
+    ctx.lineTo(20, 15);
+    ctx.moveTo(40, -15);
+    ctx.lineTo(50, 20);
+    ctx.moveTo(70, -10);
+    ctx.lineTo(80, 15);
+    ctx.moveTo(20, 15);
+    ctx.lineTo(70, -10);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Perspective Grid
+  ctx.strokeStyle = '#0a2a0a';
+  ctx.beginPath();
+  for (let x = 0; x < width; x += 100) {
+    ctx.moveTo(x, originY);
+    ctx.lineTo(width / 2 + (x - width / 2) * 0.1, originY - 150);
+  }
+  for (let y = originY; y > originY - 150; y -= 20) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.stroke();
+
+  // Neon Ground Line
+  ctx.strokeStyle = '#39ff14';
+  ctx.shadowColor = '#39ff14';
+  ctx.shadowBlur = 10;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, originY);
+  ctx.lineTo(width, originY);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Static Wireframe Mountains
+  ctx.beginPath();
+  ctx.moveTo(0, originY);
+  ctx.lineTo(width * 0.15, originY - 120);
+  ctx.lineTo(width * 0.25, originY - 80);
+  ctx.lineTo(width * 0.4, originY - 180);
+  ctx.lineTo(width * 0.6, originY - 50);
+  ctx.lineTo(width * 0.8, originY - 200);
+  ctx.lineTo(width, originY - 100);
+  ctx.strokeStyle = '#115511';
+  ctx.stroke();
+};
+const drawBattlezoneTank = (ctx, cx, cy, color, dir = 1) => {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(dir, 1);
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.lineWidth = 2;
+  ctx.shadowBlur = 10;
+  ctx.beginPath(); // Treads
+  ctx.moveTo(-25, 0);
+  ctx.lineTo(25, 0);
+  ctx.lineTo(35, -10);
+  ctx.lineTo(-35, -10);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath(); // Body
+  ctx.moveTo(-20, -10);
+  ctx.lineTo(20, -10);
+  ctx.lineTo(12, -20);
+  ctx.lineTo(-12, -20);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath(); // Turret Base
+  ctx.moveTo(-10, -20);
+  ctx.lineTo(10, -20);
+  ctx.lineTo(5, -25);
+  ctx.lineTo(-5, -25);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath(); // Tiny Antenna
+  ctx.moveTo(0, -25);
+  ctx.lineTo(0, -35);
+  ctx.moveTo(-2, -35);
+  ctx.lineTo(2, -35);
+  ctx.stroke();
+  ctx.restore();
+};
+const drawBattlezoneBarrel = (ctx, cx, cy, angleDeg, color, dir = 1) => {
+  ctx.save();
+  ctx.translate(cx, cy - 20);
+  ctx.scale(dir, 1);
+  ctx.rotate(-angleDeg * Math.PI / 180);
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.lineWidth = 3;
+  ctx.shadowBlur = 10;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(30, 0);
+  ctx.stroke();
+  ctx.restore();
+};
+const createVectorExplosion = (x, y, color, particleArray, particleCount = 20, isLarge = false) => {
+  for (let j = 0; j < particleCount; j++) {
+    particleArray.push({
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * (isLarge ? 40 : 20),
+      vy: Math.random() * (isLarge ? 30 : 15) + 5,
+      life: Math.random() * 1.0 + 0.5,
+      color: color
+    });
+  }
+};
+
+// ==========================================
+// BACKGROUND ANIMATION: MAIN MENU MESH
+// ==========================================
+const MenuLandscape = () => {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    let frameId;
+    let time = 0;
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', resize);
+    resize();
+    const draw = () => {
+      ctx.fillStyle = '#020202';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      time += 4;
+      const fov = 350;
+      const cy = canvas.height * 0.55;
+      const cx = canvas.width / 2;
+      const zSpacing = 80;
+      const xSpacing = 100;
+      const maxZ = 2500;
+      const cols = 50;
+      const offsetZ = time % zSpacing;
+      const worldOffsetZ = time;
+      const getH = (x, z) => {
+        const absX = Math.abs(x);
+        if (absX < 500) return -30;
+        const rise = (absX - 500) * 0.3;
+        const noise = Math.sin(x * 0.01 + z * 0.005) * 60 + Math.sin(x * 0.03) * 20;
+        return -30 - rise - noise;
+      };
+      ctx.lineWidth = 1;
+      ctx.lineJoin = 'miter';
+      for (let z = 10; z < maxZ; z += zSpacing) {
+        const actualZ = z - offsetZ;
+        if (actualZ < 10) continue;
+        const worldZ = actualZ + worldOffsetZ;
+        ctx.globalAlpha = Math.max(0, 1 - actualZ / maxZ);
+        ctx.strokeStyle = z % (zSpacing * 2) === 0 ? '#115511' : '#0a2a0a';
+        ctx.beginPath();
+        for (let x = -cols / 2; x <= cols / 2; x++) {
+          const actualX = x * xSpacing;
+          const y3d = getH(actualX, worldZ);
+          const scale = fov / actualZ;
+          const px = cx + actualX * scale;
+          const py = cy - y3d * scale;
+          if (x === -cols / 2) ctx.moveTo(px, py);else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#39ff14';
+      ctx.shadowColor = '#39ff14';
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, cy + 2);
+      ctx.lineTo(canvas.width, cy + 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      frameId = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(frameId);
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    className: "absolute inset-0 z-0 opacity-80 pointer-events-none"
+  });
+};
+
+// ==========================================
+// MODE 1: FREE MODE (2 PLAYER)
+// ==========================================
+class FreeModeSceneManager {
+  constructor(onResult) {
+    this.onResult = onResult;
+    this.randomizePositions();
+    this.reset();
+  }
+  randomizePositions() {
+    if (!this.p1) this.p1 = {
+      color: '#39ff14'
+    };
+    if (!this.p2) this.p2 = {
+      color: '#ff3131'
+    };
+    this.p1.x = Math.floor(Math.random() * 350) + 50;
+    this.p2.x = Math.floor(Math.random() * 350) + 600;
+  }
+  reset() {
+    this.projectile = null;
+    this.particles = [];
+    this.explosions = [];
+    this.bgExplosions = [];
+    this.floatingTexts = [];
+    this.isAnimating = false;
+    this.turn = 1;
+    this.barrelAngles = {
+      1: 45,
+      2: 45
+    };
+  }
+  startAnimation(turn, vel, ang) {
+    this.turn = turn;
+    this.barrelAngles[turn] = ang;
+    const isP1 = turn === 1;
+    const activeP = isP1 ? this.p1 : this.p2;
+    const dir = isP1 ? 1 : -1;
+    const angleRad = ang * (Math.PI / 180);
+    const barrelLength = 30;
+    const startX = activeP.x + Math.cos(angleRad) * barrelLength * dir;
+    const startY = GROUND_Y - 20 - Math.sin(angleRad) * barrelLength;
+    this.projectile = {
+      x: startX,
+      y: startY,
+      startX,
+      startY,
+      vx: vel * Math.cos(angleRad) * dir,
+      vy: -vel * Math.sin(angleRad),
+      t: 0,
+      trail: [],
+      color: activeP.color
+    };
+    this.isAnimating = true;
+
+    // Play shoot sound effect!
+    AudioEngine.playShoot();
+  }
+  update(dt) {
+    if (Math.random() < 0.15 * dt) {
+      this.bgExplosions.push({
+        x: Math.random() * CANVAS_W,
+        y: GROUND_Y - Math.random() * 250 - 20,
+        radius: 0,
+        maxRadius: Math.random() * 20 + 10,
+        color: Math.random() > 0.5 ? '#115511' : '#551111',
+        life: 0,
+        maxLife: 1.5 + Math.random()
+      });
+    }
+    updateExplosions(this.bgExplosions, dt);
+    updateExplosions(this.explosions, dt);
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      let p = this.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += G * 0.1;
+      p.life -= dt;
+      if (p.life <= 0) this.particles.splice(i, 1);
+    }
+    for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+      let ft = this.floatingTexts[i];
+      ft.life += dt;
+      if (ft.life >= 2.0) this.floatingTexts.splice(i, 1);
+    }
+    if (!this.isAnimating || !this.projectile) return;
+    const simSpeed = 4;
+    const p = this.projectile;
+    p.t += dt * simSpeed;
+    p.trail.push({
+      x: p.x,
+      y: p.y
+    });
+    p.x = p.startX + p.vx * p.t;
+    p.y = p.startY + p.vy * p.t + 0.5 * G * p.t * p.t;
+    const targetX = this.turn === 1 ? this.p2.x : this.p1.x;
+    let hit = false;
+    let finished = false;
+    if (p.y >= GROUND_Y - 20 && p.y <= GROUND_Y) {
+      if (Math.abs(p.x - targetX) <= 25) {
+        hit = true;
+        finished = true;
+      }
+    }
+    if (p.y >= GROUND_Y && !finished) {
+      p.y = GROUND_Y;
+      finished = true;
+      hit = Math.abs(p.x - targetX) <= 25;
+    }
+    if (finished) {
+      this.isAnimating = false;
+      const expColor = hit ? this.turn === 1 ? '#ff3131' : '#39ff14' : p.color;
+
+      // Trigger Audio explosion
+      AudioEngine.playExplosion(hit);
+      createVectorExplosion(p.x, p.y, expColor, this.particles, hit ? 40 : 15, hit);
+      this.explosions.push({
+        x: p.x,
+        y: p.y,
+        radius: 0,
+        maxRadius: hit ? 70 : 35,
+        color: expColor,
+        life: 0,
+        maxLife: hit ? 1.0 : 0.6
+      });
+      if (hit) {
+        this.floatingTexts.push({
+          x: targetX,
+          y: GROUND_Y - 50,
+          life: 0,
+          text: "+1"
+        });
+        setTimeout(() => {
+          this.randomizePositions();
+          this.particles = [];
+          this.explosions = [];
+          this.onResult(hit);
+        }, 2000);
+      } else {
+        setTimeout(() => this.onResult(hit), 1200);
+      }
+      this.projectile = null;
+    }
+  }
+  draw(ctx, time) {
+    drawBattlezoneBackground(ctx, CANVAS_W, CANVAS_H, GROUND_Y, time);
+    drawRetroExplosions(ctx, this.bgExplosions, true);
+    ctx.fillStyle = '#115511';
+    ctx.font = '16px "VT323", monospace';
+    ctx.textAlign = 'center';
+    for (let i = 100; i <= 900; i += 100) {
+      ctx.fillRect(i - 1, GROUND_Y, 2, 10);
+      ctx.fillText(`${i}M`, i, GROUND_Y + 25);
+    }
+    drawBattlezoneTank(ctx, this.p1.x, GROUND_Y, this.p1.color, 1);
+    drawBattlezoneBarrel(ctx, this.p1.x, GROUND_Y, this.barrelAngles[1], this.p1.color, 1);
+    drawBattlezoneTank(ctx, this.p2.x, GROUND_Y, this.p2.color, -1);
+    drawBattlezoneBarrel(ctx, this.p2.x, GROUND_Y, this.barrelAngles[2], this.p2.color, -1);
+    if (this.projectile) {
+      ctx.beginPath();
+      ctx.moveTo(this.projectile.startX, this.projectile.startY);
+      for (let pt of this.projectile.trail) ctx.lineTo(pt.x, pt.y);
+      ctx.lineTo(this.projectile.x, this.projectile.y);
+      ctx.strokeStyle = this.projectile.color;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#fff';
+      ctx.strokeStyle = '#fff';
+      ctx.beginPath();
+      ctx.moveTo(this.projectile.x - 4, this.projectile.y);
+      ctx.lineTo(this.projectile.x + 4, this.projectile.y);
+      ctx.moveTo(this.projectile.x, this.projectile.y - 4);
+      ctx.lineTo(this.projectile.x, this.projectile.y + 4);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    drawRetroExplosions(ctx, this.explosions, false);
+    this.particles.forEach(p => {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = p.color;
+      ctx.strokeStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x - p.vx * 0.1, p.y + p.vy * 0.1);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1.0;
+    ctx.shadowBlur = 0;
+    this.floatingTexts.forEach(ft => {
+      ctx.fillStyle = this.turn === 1 ? '#39ff14' : '#ff3131';
+      ctx.font = 'bold 36px "VT323", monospace';
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 10;
+      ctx.globalAlpha = Math.max(0, 1 - ft.life / 2);
+      ctx.fillText(ft.text, ft.x, ft.y - ft.life * 25);
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1.0;
+    });
+  }
+}
+const FreeMode = ({
+  onExit
+}) => {
+  const canvasRef = useRef(null);
+  const sceneRef = useRef(null);
+  const requestRef = useRef(null);
+  const wheelRef = useRef(null);
+  const isDraggingWheel = useRef(false);
+  const [turn, setTurn] = useState(1);
+  const [scores, setScores] = useState({
+    1: 0,
+    2: 0
+  });
+  const [velocity, setVelocity] = useState(60);
+  const [angle, setAngle] = useState(45);
+  const [p1Settings, setP1Settings] = useState({
+    vel: 60,
+    ang: 45
+  });
+  const [p2Settings, setP2Settings] = useState({
+    vel: 60,
+    ang: 45
+  });
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(TURN_TIME_LIMIT);
+  const [showTimeout, setShowTimeout] = useState(false);
+  const stateRef = useRef({
+    turn,
+    velocity,
+    angle
+  });
+  useEffect(() => {
+    stateRef.current = {
+      turn,
+      velocity,
+      angle
+    };
+  }, [turn, velocity, angle]);
+  useEffect(() => {
+    if (isAnimating || showTimeout) return;
+    const timerId = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(timerId);
+          setShowTimeout(true);
+          setTimeout(() => {
+            setShowTimeout(false);
+            setTurn(t => t === 1 ? 2 : 1);
+            setTimeLeft(TURN_TIME_LIMIT);
+          }, 2500);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timerId);
+  }, [isAnimating, showTimeout, turn]);
+  useEffect(() => {
+    let lastTime = performance.now();
+    sceneRef.current = new FreeModeSceneManager(hit => {
+      const {
+        turn: curTurn,
+        velocity: curVel,
+        angle: curAng
+      } = stateRef.current;
+      if (hit) {
+        setScores(prev => ({
+          ...prev,
+          [curTurn]: prev[curTurn] + 1
+        }));
+      }
+      setIsAnimating(false);
+      if (curTurn === 1) setP1Settings({
+        vel: curVel,
+        ang: curAng
+      });else setP2Settings({
+        vel: curVel,
+        ang: curAng
+      });
+      setTurn(curTurn === 1 ? 2 : 1);
+      setTimeLeft(TURN_TIME_LIMIT);
+    });
+    const loop = time => {
+      const dt = (time - lastTime) / 1000;
+      lastTime = time;
+      if (dt < 0.1 && sceneRef.current) {
+        sceneRef.current.update(dt);
+        if (canvasRef.current) {
+          sceneRef.current.draw(canvasRef.current.getContext('2d'), time);
+        }
+      }
+      requestRef.current = requestAnimationFrame(loop);
+    };
+    requestRef.current = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(requestRef.current);
+  }, []);
+  useEffect(() => {
+    if (turn === 1) {
+      setVelocity(p1Settings.vel);
+      setAngle(p1Settings.ang);
+    } else {
+      setVelocity(p2Settings.vel);
+      setAngle(p2Settings.ang);
+    }
+  }, [turn]);
+  useEffect(() => {
+    if (sceneRef.current) sceneRef.current.barrelAngles[turn] = angle;
+  }, [angle, turn]);
+  const updateAngleFromEvent = useCallback(e => {
+    if (!wheelRef.current || isAnimating || showTimeout) return;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const rect = wheelRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const dx = clientX - centerX;
+    const dy = centerY - clientY;
+    let rawAngle = Math.atan2(dy, dx) * 180 / Math.PI;
+    if (rawAngle < 0) rawAngle += 360;
+    if (turn === 1) {
+      if (rawAngle > 90 && rawAngle <= 270) rawAngle = 90;
+      if (rawAngle > 270) rawAngle = 0;
+      const finalAngleRound = Math.round(rawAngle);
+      if (finalAngleRound !== Math.round(stateRef.current.angle)) {
+        AudioEngine.playBeep(finalAngleRound, 'angle');
+      }
+      setAngle(rawAngle);
+    } else {
+      if (rawAngle < 90 || rawAngle > 270) rawAngle = 90;
+      if (rawAngle > 180 && rawAngle <= 270) rawAngle = 180;
+      const newAngle = 180 - rawAngle;
+      const finalAngleRound = Math.round(newAngle);
+      if (finalAngleRound !== Math.round(stateRef.current.angle)) {
+        AudioEngine.playBeep(finalAngleRound, 'angle');
+      }
+      setAngle(newAngle);
+    }
+  }, [isAnimating, showTimeout, turn]);
+  const handlePointerDown = e => {
+    if (isAnimating || showTimeout) return;
+    isDraggingWheel.current = true;
+    updateAngleFromEvent(e);
+    e.preventDefault();
+  };
+  const handlePointerMove = useCallback(e => {
+    if (isDraggingWheel.current) updateAngleFromEvent(e);
+  }, [updateAngleFromEvent]);
+  const handlePointerUp = useCallback(() => {
+    isDraggingWheel.current = false;
+  }, []);
+  useEffect(() => {
+    window.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+    window.addEventListener('touchmove', handlePointerMove, {
+      passive: false
+    });
+    window.addEventListener('touchend', handlePointerUp);
+    return () => {
+      window.removeEventListener('mousemove', handlePointerMove);
+      window.removeEventListener('mouseup', handlePointerUp);
+      window.removeEventListener('touchmove', handlePointerMove);
+      window.removeEventListener('touchend', handlePointerUp);
+    };
+  }, [handlePointerMove, handlePointerUp]);
+  const fireProjectile = () => {
+    if (isAnimating || !sceneRef.current || showTimeout) return;
+    setIsAnimating(true);
+    sceneRef.current.startAnimation(turn, velocity, angle);
+  };
+  const handleVelocityChange = e => {
+    const newVel = parseInt(e.target.value);
+    setVelocity(newVel);
+    AudioEngine.playBeep(newVel, 'power');
+  };
+  const isP1 = turn === 1;
+  const colorClass = isP1 ? 'text-[#39ff14]' : 'text-[#ff3131]';
+  const borderClass = isP1 ? 'border-[#39ff14]' : 'border-[#ff3131]';
+  const hoverClass = isP1 ? 'hover:bg-[#39ff14] hover:text-black' : 'hover:bg-[#ff3131] hover:text-black';
+  const flashClass = isAnimating ? isP1 ? 'flash-green' : 'flash-red' : '';
+  const disabledOpacityClass = !isAnimating && showTimeout ? 'opacity-50' : '';
+  const pointerAngRad = isP1 ? angle * Math.PI / 180 : (180 - angle) * Math.PI / 180;
+  const pointerX = 40 * Math.cos(pointerAngRad);
+  const pointerY = -40 * Math.sin(pointerAngRad);
+  const renderSVGTicks = () => {
+    const ticks = [];
+    const startAng = isP1 ? 0 : 90;
+    const endAng = isP1 ? 90 : 180;
+    for (let i = startAng; i <= endAng; i += 10) {
+      const isMajor = i % 30 === 0;
+      const rad = i * Math.PI / 180;
+      const innerR = isMajor ? 38 : 42;
+      const outerR = 48;
+      const x1 = innerR * Math.cos(rad);
+      const y1 = -innerR * Math.sin(rad);
+      const x2 = outerR * Math.cos(rad);
+      const y2 = -outerR * Math.sin(rad);
+      ticks.push(/*#__PURE__*/React.createElement("line", {
+        key: i,
+        x1: x1,
+        y1: y1,
+        x2: x2,
+        y2: y2,
+        stroke: "currentColor",
+        strokeWidth: "1",
+        opacity: isMajor ? 1 : 0.5
+      }));
+    }
+    return ticks;
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col md:flex-row h-screen w-full relative z-10"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: onExit,
+    className: `absolute top-4 right-6 z-50 ${colorClass} border ${borderClass} px-4 py-2 bg-black/50 backdrop-blur tracking-widest transition-colors ${hoverClass}`
+  }, "RETURN TO MENU"), /*#__PURE__*/React.createElement("div", {
+    className: `flex-1 relative cursor-crosshair bg-[#020202] flex items-center justify-center overflow-hidden border-b-2 md:border-b-0 md:border-r-2 ${borderClass}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "absolute top-4 left-1/2 -translate-x-1/2 z-10 flex gap-6 items-center border-2 border-[#115511] px-6 py-2 bg-black"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[#39ff14] font-bold drop-shadow-[0_0_5px_currentColor]"
+  }, "P1:"), /*#__PURE__*/React.createElement("span", {
+    className: "text-white text-2xl"
+  }, scores[1])), /*#__PURE__*/React.createElement("div", {
+    className: "w-px h-6 bg-[#115511]"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: `flex items-center gap-2 ${timeLeft <= 30 ? 'text-[#ff3131] animate-pulse' : 'text-[#39ff14]'}`
+  }, /*#__PURE__*/React.createElement(TimerIcon, {
+    className: "w-6 h-6"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "text-2xl font-bold tracking-widest"
+  }, formatTime(timeLeft))), /*#__PURE__*/React.createElement("div", {
+    className: "w-px h-6 bg-[#115511]"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[#ff3131] font-bold drop-shadow-[0_0_5px_currentColor]"
+  }, "P2:"), /*#__PURE__*/React.createElement("span", {
+    className: "text-white text-2xl"
+  }, scores[2]))), showTimeout && /*#__PURE__*/React.createElement("div", {
+    className: "absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-center p-8 border-4 border-[#ff3131] bg-black shadow-[0_0_30px_#ff3131]"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "text-6xl font-black text-[#ff3131] drop-shadow-[0_0_15px_#ff3131] tracking-widest animate-pulse"
+  }, "TIME EXPIRED"), /*#__PURE__*/React.createElement("p", {
+    className: "text-white mt-4 text-2xl tracking-widest"
+  }, "TURN FORFEITED"))), /*#__PURE__*/React.createElement("div", {
+    className: "w-full max-w-[1000px] aspect-[2/1] relative"
+  }, /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    width: CANVAS_W,
+    height: CANVAS_H,
+    className: "w-full h-full block"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: `w-full md:w-[350px] bg-[#050505] p-6 flex flex-col gap-8 flex-shrink-0 z-40 ${colorClass}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex-1 flex flex-col justify-center gap-12"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `text-center text-3xl font-black tracking-widest ${colorClass} drop-shadow-[0_0_8px_currentColor] border-b-2 ${borderClass} pb-4`
+  }, "PLAYER ", turn), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between text-2xl"
+  }, /*#__PURE__*/React.createElement("span", null, "POWER"), /*#__PURE__*/React.createElement("span", {
+    className: "drop-shadow-[0_0_8px_currentColor]"
+  }, velocity, " M/S")), /*#__PURE__*/React.createElement("div", {
+    className: "relative pt-2"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: "10",
+    max: "100",
+    value: velocity,
+    disabled: isAnimating || showTimeout,
+    onChange: handleVelocityChange,
+    className: `w-full ${turn === 2 ? 'slider-red' : 'slider-green'}`
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col items-center gap-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between w-full text-2xl"
+  }, /*#__PURE__*/React.createElement("span", null, "ELEVATION"), /*#__PURE__*/React.createElement("span", {
+    className: "drop-shadow-[0_0_8px_currentColor]"
+  }, Math.round(angle), "\xB0")), /*#__PURE__*/React.createElement("div", {
+    className: `relative w-56 h-56 flex items-center justify-center ${isAnimating || showTimeout ? 'cursor-not-allowed opacity-50' : 'cursor-crosshair'} select-none touch-none`,
+    ref: wheelRef,
+    onMouseDown: handlePointerDown,
+    onTouchStart: handlePointerDown
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "-50 -50 100 100",
+    className: `w-full h-full overflow-visible drop-shadow-[0_0_8px_currentColor]`
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "0",
+    cy: "0",
+    r: "48",
+    fill: "#000",
+    stroke: "currentColor",
+    strokeWidth: "1"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "0",
+    cy: "0",
+    r: "38",
+    fill: "none",
+    stroke: "currentColor",
+    opacity: "0.5",
+    strokeWidth: "0.5"
+  }), renderSVGTicks(), /*#__PURE__*/React.createElement("line", {
+    x1: "0",
+    y1: "0",
+    x2: pointerX,
+    y2: pointerY,
+    stroke: "currentColor",
+    strokeWidth: "1.5"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "0",
+    cy: "0",
+    r: "16",
+    fill: "#050505",
+    stroke: "currentColor",
+    strokeWidth: "1"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "0",
+    cy: "0",
+    r: "2",
+    fill: "#fff"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: `absolute text-sm font-bold tracking-tighter drop-shadow-[0_0_8px_currentColor] pointer-events-none mt-1 ${isP1 ? 'ml-0' : 'mr-0'}`
+  }, Math.round(angle))))), /*#__PURE__*/React.createElement("button", {
+    onClick: fireProjectile,
+    disabled: isAnimating || showTimeout,
+    className: `w-full bg-[#050505] border-2 ${borderClass} ${colorClass} text-3xl py-6 tracking-widest transition-all shadow-[0_0_15px_currentColor] hover:shadow-[0_0_30px_currentColor] active:scale-95 disabled:cursor-not-allowed font-bold ${hoverClass} ${flashClass} ${disabledOpacityClass}`
+  }, isAnimating ? 'FIRING...' : showTimeout ? 'SYSTEM LOCKED' : 'EXECUTE FIRE')));
+};
+
+// ==========================================
+// MODE 2: FIXED MODE
+// ==========================================
+class FixedModeSceneManager {
+  constructor(onResult) {
+    this.onResult = onResult;
+    this.reset();
+  }
+  reset() {
+    this.p1 = {
+      x: 100,
+      theta: 45,
+      color: '#39ff14'
+    };
+    this.p2 = {
+      x: 900,
+      theta: 45,
+      color: '#ff3131'
+    };
+    this.projectile = null;
+    this.particles = [];
+    this.explosions = [];
+    this.bgExplosions = [];
+    this.isAnimating = false;
+    this.turn = 1;
+    this.scenario = null;
+  }
+  startAnimation(guess, scenario, turn) {
+    this.turn = turn;
+    this.scenario = scenario;
+    const isP1 = turn === 1;
+    const activeP = isP1 ? this.p1 : this.p2;
+    const dir = isP1 ? 1 : -1;
+    const angleRad = activeP.theta * (Math.PI / 180);
+    const barrelLength = 30;
+    const startX = activeP.x + Math.cos(angleRad) * barrelLength * dir;
+    const startY = GROUND_Y - 20 - Math.sin(angleRad) * barrelLength;
+    let u = scenario.exact_u;
+    let theta = scenario.theta;
+    let explodeT = Infinity;
+    if (scenario.type === 'find_u') {
+      u = parseFloat(guess) || 0;
+    } else if (scenario.type === 'find_d') {
+      const dGuess = parseFloat(guess) || 0;
+      const requiredU2 = dGuess * G / Math.sin(2 * theta * (Math.PI / 180));
+      u = requiredU2 > 0 ? Math.sqrt(requiredU2) : 0;
+    } else if (scenario.type === 'find_t') {
+      explodeT = parseFloat(guess) || 0;
+    }
+    this.projectile = {
+      x: startX,
+      y: startY,
+      startX,
+      startY,
+      vx: dir * u * Math.cos(theta * (Math.PI / 180)),
+      vy: -u * Math.sin(theta * (Math.PI / 180)),
+      t: 0,
+      trail: [],
+      explodeT,
+      color: activeP.color
+    };
+    this.isAnimating = true;
+
+    // Play Audio
+    AudioEngine.playShoot();
+  }
+  update(dt) {
+    if (Math.random() < 0.15 * dt) {
+      this.bgExplosions.push({
+        x: Math.random() * CANVAS_W,
+        y: GROUND_Y - Math.random() * 250 - 20,
+        radius: 0,
+        maxRadius: Math.random() * 20 + 10,
+        color: Math.random() > 0.5 ? '#115511' : '#551111',
+        life: 0,
+        maxLife: 1.5 + Math.random()
+      });
+    }
+    updateExplosions(this.bgExplosions, dt);
+    updateExplosions(this.explosions, dt);
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      let p = this.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += G * 0.1;
+      p.life -= dt;
+      if (p.life <= 0) this.particles.splice(i, 1);
+    }
+    if (!this.isAnimating || !this.projectile) return;
+    const simSpeed = 4;
+    const p = this.projectile;
+    p.t += dt * simSpeed;
+    p.trail.push({
+      x: p.x,
+      y: p.y
+    });
+    p.x = p.startX + p.vx * p.t;
+    p.y = p.startY + p.vy * p.t + 0.5 * G * p.t * p.t;
+    const targetX = this.turn === 1 ? this.p2.x : this.p1.x;
+    let hit = false;
+    let finished = false;
+    if (p.t >= p.explodeT) {
+      finished = true;
+      hit = this.checkHit(p.x, p.y, targetX, GROUND_Y);
+    } else if (p.y >= GROUND_Y) {
+      p.y = GROUND_Y;
+      finished = true;
+      hit = this.checkHit(p.x, p.y, targetX, GROUND_Y);
+    }
+    if (finished) {
+      this.isAnimating = false;
+      const expColor = hit ? this.turn === 1 ? '#ff3131' : '#39ff14' : p.color;
+
+      // Trigger Audio explosion
+      AudioEngine.playExplosion(hit);
+      createVectorExplosion(p.x, p.y, expColor, this.particles, hit ? 40 : 15, hit);
+      this.explosions.push({
+        x: p.x,
+        y: p.y,
+        radius: 0,
+        maxRadius: hit ? 70 : 35,
+        color: expColor,
+        life: 0,
+        maxLife: hit ? 1.0 : 0.6
+      });
+      this.projectile = null;
+      setTimeout(() => this.onResult(hit, p.x), 800);
+    }
+  }
+  checkHit(px, py, targetX, targetY) {
+    const dist = Math.sqrt(Math.pow(px - targetX, 2) + Math.pow(py - targetY, 2));
+    return dist <= HIT_TOLERANCE;
+  }
+  draw(ctx, time) {
+    drawBattlezoneBackground(ctx, CANVAS_W, CANVAS_H, GROUND_Y, time);
+    drawRetroExplosions(ctx, this.bgExplosions, true);
+    ctx.fillStyle = '#115511';
+    ctx.font = '16px "VT323", monospace';
+    ctx.textAlign = 'center';
+    for (let i = 100; i <= 900; i += 100) {
+      ctx.fillRect(i - 1, GROUND_Y, 2, 10);
+      ctx.fillText(`${i}M`, i, GROUND_Y + 25);
+    }
+    drawBattlezoneTank(ctx, this.p1.x, GROUND_Y, this.p1.color, 1);
+    drawBattlezoneBarrel(ctx, this.p1.x, GROUND_Y, this.p1.theta, this.p1.color, 1);
+    drawBattlezoneTank(ctx, this.p2.x, GROUND_Y, this.p2.color, -1);
+    drawBattlezoneBarrel(ctx, this.p2.x, GROUND_Y, this.p2.theta, this.p2.color, -1);
+    if (this.scenario && !this.isAnimating) {
+      const targetX = this.turn === 1 ? this.p2.x : this.p1.x;
+      const targetColor = this.turn === 1 ? this.p2.color : this.p1.color;
+      if (Date.now() % 600 < 300) {
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = targetColor;
+        ctx.strokeStyle = targetColor;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(targetX - HIT_TOLERANCE, GROUND_Y - 5, HIT_TOLERANCE * 2, 10);
+        ctx.shadowBlur = 0;
+      }
+    }
+    if (this.projectile) {
+      ctx.beginPath();
+      ctx.moveTo(this.projectile.startX, this.projectile.startY);
+      for (let pt of this.projectile.trail) ctx.lineTo(pt.x, pt.y);
+      ctx.lineTo(this.projectile.x, this.projectile.y);
+      ctx.strokeStyle = this.projectile.color;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#fff';
+      ctx.strokeStyle = '#fff';
+      ctx.beginPath();
+      ctx.moveTo(this.projectile.x - 4, this.projectile.y);
+      ctx.lineTo(this.projectile.x + 4, this.projectile.y);
+      ctx.moveTo(this.projectile.x, this.projectile.y - 4);
+      ctx.lineTo(this.projectile.x, this.projectile.y + 4);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    drawRetroExplosions(ctx, this.explosions, false);
+    this.particles.forEach(p => {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = p.color;
+      ctx.strokeStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x - p.vx * 0.1, p.y + p.vy * 0.1);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1.0;
+    ctx.shadowBlur = 0;
+  }
+}
+const FixedMode = ({
+  onExit
+}) => {
+  const [gameState, setGameState] = useState('menu');
+  const [turn, setTurn] = useState(1);
+  const [scores, setScores] = useState({
+    1: 0,
+    2: 0
+  });
+  const [scenario, setScenario] = useState(null);
+  const [inputVal, setInputVal] = useState('');
+  const [feedback, setFeedback] = useState(null);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(TURN_TIME_LIMIT);
+  const canvasRef = useRef(null);
+  const sceneRef = useRef(null);
+  const lastTimeRef = useRef(0);
+  const animationFrameId = useRef(null);
+  useEffect(() => {
+    if (gameState !== 'play' || isAnimating) return;
+    const timerId = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(timerId);
+          setFeedback({
+            hit: false,
+            finalX: 0,
+            timeout: true
+          });
+          setGameState('result');
+          setScores(prevScores => ({
+            ...prevScores,
+            [turn]: prevScores[turn] - 1
+          }));
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timerId);
+  }, [gameState, isAnimating, turn]);
+  useEffect(() => {
+    sceneRef.current = new FixedModeSceneManager((isHit, finalX) => {
+      setFeedback({
+        hit: isHit,
+        finalX
+      });
+      setGameState('result');
+      setScores(prev => ({
+        ...prev,
+        [turn]: prev[turn] + (isHit ? 1 : -1)
+      }));
+      setIsAnimating(false);
+    });
+    const loop = time => {
+      const dt = (time - lastTimeRef.current) / 1000;
+      lastTimeRef.current = time;
+      if (dt < 0.1) sceneRef.current.update(dt);
+      if (canvasRef.current) sceneRef.current.draw(canvasRef.current.getContext('2d'), time);
+      animationFrameId.current = requestAnimationFrame(loop);
+    };
+    lastTimeRef.current = performance.now();
+    animationFrameId.current = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(animationFrameId.current);
+  }, [turn]);
+  const generateScenario = useCallback(currentTurn => {
+    const types = ['find_u', 'find_d', 'find_t'];
+    const type = types[Math.floor(Math.random() * types.length)];
+    const u = Math.floor(Math.random() * 21) + 60;
+    const theta = Math.floor(Math.random() * 31) + 30;
+    const thetaRad = theta * (Math.PI / 180);
+    const d = u * u * Math.sin(2 * thetaRad) / G;
+    const t = 2 * u * Math.sin(thetaRad) / G;
+    const p1x = 100;
+    const p2x = 100 + Math.round(d);
+    sceneRef.current.p1.x = p1x;
+    sceneRef.current.p2.x = p2x;
+    sceneRef.current.p1.theta = theta;
+    sceneRef.current.p2.theta = theta;
+    setScenario({
+      type,
+      exact_u: u,
+      exact_d: d,
+      exact_t: t,
+      theta: theta
+    });
+    setInputVal('');
+  }, []);
+  const startGame = () => {
+    setScores({
+      1: 0,
+      2: 0
+    });
+    setTurn(1);
+    generateScenario(1);
+    setGameState('play');
+    setTimeLeft(TURN_TIME_LIMIT);
+  };
+  const handleFire = e => {
+    e.preventDefault();
+    if (!inputVal || isNaN(inputVal)) return;
+    setIsAnimating(true);
+    sceneRef.current.startAnimation(inputVal, scenario, turn);
+  };
+  const nextTurn = () => {
+    const nextT = turn === 1 ? 2 : 1;
+    setTurn(nextT);
+    generateScenario(nextT);
+    setGameState('play');
+    setFeedback(null);
+    setTimeLeft(TURN_TIME_LIMIT);
+  };
+  const renderQuestion = () => {
+    if (!scenario) return null;
+    const isP1 = turn === 1;
+    const targetDist = Math.round(scenario.exact_d);
+    const colorClass = isP1 ? 'text-[#39ff14]' : 'text-[#ff3131]';
+    const borderClass = isP1 ? 'border-[#39ff14]' : 'border-[#ff3131]';
+    const hoverClass = isP1 ? 'hover:bg-[#39ff14] hover:text-black' : 'hover:bg-[#ff3131] hover:text-black';
+    const flashClass = isAnimating ? isP1 ? 'flash-green' : 'flash-red' : '';
+    const disabledOpacityClass = !isAnimating && !inputVal ? 'opacity-50' : '';
+    return /*#__PURE__*/React.createElement("div", {
+      className: `bg-[#050505] text-[#39ff14] border-2 ${borderClass} shadow-[0_0_15px_currentColor] p-6 w-full max-w-3xl mx-auto font-mono uppercase relative z-20`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `flex items-center justify-between mb-4 border-b ${borderClass} pb-2`
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: `text-2xl font-bold flex items-center gap-2 ${colorClass} drop-shadow-[0_0_8px_currentColor]`
+    }, /*#__PURE__*/React.createElement(TargetIcon, {
+      className: "w-6 h-6"
+    }), "PLAYER ", turn, " INSERT TELEMETRY..."), /*#__PURE__*/React.createElement("span", {
+      className: "text-sm"
+    }, "G = 9.81 M/S\xB2")), /*#__PURE__*/React.createElement("div", {
+      className: "mb-6 text-xl leading-relaxed text-[#39ff14]"
+    }, scenario.type === 'find_u' && /*#__PURE__*/React.createElement("p", null, "TARGET ACQUIRED: ", /*#__PURE__*/React.createElement("span", {
+      className: "text-white"
+    }, targetDist, "M"), /*#__PURE__*/React.createElement("br", null), "CANNON ANGLE: ", /*#__PURE__*/React.createElement("span", {
+      className: "text-white"
+    }, scenario.theta, "\xB0"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("br", null), "> INPUT REQUIRED VELOCITY (U)"), scenario.type === 'find_d' && /*#__PURE__*/React.createElement("p", null, "LAUNCH VELOCITY: ", /*#__PURE__*/React.createElement("span", {
+      className: "text-white"
+    }, scenario.exact_u, " M/S"), /*#__PURE__*/React.createElement("br", null), "CANNON ANGLE: ", /*#__PURE__*/React.createElement("span", {
+      className: "text-white"
+    }, scenario.theta, "\xB0"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("br", null), "> INPUT TARGET DISTANCE (S)"), scenario.type === 'find_t' && /*#__PURE__*/React.createElement("p", null, "LAUNCH VELOCITY: ", /*#__PURE__*/React.createElement("span", {
+      className: "text-white"
+    }, scenario.exact_u, " M/S"), /*#__PURE__*/React.createElement("br", null), "CANNON ANGLE: ", /*#__PURE__*/React.createElement("span", {
+      className: "text-white"
+    }, scenario.theta, "\xB0"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("br", null), "> INPUT TIME OF FLIGHT (T)")), /*#__PURE__*/React.createElement("form", {
+      onSubmit: handleFire,
+      className: "flex gap-4"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "relative flex-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: `absolute left-4 top-1/2 -translate-y-1/2 ${colorClass} text-2xl animate-pulse`
+    }, ">"), /*#__PURE__*/React.createElement("input", {
+      type: "number",
+      step: "0.01",
+      value: inputVal,
+      onChange: e => setInputVal(e.target.value),
+      className: `w-full bg-black border-2 ${borderClass} py-3 pl-12 pr-4 text-2xl ${colorClass} placeholder-[#115511] focus:outline-none focus:shadow-[0_0_15px_currentColor] transition-all font-mono`,
+      placeholder: `ENTER VALUE...`,
+      disabled: isAnimating
+    })), /*#__PURE__*/React.createElement("button", {
+      type: "submit",
+      disabled: !inputVal || isAnimating,
+      className: `bg-[#050505] border-2 ${borderClass} ${colorClass} font-bold py-3 px-8 flex items-center gap-2 transition-all uppercase text-xl shadow-[0_0_15px_currentColor] hover:shadow-[0_0_30px_currentColor] active:scale-95 disabled:cursor-not-allowed ${hoverClass} ${flashClass} ${disabledOpacityClass}`
+    }, /*#__PURE__*/React.createElement(RocketIcon, {
+      className: "w-6 h-6"
+    }), " ", isAnimating ? 'FIRING...' : 'EXECUTE FIRE')));
+  };
+  const renderWork = () => {
+    if (!scenario || !feedback) return null;
+    let title, correct, formula;
+    if (scenario.type === 'find_u') {
+      title = "VELOCITY (U)";
+      correct = scenario.exact_u;
+      formula = `U = √(S × G / SIN(2θ))`;
+    } else if (scenario.type === 'find_d') {
+      title = "DISTANCE (S)";
+      correct = scenario.exact_d;
+      formula = `S = (U² × SIN(2θ)) / G`;
+    } else {
+      title = "TIME (T)";
+      correct = scenario.exact_t;
+      formula = `T = (2U × SIN(θ)) / G`;
+    }
+    const isHit = feedback.hit;
+    const isTimeout = feedback.timeout;
+    const playerGuess = isTimeout ? '-' : parseFloat(inputVal).toFixed(2);
+    const colorClass = isHit ? 'text-[#39ff14]' : 'text-[#ff3131]';
+    const borderClass = isHit ? 'border-[#39ff14]' : 'border-[#ff3131]';
+    const hoverClass = isHit ? 'hover:bg-[#39ff14] hover:text-black' : 'hover:bg-[#ff3131] hover:text-black';
+    return /*#__PURE__*/React.createElement("div", {
+      className: "absolute inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-mono uppercase"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `bg-[#050505] ${colorClass} border-4 ${borderClass} shadow-[0_0_30px_currentColor] p-8 max-w-lg w-full relative overflow-hidden`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "absolute inset-0 pointer-events-none bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] z-20"
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "text-center mb-8 relative z-30"
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: `text-5xl font-black tracking-widest ${colorClass} drop-shadow-[0_0_10px_currentColor]`
+    }, isTimeout ? 'TIME EXPIRED' : isHit ? 'SYSTEM HIT' : 'CRITICAL MISS'), /*#__PURE__*/React.createElement("p", {
+      className: "text-white mt-4 text-xl"
+    }, isHit ? 'SCORE +1' : 'SCORE -1')), /*#__PURE__*/React.createElement("div", {
+      className: "border border-[#115511] p-5 mb-6 space-y-4 relative z-30 bg-black"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex justify-between items-center border-b border-[#115511] pb-3 text-lg text-[#39ff14]"
+    }, /*#__PURE__*/React.createElement("span", null, "EXPECTED ", title, ":"), /*#__PURE__*/React.createElement("span", {
+      className: "font-bold text-white drop-shadow-[0_0_5px_currentColor]"
+    }, correct.toFixed(2))), /*#__PURE__*/React.createElement("div", {
+      className: "flex justify-between items-center border-b border-[#115511] pb-3 text-lg text-[#39ff14]"
+    }, /*#__PURE__*/React.createElement("span", null, "INPUT VALUE:"), /*#__PURE__*/React.createElement("span", {
+      className: `font-bold ${colorClass} drop-shadow-[0_0_5px_currentColor]`
+    }, playerGuess)), /*#__PURE__*/React.createElement("div", {
+      className: "pt-2 text-center text-[#39ff14]"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-sm block mb-2"
+    }, "CALCULATION PROTOCOL:"), /*#__PURE__*/React.createElement("code", {
+      className: "text-white text-xl tracking-wider"
+    }, formula))), /*#__PURE__*/React.createElement("button", {
+      onClick: nextTurn,
+      className: `w-full bg-[#050505] border-2 ${borderClass} ${colorClass} font-bold py-4 px-6 transition-all flex justify-center items-center gap-3 text-2xl relative z-30 ${hoverClass}`
+    }, "CONTINUE SEQUENCE ", /*#__PURE__*/React.createElement(RefreshCwIcon, {
+      className: "w-6 h-6"
+    }))));
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "min-h-screen bg-[#050505] font-mono selection:bg-[#39ff14] selection:text-black flex flex-col relative z-10"
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "border-b-2 border-[#39ff14] p-4 relative z-20 bg-[#050505]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-6xl mx-auto flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4"
+  }, /*#__PURE__*/React.createElement(CalculatorIcon, {
+    className: "text-[#39ff14] w-8 h-8 drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]"
+  }), /*#__PURE__*/React.createElement("h1", {
+    className: "text-3xl font-black text-[#39ff14] glow-text tracking-widest"
+  }, "FIXED MODE")), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-4"
+  }, gameState !== 'menu' && /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-6 items-center border-2 border-[#115511] px-6 py-2 bg-black"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[#39ff14] font-bold drop-shadow-[0_0_5px_currentColor]"
+  }, "P1:"), /*#__PURE__*/React.createElement("span", {
+    className: "text-white text-2xl"
+  }, scores[1])), /*#__PURE__*/React.createElement("div", {
+    className: "w-px h-6 bg-[#115511]"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: `flex items-center gap-2 ${timeLeft <= 30 ? 'text-[#ff3131] animate-pulse' : 'text-[#39ff14]'}`
+  }, /*#__PURE__*/React.createElement(TimerIcon, {
+    className: "w-6 h-6"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "text-2xl font-bold tracking-widest"
+  }, formatTime(timeLeft))), /*#__PURE__*/React.createElement("div", {
+    className: "w-px h-6 bg-[#115511]"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[#ff3131] font-bold drop-shadow-[0_0_5px_currentColor]"
+  }, "P2:"), /*#__PURE__*/React.createElement("span", {
+    className: "text-white text-2xl"
+  }, scores[2]))), /*#__PURE__*/React.createElement("button", {
+    onClick: onExit,
+    className: "border border-[#39ff14] text-[#39ff14] px-4 py-2 hover:bg-[#39ff14] hover:text-black transition-colors tracking-widest"
+  }, "RETURN TO MENU")))), /*#__PURE__*/React.createElement("main", {
+    className: "max-w-5xl w-full mx-auto p-4 flex flex-col items-center mt-8 flex-1"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative w-full aspect-[2/1] border-4 border-[#39ff14] glow-border bg-[#020202]"
+  }, gameState === 'menu' && /*#__PURE__*/React.createElement("div", {
+    className: "absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/90 p-8 font-mono"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "border-2 border-[#39ff14] glow-border bg-[#050505] p-8 max-w-2xl w-full text-center relative overflow-hidden"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "absolute inset-0 pointer-events-none bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px]"
+  }), /*#__PURE__*/React.createElement("h2", {
+    className: "text-5xl font-black text-[#39ff14] mb-4 tracking-widest glow-text relative z-10"
+  }, "FIXED MODE COMBAT"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[#39ff14] mb-8 text-xl relative z-10 uppercase tracking-wide"
+  }, "Calculations Required for Vector Intercept.", /*#__PURE__*/React.createElement("br", null), "Incorrect telemetry will result in failure."), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-4 text-left bg-black p-6 mb-8 border border-[#115511] relative z-10 text-[#39ff14] text-lg"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-white"
+  }, "S"), " = DISTANCE"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-white"
+  }, "U"), " = INITIAL VEL."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-white"
+  }, "V"), " = FINAL VEL."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-white"
+  }, "G"), " = GRAVITY (9.81)"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-white"
+  }, "T"), " = TIME"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-white"
+  }, "\u03B8"), " = ANGLE")), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      AudioEngine.init();
+      startGame();
+    },
+    className: "bg-[#050505] border-2 border-[#39ff14] text-[#39ff14] hover:bg-[#39ff14] hover:text-black font-bold py-4 px-12 text-3xl uppercase transition-all shadow-[0_0_20px_#39ff14] relative z-10 tracking-widest w-full"
+  }, "INITIATE COMBAT"))), gameState === 'play' && /*#__PURE__*/React.createElement("div", {
+    className: "absolute top-4 left-4 z-10 border border-[#115511] bg-black/60 backdrop-blur-sm p-4 text-[#39ff14] pointer-events-none font-mono text-lg opacity-80 shadow-[0_0_10px_#115511]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "border-b border-[#115511] pb-2 mb-2 font-bold tracking-widest glow-text"
+  }, "DATABANK.SYS"), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-1"
+  }, /*#__PURE__*/React.createElement("p", null, "V = U + AT"), /*#__PURE__*/React.createElement("p", null, "S = UT + 1/2AT\xB2"), /*#__PURE__*/React.createElement("p", null, "S = 1/2(U + V)T"), /*#__PURE__*/React.createElement("p", null, "V\xB2 = U\xB2 + 2AS"))), /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    width: CANVAS_W,
+    height: CANVAS_H,
+    className: "w-full h-full object-cover block"
+  }), gameState === 'result' && renderWork()), gameState !== 'menu' && /*#__PURE__*/React.createElement("div", {
+    className: "w-full mt-8"
+  }, renderQuestion())));
+};
+
+// ==========================================
+// MAIN APPLICATION
+// ==========================================
+const App = () => {
+  const [mode, setMode] = useState('menu');
+  return /*#__PURE__*/React.createElement("div", {
+    className: "retro-font relative bg-[#020202] text-[#39ff14] min-h-screen overflow-hidden selection:bg-[#39ff14] selection:text-black"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "scanlines absolute inset-0 z-50"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "crt-flicker absolute inset-0 z-50 bg-[#39ff14] mix-blend-overlay opacity-5"
+  }), mode === 'menu' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(MenuLandscape, null), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col items-center justify-center h-screen w-full relative z-10 text-[#39ff14] pointer-events-none"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bg-black/60 p-12 backdrop-blur-sm border-2 border-[#115511] pointer-events-auto shadow-[0_0_30px_#000]"
+  }, /*#__PURE__*/React.createElement("h1", {
+    className: "text-7xl md:text-8xl font-black mb-2 tracking-widest glow-text text-center"
+  }, "PROJECTILE WARS"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-4xl md:text-5xl font-black mb-8 tracking-widest glow-text text-center"
+  }, "ARTILLERY"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[#39ff14] text-2xl mb-12 tracking-widest text-center border-b border-[#115511] pb-4"
+  }, "SYSTEM V2.0 - SELECT MODULE"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col gap-6 w-full max-w-lg mx-auto"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      AudioEngine.init();
+      setMode('free');
+    },
+    className: "bg-[#050505] border-2 border-[#39ff14] text-[#39ff14] text-3xl md:text-4xl py-6 tracking-widest hover:bg-[#39ff14] hover:text-black transition-colors glow-border relative group"
+  }, "INITIATE FREE MODE"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      AudioEngine.init();
+      setMode('fixed');
+    },
+    className: "bg-[#050505] border-2 border-[#ff3131] text-[#ff3131] text-3xl md:text-4xl py-6 tracking-widest hover:bg-[#ff3131] hover:text-black transition-colors shadow-[0_0_15px_#ff3131_inset,0_0_15px_#ff3131] relative group"
+  }, "INITIATE FIXED MODE"))))), mode === 'free' && /*#__PURE__*/React.createElement(FreeMode, {
+    onExit: () => setMode('menu')
+  }), mode === 'fixed' && /*#__PURE__*/React.createElement(FixedMode, {
+    onExit: () => setMode('menu')
+  }));
+};
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(/*#__PURE__*/React.createElement(App, null));
+</script>
+</body>
+</html>

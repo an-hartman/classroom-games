@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIE 9702 AS Physics Comprehensive Flashcards</title>
+    <script id="MathJax-script" defer src="mathjax-tex-svg.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-accent: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+            --success: #22c55e;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header h1 {
+            color: var(--primary-accent);
+            margin: 0.5rem 0;
+            font-size: 1.5rem;
+        }
+
+        .topic-selector {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1rem;
+            padding: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 1rem;
+        }
+
+        .topic-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.3rem 0.7rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .topic-btn.active {
+            background: var(--primary-accent);
+            color: var(--bg-color);
+            border-color: var(--primary-accent);
+            font-weight: 600;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: var(--primary-accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .flashcard-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 550px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .flashcard.flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 1.25rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .card-back { transform: rotateY(180deg); border: 2px solid var(--primary-accent); }
+
+        .topic-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary-accent);
+            font-weight: 800;
+        }
+
+        .question-text { font-size: 1.1rem; line-height: 1.4; font-weight: 600; }
+        .answer-text { font-size: 0.95rem; line-height: 1.5; color: var(--text-main); }
+        .hint { position: absolute; bottom: 1rem; font-size: 0.65rem; color: var(--text-dim); opacity: 0.6; }
+
+        .controls { display: flex; gap: 1rem; margin-top: 1.5rem; align-items: center; }
+        .nav-btn {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .nav-btn:hover:not(:disabled) { border-color: var(--primary-accent); }
+        .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+        #counter { font-weight: 600; color: var(--text-dim); font-size: 0.85rem; min-width: 80px; text-align: center; }
+
+        @media (max-width: 480px) {
+            .flashcard-container { height: 450px; }
+            .question-text { font-size: 1rem; }
+            .answer-text { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>9702 AS Physics Syllabus Master</h1>
+        <div class="topic-selector">
+            <button class="topic-btn active" onclick="setTopic('All')">All</button>
+            <button class="topic-btn" onclick="setTopic('Uncertainties')">Uncert.</button>
+            <button class="topic-btn" onclick="setTopic('Kinematics')">Kinematics</button>
+            <button class="topic-btn" onclick="setTopic('Dynamics')">Dynamics</button>
+            <button class="topic-btn" onclick="setTopic('Electricity')">Electricity</button>
+            <button class="topic-btn" onclick="setTopic('Waves')">Waves</button>
+            <button class="topic-btn" onclick="setTopic('Units')">Units</button>
+            <button class="topic-btn" onclick="setTopic('Particle')">Particle</button>
+            <button class="topic-btn" onclick="setTopic('Practical')">Practical</button>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="flashcard-container" onclick="flipCard()">
+        <div class="flashcard" id="card">
+            <div class="card-face card-front">
+                <span class="topic-label" id="topic-front">Topic</span>
+                <div class="question-text" id="question">Loading...</div>
+                <div class="hint">Tap/Space to flip</div>
+            </div>
+            <div class="card-face card-back">
+                <span class="topic-label" id="topic-back">Topic</span>
+                <div class="answer-text" id="answer">Loading...</div>
+                <div class="hint">Tap/Space to see question</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn" onclick="prevCard()" disabled>Prev</button>
+        <div id="counter">1 / 1</div>
+        <button id="nextBtn" class="nav-btn" onclick="nextCard()">Next</button>
+    </div>
+
+    <script>
+        const allCards = [
+            // --- UNCERTAINTIES (20 cards) ---
+            { topic: "Uncertainties", q: "Define Systematic Error.", a: "Errors that cause readings to be consistently over or under the true value. Cannot be eliminated by averaging." },
+            { topic: "Uncertainties", q: "Define Random Error.", a: "Errors that cause readings to scatter around the true value. Can be reduced by repeating and averaging." },
+            { topic: "Uncertainties", q: "Define Precision.", a: "The closeness of agreement between independent measurements (small scatter/range)." },
+            { topic: "Uncertainties", q: "Define Accuracy.", a: "The closeness of a measurement to the true value." },
+            { topic: "Uncertainties", q: "Rule for combining absolute uncertainties: \\(y = a + b\\) or \\(y = a - b\\)?", a: "Add absolute uncertainties: \\(\\Delta y = \\Delta a + \\Delta b\\)." },
+            { topic: "Uncertainties", q: "Rule for fractional uncertainties: \\(y = ab\\) or \\(y = a/b\\)?", a: "Add fractional/percentage uncertainties: \\(\\frac{\\Delta y}{y} = \\frac{\\Delta a}{a} + \\frac{\\Delta b}{b}\\)." },
+            { topic: "Uncertainties", q: "Rule for powers: \\(y = a^n\\)?", a: "Multiply fractional uncertainty by power: \\(\\frac{\\Delta y}{y} = n \\times \\frac{\\Delta a}{a}\\)." },
+            { topic: "Uncertainties", q: "How do you find the uncertainty in the gradient of a graph?", a: "\\(\\text{Uncertainty} = \\frac{1}{2}(\\text{best gradient} - \\text{worst gradient})\\)." },
+            { topic: "Uncertainties", q: "What is the 'Line of Worst Fit'?", a: "The steepest or shallowest possible line that still passes through all error bars." },
+            { topic: "Uncertainties", q: "How to reduce random error?", a: "Repeat readings and calculate a mean; plot a graph and use a line of best fit." },
+            { topic: "Uncertainties", q: "Give an example of a systematic error.", a: "Zero error on a micrometer or a voltmeter; parallax error from always viewing a scale at the same wrong angle." },
+            { topic: "Uncertainties", q: "Definition of Absolute vs Fractional Uncertainty.", a: "Absolute: The raw error (e.g. \\(\\pm 0.1\\) cm). <br>Fractional: \\(\\text{Absolute} / \\text{Value}\\)." },
+            { topic: "Uncertainties", q: "Uncertainty of a digital vs analogue scale?", a: "Analogue: \\(\\pm\\) half the smallest division. <br>Digital: \\(\\pm\\) the smallest significant digit." },
+            { topic: "Uncertainties", q: "State the percentage uncertainty formula.", a: "\\(\\frac{\\text{Absolute Uncertainty}}{\\text{Measured Value}} \\times 100\\%\\)." },
+            { topic: "Uncertainties", q: "Why is a large triangle used to calculate a gradient?", a: "To reduce the percentage uncertainty in the values of \\(\\Delta x\\) and \\(\\Delta y\\)." },
+            { topic: "Uncertainties", q: "Estimate the uncertainty in timing with a stopwatch.", a: "\\(\\pm 0.2\\)s (due to human reaction time)." },
+            { topic: "Uncertainties", q: "If \\(y = 2a\\), what is \\(\\Delta y\\)?", a: "\\(\\Delta y = 2 \\times \\Delta a\\)." },
+            { topic: "Uncertainties", q: "Relation between precision and error bars?", a: "Small error bars indicate high precision." },
+            { topic: "Uncertainties", q: "Difference between Error and Uncertainty?", a: "Error: The actual difference between reading and true value. <br>Uncertainty: The range in which the true value is expected to lie." },
+            { topic: "Uncertainties", q: "What does 'consistent within experimental error' mean?", a: "Two values are considered equal if their difference is less than the sum of their absolute uncertainties (or within 10%)." },
+
+            // --- KINEMATICS (20 cards) ---
+            { topic: "Kinematics", q: "Define Distance vs Displacement.", a: "Distance: Scalar; total path length. <br>Displacement: Vector; distance from fixed point in specified direction." },
+            { topic: "Kinematics", q: "Define Speed vs Velocity.", a: "Speed: Scalar; distance/time. <br>Velocity: Vector; rate of change of displacement." },
+            { topic: "Kinematics", q: "Define Acceleration.", a: "Rate of change of velocity (vector)." },
+            { topic: "Kinematics", q: "Gradient of a Displacement-Time graph?", a: "Velocity." },
+            { topic: "Kinematics", q: "Gradient of a Velocity-Time graph?", a: "Acceleration." },
+            { topic: "Kinematics", q: "Area under a Velocity-Time graph?", a: "Displacement." },
+            { topic: "Kinematics", q: "Area under an Acceleration-Time graph?", a: "Change in Velocity." },
+            { topic: "Kinematics", q: "Under what condition are SUVAT equations valid?", a: "Constant (uniform) acceleration." },
+            { topic: "Kinematics", q: "The five SUVAT equations?", a: "\\(v = u + at\\), \\(s = ut + \\frac{1}{2}at^2\\), \\(v^2 = u^2 + 2as\\), \\(s = \\frac{1}{2}(u+v)t\\), \\(s = vt - \\frac{1}{2}at^2\\)." },
+            { topic: "Kinematics", q: "Independence of horizontal and vertical motion?", a: "Components of velocity are perpendicular and act independently of each other." },
+            { topic: "Kinematics", q: "Horizontal component of projectile velocity (no air resistance)?", a: "Remains constant (acceleration = 0)." },
+            { topic: "Kinematics", q: "Vertical component of projectile velocity (no air resistance)?", a: "Changes due to gravity (\\(g = 9.81\\) m/s²)." },
+            { topic: "Kinematics", q: "Describe motion at Terminal Velocity.", a: "Weight = Drag. Resultant force = 0. Acceleration = 0. Velocity is constant." },
+            { topic: "Kinematics", q: "Effect of air resistance on projectile path?", a: "Decreased max height, decreased range, asymmetrical path (steeper descent)." },
+            { topic: "Kinematics", q: "Define Average vs Instantaneous Velocity.", a: "Average: \\(\\Delta s / \\Delta t\\) over period. <br>Instantaneous: Velocity at a specific moment." },
+            { topic: "Kinematics", q: "Motion of object thrown upwards at peak?", a: "Velocity is zero; acceleration is still \\(9.81\\) m/s² downwards." },
+            { topic: "Kinematics", q: "Why is \\(g\\) roughly constant near Earth?", a: "Distance from Earth's center changes negligibly for small heights." },
+            { topic: "Kinematics", q: "Shape of a d-t graph for constant acceleration?", a: "A curve (parabola)." },
+            { topic: "Kinematics", q: "Difference between mass and weight?", a: "Mass: Measure of inertia (kg). Weight: Gravitational force (N); \\(W=mg\\)." },
+            { topic: "Kinematics", q: "How to find displacement from a non-linear v-t graph?", a: "Count the squares under the curve." },
+
+            // --- DYNAMICS (20 cards) ---
+            { topic: "Dynamics", q: "State Newton's First Law.", a: "Object remains at rest or constant velocity unless acted upon by a resultant force." },
+            { topic: "Dynamics", q: "State Newton's Second Law.", a: "Resultant force is proportional to rate of change of momentum (\\(F = \\Delta p / \\Delta t\\))." },
+            { topic: "Dynamics", q: "State Newton's Third Law.", a: "If body A exerts force on B, body B exerts equal and opposite force on A of same type." },
+            { topic: "Dynamics", q: "Define Linear Momentum.", a: "Product of mass and velocity (\\(p=mv\\))." },
+            { topic: "Dynamics", q: "Define Impulse.", a: "Product of force and time (\\(I = F\\Delta t\\)); equals change in momentum." },
+            { topic: "Dynamics", q: "State Principle of Conservation of Momentum.", a: "Total momentum in closed system remains constant provided no external resultant forces act." },
+            { topic: "Dynamics", q: "Define an Elastic Collision.", a: "Total momentum AND total kinetic energy are conserved." },
+            { topic: "Dynamics", q: "Define an Inelastic Collision.", a: "Total momentum conserved, but Kinetic Energy is NOT (heat/sound loss)." },
+            { topic: "Dynamics", q: "Formula for force when mass is constant?", a: "\\(F = ma\\)." },
+            { topic: "Dynamics", q: "Relationship between force and momentum-time graph?", a: "Gradient of p-t graph equals Resultant Force." },
+            { topic: "Dynamics", q: "What does area under a force-time graph represent?", a: "Impulse (Change in momentum)." },
+            { topic: "Dynamics", q: "Define the Newton (unit).", a: "Force that gives 1 kg mass an acceleration of 1 m/s²." },
+            { topic: "Dynamics", q: "Conditions for Newton's Third Law pairs?", a: "Equal magnitude, opposite direction, same type, different bodies." },
+            { topic: "Dynamics", q: "Perfectly inelastic collision?", a: "Objects stick together (max loss of KE)." },
+            { topic: "Dynamics", q: "Perfectly elastic relative speed equation?", a: "Speed of approach = Speed of separation (\\(u_1 - u_2 = v_2 - v_1\\))." },
+            { topic: "Dynamics", q: "Forces in equilibrium?", a: "Resultant force = 0 AND Resultant torque = 0." },
+            { topic: "Dynamics", q: "Define Center of Gravity.", a: "Point where entire weight of object is considered to act." },
+            { topic: "Dynamics", q: "Define Moment of a force.", a: "Force \\(\\times\\) perpendicular distance from pivot." },
+            { topic: "Dynamics", q: "Principle of Moments?", a: "For equilibrium, sum of clockwise moments = sum of anticlockwise moments about any point." },
+            { topic: "Dynamics", q: "Define a Couple.", a: "Two equal and opposite parallel forces with different lines of action." },
+
+            // --- ELECTRICITY (20 cards) ---
+            { topic: "Electricity", q: "Define Electric Current.", a: "Rate of flow of charge (\\(I = \\Delta Q / \\Delta t\\))." },
+            { topic: "Electricity", q: "Define the Coulomb.", a: "Charge passing a point in 1s when current is 1A." },
+            { topic: "Electricity", q: "Equation for drift velocity?", a: "\\(I = nAve\\)." },
+            { topic: "Electricity", q: "Define Potential Difference (P.D.).", a: "Electrical energy converted to other forms per unit charge." },
+            { topic: "Electricity", q: "Define Electromotive Force (E.M.F.).", a: "Non-electrical energy converted to electrical per unit charge." },
+            { topic: "Electricity", q: "Define Resistance.", a: "Ratio of P.D. to current (\\(R = V/I\\))." },
+            { topic: "Electricity", q: "Define the Ohm.", a: "One Volt per Ampere." },
+            { topic: "Electricity", q: "State Ohm's Law.", a: "Current is proportional to P.D. if physical conditions (temp) are constant." },
+            { topic: "Electricity", q: "Define Resistivity.", a: "\\(\\rho = RA/L\\)." },
+            { topic: "Electricity", q: "I-V of Filament Lamp?", a: "Curve through origin; R increases as T increases." },
+            { topic: "Electricity", q: "I-V of Semiconductor Diode?", a: "Zero in reverse; exponential rise after threshold in forward." },
+            { topic: "Electricity", q: "State Kirchhoff's First Law.", a: "Sum of currents entering junction = Leaving (Conservation of Charge)." },
+            { topic: "Electricity", q: "State Kirchhoff's Second Law.", a: "Sum of e.m.f.s = Sum of p.d.s in closed loop (Conservation of Energy)." },
+            { topic: "Electricity", q: "Resistors in series?", a: "\\(R_T = R_1 + R_2 + ...\\)" },
+            { topic: "Electricity", q: "Resistors in parallel?", a: "\\(1/R_T = 1/R_1 + 1/R_2 + ...\\)" },
+            { topic: "Electricity", q: "Potential Divider formula?", a: "\\(V_{out} = V_{in} \\times \\frac{R_2}{R_1 + R_2}\\)." },
+            { topic: "Electricity", q: "Define Internal Resistance.", a: "Resistance to charge flow inside the power source." },
+            { topic: "Electricity", q: "Terminal P.D. Equation?", a: "\\(V = E - Ir\\)." },
+            { topic: "Electricity", q: "Electrical Power formulas?", a: "\\(P = VI, P = I^2R, P = V^2/R\\)." },
+            { topic: "Electricity", q: "Behavior of NTC Thermistor?", a: "Resistance decreases as Temperature increases." },
+
+            // --- WAVES (RETAINED + EM ESTIMATIONS) ---
+            { topic: "Waves", q: "Estimate: Wavelength of Radio Waves.", a: "\\(> 10^{-1}\\) m (typically 1m to 100km)." },
+            { topic: "Waves", q: "Estimate: Wavelength of Microwaves.", a: "\\(10^{-3}\\) m to \\(10^{-1}\\) m (typically 1cm)." },
+            { topic: "Waves", q: "Estimate: Wavelength of Infrared (IR).", a: "\\(7 \\times 10^{-7}\\) m to \\(10^{-3}\\) m." },
+            { topic: "Waves", q: "Estimate: Wavelength of Visible Light.", a: "\\(4 \\times 10^{-7}\\) m (violet) to \\(7 \\times 10^{-7}\\) m (red)." },
+            { topic: "Waves", q: "Estimate: Wavelength of Ultraviolet (UV).", a: "\\(10^{-8}\\) m to \\(4 \\times 10^{-7}\\) m." },
+            { topic: "Waves", q: "Estimate: Wavelength of X-Rays.", a: "\\(10^{-13}\\) m to \\(10^{-8}\\) m." },
+            { topic: "Waves", q: "Estimate: Wavelength of Gamma Rays.", a: "\\(< 10^{-13}\\) m." },
+            { topic: "Waves", q: "Define Intensity.", a: "Power per unit area (\\(I = P/A\\)); \\(I \\propto \\text{Amplitude}^2\\)." },
+            { topic: "Waves", q: "What is Phase Difference?", a: "Measure of how far through a cycle one point is relative to another, in degrees or radians." },
+            { topic: "Waves", q: "Conditions for interference?", a: "Coherent sources (constant phase difference)." },
+            { topic: "Waves", q: "Stationary wave in closed pipe fundamental?", a: "\\(L = \\lambda/4\\). Only odd harmonics." },
+            { topic: "Waves", q: "Stationary wave in open pipe fundamental?", a: "\\(L = \\lambda/2\\). All harmonics." },
+            { topic: "Waves", q: "Define Diffraction.", a: "Spreading of a wave as it passes through a gap or near an edge." },
+            { topic: "Waves", q: "Define Polarisation.", a: "Oscillations are restricted to one single plane perpendicular to direction of energy transfer (Transverse only)." },
+            { topic: "Waves", q: "Electromagnetic wave speeds in vacuum?", a: "\\(3.00 \\times 10^8\\) m/s." },
+            { topic: "Waves", q: "Doppler Effect formula (moving source)?", a: "\\(f_o = \\frac{f_s v}{v \\pm v_s}\\)." },
+            { topic: "Waves", q: "Malus's Law?", a: "\\(I = I_0 \\cos^2 \\theta\\)." },
+            { topic: "Waves", q: "Young's Double Slit formula?", a: "\\(x = \\frac{\\lambda D}{a}\\)." },
+            { topic: "Waves", q: "Diffraction Grating formula?", a: "\\(d \\sin \\theta = n\\lambda\\)." },
+            { topic: "Waves", q: "Wave speed equation?", a: "\\(v = f\\lambda\\)." },
+
+            // --- UNITS (14 cards) ---
+            { topic: "Units", q: "7 SI Base Quantities?", a: "Mass (kg), Length (m), Time (s), Current (A), Temperature (K), Amount (mol), Luminous Intensity (cd)." },
+            { topic: "Units", q: "The Newton in base units?", a: "\\(kg \\cdot m \\cdot s^{-2}\\)." },
+            { topic: "Units", q: "The Joule in base units?", a: "\\(kg \\cdot m^2 \\cdot s^{-2}\\)." },
+            { topic: "Units", q: "The Watt in base units?", a: "\\(kg \\cdot m^2 \\cdot s^{-3}\\)." },
+            { topic: "Units", q: "The Volt in base units?", a: "\\(kg \\cdot m^2 \\cdot s^{-3} \\cdot A^{-1}\\)." },
+            { topic: "Units", q: "The Ohm in base units?", a: "\\(kg \\cdot m^2 \\cdot s^{-3} \\cdot A^{-2}\\)." },
+            { topic: "Units", q: "The Pascal in base units?", a: "\\(kg \\cdot m^{-1} \\cdot s^{-2}\\)." },
+            { topic: "Units", q: "Prefixes: p, n, \\(\\mu\\), m?", a: "\\(10^{-12}, 10^{-9}, 10^{-6}, 10^{-3}\\)." },
+            { topic: "Units", q: "Prefixes: k, M, G, T?", a: "\\(10^{3}, 10^{6}, 10^{9}, 10^{12}\\)." },
+            { topic: "Units", q: "Estimate: Density of air?", a: "\\(1.2\\) kg/m³." },
+            { topic: "Units", q: "Estimate: Density of water?", a: "\\(1000\\) kg/m³." },
+            { topic: "Units", q: "Estimate: Power of a hair dryer?", a: "1 kW - 2 kW." },
+            { topic: "Units", q: "Scalar vs Vector definition?", a: "Scalar: Magnitude only. Vector: Magnitude and Direction." },
+            { topic: "Units", q: "Examples of Vectors?", a: "Velocity, Force, Momentum, Electric Field Strength." },
+
+            // --- PARTICLE PHYSICS (20 cards) ---
+            { topic: "Particle", q: "Quark composition: Proton?", a: "uud (up, up, down)." },
+            { topic: "Particle", q: "Quark composition: Neutron?", a: "udd (up, down, down)." },
+            { topic: "Particle", q: "Charge of Up, Down, Strange quarks?", a: "U: \\(+2/3 e\\), D: \\(-1/3 e\\), S: \\(-1/3 e\\)." },
+            { topic: "Particle", q: "Beta-minus decay quark change?", a: "Down quark \\(\\rightarrow\\) Up quark (\\(d \\rightarrow u + e^- + \\bar{\\nu}_e\\))." },
+            { topic: "Particle", q: "Beta-plus decay quark change?", a: "Up quark \\(\\rightarrow\\) Down quark (\\(u \\rightarrow d + e^+ + \\nu_e\\))." },
+            { topic: "Particle", q: "Antiparticle of electron?", a: "Positron (same mass, opposite charge)." },
+            { topic: "Particle", q: "Isotope definition?", a: "Same number of protons, different number of neutrons." },
+            { topic: "Particle", q: "What is a Baryon?", a: "Hadron made of 3 quarks (e.g. Proton, Neutron)." },
+            { topic: "Particle", q: "What is a Meson?", a: "Hadron made of 1 quark and 1 anti-quark." },
+            { topic: "Particle", q: "Alpha particle structure?", a: "Helium nucleus: 2 protons, 2 neutrons." },
+            { topic: "Particle", q: "What is a Lepton?", a: "Fundamental particle not subject to strong force (e.g. Electron, Neutrino)." },
+            { topic: "Particle", q: "Weak nuclear force role?", a: "Responsible for Beta decay (changes quark flavor)." },
+            { topic: "Particle", q: "Strong nuclear force role?", a: "Holds nucleons together; works at very short range." },
+            { topic: "Particle", q: "What is a Hadron?", a: "Particles composed of quarks; experience strong force." },
+            { topic: "Particle", q: "Conserved quantities in nuclear reactions?", a: "Charge, Baryon number, Lepton number, Mass-energy." },
+            { topic: "Particle", q: "Lepton number of an electron?", a: "+1." },
+            { topic: "Particle", q: "Baryon number of a quark?", a: "+1/3." },
+            { topic: "Particle", q: "Beta-minus particle identity?", a: "An electron." },
+            { topic: "Particle", q: "Beta-plus particle identity?", a: "A positron." },
+            { topic: "Particle", q: "Fundamental particles in AS Physics?", a: "Quarks and Leptons (and Gauge Bosons)." },
+
+            // --- PRACTICAL (20 cards) ---
+            { topic: "Practical", q: "Limitation: Too few readings.", a: "Improvement: Take at least 6 readings and plot a graph to see trend." },
+            { topic: "Practical", q: "Improvement: Fiducial mark.", a: "Reference point (e.g. pin at equilibrium) to ensure oscillations are counted from same point." },
+            { topic: "Practical", q: "Improvement: Set square.", a: "Ensures ruler is vertical or right angle is achieved." },
+            { topic: "Practical", q: "Improvement: Light gate.", a: "Eliminates random error from human reaction time in timing." },
+            { topic: "Practical", q: "Uncertainty: Micrometer Screw Gauge.", a: "\\(\\pm 0.01\\) mm." },
+            { topic: "Practical", q: "Uncertainty: Vernier Calliper.", a: "\\(\\pm 0.1\\) mm." },
+            { topic: "Practical", q: "Uncertainty: Metre Ruler.", a: "\\(\\pm 1\\) mm (or \\(\\pm 0.5\\) mm per end)." },
+            { topic: "Practical", q: "Uncertainty: Digital Balance?", a: "\\(\\pm 0.01\\) g or smallest digit shown." },
+            { topic: "Practical", q: "How to check for Zero Error?", a: "Close instrument (jaws/thimble) and check if reading is exactly zero." },
+            { topic: "Practical", q: "Reducing parallax error?", a: "Read scale at eye level; use a mirror behind a pointer." },
+            { topic: "Practical", q: "Improving oscillation timing?", a: "Time 20 oscillations and divide by 20 (reduces percentage uncertainty)." },
+            { topic: "Practical", q: "Limitation: Difficult to determine start/end of bounce.", a: "Improvement: Use video camera with frame-by-frame playback." },
+            { topic: "Practical", q: "Limitation: Wire not straight/kinked.", a: "Improvement: Apply a small load to straighten wire before measuring." },
+            { topic: "Practical", q: "Why use a Log-Log graph?", a: "To find constants \\(k, n\\) in power laws like \\(y=kx^n\\)." },
+            { topic: "Practical", q: "Percentage difference check?", a: "If \\(\\%\\) difference between calculated constants is \\(< 10\\%\\), it supports the relationship." },
+            { topic: "Practical", q: "Reducing heat loss in experiments?", a: "Use insulation (lagging) or a lid." },
+            { topic: "Practical", q: "Limitation: Unsteady reading on meter.", a: "Improvement: Use a digital meter with a 'hold' function." },
+            { topic: "Practical", q: "Advantage of data logger?", a: "Higher sampling rate; real-time graph plotting." },
+            { topic: "Practical", q: "Suggest a better measuring tool for thin wire.", a: "Micrometer screw gauge." },
+            { topic: "Practical", q: "How to ensure wire is uniform?", a: "Measure diameter at several points along wire and in different orientations." }
+        ];
+
+        let currentSet = [...allCards];
+        let currentIndex = 0;
+        
+        const cardElement = document.getElementById('card');
+        const questionElement = document.getElementById('question');
+        const answerElement = document.getElementById('answer');
+        const topicFront = document.getElementById('topic-front');
+        const topicBack = document.getElementById('topic-back');
+        const counterElement = document.getElementById('counter');
+        const progressBar = document.getElementById('progress-bar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function setTopic(topic) {
+            const buttons = document.querySelectorAll('.topic-btn');
+            buttons.forEach(btn => {
+                btn.classList.toggle('active', btn.innerText === topic || (topic === 'All' && btn.innerText === 'All'));
+            });
+
+            if (topic === 'All') {
+                currentSet = [...allCards];
+            } else {
+                currentSet = allCards.filter(c => c.topic === topic);
+            }
+
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function updateCard() {
+            cardElement.classList.remove('flipped');
+            const currentData = currentSet[currentIndex];
+            
+            setTimeout(() => {
+                questionElement.innerHTML = currentData.q;
+                answerElement.innerHTML = currentData.a;
+                topicFront.innerText = currentData.topic;
+                topicBack.innerText = currentData.topic;
+                if (window.MathJax?.typesetPromise) MathJax.typesetPromise().catch(console.error);
+            }, 100);
+
+            counterElement.innerText = `${currentIndex + 1} / ${currentSet.length}`;
+            progressBar.style.width = `${((currentIndex + 1) / currentSet.length) * 100}%`;
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentSet.length - 1;
+        }
+
+        function flipCard() { cardElement.classList.toggle('flipped'); }
+        function nextCard(e) { if (e) e.stopPropagation(); if (currentIndex < currentSet.length - 1) { currentIndex++; updateCard(); } }
+        function prevCard(e) { if (e) e.stopPropagation(); if (currentIndex > 0) { currentIndex--; updateCard(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (cardElement.classList.contains('flipped')) nextCard(); else flipCard();
+            } else if (e.key === 'ArrowLeft') prevCard();
+        });
+
+        window.onload = () => setTopic('All');
+    </script>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potentiometer Lab Simulation</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Fira Code,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-0{z-index:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-5{height:1.25rem}.h-6{height:1.5rem}.max-h-\[40vh\]{max-height:40vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-\[250px\]{max-width:250px}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink-0,.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-current{border-color:currentColor}.border-dracula-bg{--tw-border-opacity:1;border-color:rgb(40 42 54/var(--tw-border-opacity,1))}.border-dracula-comment{--tw-border-opacity:1;border-color:rgb(98 114 164/var(--tw-border-opacity,1))}.border-dracula-curline{--tw-border-opacity:1;border-color:rgb(68 71 90/var(--tw-border-opacity,1))}.border-dracula-cyan{--tw-border-opacity:1;border-color:rgb(139 233 253/var(--tw-border-opacity,1))}.border-dracula-green{--tw-border-opacity:1;border-color:rgb(80 250 123/var(--tw-border-opacity,1))}.border-dracula-pink{--tw-border-opacity:1;border-color:rgb(255 121 198/var(--tw-border-opacity,1))}.border-dracula-purple{--tw-border-opacity:1;border-color:rgb(189 147 249/var(--tw-border-opacity,1))}.border-dracula-yellow{--tw-border-opacity:1;border-color:rgb(241 250 140/var(--tw-border-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-dracula-bg{--tw-bg-opacity:1;background-color:rgb(40 42 54/var(--tw-bg-opacity,1))}.bg-dracula-curline{--tw-bg-opacity:1;background-color:rgb(68 71 90/var(--tw-bg-opacity,1))}.bg-dracula-cyan{--tw-bg-opacity:1;background-color:rgb(139 233 253/var(--tw-bg-opacity,1))}.bg-dracula-purple{--tw-bg-opacity:1;background-color:rgb(189 147 249/var(--tw-bg-opacity,1))}.bg-opacity-80{--tw-bg-opacity:0.8}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-0\.5{padding-bottom:.125rem}.pl-2{padding-left:.5rem}.pl-5{padding-left:1.25rem}.pt-0\.5{padding-top:.125rem}.pt-2{padding-top:.5rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:Fira Code,ui-monospace,monospace}.font-serif{font-family:Georgia,Cambria,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[8px\]{font-size:8px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-dracula-bg{--tw-text-opacity:1;color:rgb(40 42 54/var(--tw-text-opacity,1))}.text-dracula-comment{--tw-text-opacity:1;color:rgb(98 114 164/var(--tw-text-opacity,1))}.text-dracula-cyan{--tw-text-opacity:1;color:rgb(139 233 253/var(--tw-text-opacity,1))}.text-dracula-fg{--tw-text-opacity:1;color:rgb(248 248 242/var(--tw-text-opacity,1))}.text-dracula-green{--tw-text-opacity:1;color:rgb(80 250 123/var(--tw-text-opacity,1))}.text-dracula-orange{--tw-text-opacity:1;color:rgb(255 184 108/var(--tw-text-opacity,1))}.text-dracula-pink{--tw-text-opacity:1;color:rgb(255 121 198/var(--tw-text-opacity,1))}.text-dracula-purple{--tw-text-opacity:1;color:rgb(189 147 249/var(--tw-text-opacity,1))}.text-dracula-red{--tw-text-opacity:1;color:rgb(255 85 85/var(--tw-text-opacity,1))}.text-dracula-yellow{--tw-text-opacity:1;color:rgb(241 250 140/var(--tw-text-opacity,1))}.opacity-50{opacity:.5}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.outline{outline-style:solid}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-opacity-80:hover{--tw-bg-opacity:0.8}.hover\:shadow-dracula-cyan\/20:hover{--tw-shadow-color:rgba(139,233,253,.2);--tw-shadow:var(--tw-shadow-colored)}.hover\:shadow-dracula-purple\/20:hover{--tw-shadow-color:rgba(189,147,249,.2);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-dracula-green:focus{--tw-border-opacity:1;border-color:rgb(80 250 123/var(--tw-border-opacity,1))}.focus\:border-dracula-purple:focus{--tw-border-opacity:1;border-color:rgb(189 147 249/var(--tw-border-opacity,1))}.focus\:border-dracula-yellow:focus{--tw-border-opacity:1;border-color:rgb(241 250 140/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:bg-dracula-purple:active{--tw-bg-opacity:1;background-color:rgb(189 147 249/var(--tw-bg-opacity,1))}.disabled\:opacity-50:disabled{opacity:.5}.peer:checked~.peer-checked\:border-dracula-green{--tw-border-opacity:1;border-color:rgb(80 250 123/var(--tw-border-opacity,1))}.peer:checked~.peer-checked\:border-dracula-yellow{--tw-border-opacity:1;border-color:rgb(241 250 140/var(--tw-border-opacity,1))}.peer:checked~.peer-checked\:bg-dracula-bg{--tw-bg-opacity:1;background-color:rgb(40 42 54/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){.md\:mb-3{margin-bottom:.75rem}.md\:mb-6{margin-bottom:1.5rem}.md\:mb-8{margin-bottom:2rem}.md\:ml-2{margin-left:.5rem}.md\:mt-3{margin-top:.75rem}.md\:aspect-\[3\/2\]{aspect-ratio:3/2}.md\:h-8{height:2rem}.md\:max-h-none{max-height:none}.md\:w-8{width:2rem}.md\:gap-2{gap:.5rem}.md\:gap-4{gap:1rem}.md\:space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.md\:space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.md\:p-3{padding:.75rem}.md\:p-4{padding:1rem}.md\:p-6{padding:1.5rem}.md\:p-8{padding:2rem}.md\:py-4{padding-top:1rem;padding-bottom:1rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-sm{font-size:.875rem;line-height:1.25rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}.md\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:1024px){.lg\:w-2\/5{width:40%}.lg\:w-3\/5{width:60%}.lg\:flex-row{flex-direction:row}.lg\:text-5xl{font-size:3rem;line-height:1}}</style>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #282a36;
+            color: #f8f8f2;
+            overscroll-behavior-y: contain; 
+        }
+
+        /* Custom styling for the wire slider overlay */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            z-index: 10;
+            position: relative;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 40px; 
+            cursor: pointer;
+            background: transparent;
+        }
+
+        /* The "Jockey" handle */
+        input[type=range]::-webkit-slider-thumb {
+            height: 32px;
+            width: 20px;
+            border-radius: 4px;
+            background: #ffb86c;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: 4px;
+            border: 2px solid #282a36;
+            box-shadow: 0 0 10px rgba(255, 184, 108, 0.5);
+            transition: background 0.1s;
+        }
+        
+        input[type=range]::-webkit-slider-thumb:active {
+            background: #ff79c6;
+        }
+
+        .circuit-line {
+            stroke: #6272a4;
+            stroke-width: 3;
+            fill: none;
+        }
+        
+        .circuit-component {
+            stroke: #8be9fd;
+            stroke-width: 3;
+            fill: #282a36;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        #svg-galvo-needle {
+            transition: transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        /* Hide number input spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-2 md:p-6 text-sm md:text-base">
+
+    <!-- Header -->
+    <header class="mb-4 flex flex-row justify-between items-center bg-dracula-curline p-3 md:p-4 rounded-xl shadow-lg border border-dracula-comment">
+        <div>
+            <h1 class="text-lg md:text-2xl font-bold text-dracula-cyan flex items-center gap-1 md:gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-8 md:w-8 text-dracula-yellow shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span class="truncate" id="header-title">Potentiometer Lab</span>
+            </h1>
+            <p class="text-xs text-dracula-pink mt-1 hidden sm:block font-bold" id="header-objective">Objective: Determine Absolute EMFs</p>
+        </div>
+        <div class="text-right pl-2 border-l border-dracula-comment ml-2">
+            <div class="text-[10px] md:text-xs text-dracula-comment uppercase tracking-wider">Score</div>
+            <div class="text-xl md:text-3xl font-mono font-bold text-dracula-green" id="total-score">0</div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col lg:flex-row gap-4">
+        
+        <!-- Left Column: Circuit Visualization -->
+        <div class="w-full lg:w-3/5 bg-dracula-bg border-2 border-dracula-curline rounded-xl p-3 md:p-6 relative flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-base md:text-lg font-semibold text-dracula-purple">Circuit Diagram</h2>
+                <span class="text-xs bg-dracula-curline px-2 py-1 rounded text-dracula-comment" id="round-display">Round 1</span>
+            </div>
+            
+            <div class="w-full relative aspect-[4/3] md:aspect-[3/2] mx-auto flex-grow max-h-[40vh] md:max-h-none">
+                <!-- SVG Circuit Schematic -->
+                <svg width="100%" height="100%" viewBox="0 0 400 300" class="absolute inset-0 z-0" preserveAspectRatio="xMidYMid meet">
+                    <!-- Primary Circuit -->
+                    <path d="M 50 150 L 50 50 L 160 50" class="circuit-line" />
+                    <line x1="160" y1="35" x2="160" y2="65" stroke="#ff5555" stroke-width="4" />
+                    <line x1="175" y1="20" x2="175" y2="80" stroke="#8be9fd" stroke-width="6" />
+                    <text x="167" y="15" fill="#f8f8f2" font-size="14" font-weight="bold" font-family="monospace" text-anchor="middle">5.0V</text>
+                    <path d="M 175 50 L 350 50 L 350 150" class="circuit-line" />
+                    
+                    <!-- Potentiometer Wire -->
+                    <line x1="50" y1="150" x2="350" y2="150" stroke="#bd93f9" stroke-width="6" stroke-linecap="round" />
+                    <text x="35" y="145" fill="#bd93f9" font-size="16" font-weight="bold" font-family="monospace">A</text>
+                    <text x="355" y="145" fill="#bd93f9" font-size="16" font-weight="bold" font-family="monospace">B</text>
+
+                    <!-- Secondary Circuit Lines -->
+                    <path d="M 50 150 L 50 250 L 120 250" class="circuit-line" />
+                    <path d="M 120 250 L 120 220 L 150 220" class="circuit-line" />
+                    <path d="M 120 250 L 120 280 L 150 280" class="circuit-line" />
+                    
+                    <!-- Cell 1 -->
+                    <line x1="150" y1="205" x2="150" y2="235" stroke="#ff5555" stroke-width="3" />
+                    <line x1="160" y1="195" x2="160" y2="245" stroke="#8be9fd" stroke-width="5" />
+                    <text x="100" y="215" fill="#f8f8f2" font-size="14" font-weight="600" id="svg-cell1-label">Cell 1</text>
+                    <path d="M 160 220 L 190 220" class="circuit-line" />
+                    
+                    <!-- Cell 2 -->
+                    <line x1="150" y1="265" x2="150" y2="295" stroke="#ff5555" stroke-width="3" />
+                    <line x1="160" y1="255" x2="160" y2="305" stroke="#8be9fd" stroke-width="5" />
+                    <text x="100" y="275" fill="#f8f8f2" font-size="14" font-weight="600" id="svg-cell2-label">Cell 2</text>
+                    <path d="M 160 280 L 190 280" class="circuit-line" />
+
+                    <!-- Switch logic visual -->
+                    <circle cx="195" cy="220" r="4" fill="#ffb86c" />
+                    <circle cx="195" cy="280" r="4" fill="#ffb86c" />
+                    <circle cx="230" cy="250" r="4" fill="#8be9fd" />
+                    <line x1="230" y1="250" x2="195" y2="220" stroke="#ffb86c" stroke-width="4" id="svg-switch-blade" style="transition: all 0.3s;" />
+                    
+                    <path d="M 230 250 L 270 250" class="circuit-line" />
+                    
+                    <!-- Galvanometer -->
+                    <circle cx="295" cy="250" r="25" class="circuit-component" />
+                    <path d="M 275 240 Q 295 225 315 240" stroke="#6272a4" stroke-width="2" fill="none" />
+                    <line x1="295" y1="232" x2="295" y2="228" stroke="#f8f8f2" stroke-width="1.5" />
+                    <line x1="282" y1="237" x2="280" y2="233" stroke="#f8f8f2" stroke-width="1.5" />
+                    <line x1="308" y1="237" x2="310" y2="233" stroke="#f8f8f2" stroke-width="1.5" />
+                    <line x1="295" y1="265" x2="295" y2="230" stroke="#ff5555" stroke-width="2.5" id="svg-galvo-needle" style="transform-origin: 295px 265px;" />
+                    <circle cx="295" cy="265" r="3" fill="#f8f8f2" />
+                    
+                    <!-- Jockey Wire -->
+                    <path id="svg-jockey-wire" fill="none" stroke="#50fa7b" stroke-width="2.5" stroke-dasharray="4" />
+                    <path id="svg-jockey-arrow" fill="#ffb86c" />
+                </svg>
+
+                <!-- Slider -->
+                <div class="absolute" style="top: 50%; left: 12.5%; width: 75%; transform: translateY(-50%); margin-top: -8px;">
+                    <input type="range" id="jockey-slider" min="0" max="100" step="0.1" value="50">
+                </div>
+            </div>
+
+            <!-- Fine-Tuning Controls -->
+            <div class="mt-4 flex flex-col items-center justify-center">
+                <div class="text-xs text-dracula-comment mb-1 font-mono uppercase tracking-wider">Jockey Position</div>
+                <div class="flex items-center justify-center gap-3 w-full max-w-[250px]">
+                    <button id="btn-fine-left" class="bg-dracula-curline p-2 md:p-3 rounded-lg text-dracula-cyan active:bg-dracula-purple transition-colors shadow flex-shrink-0 disabled:opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                    </button>
+                    <div class="flex-grow text-center text-sm md:text-base text-dracula-pink font-mono glow-text whitespace-nowrap bg-dracula-bg border border-dracula-comment py-2 rounded-lg" id="length-display">
+                        L = 50.0 cm
+                    </div>
+                    <button id="btn-fine-right" class="bg-dracula-curline p-2 md:p-3 rounded-lg text-dracula-cyan active:bg-dracula-purple transition-colors shadow flex-shrink-0 disabled:opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="w-full lg:w-2/5 flex flex-col gap-4">
+            <!-- Galvo Display -->
+            <div class="bg-dracula-curline border border-dracula-comment rounded-xl p-4 md:p-6 shadow-lg text-center">
+                <h3 class="text-dracula-cyan font-semibold mb-2 uppercase tracking-wider text-xs md:text-sm">Galvanometer Current</h3>
+                <div class="bg-dracula-bg rounded-lg p-3 md:p-4 inline-block border-2 border-dracula-bg shadow-inner relative overflow-hidden">
+                    <span id="current-display" class="font-mono text-3xl md:text-4xl lg:text-5xl font-bold text-dracula-red glow-text transition-colors duration-300">
+                        -0.00
+                    </span>
+                    <span class="text-dracula-comment font-mono text-lg md:text-xl ml-1 md:ml-2">mA</span>
+                </div>
+                <p class="text-[10px] md:text-xs text-dracula-comment mt-2 md:mt-3">Balance point is exactly 0.00 mA.</p>
+            </div>
+
+            <!-- Controls -->
+            <div class="bg-dracula-curline border border-dracula-comment rounded-xl p-4 md:p-6 shadow-lg flex-grow flex flex-col">
+                <div class="mb-4 md:mb-6">
+                    <h3 class="text-dracula-cyan font-semibold mb-2 md:mb-3 uppercase tracking-wider text-xs md:text-sm">Active Circuit</h3>
+                    <div class="flex gap-2 md:gap-4">
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="cell_toggle" value="1" class="peer sr-only" checked onchange="handleCellToggle(1)">
+                            <div class="p-2 md:p-3 text-center rounded-lg border-2 border-dracula-comment peer-checked:border-dracula-green peer-checked:bg-dracula-bg transition-all">
+                                <span class="block font-bold text-dracula-fg text-sm md:text-base">Cell 1</span>
+                                <span class="text-[10px] md:text-xs text-dracula-comment mt-1 block" id="status-1">Not Balanced</span>
+                            </div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="cell_toggle" value="2" class="peer sr-only" onchange="handleCellToggle(2)">
+                            <div class="p-2 md:p-3 text-center rounded-lg border-2 border-dracula-comment peer-checked:border-dracula-yellow peer-checked:bg-dracula-bg transition-all">
+                                <span class="block font-bold text-dracula-fg text-sm md:text-base">Cell 2</span>
+                                <span class="text-[10px] md:text-xs text-dracula-comment mt-1 block" id="status-2">Not Balanced</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-auto flex flex-col gap-3">
+                    <button id="lock-btn" onclick="lockCurrentCell()" class="w-full py-3 md:py-4 rounded-lg font-bold text-dracula-bg bg-dracula-cyan hover:bg-opacity-80 transition-all shadow-lg hover:shadow-dracula-cyan/20 text-sm md:text-base">
+                        Lock Length (<span id="btn-cell-name">Cell 1</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Calculations Modal -->
+    <div id="calc-modal" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-dracula-curline border border-dracula-cyan rounded-2xl p-6 md:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl transform transition-all">
+            <h2 class="text-2xl md:text-3xl font-bold text-dracula-cyan mb-2 text-center" id="calc-title">Calculations</h2>
+            
+            <div class="flex justify-center mb-6">
+                <!-- Absolute Math Formula HTML -->
+                <div id="math-absolute" class="hidden bg-dracula-bg py-2 px-6 rounded-lg border border-dracula-comment">
+                    <span class="inline-flex items-center text-dracula-pink font-serif text-xl gap-2 tracking-wide">
+                        <i>E</i> = 0.05 &times; <i>L</i>
+                    </span>
+                </div>
+                
+                <!-- Ratio Math Formula HTML -->
+                <div id="math-ratio" class="hidden bg-dracula-bg py-2 px-6 rounded-lg border border-dracula-comment">
+                    <span class="inline-flex items-center text-dracula-pink font-serif text-xl gap-3">
+                        <span class="flex flex-col items-center">
+                            <span class="border-b-2 border-dracula-pink px-1 pb-0.5"><i>E</i><sub class="text-[10px]">1</sub></span>
+                            <span class="pt-0.5"><i>E</i><sub class="text-[10px]">2</sub></span>
+                        </span>
+                        <span>=</span>
+                        <span class="flex flex-col items-center">
+                            <span class="border-b-2 border-dracula-pink px-1 pb-0.5"><i>L</i><sub class="text-[10px]">1</sub></span>
+                            <span class="pt-0.5"><i>L</i><sub class="text-[10px]">2</sub></span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+
+            <p id="calc-error" class="text-dracula-red text-sm font-bold hidden text-center mb-4 bg-dracula-bg p-2 rounded">Please enter valid numeric values.</p>
+
+            <!-- Inputs for Absolute Mode -->
+            <div id="calc-absolute-inputs" class="space-y-4 mb-6 md:mb-8 hidden">
+                <div class="bg-dracula-bg p-3 md:p-4 rounded-lg border-l-4 border-dracula-green">
+                    <div class="flex justify-between items-center mb-2 md:mb-3">
+                        <span class="font-bold text-dracula-green text-sm md:text-base">Cell 1 (L = <span id="calc-l1-display"></span> cm)</span>
+                    </div>
+                    <div>
+                        <label class="text-xs md:text-sm text-dracula-comment block mb-1">Calculated EMF (V):</label>
+                        <input type="number" id="input-e1" step="0.01" class="w-full bg-dracula-curline text-dracula-fg border border-dracula-comment rounded p-2 focus:outline-none focus:border-dracula-green font-mono text-sm md:text-base" placeholder="e.g. 1.50">
+                    </div>
+                </div>
+                <div class="bg-dracula-bg p-3 md:p-4 rounded-lg border-l-4 border-dracula-yellow">
+                    <div class="flex justify-between items-center mb-2 md:mb-3">
+                        <span class="font-bold text-dracula-yellow text-sm md:text-base">Cell 2 (L = <span id="calc-l2-display"></span> cm)</span>
+                    </div>
+                    <div>
+                        <label class="text-xs md:text-sm text-dracula-comment block mb-1">Calculated EMF (V):</label>
+                        <input type="number" id="input-e2" step="0.01" class="w-full bg-dracula-curline text-dracula-fg border border-dracula-comment rounded p-2 focus:outline-none focus:border-dracula-yellow font-mono text-sm md:text-base" placeholder="e.g. 3.00">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input for Ratio Mode -->
+            <div id="calc-ratio-inputs" class="space-y-4 mb-6 md:mb-8 hidden">
+                <div class="bg-dracula-bg p-3 md:p-4 rounded-lg border-l-4 border-dracula-purple">
+                    <div class="flex justify-between items-center mb-2 md:mb-3">
+                        <span class="font-bold text-dracula-purple text-sm md:text-base">Ratio (E₁ / E₂)</span>
+                    </div>
+                    <p class="text-xs text-dracula-comment mb-3">L₁ = <span id="calc-ratio-l1" class="font-mono text-dracula-fg"></span> cm, L₂ = <span id="calc-ratio-l2" class="font-mono text-dracula-fg"></span> cm</p>
+                    <div>
+                        <label class="text-xs md:text-sm text-dracula-comment block mb-1">Calculated Ratio (Decimal):</label>
+                        <input type="number" id="input-ratio" step="0.01" class="w-full bg-dracula-curline text-dracula-fg border border-dracula-comment rounded p-2 focus:outline-none focus:border-dracula-purple font-mono text-sm md:text-base" placeholder="e.g. 0.50">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="submitCalculations()" class="w-full py-3 rounded-lg font-bold text-dracula-bg bg-dracula-cyan hover:bg-opacity-80 transition-all shadow-lg hover:shadow-dracula-cyan/20">
+                Submit Answers
+            </button>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-dracula-curline border border-dracula-purple rounded-2xl p-6 md:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl transform transition-all">
+            <h2 class="text-2xl md:text-3xl font-bold text-dracula-purple mb-2 text-center">Experiment Complete!</h2>
+            <p class="text-sm md:text-base text-dracula-comment text-center mb-4 md:mb-6">Let's check your measurement and math accuracy.</p>
+            
+            <!-- Absolute Results -->
+            <div id="res-absolute-container" class="space-y-4 mb-6 md:mb-8 hidden">
+                <div class="bg-dracula-bg p-3 md:p-4 rounded-lg border-l-4 border-dracula-green">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-dracula-green">Cell 1</span>
+                        <span class="text-xs md:text-sm text-dracula-comment">Locked: <span id="res-user-l1" class="text-dracula-fg font-mono">30.0</span> cm</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm font-mono border-t border-dracula-curline pt-2">
+                        <span class="text-dracula-comment">Your Input EMF:</span>
+                        <span class="text-dracula-cyan" id="res-calc-e1">1.50 V</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm font-mono mt-1">
+                        <span class="text-dracula-comment">True EMF:</span>
+                        <span class="text-dracula-pink" id="res-true-e1">1.50 V</span>
+                    </div>
+                </div>
+                <div class="bg-dracula-bg p-3 md:p-4 rounded-lg border-l-4 border-dracula-yellow">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-dracula-yellow">Cell 2</span>
+                        <span class="text-xs md:text-sm text-dracula-comment">Locked: <span id="res-user-l2" class="text-dracula-fg font-mono">60.0</span> cm</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm font-mono border-t border-dracula-curline pt-2">
+                        <span class="text-dracula-comment">Your Input EMF:</span>
+                        <span class="text-dracula-cyan" id="res-calc-e2">3.00 V</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm font-mono mt-1">
+                        <span class="text-dracula-comment">True EMF:</span>
+                        <span class="text-dracula-pink" id="res-true-e2">3.00 V</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ratio Results -->
+            <div id="res-ratio-container" class="space-y-4 mb-6 md:mb-8 hidden">
+                <div class="bg-dracula-bg p-3 md:p-4 rounded-lg border-l-4 border-dracula-purple">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-dracula-purple">PD Ratio (E₁ / E₂)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm font-mono border-t border-dracula-curline pt-2">
+                        <span class="text-dracula-comment">Your Input Ratio:</span>
+                        <span class="text-dracula-cyan" id="res-calc-ratio">0.50</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm font-mono mt-1">
+                        <span class="text-dracula-comment">True Ratio:</span>
+                        <span class="text-dracula-pink" id="res-true-ratio">0.50</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mb-6 px-2">
+                <div class="text-lg md:text-xl">Accuracy: <span id="res-accuracy" class="font-bold text-dracula-green">100%</span></div>
+                <div class="text-lg md:text-xl">Points: <span id="res-points" class="font-bold text-dracula-orange">+100</span></div>
+            </div>
+
+            <button onclick="startNewRound()" class="w-full py-3 rounded-lg font-bold text-dracula-bg bg-dracula-purple hover:bg-opacity-80 transition-all shadow-lg hover:shadow-dracula-purple/20">
+                Start Next Circuit
+            </button>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="intro-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
+        <div class="bg-dracula-bg border border-dracula-comment rounded-2xl p-6 md:p-8 max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-dracula-cyan mb-4">Potentiometer Lab 🧪</h2>
+            <div class="text-sm md:text-base text-dracula-fg space-y-3 md:space-y-4 mb-6 md:mb-8 leading-relaxed">
+                <p>Welcome to the Virtual Lab. The simulation alternates between two mission types:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-dracula-curline p-3 rounded-lg border border-dracula-pink">
+                        <h3 class="font-bold text-dracula-pink mb-1">Mode A: Absolute EMF</h3>
+                        <p class="text-xs text-dracula-comment mb-2">Find the exact voltage of the cells using the gradient (k = 0.05 V/cm).</p>
+                        <div class="text-center font-serif italic text-dracula-pink">E = 0.05 &times; L</div>
+                    </div>
+                    <div class="bg-dracula-curline p-3 rounded-lg border border-dracula-purple">
+                        <h3 class="font-bold text-dracula-purple mb-1">Mode B: Comparing PDs</h3>
+                        <p class="text-xs text-dracula-comment mb-2">Find the ratio between the potential differences of the two cells.</p>
+                        <div class="text-center font-serif italic text-dracula-purple flex justify-center items-center gap-1">
+                            <span class="flex flex-col"><span class="border-b border-current px-1 leading-tight">E<sub class="text-[8px]">1</sub></span><span class="leading-tight">E<sub class="text-[8px]">2</sub></span></span> = 
+                            <span class="flex flex-col"><span class="border-b border-current px-1 leading-tight">L<sub class="text-[8px]">1</sub></span><span class="leading-tight">L<sub class="text-[8px]">2</sub></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="list-disc pl-5 space-y-1.5 md:space-y-2 text-dracula-comment">
+                    <li>Move the jockey slider (use the `<` and `>` buttons for fine-tuning) until the galvanometer needle reads <strong class="text-dracula-red">0.00 mA</strong>.</li>
+                    <li>Lock the balance lengths for both Cell 1 and Cell 2.</li>
+                    <li>Calculate and submit your findings!</li>
+                </ul>
+            </div>
+            <button onclick="document.getElementById('intro-modal').style.display='none';" class="w-full py-3 rounded-lg font-bold text-dracula-bg bg-dracula-cyan hover:bg-opacity-80 transition-all">
+                Enter the Lab
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Game State & Constants ---
+        const DRIVER_EMF = 5.0; // Volts
+        const WIRE_LENGTH = 100.0; // cm
+        const VOLTAGE_PER_CM = DRIVER_EMF / WIRE_LENGTH; // k = 0.05 V/cm
+        
+        let state = {
+            round_count: 0,
+            mode: 'absolute', // 'absolute' or 'ratio'
+            cell1_emf: 0,
+            cell2_emf: 0,
+            active_cell: 1,
+            locked_1: null,
+            locked_2: null,
+            total_score: 0
+        };
+
+        // --- DOM Elements ---
+        const slider = document.getElementById('jockey-slider');
+        const lengthDisplay = document.getElementById('length-display');
+        const currentDisplay = document.getElementById('current-display');
+        const btnLock = document.getElementById('lock-btn');
+        const btnCellName = document.getElementById('btn-cell-name');
+        const status1 = document.getElementById('status-1');
+        const status2 = document.getElementById('status-2');
+        const svgBlade = document.getElementById('svg-switch-blade');
+        const galvoNeedle = document.getElementById('svg-galvo-needle');
+        const jockeyWire = document.getElementById('svg-jockey-wire');
+        const jockeyArrow = document.getElementById('svg-jockey-arrow');
+        const btnFineLeft = document.getElementById('btn-fine-left');
+        const btnFineRight = document.getElementById('btn-fine-right');
+        const calcError = document.getElementById('calc-error');
+        const headerObjective = document.getElementById('header-objective');
+        const roundDisplay = document.getElementById('round-display');
+
+        // --- Initialization ---
+        function generateRandomEMF(min, max) {
+            const raw = (Math.random() * (max - min) + min);
+            return parseFloat((Math.round(raw * 20) / 20).toFixed(2));
+        }
+
+        function startNewRound() {
+            document.getElementById('results-modal').classList.add('hidden');
+            document.getElementById('calc-modal').classList.add('hidden');
+            
+            state.round_count++;
+            roundDisplay.textContent = `Round ${state.round_count}`;
+            
+            // Alternate modes
+            state.mode = (state.round_count % 2 === 1) ? 'absolute' : 'ratio';
+            
+            if (state.mode === 'absolute') {
+                headerObjective.textContent = "Objective: Determine Absolute EMFs";
+                headerObjective.className = "text-xs mt-1 hidden sm:block font-bold text-dracula-pink";
+            } else {
+                headerObjective.textContent = "Objective: Compare Potential Differences";
+                headerObjective.className = "text-xs mt-1 hidden sm:block font-bold text-dracula-purple";
+            }
+
+            state.cell1_emf = generateRandomEMF(0.5, 2.2); 
+            state.cell2_emf = generateRandomEMF(2.5, 4.5); 
+            
+            state.locked_1 = null;
+            state.locked_2 = null;
+            calcError.classList.add('hidden');
+            
+            slider.value = 50;
+            slider.disabled = false;
+            btnFineLeft.disabled = false;
+            btnFineRight.disabled = false;
+            document.querySelector('input[name="cell_toggle"][value="1"]').checked = true;
+            handleCellToggle(1);
+            
+            status1.textContent = "Not Balanced";
+            status1.className = "text-[10px] md:text-xs text-dracula-comment mt-1 block";
+            status2.textContent = "Not Balanced";
+            status2.className = "text-[10px] md:text-xs text-dracula-comment mt-1 block";
+            
+            updateReadouts();
+        }
+
+        // --- Physics Logic ---
+        function calculateCurrent(length, cellEmf) {
+            const voltageDrop = length * VOLTAGE_PER_CM;
+            const pd = voltageDrop - cellEmf;
+            return (pd / 50) * 1000; 
+        }
+
+        function updateReadouts() {
+            const currentLength = parseFloat(slider.value);
+            lengthDisplay.textContent = `L = ${currentLength.toFixed(1)} cm`;
+
+            const activeEmf = state.active_cell === 1 ? state.cell1_emf : state.cell2_emf;
+            const current = calculateCurrent(currentLength, activeEmf);
+            
+            let displayValue = Math.abs(current).toFixed(2);
+            if (current > 0.005) displayValue = "+" + displayValue;
+            else if (current < -0.005) displayValue = "-" + displayValue;
+            else displayValue = " 0.00"; 
+            
+            currentDisplay.textContent = displayValue;
+
+            currentDisplay.classList.remove('text-dracula-red', 'text-dracula-green', 'text-dracula-pink');
+            if (Math.abs(current) < 0.05) {
+                currentDisplay.classList.add('text-dracula-green');
+            } else if (Math.abs(current) < 5) {
+                currentDisplay.classList.add('text-dracula-pink');
+            } else {
+                currentDisplay.classList.add('text-dracula-red');
+            }
+
+            let tiltAngle = (current / 50) * 45;
+            tiltAngle = Math.max(-45, Math.min(45, tiltAngle));
+            galvoNeedle.style.transform = `rotate(${tiltAngle}deg)`;
+
+            const jockeyX = 50 + (currentLength / 100) * 300;
+            jockeyWire.setAttribute('d', `M 320 250 C 350 250, ${jockeyX} 200, ${jockeyX} 150`);
+            jockeyArrow.setAttribute('d', `M ${jockeyX} 150 L ${jockeyX-6} 162 L ${jockeyX+6} 162 Z`);
+        }
+
+        // --- Interaction Handlers ---
+        slider.addEventListener('input', updateReadouts);
+
+        function adjustSlider(amount) {
+            if (slider.disabled) return;
+            let val = parseFloat(slider.value);
+            val += amount;
+            if (val < 0) val = 0;
+            if (val > 100) val = 100;
+            slider.value = val.toFixed(1);
+            updateReadouts();
+        }
+
+        btnFineLeft.addEventListener('click', () => adjustSlider(-0.1));
+        btnFineRight.addEventListener('click', () => adjustSlider(0.1));
+
+        function handleCellToggle(cellNumber) {
+            state.active_cell = cellNumber;
+            btnCellName.textContent = `Cell ${cellNumber}`;
+            
+            if (cellNumber === 1) svgBlade.setAttribute('y2', '220');
+            else svgBlade.setAttribute('y2', '280');
+
+            const isLocked = (cellNumber === 1 && state.locked_1 !== null) || (cellNumber === 2 && state.locked_2 !== null);
+            
+            if (isLocked) {
+                const lockedVal = cellNumber === 1 ? state.locked_1 : state.locked_2;
+                slider.value = lockedVal;
+                slider.disabled = true;
+                btnFineLeft.disabled = true;
+                btnFineRight.disabled = true;
+                btnLock.disabled = true;
+                btnLock.classList.add('opacity-50', 'cursor-not-allowed');
+                btnLock.textContent = `Cell ${cellNumber} Locked`;
+            } else {
+                slider.disabled = false;
+                btnFineLeft.disabled = false;
+                btnFineRight.disabled = false;
+                btnLock.disabled = false;
+                btnLock.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnLock.textContent = `Lock Length (Cell ${cellNumber})`;
+            }
+            updateReadouts();
+        }
+
+        function lockCurrentCell() {
+            const currentLength = parseFloat(slider.value);
+            
+            if (state.active_cell === 1) {
+                state.locked_1 = currentLength;
+                status1.innerHTML = `<span class="text-dracula-green font-bold text-xs md:text-sm">Locked: ${currentLength.toFixed(1)} cm</span>`;
+            } else {
+                state.locked_2 = currentLength;
+                status2.innerHTML = `<span class="text-dracula-yellow font-bold text-xs md:text-sm">Locked: ${currentLength.toFixed(1)} cm</span>`;
+            }
+
+            handleCellToggle(state.active_cell);
+
+            if (state.locked_1 !== null && state.locked_2 !== null) {
+                setTimeout(showCalculationModal, 600);
+            }
+        }
+
+        // --- Scoring and Results ---
+        function showCalculationModal() {
+            calcError.classList.add('hidden');
+            
+            // Toggle visibility based on mode
+            if (state.mode === 'absolute') {
+                document.getElementById('math-absolute').classList.remove('hidden');
+                document.getElementById('math-ratio').classList.add('hidden');
+                document.getElementById('calc-absolute-inputs').classList.remove('hidden');
+                document.getElementById('calc-ratio-inputs').classList.add('hidden');
+                
+                document.getElementById('calc-l1-display').textContent = state.locked_1.toFixed(1);
+                document.getElementById('calc-l2-display').textContent = state.locked_2.toFixed(1);
+                document.getElementById('input-e1').value = '';
+                document.getElementById('input-e2').value = '';
+            } else {
+                document.getElementById('math-absolute').classList.add('hidden');
+                document.getElementById('math-ratio').classList.remove('hidden');
+                document.getElementById('calc-absolute-inputs').classList.add('hidden');
+                document.getElementById('calc-ratio-inputs').classList.remove('hidden');
+                
+                document.getElementById('calc-ratio-l1').textContent = state.locked_1.toFixed(1);
+                document.getElementById('calc-ratio-l2').textContent = state.locked_2.toFixed(1);
+                document.getElementById('input-ratio').value = '';
+            }
+
+            document.getElementById('calc-modal').classList.remove('hidden');
+        }
+
+        function submitCalculations() {
+            if (state.mode === 'absolute') {
+                const val1 = parseFloat(document.getElementById('input-e1').value);
+                const val2 = parseFloat(document.getElementById('input-e2').value);
+                if (isNaN(val1) || isNaN(val2)) {
+                    calcError.classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('calc-modal').classList.add('hidden');
+                showResultsAbsolute(val1, val2);
+            } else {
+                const ratio = parseFloat(document.getElementById('input-ratio').value);
+                if (isNaN(ratio)) {
+                    calcError.classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('calc-modal').classList.add('hidden');
+                showResultsRatio(ratio);
+            }
+        }
+
+        function showResultsAbsolute(calc_e1, calc_e2) {
+            const true_e1 = state.cell1_emf;
+            const true_e2 = state.cell2_emf;
+            
+            const err1 = Math.abs(calc_e1 - true_e1) / true_e1;
+            const err2 = Math.abs(calc_e2 - true_e2) / true_e2;
+            const avg_err = (err1 + err2) / 2;
+            
+            let accuracy = Math.max(0, 100 - (avg_err * 100 * 5)); 
+            let points = Math.round(accuracy * 10);
+            state.total_score += points;
+
+            document.getElementById('res-absolute-container').classList.remove('hidden');
+            document.getElementById('res-ratio-container').classList.add('hidden');
+
+            document.getElementById('res-user-l1').textContent = state.locked_1.toFixed(1);
+            document.getElementById('res-calc-e1').textContent = calc_e1.toFixed(3) + ' V';
+            document.getElementById('res-true-e1').textContent = true_e1.toFixed(3) + ' V';
+            
+            document.getElementById('res-user-l2').textContent = state.locked_2.toFixed(1);
+            document.getElementById('res-calc-e2').textContent = calc_e2.toFixed(3) + ' V';
+            document.getElementById('res-true-e2').textContent = true_e2.toFixed(3) + ' V';
+
+            finalizeResults(accuracy, points);
+        }
+
+        function showResultsRatio(calc_ratio) {
+            const true_ratio = state.cell1_emf / state.cell2_emf;
+            
+            const err = Math.abs(calc_ratio - true_ratio) / true_ratio;
+            let accuracy = Math.max(0, 100 - (err * 100 * 5)); 
+            let points = Math.round(accuracy * 10);
+            state.total_score += points;
+
+            document.getElementById('res-absolute-container').classList.add('hidden');
+            document.getElementById('res-ratio-container').classList.remove('hidden');
+
+            document.getElementById('res-calc-ratio').textContent = calc_ratio.toFixed(3);
+            document.getElementById('res-true-ratio').textContent = true_ratio.toFixed(3);
+
+            finalizeResults(accuracy, points);
+        }
+
+        function finalizeResults(accuracy, points) {
+            document.getElementById('res-accuracy').textContent = accuracy.toFixed(1) + '%';
+            
+            const pointsEl = document.getElementById('res-points');
+            pointsEl.textContent = '+' + points;
+            if (accuracy >= 98) pointsEl.className = "font-bold text-dracula-green";
+            else if (accuracy >= 80) pointsEl.className = "font-bold text-dracula-yellow";
+            else pointsEl.className = "font-bold text-dracula-red";
+
+            document.getElementById('total-score').textContent = state.total_score;
+            document.getElementById('results-modal').classList.remove('hidden');
+        }
+
+        window.onload = startNewRound;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGCSE Revision Search</title>
+    <style>
+        /* Default generic theme (overwritten by JS per topic) */
+        :root {
+            --primary: #4b5563; 
+            --primary-dark: #374151;
+            --primary-light: rgba(75, 85, 99, 0.15);
+            --found: #4b5563;
+            
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --grid-line: #e5e7eb;
+            --found-text: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease;
+            padding-bottom: 40px; 
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & UI Elements */
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            transition: color 0.4s ease;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .menu-btn {
+            background-color: var(--surface);
+            color: var(--text);
+            border: 2px solid var(--grid-line);
+            border-radius: 12px;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-btn:hover, .menu-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+
+        #topic-list .menu-btn {
+            border-left-width: 8px; 
+            margin-bottom: 0;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+        }
+
+        .action-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 6px var(--primary-light);
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .action-btn.secondary {
+            background-color: var(--surface);
+            color: var(--text-light);
+            border: 2px solid var(--grid-line);
+            box-shadow: none;
+        }
+
+        /* Topic List Grid */
+        #topic-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            #topic-list {
+                grid-template-columns: 1fr;
+            }
+            .menu-btn {
+                padding: 14px 16px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Game Grid - 15x15 */
+        #game-board {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1 / 1;
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 4px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: grid;
+            gap: 2px;
+            margin-bottom: 24px;
+            touch-action: none; 
+            user-select: none;
+            position: relative;
+            border: 4px solid var(--primary-light);
+            transition: border-color 0.4s ease;
+        }
+
+        .cell {
+            background-color: var(--background);
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: clamp(0.75rem, 3.2vw, 1.25rem);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cell.highlight {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            transform: scale(0.90);
+        }
+
+        .cell.found {
+            background-color: var(--found);
+            color: var(--found-text);
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Word List */
+        .word-list-container {
+            width: 100%;
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            transition: border-color 0.4s ease;
+        }
+
+        .word-list-container h3 {
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+
+        #word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-item {
+            background: var(--background);
+            padding: 8px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.3s ease;
+            border: 1px solid var(--grid-line);
+        }
+
+        .word-item.found-word {
+            background: var(--found);
+            color: var(--found-text);
+            border-color: var(--found);
+            text-decoration: line-through;
+            opacity: 0.85;
+            transform: scale(0.95);
+        }
+
+        /* Modal */
+        #win-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(17, 24, 39, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--surface);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 360px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-top: 8px solid var(--primary);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-size: 1.8rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- MAIN MENU -->
+    <div id="screen-main" class="screen active">
+        <h1>IGCSE Revision</h1>
+        <p class="subtitle">Select a subject to begin</p>
+        <div id="subject-list" style="width: 100%;">
+            <button class="menu-btn" onclick="selectSubject('Geography')" style="border-left: 8px solid #10b981; border-right: 8px solid #3b82f6;">
+                <span>🌍 Geography (0460)</span>
+                <span style="color: var(--text-light); font-size: 0.9em;">15 Subtopics ➔</span>
+            </button>
+            <button class="menu-btn" onclick="selectSubject('Business')" style="border-left: 8px solid #f59e0b; border-right: 8px solid #8b5cf6;">
+                <span>💼 Business (0450)</span>
+                <span style="color: var(--text-light); font-size: 0.9em;">15 Subtopics ➔</span>
+            </button>
+            <button class="menu-btn" onclick="selectSubject('Travel & Tourism')" style="border-left: 8px solid #0ea5e9; border-right: 8px solid #f43f5e;">
+                <span>✈️ Travel & Tourism (0471)</span>
+                <span style="color: var(--text-light); font-size: 0.9em;">10 Subtopics ➔</span>
+            </button>
+            <button class="menu-btn" onclick="selectSubject('Biology')" style="border-left: 8px solid #84cc16; border-right: 8px solid #10b981;">
+                <span>🧬 Biology (0610)</span>
+                <span style="color: var(--text-light); font-size: 0.9em;">10 Subtopics ➔</span>
+            </button>
+            <button class="menu-btn" onclick="selectSubject('Chemistry')" style="border-left: 8px solid #06b6d4; border-right: 8px solid #8b5cf6;">
+                <span>🧪 Chemistry (0620)</span>
+                <span style="color: var(--text-light); font-size: 0.9em;">11 Subtopics ➔</span>
+            </button>
+            <button class="menu-btn" onclick="selectSubject('Physics')" style="border-left: 8px solid #6366f1; border-right: 8px solid #f59e0b;">
+                <span>⚛️ Physics (0625)</span>
+                <span style="color: var(--text-light); font-size: 0.9em;">8 Subtopics ➔</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TOPIC MENU -->
+    <div id="screen-topics" class="screen">
+        <h1 id="topic-header">Subject Name</h1>
+        <p class="subtitle">Select a specific syllabus subtopic</p>
+        <div id="topic-list">
+            <!-- Dynamic colorful topics go here -->
+        </div>
+        <button class="action-btn secondary" onclick="showScreen('screen-main')">← Back to Subjects</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="screen-game" class="screen">
+        <h2 id="game-title">Topic Name</h2>
+        
+        <div id="game-board">
+            <!-- Grid cells generated via JS -->
+        </div>
+
+        <div class="word-list-container">
+            <h3>Terminology to find:</h3>
+            <div id="word-list">
+                <!-- Words generated via JS -->
+            </div>
+        </div>
+
+        <button class="action-btn secondary" onclick="resetTheme(); showScreen('screen-topics')">← Back to Topics</button>
+    </div>
+
+    <!-- WIN MODAL -->
+    <div id="win-modal">
+        <div class="modal-content">
+            <h2>Brilliant! 🎉</h2>
+            <p style="margin-bottom: 25px; color: var(--text-light); font-size: 1.1rem;">You mastered this topic's vocab.</p>
+            <button class="action-btn" onclick="playAgain()">Play Again</button>
+            <button class="action-btn secondary" style="margin-top: 12px;" onclick="closeModal(); resetTheme(); showScreen('screen-topics')">Choose Another Topic</button>
+        </div>
+    </div>
+
+    <script>
+        // --- COMPREHENSIVE IGCSE SYLLABUS DATA ---
+        const database = {
+            "Geography": {
+                "Pop. Dynamics": ["OVERPOPULATED", "DEMOGRAPHIC", "FERTILITY", "MORTALITY", "DEPENDENCY", "EXPONENTIAL", "CARRYING", "CAPACITY", "NATURAL", "OPTIMUM"],
+                "Migration": ["IMMIGRATION", "EMIGRATION", "REMITTANCE", "REFUGEE", "ASYLUM", "PUSHFACTOR", "PULLFACTOR", "TRANSIT", "VOLUNTARY", "FORCED"],
+                "Pop. Structure": ["PYRAMID", "DEPENDENT", "ECONOMICALLY", "ACTIVE", "YOUTHFUL", "AGING", "SPARSE", "DENSE", "DISTRIBUTION", "CENSUS"],
+                "Settlements": ["NUCLEATED", "DISPERSED", "LINEAR", "CONURBATION", "MEGALOPOLIS", "HIERARCHY", "THRESHOLD", "INFLUENCE", "SPHERE", "URBANISATION"],
+                "Tectonics": ["LITHOSPHERE", "ASTHENOSPHERE", "CONVECTION", "SUBDUCTION", "CONSERVATIVE", "DESTRUCTIVE", "SEISMOGRAPH", "EPICENTER", "TRENCH", "HOTSPOT"],
+                "Rivers": ["SUBLIMATION", "THROUGHFLOW", "PERCOLATION", "INFILTRATE", "CONFLUENCE", "TRIBUTARY", "WATERSHED", "EVAPORATION", "GROUNDWATER", "DISCHARGE"],
+                "Coasts": ["CORRASION", "ATTRITION", "HYDRAULIC", "LONGSHORE", "TOMBOLO", "HEADLAND", "DISCORDANT", "CONCORDANT", "HALOPHYTE", "MANGROVE"],
+                "Weather": ["ANEMOMETER", "BAROMETER", "HYGROMETER", "TROPOSPHERE", "ANTICYCLONE", "DEPRESSION", "OROGRAPHIC", "CONVECTION", "INSOLATION", "ALBEDO"],
+                "Climate & Veg": ["XEROPHYTE", "SUCCESSION", "BIODIVERSITY", "INSOLATION", "DECOMPOSER", "TROPHIC", "BIOMASS", "EQUATORIAL", "DESERT", "RAINFOREST"],
+                "Development": ["GINI", "HDI", "GNI", "GDPPCAPITA", "EXPECTANCY", "LITERACY", "INDICATOR", "INEQUALITY", "SUSTAINABLE", "MULTINATIONAL"],
+                "Agriculture": ["SUBSISTENCE", "COMMERCIAL", "ARABLE", "PASTORAL", "INTENSIVE", "EXTENSIVE", "IRRIGATION", "MONOCULTURE", "YIELD", "REVOLUTION"],
+                "Industry": ["MANUFACTURING", "SECONDARY", "TERTIARY", "QUATERNARY", "RAWMATERIAL", "ASSEMBLY", "MARKET", "TRANSPORT", "FOOTLOOSE", "AGGLOMERATION"],
+                "Tourism": ["ECOTOURISM", "RESORT", "ATTRACTION", "SEASONALITY", "PRESERVATION", "CONSERVATION", "HERITAGE", "RECREATION", "FACILITIES", "ITINERARY"],
+                "Energy & Water": ["HYDROELECTRIC", "PHOTOVOLTAIC", "NONRENEWABLE", "GEOTHERMAL", "EXHAUSTIBLE", "DESALINATION", "RESERVOIR", "PURIFICATION", "CONSERVATION", "EFFICIENCY"],
+                "Env. Risks": ["POLLUTION", "DEFORESTATION", "GREENHOUSE", "EMISSIONS", "CONSERVATION", "SOILEROSION", "DEGRADATION", "OVERGRAZING", "SUSTAINABLE", "ANTHROPOGENIC"]
+            },
+            "Business": {
+                "Business Activity": ["ENTERPRISE", "ENTREPRENEUR", "PRIMARY", "SECONDARY", "TERTIARY", "MIXEDECONOMY", "PRIVATE", "PUBLIC", "CAPITAL", "ADDEDVALUE"],
+                "Classification": ["SOLETRADER", "PARTNERSHIP", "FRANCHISE", "JOINTVENTURE", "LIMITED", "LIABILITY", "SHAREHOLDER", "DIVIDEND", "MULTINATIONAL", "CORPORATION"],
+                "Enterprise & Growth": ["INTERNAL", "EXTERNAL", "TAKEOVER", "MERGER", "INTEGRATION", "HORIZONTAL", "VERTICAL", "CONGLOMERATE", "ECONOMIES", "DISECONOMIES"],
+                "Motivation": ["TAYLOR", "MASLOW", "HERZBERG", "WAGE", "SALARY", "BONUS", "COMMISSION", "PROFITSHARING", "FRINGEBENEFIT", "ENRICHMENT"],
+                "Management": ["AUTOCRATIC", "DEMOCRATIC", "LAISSEZFAIRE", "DELEGATION", "SPANOFCONTROL", "HIERARCHY", "CHAINOFCOMMAND", "DIRECTOR", "SUPERVISOR", "MANAGER"],
+                "Recruitment": ["INTERNAL", "EXTERNAL", "JOBDESCRIPTION", "PERSONSPECIFICATION", "SHORTLIST", "INDUCTION", "TRAINING", "DISMISSAL", "REDUNDANCY", "PARTTIME"],
+                "Communication": ["INTERNAL", "EXTERNAL", "FORMAL", "INFORMAL", "ONEWAY", "TWOWAY", "VERBAL", "WRITTEN", "VISUAL", "BARRIER"],
+                "Marketing Mix": ["PRODUCT", "PRICE", "PLACE", "PROMOTION", "PACKAGING", "BRANDING", "SKIMMING", "PENETRATION", "DISTRIBUTION", "WHOLESALER"],
+                "Market Research": ["PRIMARY", "SECONDARY", "QUANTITATIVE", "QUALITATIVE", "QUESTIONNAIRE", "INTERVIEW", "FOCUSGROUP", "OBSERVATION", "SAMPLE", "QUOTA"],
+                "Production": ["JOB", "BATCH", "FLOW", "LEAN", "KAIZEN", "JIT", "CELL", "AUTOMATION", "PRODUCTIVITY", "EFFICIENCY"],
+                "Costs & Break-even": ["FIXED", "VARIABLE", "TOTAL", "AVERAGE", "REVENUE", "PROFIT", "MARGIN", "SAFETY", "CONTRIBUTION", "BREAKEVEN"],
+                "Finance": ["INTERNAL", "EXTERNAL", "SHORTTERM", "LONGTERM", "OVERDRAFT", "LOAN", "SHARECAPITAL", "RETAINED", "LEASING", "MICROFINANCE"],
+                "Cash Flow": ["INFLOW", "OUTFLOW", "NETCASHFLOW", "OPENINGBALANCE", "CLOSINGBALANCE", "LIQUIDITY", "INSOLVENT", "WORKINGCAPITAL", "FORECAST", "DEFICIT"],
+                "Financial Docs": ["INCOME", "STATEMENT", "BALANCESHEET", "ASSET", "LIABILITY", "EQUITY", "DEBTOR", "CREDITOR", "GROSSPROFIT", "NETPROFIT"],
+                "External Influences": ["INFLATION", "INTEREST", "EXCHANGE", "RECESSION", "BOOM", "TAXATION", "QUOTA", "TARIFF", "MONOPOLY", "EXTERNALITY"]
+            },
+            "Travel & Tourism": {
+                "Characteristics": ["DOMESTIC", "INTERNATIONAL", "LEISURE", "BUSINESS", "INBOUND", "OUTBOUND", "DESTINATION", "PACKAGE", "INDEPENDENT", "TOURIST"],
+                "Management": ["SUSTAINABLE", "ECOTOURISM", "CONSERVATION", "INFRASTRUCTURE", "MULTIPLIER", "LEAKAGE", "SEASONALITY", "DEMOGRAPHIC", "CARRYING", "CAPACITY"],
+                "Customer Service": ["EXPECTATION", "SATISFACTION", "COMPLAINT", "FEEDBACK", "COMMUNICATION", "INTERPERSONAL", "TEAMWORK", "RELIABILITY", "ASSURANCE", "EMPATHY"],
+                "Marketing": ["RESEARCH", "SEGMENTATION", "TARGETING", "POSITIONING", "PRODUCT", "PRICE", "PROMOTION", "BRANDING", "ADVERTISING", "SPONSORSHIP"],
+                "Transport": ["AVIATION", "CHARTER", "SCHEDULED", "CRUISE", "FERRY", "RAILWAY", "COACH", "TERMINAL", "TRANSFER", "AIRPORT"],
+                "Accommodation": ["HOTEL", "MOTEL", "HOSTEL", "CAMPSITE", "GUESTHOUSE", "SERVICED", "ALLINCLUSIVE", "AMENITY", "RESORT", "BOUTIQUE"],
+                "Tour Operations": ["ITINERARY", "WHOLESALER", "RETAILER", "COMMISSION", "BROCHURE", "EXCURSION", "COURIER", "GUIDE", "ALLOCATION", "CONTRACT"],
+                "Events": ["CONFERENCE", "EXHIBITION", "SEMINAR", "BANQUET", "VENUE", "DELEGATE", "LOGISTICS", "REGISTRATION", "FESTIVAL", "CATERING"],
+                "Impacts": ["ECONOMIC", "SOCIAL", "CULTURAL", "ENVIRONMENTAL", "PRESERVATION", "OVERTOURISM", "GENTRIFICATION", "EMPLOYMENT", "GDP", "GLOBALISATION"],
+                "Travel Geo": ["EQUATOR", "TROPIC", "LONGITUDE", "LATITUDE", "TIMEZONE", "CLIMATE", "HEMISPHERE", "CONTINENT", "PENINSULA", "ARCHIPELAGO"]
+            },
+            "Biology": {
+                "Cells": ["CYTOPLASM", "NUCLEUS", "MEMBRANE", "RIBOSOME", "MITOCHONDRIA", "CHLOROPLAST", "VACUOLE", "EUKARYOTE", "PROKARYOTE", "PLASMID"],
+                "Movement In/Out": ["DIFFUSION", "OSMOSIS", "ACTIVE", "TRANSPORT", "CONCENTRATION", "GRADIENT", "TURGID", "FLACCID", "PLASMOLYSIS", "POTENTIAL"],
+                "Enzymes": ["CATALYST", "PROTEIN", "SUBSTRATE", "DENATURED", "OPTIMUM", "KINETIC", "COLLISION", "SPECIFIC", "ENZYME", "PRODUCT"],
+                "Nutrition": ["PHOTOSYNTHESIS", "MESOPHYLL", "STOMATA", "CARBOHYDRATE", "PROTEIN", "LIPID", "VITAMIN", "MINERAL", "ALIMENTARY", "DIGESTION"],
+                "Transport": ["XYLEM", "PHLOEM", "TRANSPIRATION", "TRANSLOCATION", "ARTERY", "VEIN", "CAPILLARY", "VENTRICLE", "ATRIUM", "PLASMA"],
+                "Respiration": ["AEROBIC", "ANAEROBIC", "GLUCOSE", "OXYGEN", "LACTIC", "ACID", "ALCOHOL", "YEAST", "MITOCHONDRIA", "EXOTHERMIC"],
+                "Coordination": ["NEURONE", "SYNAPSE", "RECEPTOR", "EFFECTOR", "REFLEX", "HORMONE", "INSULIN", "GLUCAGON", "ADRENALINE", "HOMEOSTASIS"],
+                "Reproduction": ["ASEXUAL", "SEXUAL", "GAMETE", "ZYGOTE", "FERTILISATION", "POLLINATION", "GERMINATION", "MENSTRUAL", "PLACENTA", "AMNIOTIC"],
+                "Inheritance": ["CHROMOSOME", "GENE", "ALLELE", "PHENOTYPE", "GENOTYPE", "DOMINANT", "RECESSIVE", "HOMOZYGOUS", "HETEROZYGOUS", "MUTATION"],
+                "Ecosystems": ["PRODUCER", "CONSUMER", "HERBIVORE", "CARNIVORE", "DECOMPOSER", "TROPHIC", "BIOMASS", "POPULATION", "COMMUNITY", "ECOSYSTEM"]
+            },
+            "Chemistry": {
+                "States of Matter": ["SOLID", "LIQUID", "GAS", "MELTING", "BOILING", "EVAPORATION", "CONDENSATION", "SUBLIMATION", "DIFFUSION", "KINETIC"],
+                "Atomic Structure": ["PROTON", "NEUTRON", "ELECTRON", "NUCLEUS", "ISOTOPE", "NUCLEON", "VALENCE", "SHELL", "ELEMENT", "COMPOUND"],
+                "Bonding": ["IONIC", "COVALENT", "METALLIC", "LATTICE", "MOLECULE", "ALLOTROPE", "GRAPHITE", "DIAMOND", "MACROMOLECULE", "LATTICE"],
+                "Stoichiometry": ["MOLE", "AVOGADRO", "CONCENTRATION", "TITRATION", "YIELD", "EMPIRICAL", "MOLECULAR", "FORMULA", "REACTANT", "PRODUCT"],
+                "Electrochemistry": ["ELECTROLYSIS", "ANODE", "CATHODE", "ANION", "CATION", "ELECTROLYTE", "OXIDATION", "REDUCTION", "GALVANIC", "BATTERY"],
+                "Energetics": ["EXOTHERMIC", "ENDOTHERMIC", "ENTHALPY", "ACTIVATION", "ENERGY", "CATALYST", "COMBUSTION", "FUEL", "CALORIMETRY", "BONDING"],
+                "Rates of Reaction": ["COLLISION", "FREQUENCY", "CONCENTRATION", "TEMPERATURE", "SURFACE", "AREA", "CATALYST", "RATE", "ENZYME", "PHOTOCHEMICAL"],
+                "Acids & Bases": ["ACID", "BASE", "ALKALI", "NEUTRALISATION", "INDICATOR", "PHSCALE", "LITMUS", "PROTON", "DONOR", "ACCEPTOR"],
+                "Periodic Table": ["PERIOD", "GROUP", "ALKALI", "HALOGEN", "NOBLE", "TRANSITION", "METAL", "NONMETAL", "METALLOID", "TREND"],
+                "Metals": ["ALLOY", "REACTIVITY", "SERIES", "EXTRACTION", "ORE", "HEMATITE", "BAUXITE", "BLAST", "FURNACE", "RUSTING"],
+                "Organic Chemistry": ["HYDROCARBON", "ALKANE", "ALKENE", "ALCOHOL", "CARBOXYLIC", "POLYMER", "ISOMER", "CRACKING", "FRACTIONAL", "DISTILLATION"]
+            },
+            "Physics": {
+                "Motion": ["VELOCITY", "ACCELERATION", "DECELERATION", "DISPLACEMENT", "DISTANCE", "SPEED", "SCALAR", "VECTOR", "TERMINAL", "KINEMATICS"],
+                "Forces & Effects": ["NEWTON", "WEIGHT", "GRAVITY", "FRICTION", "TENSION", "RESULTANT", "MOMENT", "EQUILIBRIUM", "PRESSURE", "ELASTIC"],
+                "Energy": ["KINETIC", "POTENTIAL", "THERMAL", "CHEMICAL", "NUCLEAR", "CONSERVATION", "EFFICIENCY", "JOULE", "WORK", "POWER"],
+                "Heat": ["CONDUCTION", "CONVECTION", "RADIATION", "TEMPERATURE", "THERMOMETER", "CAPACITY", "LATENT", "MELTING", "BOILING", "EVAPORATION"],
+                "Waves & Light": ["LONGITUDINAL", "TRANSVERSE", "FREQUENCY", "WAVELENGTH", "AMPLITUDE", "REFRACTION", "REFLECTION", "DIFFRACTION", "SPECTRUM", "LENS"],
+                "Electricity & Magnetism": ["VOLTAGE", "CURRENT", "RESISTANCE", "CIRCUIT", "SERIES", "PARALLEL", "MAGNETIC", "ELECTROMAGNET", "INDUCTION", "CHARGE"],
+                "Radioactivity": ["ALPHA", "BETA", "GAMMA", "ISOTOPE", "NUCLEUS", "HALFLIFE", "DECAY", "FISSION", "FUSION", "BACKGROUND"],
+                "Astronomy": ["PLANET", "SOLAR", "GALAXY", "UNIVERSE", "ORBIT", "COMET", "ASTEROID", "STAR", "MOON", "REDSHIFT"]
+            }
+        };
+
+        const themes = {
+            // Geography Themes
+            "Pop. Dynamics":  { primary: "#7c3aed", dark: "#5b21b6", light: "rgba(124, 58, 237, 0.2)", found: "#8b5cf6" }, 
+            "Migration":      { primary: "#4f46e5", dark: "#3730a3", light: "rgba(79, 70, 229, 0.2)", found: "#6366f1" }, 
+            "Pop. Structure": { primary: "#c026d3", dark: "#86198f", light: "rgba(192, 38, 211, 0.2)", found: "#d946ef" }, 
+            "Settlements":    { primary: "#db2777", dark: "#be185d", light: "rgba(219, 39, 119, 0.2)", found: "#ec4899" }, 
+            "Tectonics":      { primary: "#d97706", dark: "#b45309", light: "rgba(217, 119, 6, 0.2)", found: "#f59e0b" }, 
+            "Rivers":         { primary: "#2563eb", dark: "#1e40af", light: "rgba(37, 99, 235, 0.2)", found: "#3b82f6" }, 
+            "Coasts":         { primary: "#0d9488", dark: "#115e59", light: "rgba(13, 148, 136, 0.2)", found: "#14b8a6" }, 
+            "Weather":        { primary: "#64748b", dark: "#334155", light: "rgba(100, 116, 139, 0.2)", found: "#94a3b8" }, 
+            "Climate & Veg":  { primary: "#059669", dark: "#047857", light: "rgba(5, 150, 105, 0.2)", found: "#10b981" }, 
+            "Development":    { primary: "#ca8a04", dark: "#a16207", light: "rgba(202, 138, 4, 0.2)", found: "#eab308" }, 
+            "Agriculture":    { primary: "#65a30d", dark: "#4d7c0f", light: "rgba(101, 163, 13, 0.2)", found: "#84cc16" }, 
+            "Industry":       { primary: "#475569", dark: "#1e293b", light: "rgba(71, 85, 105, 0.2)", found: "#64748b" }, 
+            "Tourism":        { primary: "#0891b2", dark: "#155e75", light: "rgba(8, 145, 178, 0.2)", found: "#06b6d4" }, 
+            "Energy & Water": { primary: "#ea580c", dark: "#c2410c", light: "rgba(234, 88, 12, 0.2)", found: "#f97316" }, 
+            "Env. Risks":     { primary: "#dc2626", dark: "#991b1b", light: "rgba(220, 38, 38, 0.2)", found: "#ef4444" },
+            
+            // Business Themes
+            "Business Activity":   { primary: "#2563eb", dark: "#1e40af", light: "rgba(37, 99, 235, 0.2)", found: "#3b82f6" },
+            "Classification":      { primary: "#059669", dark: "#047857", light: "rgba(5, 150, 105, 0.2)", found: "#10b981" },
+            "Enterprise & Growth": { primary: "#d97706", dark: "#b45309", light: "rgba(217, 119, 6, 0.2)", found: "#f59e0b" },
+            "Motivation":          { primary: "#c026d3", dark: "#86198f", light: "rgba(192, 38, 211, 0.2)", found: "#d946ef" },
+            "Management":          { primary: "#4f46e5", dark: "#3730a3", light: "rgba(79, 70, 229, 0.2)", found: "#6366f1" },
+            "Recruitment":         { primary: "#0891b2", dark: "#155e75", light: "rgba(8, 145, 178, 0.2)", found: "#06b6d4" },
+            "Communication":       { primary: "#ea580c", dark: "#c2410c", light: "rgba(234, 88, 12, 0.2)", found: "#f97316" },
+            "Marketing Mix":       { primary: "#db2777", dark: "#be185d", light: "rgba(219, 39, 119, 0.2)", found: "#ec4899" },
+            "Market Research":     { primary: "#7c3aed", dark: "#5b21b6", light: "rgba(124, 58, 237, 0.2)", found: "#8b5cf6" },
+            "Production":          { primary: "#475569", dark: "#1e293b", light: "rgba(71, 85, 105, 0.2)", found: "#64748b" },
+            "Costs & Break-even":  { primary: "#dc2626", dark: "#991b1b", light: "rgba(220, 38, 38, 0.2)", found: "#ef4444" },
+            "Finance":             { primary: "#65a30d", dark: "#4d7c0f", light: "rgba(101, 163, 13, 0.2)", found: "#84cc16" },
+            "Cash Flow":           { primary: "#0d9488", dark: "#115e59", light: "rgba(13, 148, 136, 0.2)", found: "#14b8a6" },
+            "Financial Docs":      { primary: "#2563eb", dark: "#1e40af", light: "rgba(37, 99, 235, 0.2)", found: "#3b82f6" },
+            "External Influences": { primary: "#64748b", dark: "#334155", light: "rgba(100, 116, 139, 0.2)", found: "#94a3b8" },
+
+            // Travel & Tourism Themes
+            "Characteristics":  { primary: "#0284c7", dark: "#0369a1", light: "rgba(2, 132, 199, 0.2)", found: "#38bdf8" },
+            "Management":       { primary: "#16a34a", dark: "#15803d", light: "rgba(22, 163, 74, 0.2)", found: "#4ade80" },
+            "Customer Service": { primary: "#9333ea", dark: "#7e22ce", light: "rgba(147, 51, 234, 0.2)", found: "#a855f7" },
+            "Marketing":        { primary: "#e11d48", dark: "#be123c", light: "rgba(225, 29, 72, 0.2)", found: "#fb7185" },
+            "Transport":        { primary: "#ea580c", dark: "#c2410c", light: "rgba(234, 88, 12, 0.2)", found: "#f97316" },
+            "Accommodation":    { primary: "#0d9488", dark: "#0f766e", light: "rgba(13, 148, 136, 0.2)", found: "#2dd4bf" },
+            "Tour Operations":  { primary: "#ca8a04", dark: "#a16207", light: "rgba(202, 138, 4, 0.2)", found: "#facc15" },
+            "Events":           { primary: "#db2777", dark: "#be185d", light: "rgba(219, 39, 119, 0.2)", found: "#f472b6" },
+            "Impacts":          { primary: "#4f46e5", dark: "#4338ca", light: "rgba(79, 70, 229, 0.2)", found: "#818cf8" },
+            "Travel Geo":       { primary: "#059669", dark: "#047857", light: "rgba(5, 150, 105, 0.2)", found: "#34d399" },
+
+            // Biology Themes
+            "Cells":           { primary: "#10b981", dark: "#047857", light: "rgba(16, 185, 129, 0.2)", found: "#34d399" },
+            "Movement In/Out": { primary: "#14b8a6", dark: "#0f766e", light: "rgba(20, 184, 166, 0.2)", found: "#2dd4bf" },
+            "Enzymes":         { primary: "#84cc16", dark: "#4d7c0f", light: "rgba(132, 204, 22, 0.2)", found: "#a3e635" },
+            "Nutrition":       { primary: "#22c55e", dark: "#15803d", light: "rgba(34, 197, 94, 0.2)", found: "#4ade80" },
+            "Transport":       { primary: "#06b6d4", dark: "#0369a1", light: "rgba(6, 182, 212, 0.2)", found: "#22d3ee" },
+            "Respiration":     { primary: "#f59e0b", dark: "#b45309", light: "rgba(245, 158, 11, 0.2)", found: "#fbbf24" },
+            "Coordination":    { primary: "#8b5cf6", dark: "#5b21b6", light: "rgba(139, 92, 246, 0.2)", found: "#a78bfa" },
+            "Reproduction":    { primary: "#ec4899", dark: "#be185d", light: "rgba(236, 72, 153, 0.2)", found: "#f472b6" },
+            "Inheritance":     { primary: "#f43f5e", dark: "#be123c", light: "rgba(244, 63, 94, 0.2)", found: "#fb7185" },
+            "Ecosystems":      { primary: "#16a34a", dark: "#15803d", light: "rgba(22, 163, 74, 0.2)", found: "#4ade80" },
+
+            // Chemistry Themes
+            "States of Matter":  { primary: "#0ea5e9", dark: "#0369a1", light: "rgba(14, 165, 233, 0.2)", found: "#38bdf8" },
+            "Atomic Structure":  { primary: "#6366f1", dark: "#4338ca", light: "rgba(99, 102, 241, 0.2)", found: "#818cf8" },
+            "Bonding":           { primary: "#8b5cf6", dark: "#5b21b6", light: "rgba(139, 92, 246, 0.2)", found: "#a78bfa" },
+            "Stoichiometry":     { primary: "#d946ef", dark: "#a21caf", light: "rgba(217, 70, 239, 0.2)", found: "#e879f9" },
+            "Electrochemistry":  { primary: "#eab308", dark: "#a16207", light: "rgba(234, 179, 8, 0.2)", found: "#facc15" },
+            "Energetics":        { primary: "#f97316", dark: "#c2410c", light: "rgba(249, 115, 22, 0.2)", found: "#fb923c" },
+            "Rates of Reaction": { primary: "#ef4444", dark: "#b91c1c", light: "rgba(239, 68, 68, 0.2)", found: "#f87171" },
+            "Acids & Bases":     { primary: "#10b981", dark: "#047857", light: "rgba(16, 185, 129, 0.2)", found: "#34d399" },
+            "Periodic Table":    { primary: "#3b82f6", dark: "#1d4ed8", light: "rgba(59, 130, 246, 0.2)", found: "#60a5fa" },
+            "Metals":            { primary: "#64748b", dark: "#334155", light: "rgba(100, 116, 139, 0.2)", found: "#94a3b8" },
+            "Organic Chemistry": { primary: "#14b8a6", dark: "#0f766e", light: "rgba(20, 184, 166, 0.2)", found: "#2dd4bf" },
+
+            // Physics Themes
+            "Motion":                  { primary: "#3b82f6", dark: "#1d4ed8", light: "rgba(59, 130, 246, 0.2)", found: "#60a5fa" },
+            "Forces & Effects":        { primary: "#ef4444", dark: "#b91c1c", light: "rgba(239, 68, 68, 0.2)", found: "#f87171" },
+            "Energy":                  { primary: "#f59e0b", dark: "#b45309", light: "rgba(245, 158, 11, 0.2)", found: "#fbbf24" },
+            "Heat":                    { primary: "#f97316", dark: "#c2410c", light: "rgba(249, 115, 22, 0.2)", found: "#fb923c" },
+            "Waves & Light":           { primary: "#8b5cf6", dark: "#5b21b6", light: "rgba(139, 92, 246, 0.2)", found: "#a78bfa" },
+            "Electricity & Magnetism": { primary: "#eab308", dark: "#a16207", light: "rgba(234, 179, 8, 0.2)", found: "#facc15" },
+            "Radioactivity":           { primary: "#10b981", dark: "#047857", light: "rgba(16, 185, 129, 0.2)", found: "#34d399" },
+            "Astronomy":               { primary: "#4f46e5", dark: "#3730a3", light: "rgba(79, 70, 229, 0.2)", found: "#6366f1" }
+        };
+
+        // --- STATE VARIABLES ---
+        const GRID_SIZE = 15; // 15x15 so long words have room to maneuver
+        let currentSubject = "";
+        let currentTopic = "";
+        let wordsToFind = [];
+        let foundWordsCount = 0;
+        let gridLetters = [];
+        let isDragging = false;
+        let startCell = null;
+        let currentPath = [];
+
+        // --- THEMING LOGIC ---
+        function applyTheme(topic) {
+            // Default to blueish fallback if key is somehow missing
+            const theme = themes[topic] || { primary: "#3b82f6", dark: "#1e40af", light: "rgba(59, 130, 246, 0.2)", found: "#60a5fa" }; 
+            const root = document.documentElement;
+            root.style.setProperty('--primary', theme.primary);
+            root.style.setProperty('--primary-dark', theme.dark);
+            root.style.setProperty('--primary-light', theme.light);
+            root.style.setProperty('--found', theme.found);
+        }
+
+        function resetTheme() {
+            const root = document.documentElement;
+            root.style.setProperty('--primary', '#4b5563');
+            root.style.setProperty('--primary-dark', '#374151');
+            root.style.setProperty('--primary-light', 'rgba(75, 85, 99, 0.15)');
+            root.style.setProperty('--found', '#4b5563');
+        }
+
+        // --- APP NAVIGATION ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function selectSubject(subject) {
+            currentSubject = subject;
+            
+            const titles = {
+                'Geography': '🌍 Geography 0460',
+                'Business': '💼 Business 0450',
+                'Travel & Tourism': '✈️ Travel & Tourism 0471',
+                'Biology': '🧬 Biology 0610',
+                'Chemistry': '🧪 Chemistry 0620',
+                'Physics': '⚛️ Physics 0625'
+            };
+
+            const topicHeader = document.getElementById('topic-header');
+            topicHeader.innerText = titles[subject];
+
+            const topicContainer = document.getElementById('topic-list');
+            topicContainer.innerHTML = '';
+            
+            const topics = Object.keys(database[subject]);
+            topics.forEach(topic => {
+                const btn = document.createElement('button');
+                btn.className = 'menu-btn';
+                btn.innerText = topic;
+                
+                const theme = themes[topic];
+                if(theme) {
+                    btn.style.borderLeftColor = theme.primary;
+                    btn.onmouseenter = () => btn.style.color = theme.primary;
+                    btn.onmouseleave = () => btn.style.color = "var(--text)";
+                }
+
+                btn.onclick = () => startGame(topic);
+                topicContainer.appendChild(btn);
+            });
+            
+            showScreen('screen-topics');
+        }
+
+        function startGame(topic) {
+            currentTopic = topic;
+            applyTheme(topic); 
+            document.getElementById('game-title').innerText = topic;
+            
+            // Sort words by length (Longest first) so big words grab real estate early
+            let rawWords = [...database[currentSubject][topic]];
+            wordsToFind = rawWords.sort((a, b) => b.length - a.length);
+            
+            foundWordsCount = 0;
+            
+            generateBoard();
+            renderBoard();
+            renderWordList();
+            showScreen('screen-game');
+        }
+
+        function playAgain() {
+            closeModal();
+            startGame(currentTopic);
+        }
+
+        // --- GAME LOGIC & BOARD GENERATION ---
+        const DIRS = [ [1,0], [0,1], [1,1], [1,-1], [-1,0], [0,-1], [-1,-1], [-1,1] ];
+
+        function generateBoard() {
+            gridLetters = Array(GRID_SIZE).fill(null).map(() => Array(GRID_SIZE).fill(''));
+            let successfullyPlaced = []; // Tracking array to catch any failures
+            
+            wordsToFind.forEach(word => {
+                let placed = false;
+                let attempts = 0;
+                
+                while (!placed && attempts < 2000) {
+                    attempts++;
+                    const dir = DIRS[Math.floor(Math.random() * DIRS.length)];
+                    const startX = Math.floor(Math.random() * GRID_SIZE);
+                    const startY = Math.floor(Math.random() * GRID_SIZE);
+                    
+                    if (canPlaceWord(word, startX, startY, dir[0], dir[1])) {
+                        placeWord(word, startX, startY, dir[0], dir[1]);
+                        placed = true;
+                    }
+                }
+
+                if (placed) {
+                    successfullyPlaced.push(word);
+                } else {
+                    // It failed to fit, but it's okay. We just won't add it to the game.
+                    console.warn(`Grid too crowded. Dropping word to prevent crash: ${word}`);
+                }
+            });
+
+            // Update the game logic to only require the words that actually made it to the board!
+            wordsToFind = successfullyPlaced;
+
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    if (gridLetters[y][x] === '') {
+                        gridLetters[y][x] = alphabet[Math.floor(Math.random() * alphabet.length)];
+                    }
+                }
+            }
+        }
+
+        function canPlaceWord(word, x, y, dx, dy) {
+            for (let i = 0; i < word.length; i++) {
+                const nx = x + (i * dx);
+                const ny = y + (i * dy);
+                if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) return false;
+                if (gridLetters[ny][nx] !== '' && gridLetters[ny][nx] !== word[i]) return false;
+            }
+            return true;
+        }
+
+        function placeWord(word, x, y, dx, dy) {
+            for (let i = 0; i < word.length; i++) {
+                gridLetters[y + (i * dy)][x + (i * dx)] = word[i];
+            }
+        }
+
+        // --- RENDERING ---
+        function renderBoard() {
+            const board = document.getElementById('game-board');
+            board.innerHTML = '';
+            board.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 1fr)`;
+            board.style.gridTemplateRows = `repeat(${GRID_SIZE}, 1fr)`;
+
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.innerText = gridLetters[y][x];
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    board.appendChild(cell);
+                }
+            }
+            setupInteractions(board);
+        }
+
+        function renderWordList() {
+            const list = document.getElementById('word-list');
+            list.innerHTML = '';
+            wordsToFind.forEach(word => {
+                const el = document.createElement('span');
+                el.className = 'word-item';
+                el.id = `word-${word}`;
+                el.innerText = word;
+                list.appendChild(el);
+            });
+        }
+
+        // --- INTERACTIONS (TOUCH & MOUSE) ---
+        function setupInteractions(board) {
+            board.addEventListener('mousedown', handleStart);
+            window.addEventListener('mousemove', handleMove); 
+            window.addEventListener('mouseup', handleEnd);
+            board.addEventListener('touchstart', handleStart, { passive: false });
+            board.addEventListener('touchmove', handleMove, { passive: false });
+            board.addEventListener('touchend', handleEnd);
+        }
+
+        function getCellFromEvent(e) {
+            let clientX, clientY;
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            const el = document.elementFromPoint(clientX, clientY);
+            return (el && el.classList.contains('cell')) ? el : null;
+        }
+
+        function handleStart(e) {
+            if (e.type === 'touchstart') e.preventDefault(); 
+            const cell = getCellFromEvent(e);
+            if (!cell) return;
+
+            isDragging = true;
+            startCell = { x: parseInt(cell.dataset.x), y: parseInt(cell.dataset.y), el: cell };
+            
+            clearHighlights();
+            currentPath = [cell];
+            cell.classList.add('highlight');
+        }
+
+        function handleMove(e) {
+            if (!isDragging) return;
+            if (e.type === 'touchmove') e.preventDefault();
+            
+            const cell = getCellFromEvent(e);
+            if (!cell) return;
+
+            const currentX = parseInt(cell.dataset.x);
+            const currentY = parseInt(cell.dataset.y);
+            const dx = currentX - startCell.x;
+            const dy = currentY - startCell.y;
+            
+            if (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy)) {
+                clearHighlights();
+                currentPath = [];
+                
+                const steps = Math.max(Math.abs(dx), Math.abs(dy));
+                const stepX = dx === 0 ? 0 : dx / Math.abs(dx);
+                const stepY = dy === 0 ? 0 : dy / Math.abs(dy);
+
+                for (let i = 0; i <= steps; i++) {
+                    const px = startCell.x + (i * stepX);
+                    const py = startCell.y + (i * stepY);
+                    
+                    const pathCell = document.querySelector(`.cell[data-x="${px}"][data-y="${py}"]`);
+                    if (pathCell) {
+                        pathCell.classList.add('highlight');
+                        currentPath.push(pathCell);
+                    }
+                }
+            }
+        }
+
+        function handleEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            if (currentPath.length > 0) checkWordSelection();
+            clearHighlights();
+            currentPath = [];
+            startCell = null;
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.cell.highlight').forEach(c => c.classList.remove('highlight'));
+        }
+
+        function checkWordSelection() {
+            let selectedWord = currentPath.map(cell => cell.innerText).join('');
+            let reversedWord = selectedWord.split('').reverse().join('');
+            let foundWord = null;
+
+            if (wordsToFind.includes(selectedWord) && !isWordAlreadyFound(selectedWord)) {
+                foundWord = selectedWord;
+            } else if (wordsToFind.includes(reversedWord) && !isWordAlreadyFound(reversedWord)) {
+                foundWord = reversedWord;
+            }
+
+            if (foundWord) {
+                currentPath.forEach(cell => cell.classList.add('found'));
+                document.getElementById(`word-${foundWord}`).classList.add('found-word');
+                foundWordsCount++;
+                
+                if (foundWordsCount === wordsToFind.length) setTimeout(showWinModal, 500);
+            }
+        }
+
+        function isWordAlreadyFound(word) {
+            const el = document.getElementById(`word-${word}`);
+            return el && el.classList.contains('found-word');
+        }
+
+        // --- MODAL ---
+        function showWinModal() {
+            document.getElementById('win-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('win-modal').style.display = 'none';
+        }
+
+        // Initialize App
+        resetTheme();
+
+    </script>
+</body>
+</html>

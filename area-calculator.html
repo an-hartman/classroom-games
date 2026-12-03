@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Calculator</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.w-full{width:100%}.max-w-4xl{max-width:56rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-none{border-style:none}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (min-width:768px){.md\:w-1\/2{width:50%}.md\:flex-row{flex-direction:row}}</style>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Pastel Animated Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #bae1ff; /* Pastel Blue */
+            top: -100px;
+            left: -100px;
+        }
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #baffc9; /* Pastel Green */
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #ffb3ba; /* Pastel Pink */
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border-radius: 24px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 3px rgba(186, 225, 255, 0.5);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, rgba(255,255,255,1), rgba(255,255,255,0.8));
+        }
+
+        /* Measurement Grid Styles */
+        .workspace {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+        }
+
+        .ruler-y {
+            position: absolute;
+            left: 8px;
+            bottom: 24px;
+            width: 24px;
+            height: 308px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-right: 1px solid rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-radius: 4px 4px 0 0;
+            z-index: 5;
+        }
+
+        .ruler-x {
+            position: absolute;
+            left: 24px;
+            bottom: 8px;
+            width: 308px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-radius: 0 4px 4px 0;
+            z-index: 5;
+        }
+
+        .grid-area {
+            position: absolute;
+            left: 32px;
+            bottom: 32px;
+            width: 300px;
+            height: 300px;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+                linear-gradient(to top, rgba(0,0,0,0.06) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: left bottom;
+            z-index: 1;
+        }
+
+        .tick-x {
+            position: absolute;
+            top: 0;
+            width: 1px;
+            height: 8px;
+            background: #333;
+        }
+
+        .tick-label-x {
+            position: absolute;
+            top: 8px;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .tick-y {
+            position: absolute;
+            right: 0;
+            height: 1px;
+            width: 8px;
+            background: #333;
+        }
+
+        .tick-label-y {
+            position: absolute;
+            right: 10px;
+            transform: translateY(50%);
+            font-size: 10px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* The dynamic shapes */
+        .target-shape {
+            position: absolute;
+            background-color: rgba(186, 225, 255, 0.6); /* Changed to pastel blue and made slightly more opaque */
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 2px solid rgba(255, 255, 255, 0.9); /* Glass-like outline */
+            box-shadow: 0 8px 32px 0 rgba(186, 225, 255, 0.5), inset 0 0 12px rgba(255, 255, 255, 0.8);
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .shape-rectangle {
+            border-radius: 6px;
+            clip-path: none;
+            filter: none;
+        }
+
+        .shape-circle {
+            border-radius: 50%;
+            clip-path: none;
+            filter: none;
+        }
+
+        .shape-triangle {
+            border: none; /* Borders don't work well with clip-path triangles */
+            border-radius: 0;
+            clip-path: polygon(0 100%, 100% 100%, 0 0);
+            background-color: rgba(186, 225, 255, 0.75); 
+            /* Simulating a glass outline for the clipped triangle */
+            filter: drop-shadow(0 0 2px rgba(255, 255, 255, 1)) drop-shadow(0 4px 6px rgba(186, 225, 255, 0.6));
+        }
+
+        /* Glossy Sheen Effect */
+        .target-shape::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        .target-shape::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: sweep 3s infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes sweep {
+            0% { left: -150%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+    </style>
+<style>#workspace-frame{width:100%;max-width:360px;height:360px;overflow:hidden}.workspace{transform-origin:top left;margin:0}body>.glass-panel{padding:clamp(12px,2.5vw,32px);gap:16px;min-width:0}body>.glass-panel>div{min-width:0}body>.glass-panel>div:nth-child(2){padding:clamp(8px,1.5vw,24px)}@media(max-width:460px){body{padding:8px}body>.glass-panel h1{font-size:1.6rem}body>.glass-panel button{font-size:.9rem}.glass-input{max-width:100%}}</style></head>
+<body class="text-gray-700 p-4">
+
+    <!-- Background decorative blobs -->
+    <div aria-hidden="true" style="position:fixed;inset:0;overflow:hidden;pointer-events:none"><div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div></div>
+
+    <!-- Main App Container -->
+    <div class="glass-panel w-full max-w-4xl p-8 flex flex-col md:flex-row gap-10">
+        
+        <!-- Left Panel: Controls -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <h1 class="text-3xl font-bold mb-2 text-gray-800 tracking-tight">Area Calculator</h1>
+            <p class="text-sm text-gray-600 mb-6 font-medium">Read the X and Y rulers to measure the random shape. <br> <span class="text-indigo-500 bg-indigo-50 px-2 py-1 rounded-md mt-2 inline-block">1 Grid Block = 1 <span id="unit-name-global">Unit</span></span></p>
+
+            <div class="space-y-4">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Dimension 1 Input -->
+                    <div id="input1-container" class="glass-panel p-4 border-none shadow-sm bg-white/30 transition-all duration-300">
+                        <label id="input1-label" class="font-semibold text-gray-800 flex items-center gap-2 mb-2 text-sm whitespace-nowrap">
+                            <span class="text-blue-500 font-bold">X</span> Length (Width)
+                        </label>
+                        <input type="number" id="input1" min="1" step="any"
+                               class="glass-input w-full p-2 rounded-xl text-lg font-medium text-center text-gray-800" 
+                               placeholder="Units">
+                    </div>
+
+                    <!-- Dimension 2 Input -->
+                    <div id="input2-container" class="glass-panel p-4 border-none shadow-sm bg-white/30 transition-all duration-300">
+                        <label id="input2-label" class="font-semibold text-gray-800 flex items-center gap-2 mb-2 text-sm whitespace-nowrap">
+                            <span class="text-green-500 font-bold">Y</span> Length (Height)
+                        </label>
+                        <input type="number" id="input2" min="1" step="any"
+                               class="glass-input w-full p-2 rounded-xl text-lg font-medium text-center text-gray-800" 
+                               placeholder="Units">
+                    </div>
+                </div>
+
+                <!-- Area Input -->
+                <div class="glass-panel p-4 border-none shadow-sm bg-white/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="font-semibold text-gray-800 flex items-center gap-2">
+                            Total Area
+                        </label>
+                        <span class="text-xs font-bold text-gray-500" id="sq-unit-name">Square Units</span>
+                    </div>
+                    <input type="number" id="inputA" min="1" step="any"
+                           class="glass-input w-full p-3 rounded-xl text-xl font-bold text-center text-gray-800" 
+                           placeholder="Area">
+                    <span id="area-hint" class="text-xs text-gray-500 block mt-2 font-medium text-center">Area = Width × Height</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-2">
+                    <button onclick="checkAnswer()" class="glass-button w-full py-3 rounded-xl font-bold text-indigo-900 text-md tracking-wide">
+                        Check Answer
+                    </button>
+                    <button onclick="generateShape()" class="glass-button w-full py-3 rounded-xl font-bold text-gray-700 text-md tracking-wide">
+                        New Shape
+                    </button>
+                </div>
+
+                <!-- Feedback Display -->
+                <div id="feedback-panel" class="p-4 rounded-xl text-center hidden font-medium transition-all">
+                    <!-- Feedback text goes here -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Panel: Visualization -->
+        <div class="w-full md:w-1/2 flex flex-col items-center justify-center bg-white/20 rounded-2xl p-6 border border-white/40">
+            
+            <div class="mb-4 text-center">
+                <h2 class="text-lg font-semibold text-gray-800">Measuring Grid</h2>
+            </div>
+
+            <!-- Grid & Rulers Graphic -->
+<div id="workspace-frame">
+            <div class="workspace" id="workspace">
+                <div class="ruler-y" id="ruler-y"></div>
+                <div class="ruler-x" id="ruler-x"></div>
+                <div class="grid-area">
+                    <div id="target-shape" class="target-shape shape-rectangle"></div>
+                </div>
+            </div></div>
+
+        </div>
+    </div>
+
+    <script>
+        const frame = document.querySelector("#workspace-frame");
+        new ResizeObserver(() => { const scale=Math.min(1,frame.clientWidth/360); const grid=document.querySelector("#workspace"); grid.style.transform="scale("+scale+")"; frame.style.height=(360*scale)+"px"; }).observe(frame);
+        // Constants
+        const GRID_SIZE = 10; // 10x10 grid
+        const CELL_SIZE = 30; // 30 pixels per unit
+        const UNITS = ['pm', 'nm', 'µm', 'mm', 'm', 'km'];
+
+        // State variables
+        let currentShape = 'rectangle';
+        let val1 = 0; // width/base/radius
+        let val2 = 0; // height
+        let actualArea = 0;
+        let currentUnit = 'Units';
+
+        // Elements
+        const rulerX = document.getElementById('ruler-x');
+        const rulerY = document.getElementById('ruler-y');
+        const targetShape = document.getElementById('target-shape');
+        const input1 = document.getElementById('input1');
+        const input2 = document.getElementById('input2');
+        const input1Container = document.getElementById('input1-container');
+        const input2Container = document.getElementById('input2-container');
+        const input1Label = document.getElementById('input1-label');
+        const input2Label = document.getElementById('input2-label');
+        const inputA = document.getElementById('inputA');
+        const areaHint = document.getElementById('area-hint');
+        const feedbackPanel = document.getElementById('feedback-panel');
+
+        function initGrid() {
+            // Draw X ruler marks
+            for (let i = 0; i <= GRID_SIZE; i++) {
+                const px = i * CELL_SIZE;
+                const xOffset = 8; // Ruler start offset
+                
+                // Tick
+                const tick = document.createElement('div');
+                tick.className = 'tick-x';
+                tick.style.left = (px + xOffset) + 'px';
+                rulerX.appendChild(tick);
+
+                // Label
+                const label = document.createElement('div');
+                label.className = 'tick-label-x';
+                label.style.left = (px + xOffset) + 'px';
+                label.innerText = i;
+                rulerX.appendChild(label);
+            }
+
+            // Draw Y ruler marks
+            for (let i = 0; i <= GRID_SIZE; i++) {
+                const px = i * CELL_SIZE;
+                const yOffset = 8; // Ruler start offset
+                
+                // Tick
+                const tick = document.createElement('div');
+                tick.className = 'tick-y';
+                tick.style.bottom = (px + yOffset) + 'px';
+                rulerY.appendChild(tick);
+
+                // Label
+                const label = document.createElement('div');
+                label.className = 'tick-label-y';
+                label.style.bottom = (px + yOffset) + 'px';
+                label.innerText = i;
+                rulerY.appendChild(label);
+            }
+        }
+
+        function generateShape() {
+            // Randomly select unit
+            currentUnit = UNITS[Math.floor(Math.random() * UNITS.length)];
+            document.getElementById('unit-name-global').innerText = currentUnit;
+            document.getElementById('sq-unit-name').innerText = currentUnit + '²';
+
+            // Randomly select shape
+            const shapes = ['rectangle', 'triangle', 'circle'];
+            currentShape = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Remove previous shape classes
+            targetShape.classList.remove('shape-rectangle', 'shape-triangle', 'shape-circle');
+            targetShape.classList.add(`shape-${currentShape}`);
+
+            let visualWidth, visualHeight;
+
+            if (currentShape === 'rectangle') {
+                val1 = Math.floor(Math.random() * 5) + 2; // Width
+                val2 = Math.floor(Math.random() * 5) + 2; // Height
+                actualArea = val1 * val2;
+                visualWidth = val1;
+                visualHeight = val2;
+
+                // Update UI
+                input1Container.classList.remove('hidden');
+                input2Container.classList.remove('hidden');
+                input1Container.classList.remove('col-span-2');
+                input1Container.classList.add('col-span-1');
+                input1Label.innerHTML = '<span class="text-blue-500 font-bold">X</span> Length (Width)';
+                input2Label.innerHTML = '<span class="text-green-500 font-bold">Y</span> Length (Height)';
+                areaHint.innerHTML = 'Area = Width × Height';
+                targetShape.innerText = '';
+
+            } else if (currentShape === 'triangle') {
+                val1 = Math.floor(Math.random() * 5) + 2; // Base
+                val2 = Math.floor(Math.random() * 5) + 2; // Height
+                actualArea = 0.5 * val1 * val2;
+                visualWidth = val1;
+                visualHeight = val2;
+
+                // Update UI
+                input1Container.classList.remove('hidden');
+                input2Container.classList.remove('hidden');
+                input1Container.classList.remove('col-span-2');
+                input1Container.classList.add('col-span-1');
+                input1Label.innerHTML = '<span class="text-blue-500 font-bold">X</span> Length (Base)';
+                input2Label.innerHTML = '<span class="text-green-500 font-bold">Y</span> Length (Height)';
+                areaHint.innerHTML = 'Area = ½ × Base × Height';
+                targetShape.innerText = '';
+
+            } else if (currentShape === 'circle') {
+                val1 = Math.floor(Math.random() * 3) + 1; // Radius
+                val2 = 0; // Not used
+                actualArea = parseFloat((3.14 * val1 * val1).toFixed(2));
+                visualWidth = val1 * 2; // Diameter for bounding box
+                visualHeight = val1 * 2;
+
+                // Update UI
+                input2Container.classList.add('hidden');
+                input1Container.classList.remove('col-span-1');
+                input1Container.classList.add('col-span-2'); // span full width
+                input1Label.innerHTML = '<span class="text-blue-500 font-bold">r</span> Radius';
+                areaHint.innerHTML = 'Area = π × r² &nbsp; (Use 3.14 for π, round to 2 decimals)';
+                targetShape.innerText = '';
+            }
+
+            // Random positions
+            const maxXOffset = GRID_SIZE - visualWidth;
+            const maxYOffset = GRID_SIZE - visualHeight;
+            const xOffset = Math.floor(Math.random() * (maxXOffset + 1));
+            const yOffset = Math.floor(Math.random() * (maxYOffset + 1));
+
+            // Apply to visual shape
+            targetShape.style.width = (visualWidth * CELL_SIZE) + 'px';
+            targetShape.style.height = (visualHeight * CELL_SIZE) + 'px';
+            targetShape.style.left = (xOffset * CELL_SIZE) + 'px';
+            targetShape.style.bottom = (yOffset * CELL_SIZE) + 'px';
+
+            // Reset inputs and UI
+            input1.value = '';
+            input1.placeholder = currentUnit;
+            input2.value = '';
+            input2.placeholder = currentUnit;
+            inputA.value = '';
+            
+            // Hide feedback
+            feedbackPanel.classList.add('hidden');
+            feedbackPanel.classList.remove('bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+            
+            // Focus first input
+            input1.focus();
+        }
+
+        function checkAnswer() {
+            const v1 = parseFloat(input1.value);
+            const v2 = parseFloat(input2.value);
+            const a = parseFloat(inputA.value);
+
+            feedbackPanel.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            // Validation logic based on shape
+            let isMissingInput = false;
+            if (currentShape === 'circle') {
+                if (isNaN(v1) || isNaN(a)) isMissingInput = true;
+            } else {
+                if (isNaN(v1) || isNaN(v2) || isNaN(a)) isMissingInput = true;
+            }
+
+            if (isMissingInput) {
+                feedbackPanel.classList.add('bg-red-100', 'text-red-800');
+                feedbackPanel.innerHTML = "⚠️ Please fill in all the required measurement fields.";
+                return;
+            }
+
+            let errors = [];
+
+            if (currentShape === 'rectangle' || currentShape === 'triangle') {
+                if (v1 !== val1) errors.push(currentShape === 'rectangle' ? "Width" : "Base");
+                if (v2 !== val2) errors.push("Height");
+                if (a !== actualArea) errors.push("Area calculation");
+            } else if (currentShape === 'circle') {
+                if (v1 !== val1) errors.push("Radius");
+                if (a !== actualArea) errors.push("Area calculation");
+            }
+
+            // Check if perfectly correct
+            if (errors.length === 0) {
+                feedbackPanel.classList.add('bg-green-100', 'text-green-800');
+                feedbackPanel.innerHTML = `🎉 <b>Perfect!</b> The area is correctly measured as ${actualArea} ${currentUnit}².`;
+            } 
+            // Give specific feedback on what is wrong
+            else {
+                feedbackPanel.classList.add('bg-red-100', 'text-red-800');
+                feedbackPanel.innerHTML = `❌ Incorrect. Double check your <b>${errors.join(" and ")}</b>.`;
+            }
+        }
+
+        // Run once on load
+        window.onload = () => {
+            initGrid();
+            generateShape();
+        };
+
+    </script>
+</body>
+</html>

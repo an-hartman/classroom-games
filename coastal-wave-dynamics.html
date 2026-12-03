@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Coastal Wave & Sediment Dynamics</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-top-3{top:-.75rem}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.right-8{right:2rem}.top-0{top:0}.top-20{top:5rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.-my-1{margin-top:-.25rem;margin-bottom:-.25rem}.mb-1{margin-bottom:.25rem}.mt-0\.5{margin-top:.125rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-1\.5{height:.375rem}.h-16{height:4rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-\[80px\]{height:80px}.h-full{height:100%}.h-px{height:1px}.w-12{width:3rem}.w-16{width:4rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-\[85px\]{width:85px}.w-\[90\%\]{width:90%}.w-full{width:100%}.flex-1{flex:1 1 0%}.flex-none{flex:none}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-center{scroll-snap-align:center}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-b-2xl{border-bottom-right-radius:1rem;border-bottom-left-radius:1rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-b-0{border-bottom-width:0}.border-t{border-top-width:1px}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-white\/50{border-color:hsla(0,0%,100%,.5)}.border-white\/60{border-color:hsla(0,0%,100%,.6)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-100\/80{background-color:rgba(241,245,249,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-300\/50{background-color:rgba(203,213,225,.5)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-yellow-200{--tw-bg-opacity:1;background-color:rgb(254 240 138/var(--tw-bg-opacity,1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-sky-300{--tw-gradient-from:#7dd3fc var(--tw-gradient-from-position);--tw-gradient-to:rgba(125,211,252,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgba(15,23,42,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-sky-100{--tw-gradient-to:rgba(224,242,254,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#e0f2fe var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-slate-800{--tw-gradient-to:rgba(30,41,59,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#1e293b var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-fuchsia-50{--tw-gradient-to:#fdf4ff var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700\/80{color:rgba(3,105,161,.8)}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.mix-blend-normal{mix-blend-mode:normal}.shadow-\[0_-10px_40px_rgba\(0\2c 0\2c 0\2c 0\.05\)\]{--tw-shadow:0 -10px 40px rgba(0,0,0,.05);--tw-shadow-colored:0 -10px 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_60px_rgba\(253\2c 224\2c 71\2c 0\.8\)\]{--tw-shadow:0 0 60px rgba(253,224,71,.8);--tw-shadow-colored:0 0 60px var(--tw-shadow-color)}.shadow-\[0_0_60px_rgba\(253\2c 224\2c 71\2c 0\.8\)\],.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.blur-\[2px\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[2px\]{--tw-blur:blur(2px)}.drop-shadow-sm{--tw-drop-shadow:drop-shadow(0 1px 1px rgba(0,0,0,.05))}.drop-shadow-sm,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-1000{transition-duration:1s}.hover\:bg-slate-200\/80:hover{background-color:rgba(226,232,240,.8)}@media (min-width:640px){.sm\:left-4{left:1rem}.sm\:right-16{right:4rem}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:w-28{width:7rem}.sm\:w-72{width:18rem}.sm\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:justify-center{justify-content:center}.sm\:gap-3{gap:.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:1024px){.lg\:h-8{height:2rem}.lg\:w-8{width:2rem}}</style>
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #0f172a; 
+            overscroll-behavior: none; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        canvas { 
+            touch-action: none; 
+            display: block; 
+            cursor: crosshair; 
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 1rem); }
+        
+        .tool-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tool-btn.active {
+            background-color: #bae6fd;
+            border-color: #0284c7;
+            transform: scale(0.95);
+            box-shadow: inset 0 2px 10px rgba(2, 132, 199, 0.1), 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+            margin: 8px 0;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px; width: 20px;
+            border-radius: 50%;
+            background: #0284c7;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 5px;
+            cursor: pointer;
+            background: #bae6fd;
+            border-radius: 3px;
+        }
+        input[type=range]:focus { outline: none; }
+        
+        .storm-mode input[type=range]::-webkit-slider-thumb { background: #6366f1; }
+        .storm-mode input[type=range]::-webkit-slider-runnable-track { background: #c7d2fe; }
+    </style>
+</head>
+<body class="fixed inset-0 flex flex-col font-sans overflow-hidden">
+
+    <!-- Environmental Backgrounds -->
+    <div id="sunnySky" class="absolute inset-0 z-0 bg-gradient-to-b from-sky-300 via-sky-100 to-fuchsia-50 transition-opacity duration-1000 opacity-100"></div>
+    <div id="stormSky" class="absolute inset-0 z-0 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 transition-opacity duration-1000 opacity-0 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="flex-none px-4 py-3 flex justify-between items-center z-30 glass-panel border-b-0 rounded-b-2xl absolute top-0 left-0 right-0 transition-colors duration-1000" id="headerPanel">
+        <div class="flex items-center gap-2 sm:gap-3">
+            <svg class="w-6 h-6 lg:w-8 lg:h-8 text-sky-600 shrink-0 transition-colors duration-1000" id="headerIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+            <div>
+                <h1 class="text-lg sm:text-2xl font-extrabold text-slate-800 tracking-tight leading-none drop-shadow-sm transition-colors duration-1000" id="headerTitle">Coastal Dynamics</h1>
+                <p class="text-sky-700/80 text-[9px] sm:text-xs mt-0.5 transition-colors duration-1000" id="headerSub">Erosion, Deposition & Wave Regimes</p>
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <button id="btnControls" class="sm:hidden px-3 py-2 bg-slate-100/80 hover:bg-slate-200/80 text-slate-800 rounded-lg transition-colors border border-slate-300 shadow-sm flex items-center gap-1 text-sm font-bold">
+                ⚙️ Controls
+            </button>
+            <button id="btnReset" class="px-3 py-2 bg-slate-100/80 hover:bg-slate-200/80 text-slate-800 rounded-lg transition-colors border border-slate-300 shadow-sm flex items-center gap-2 text-sm font-medium">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                <span class="hidden sm:inline">Reset</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Canvas Area -->
+    <main class="flex-1 relative w-full h-full overflow-hidden">
+        <div id="sun" class="absolute top-20 right-8 sm:right-16 w-16 h-16 sm:w-28 sm:h-28 bg-yellow-200 rounded-full blur-[2px] shadow-[0_0_60px_rgba(253,224,71,0.8)] pointer-events-none z-0 transition-opacity duration-1000 opacity-100"></div>
+        
+        <!-- Environment Controls Panel -->
+        <div id="controlsPanel" class="hidden sm:flex absolute top-20 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-4 z-20 glass-panel p-4 rounded-2xl flex-col gap-4 shadow-xl w-[90%] sm:w-72 border border-white/60 transition-colors duration-1000">
+            
+            <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wider transition-colors duration-1000" id="lblRegimeTitle">Wave Regime</span>
+                <span id="lblRegime" class="flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 py-1 rounded-md bg-emerald-100 text-emerald-700 shadow-sm border border-emerald-200">
+                    Constructive <span class="text-lg leading-none">🏖️</span>
+                </span>
+            </div>
+            
+            <div class="w-full h-px bg-slate-300/50 -my-1"></div>
+
+            <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1 transition-colors duration-1000" id="txtTide">
+                    <span class="flex items-center gap-1">🌑 Tide Level</span>
+                    <span id="lblTide">0.0m</span>
+                </div>
+                <input type="range" id="slTide" min="-4.0" max="4.0" step="0.1" value="0.0" class="w-full">
+            </div>
+            <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1 transition-colors duration-1000" id="txtHeight">
+                    <span class="flex items-center gap-1">↕️ Wave Height</span>
+                    <span id="lblHeight">1.2m</span>
+                </div>
+                <input type="range" id="slHeight" min="0.0" max="3.0" step="0.1" value="1.2" class="w-full">
+            </div>
+            <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1 transition-colors duration-1000" id="txtFreq">
+                    <span class="flex items-center gap-1">⏱️ Wave Frequency</span>
+                    <span id="lblFreq">1.5Hz</span>
+                </div>
+                <input type="range" id="slFreq" min="0.5" max="4.0" step="0.1" value="1.5" class="w-full">
+            </div>
+        </div>
+
+        <canvas id="simCanvas" class="w-full h-full absolute inset-0 z-10 mix-blend-normal"></canvas>
+    </main>
+
+    <!-- Bottom Action Ribbon -->
+    <div id="bottomRibbon" class="flex-none glass-panel rounded-t-3xl pb-safe z-20 border-t border-white/50 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] relative transition-colors duration-1000">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-1.5 bg-slate-300 rounded-full sm:hidden"></div>
+        <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-3 p-3 justify-start sm:justify-center items-center px-4">
+            
+            <button class="tool-btn active flex-none snap-center w-[85px] h-[80px] bg-white/80 border border-slate-200 rounded-2xl flex flex-col items-center justify-center gap-1" data-tool="wave">
+                <span class="text-2xl drop-shadow-sm">🌬️</span>
+                <span class="text-[11px] font-bold text-slate-600 transition-colors duration-1000">Push Wave</span>
+            </button>
+
+            <button class="tool-btn flex-none snap-center w-[85px] h-[80px] bg-white/80 border border-slate-200 rounded-2xl flex flex-col items-center justify-center gap-1" data-tool="add_sand">
+                <span class="text-2xl drop-shadow-sm">⛰️</span>
+                <span class="text-[11px] font-bold text-slate-600 transition-colors duration-1000">Add Sand</span>
+            </button>
+
+            <button class="tool-btn flex-none snap-center w-[85px] h-[80px] bg-white/80 border border-slate-200 rounded-2xl flex flex-col items-center justify-center gap-1" data-tool="dig">
+                <span class="text-2xl drop-shadow-sm">🕳️</span>
+                <span class="text-[11px] font-bold text-slate-600 transition-colors duration-1000">Dig</span>
+            </button>
+
+            <button class="tool-btn flex-none snap-center w-[85px] h-[80px] bg-white/80 border border-slate-200 rounded-2xl flex flex-col items-center justify-center gap-1" data-tool="wall">
+                <span class="text-2xl drop-shadow-sm">🧱</span>
+                <span class="text-[11px] font-bold text-slate-600 transition-colors duration-1000">Seawall</span>
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // --- AUDIO SYNTHESIZER ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        document.body.addEventListener('pointerdown', initAudio, { once: true });
+        document.body.addEventListener('keydown', initAudio, { once: true });
+
+        function playChime(delay = 0) {
+            if (!audioCtx || isStormy) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const frequencies = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50]; 
+            osc.frequency.value = frequencies[Math.floor(Math.random() * frequencies.length)];
+            osc.type = 'sine';
+            
+            const startTime = audioCtx.currentTime + delay;
+            
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(0.02, startTime + 0.1); 
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 4.0); 
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + 4.0);
+        }
+
+        function playThunder() {
+            if (!audioCtx) return;
+            const bufferSize = audioCtx.sampleRate * 4; 
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1; 
+            }
+            
+            const noiseSrc = audioCtx.createBufferSource();
+            noiseSrc.buffer = buffer;
+            
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 150 + Math.random() * 200; 
+            
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 0.05);
+            gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.1);
+            gain.gain.linearRampToValueAtTime(0.4, audioCtx.currentTime + 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 3.5); 
+            
+            noiseSrc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noiseSrc.start();
+        }
+
+        // --- PHYSICS CONSTANTS & DOMAIN ---
+        const g = 9.81;
+        const dx = 1.0; 
+        const dt_phys = 0.01; 
+        const DOMAIN_WIDTH_M = 120.0; 
+        
+        let PPM = 5; 
+        let originY = 0, originX = 0; 
+        let N = Math.floor(DOMAIN_WIDTH_M / dx) + 1;
+        
+        let z_bedrock, sediment, z, z_initial, eta, u, Qs; 
+        
+        let time = 0, lastTimestamp = 0;
+        let activeTool = 'wave';
+        let isInteracting = false;
+        let lastInteractX = 0, lastInteractY = 0;
+        let swellPhase = 0;
+        
+        let isStormy = false;
+        let suspendedParticles = [];
+        let activeLightningBolts = [];
+        let petFish = null;
+        let shells = [];
+
+        let lastShallowU = 0;
+        let chimeCooldown = 0;
+
+        const slTide = document.getElementById('slTide');
+        const slHeight = document.getElementById('slHeight');
+        const slFreq = document.getElementById('slFreq');
+        const lblTide = document.getElementById('lblTide');
+        const lblHeight = document.getElementById('lblHeight');
+        const lblFreq = document.getElementById('lblFreq');
+        const controlsPanel = document.getElementById('controlsPanel');
+
+        document.getElementById('btnControls').addEventListener('click', () => {
+            controlsPanel.classList.toggle('hidden');
+            controlsPanel.classList.toggle('flex');
+        });
+
+        function updateRegime() {
+            let h = parseFloat(slHeight.value);
+            let f = parseFloat(slFreq.value);
+            let steepness = h * (f * f);
+            
+            const lbl = document.getElementById('lblRegime');
+            isStormy = false;
+            
+            if (h < 0.1) {
+                lbl.innerHTML = "Calm Water <span class='text-lg leading-none'>🌊</span>";
+                lbl.className = "flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 py-1 rounded-md bg-slate-100 text-slate-600 shadow-sm border border-slate-200";
+            } else if (steepness < 3.0) {
+                lbl.innerHTML = "Constructive <span class='text-lg leading-none'>🏖️</span>";
+                lbl.className = "flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 py-1 rounded-md bg-emerald-100 text-emerald-700 shadow-sm border border-emerald-200 transition-colors";
+            } else {
+                lbl.innerHTML = "Destructive <span class='text-lg leading-none'>⛈️</span>";
+                lbl.className = "flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 py-1 rounded-md bg-rose-100 text-rose-700 shadow-sm border border-rose-200 transition-colors";
+                isStormy = true;
+            }
+
+            document.getElementById('stormSky').style.opacity = isStormy ? '1' : '0';
+            document.getElementById('sun').style.opacity = isStormy ? '0' : '1';
+            
+            if (isStormy) {
+                controlsPanel.classList.add('storm-mode');
+                controlsPanel.style.background = 'rgba(30, 41, 59, 0.8)';
+                document.getElementById('headerPanel').style.background = 'rgba(30, 41, 59, 0.8)';
+                document.getElementById('bottomRibbon').style.background = 'rgba(30, 41, 59, 0.8)';
+                document.getElementById('headerTitle').style.color = '#e2e8f0';
+                document.getElementById('headerSub').style.color = '#94a3b8';
+                document.getElementById('headerIcon').style.color = '#818cf8';
+                document.getElementById('lblRegimeTitle').style.color = '#cbd5e1';
+                ['txtTide', 'txtHeight', 'txtFreq'].forEach(id => document.getElementById(id).style.color = '#cbd5e1');
+                document.querySelectorAll('.tool-btn span.font-bold').forEach(el => el.style.color = '#475569');
+            } else {
+                controlsPanel.classList.remove('storm-mode');
+                controlsPanel.style.background = 'rgba(255, 255, 255, 0.75)';
+                document.getElementById('headerPanel').style.background = 'rgba(255, 255, 255, 0.75)';
+                document.getElementById('bottomRibbon').style.background = 'rgba(255, 255, 255, 0.75)';
+                document.getElementById('headerTitle').style.color = '#1e293b';
+                document.getElementById('headerSub').style.color = '#0369a1';
+                document.getElementById('headerIcon').style.color = '#0284c7';
+                document.getElementById('lblRegimeTitle').style.color = '#475569';
+                ['txtTide', 'txtHeight', 'txtFreq'].forEach(id => document.getElementById(id).style.color = '#334155');
+                document.querySelectorAll('.tool-btn span.font-bold').forEach(el => el.style.color = '#475569');
+            }
+        }
+
+        slTide.addEventListener('input', (e) => { lblTide.textContent = `${parseFloat(e.target.value).toFixed(1)}m`; initAudio(); });
+        slHeight.addEventListener('input', (e) => { lblHeight.textContent = `${parseFloat(e.target.value).toFixed(1)}m`; updateRegime(); initAudio(); });
+        slFreq.addEventListener('input', (e) => { lblFreq.textContent = `${parseFloat(e.target.value).toFixed(1)}Hz`; updateRegime(); initAudio(); });
+
+        // --- VISUAL CLASSES ---
+        
+        class LightningBolt {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = 0;
+                this.life = 1.0; 
+                this.segments = this.generateSegments(this.x, this.y);
+            }
+            generateSegments(startX, startY) {
+                let segs = [];
+                let currX = startX;
+                let currY = startY;
+                
+                while (currY < canvas.height * 0.7) {
+                    let nextX = currX + (Math.random() - 0.5) * 80;
+                    let nextY = currY + Math.random() * 40 + 20;
+                    segs.push({ x1: currX, y1: currY, x2: nextX, y2: nextY, width: 3 });
+                    
+                    if (Math.random() < 0.25) {
+                        let bX = nextX; let bY = nextY;
+                        for (let i = 0; i < 3 + Math.random() * 3; i++) {
+                            let bx2 = bX + (Math.random() - 0.5) * 60;
+                            let by2 = bY + Math.random() * 30 + 10;
+                            segs.push({ x1: bX, y1: bY, x2: bx2, y2: by2, width: 1 });
+                            bX = bx2; bY = by2;
+                        }
+                    }
+                    currX = nextX;
+                    currY = nextY;
+                }
+                return segs;
+            }
+            update(dt) { this.life -= dt * 2.5; }
+            draw(ctx) {
+                if (this.life <= 0) return;
+                
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.strokeStyle = `rgba(180, 210, 255, ${this.life * 0.8})`;
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = `rgba(100, 180, 255, ${this.life})`;
+                ctx.beginPath();
+                for (let seg of this.segments) { ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2); }
+                ctx.lineWidth = 4 * this.life;
+                ctx.stroke();
+                
+                ctx.strokeStyle = `rgba(255, 255, 255, ${this.life})`;
+                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                for (let seg of this.segments) { ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2); }
+                ctx.lineWidth = 1.5 * this.life;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        class SuspendedParticle {
+            constructor() { 
+                this.reset(); 
+                this.life = Math.random() * this.maxLife; 
+            }
+            reset() {
+                this.x = Math.random() * DOMAIN_WIDTH_M;
+                this.y_frac = 0.1 + Math.random() * 0.8; 
+                this.life = 0;
+                this.maxLife = 2.0 + Math.random() * 4.0;
+                this.size = 0.5 + Math.random() * 1.5;
+                this.last_u = 0;
+                this.glow = 0;
+            }
+            update(dt) {
+                let idx = Math.floor(this.x / dx);
+                if (idx < 0 || idx >= N - 1) { this.reset(); return; }
+                let frac = (this.x / dx) - idx;
+                let current_u = u[idx] * (1-frac) + u[idx+1] * frac;
+                
+                // --- Bioluminescence Logic ---
+                // Calculate acceleration (change in velocity over time) and spatial shear
+                let accel = Math.abs(current_u - this.last_u) / dt;
+                let shear = Math.abs(u[idx+1] - u[idx]) / dx;
+                let disturbance = (accel * 0.05) + (shear * 1.5);
+                
+                this.glow = Math.min(1.0, this.glow + disturbance * dt * 5.0);
+                this.glow = Math.max(0, this.glow - dt * 1.0); // Fade out over time
+                
+                this.last_u = current_u;
+
+                this.x += current_u * dt;
+                
+                // Drift up/down slowly
+                if (Math.random() > 0.5) this.y_frac += 0.05 * dt; 
+                else this.y_frac -= 0.05 * dt; 
+
+                this.life += dt;
+                if (this.life > this.maxLife || this.x < 0 || this.x > DOMAIN_WIDTH_M || this.y_frac > 1 || this.y_frac < 0) this.reset();
+            }
+            draw(ctx) {
+                let idx = Math.floor(this.x / dx);
+                if (idx < 0 || idx >= N) return;
+                let current_z = z[idx]; let current_eta = eta[idx];
+                if (current_eta - current_z < 0.1) return;
+                
+                let py_physical = current_z + this.y_frac * (current_eta - current_z);
+                let px = originX + this.x * PPM; let py = originY - py_physical * PPM;
+                
+                let fade = Math.sin((this.life / this.maxLife) * Math.PI);
+                
+                ctx.save();
+                
+                if (this.glow > 0.05) {
+                    ctx.shadowBlur = this.glow * 15;
+                    ctx.shadowColor = '#06b6d4'; // Cyan glow
+                    // Bright cyan when glowing
+                    ctx.fillStyle = `rgba(34, 211, 238, ${fade * (0.2 + this.glow * 0.8)})`;
+                } else {
+                    // Very faint default appearance
+                    ctx.fillStyle = `rgba(165, 243, 252, ${fade * 0.1})`; 
+                }
+
+                ctx.beginPath(); 
+                ctx.arc(px, py, this.size + (this.glow * 0.5), 0, Math.PI*2); 
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Shell {
+            constructor() {
+                this.x = 20 + Math.random() * (DOMAIN_WIDTH_M - 30);
+                this.vx = 0;
+                this.angle = Math.random() * Math.PI * 2;
+                const colors = ['#fecdd3', '#fef08a', '#e0f2fe', '#ffedd5', '#f3e8ff']; // Rose, Yellow, Sky, Orange, Purple pastels
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update(dt) {
+                let idx = Math.floor(this.x / dx);
+                if (idx < 1 || idx >= N - 1) return;
+                
+                let current_z = z[idx];
+                let depth = eta[idx] - current_z;
+                let local_u = u[idx];
+                
+                // Slope of the sand bed (gravity pulls shells down slopes)
+                let slope = (z[idx+1] - z[idx-1]) / (2 * dx);
+                let gravityForce = -slope * g * 0.5; 
+                
+                // If submerged, wave velocity pushes the shell
+                if (depth > 0.05) {
+                    let drag = (local_u - this.vx) * 2.0;
+                    this.vx += (drag + gravityForce) * dt;
+                } else {
+                    this.vx += gravityForce * dt;
+                }
+
+                // Sand friction
+                this.vx *= 0.90;
+                if (Math.abs(this.vx) < 0.05) this.vx = 0;
+
+                // Move and rotate (roll)
+                this.x += this.vx * dt;
+                this.angle += this.vx * dt * 3.0;
+
+                // Domain bounds
+                if (this.x < 2) { this.x = 2; this.vx = 0; }
+                if (this.x > DOMAIN_WIDTH_M - 2) { this.x = DOMAIN_WIDTH_M - 2; this.vx = 0; }
+            }
+            draw(ctx, visualZArray) {
+                let idx = Math.floor(this.x / dx);
+                if (idx < 0 || idx >= N) return;
+                
+                // Interpolate exact Y position on the visual bed
+                let frac = (this.x / dx) - idx;
+                let nextIdx = Math.min(N-1, idx + 1);
+                let exact_z = visualZArray[idx] * (1-frac) + visualZArray[nextIdx] * frac;
+
+                let px = originX + this.x * PPM;
+                let py = originY - exact_z * PPM;
+                let pSize = Math.max(1.0, PPM * 0.2); // Tiny pixel size
+
+                ctx.save();
+                ctx.translate(px, py - pSize * 0.5); // Lift slightly so it sits ON the sand line
+                ctx.rotate(this.angle);
+
+                // Pixel-art shell body (semi-circle / arc)
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(0, 0, pSize * 1.5, 0, Math.PI);
+                ctx.fill();
+                
+                // Shell ridge detail
+                ctx.fillStyle = 'rgba(0,0,0,0.15)';
+                ctx.fillRect(-pSize * 0.5, 0, pSize, pSize * 0.8);
+                
+                ctx.restore();
+            }
+        }
+
+        class CuteFish {
+            constructor() {
+                this.x = 40; this.y = -5;
+                this.vx = 0; this.vy = 0;
+                this.facingRight = true; 
+                this.decisionTimer = 0; 
+                this.targetX = this.x;
+                this.swimCycle = 0;
+            }
+            
+            update(dt) {
+                this.decisionTimer += dt;
+                // Find deep/fast water periodically to swim to
+                if (this.decisionTimer > 0.5) {
+                    this.decisionTimer = 0;
+                    let bestIdx = -1; let minScore = Infinity;
+                    for(let i = 5; i < N - 5; i++) {
+                        let depth = eta[i] - z[i];
+                        if (depth > 0.8) { 
+                            let score = Math.abs(u[i]) * 10 - depth; 
+                            if (score < minScore) { minScore = score; bestIdx = i; }
+                        }
+                    }
+                    if (bestIdx !== -1) this.targetX = bestIdx * dx;
+                }
+
+                let myIdx = Math.max(0, Math.min(N-1, Math.floor(this.x / dx)));
+                let targetY = z[myIdx] + (eta[myIdx] - z[myIdx]) * 0.3; 
+                
+                let dx_t = this.targetX - this.x; let dy_t = targetY - this.y;
+                let dist = Math.sqrt(dx_t*dx_t + dy_t*dy_t);
+                
+                if (dist > 0.5) { 
+                    this.vx += (dx_t / dist) * 2.0 * dt; 
+                    this.vy += (dy_t / dist) * 2.0 * dt; 
+                }
+
+                let waterU = u[myIdx];
+                this.x += (this.vx + waterU * 0.8) * dt; 
+                this.y += this.vy * dt;
+                
+                // Active swimming relative velocity
+                let swimEffort = Math.abs(this.vx); 
+                
+                // Tail flutter speeds up when trying to swim harder
+                let flutterSpeed = 15 + swimEffort * 20; 
+                this.swimCycle += dt * flutterSpeed;
+
+                this.vx *= 0.96; this.vy *= 0.96;
+
+                // Domain bounds
+                if (this.x < 2) this.x = 2;
+                if (this.x > DOMAIN_WIDTH_M - 2) this.x = DOMAIN_WIDTH_M - 2;
+                
+                // Depth bounds
+                myIdx = Math.floor(this.x / dx);
+                let bed_y = z[myIdx]; let surf_y = eta[myIdx];
+                
+                if (surf_y - bed_y < 0.2) this.y = bed_y + 0.1;
+                else {
+                    let min_y = bed_y + 0.2; let max_y = surf_y - 0.2;
+                    if (this.y < min_y) { this.y = min_y; this.vy = 0; }
+                    if (this.y > max_y) { this.y = max_y; this.vy = 0; }
+                }
+
+                // Facing direction
+                if (this.vx + waterU > 0.1) this.facingRight = true;
+                if (this.vx + waterU < -0.1) this.facingRight = false;
+            }
+
+            draw(ctx) {
+                let px = originX + this.x * PPM; 
+                let py = originY - this.y * PPM;
+                
+                ctx.save(); 
+                ctx.translate(px, py); 
+                
+                // Flip horizontally if moving left
+                if (!this.facingRight) ctx.scale(-1, 1);
+                
+                // Tiny pixel size calculation
+                let pSize = Math.max(1.5, PPM * 0.15); 
+                
+                // --- 1. Draw Tail (with animated flutter rotation) ---
+                ctx.save();
+                ctx.translate(-3 * pSize, 0); // Hinge point at the back of the body
+                let maxFlutter = 0.3 + Math.min(Math.abs(this.vx) * 0.5, 0.8); // Angle width
+                let tailAngle = Math.sin(this.swimCycle) * maxFlutter;
+                ctx.rotate(tailAngle);
+                
+                ctx.fillStyle = '#ea580c'; // Darker orange tail
+                // Pixelated triangle tail
+                ctx.fillRect(-1 * pSize, -1 * pSize, pSize, 3 * pSize);
+                ctx.fillRect(-2 * pSize, -2 * pSize, pSize, 5 * pSize);
+                ctx.restore();
+                
+                // --- 2. Draw Top Fin ---
+                ctx.fillStyle = '#ea580c';
+                ctx.fillRect(-1 * pSize, -3 * pSize, 2 * pSize, pSize);
+
+                // --- 3. Draw Pixel Body ---
+                ctx.fillStyle = '#f97316'; // Bright, basic orange shape
+                ctx.fillRect(-2 * pSize, -2 * pSize, 4 * pSize, pSize);
+                ctx.fillRect(-3 * pSize, -1 * pSize, 6 * pSize, pSize);
+                ctx.fillRect(-3 * pSize,  0 * pSize, 6 * pSize, pSize);
+                ctx.fillRect(-2 * pSize,  1 * pSize, 4 * pSize, pSize);
+                
+                // --- 4. Draw Cute Pixel Eye ---
+                ctx.fillStyle = 'white';
+                ctx.fillRect(1 * pSize, -1 * pSize, 2 * pSize, 2 * pSize);
+                
+                // --- 5. Draw Pupil ---
+                ctx.fillStyle = '#1e293b'; // Dark blueish-black
+                ctx.fillRect(2 * pSize, 0, pSize, pSize);
+                
+                ctx.restore();
+            }
+        }
+
+        // --- CORE SYSTEM ---
+
+        function initDomain() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            PPM = canvas.width / DOMAIN_WIDTH_M;
+            originX = 0; originY = canvas.height * 0.55; 
+
+            z_bedrock = new Float32Array(N); sediment = new Float32Array(N);
+            z = new Float32Array(N); z_initial = new Float32Array(N);
+            eta = new Float32Array(N); u = new Float32Array(N + 1); Qs = new Float32Array(N + 1);
+
+            updateRegime(); resetBeach();
+
+            suspendedParticles = [];
+            for(let i=0; i<400; i++) suspendedParticles.push(new SuspendedParticle());
+            if (!petFish) petFish = new CuteFish();
+            
+            shells = [];
+            for(let i=0; i<45; i++) shells.push(new Shell());
+        }
+
+        function resetBeach() {
+            u.fill(0); Qs.fill(0);
+            let startTide = parseFloat(slTide.value);
+
+            for (let i = 0; i < N; i++) {
+                let x = i * dx;
+                let slope = (0 - (-18)) / DOMAIN_WIDTH_M;
+                z_bedrock[i] = -18 + x * slope;
+
+                if (x > 30 && x < 50) z_bedrock[i] += Math.sin((x - 30) / 20 * Math.PI) * 2.0;
+                
+                let base_sed = 6.0; 
+                if (x > 60) base_sed += (x - 60) * 0.12; 
+                sediment[i] = base_sed; 
+                z[i] = z_bedrock[i] + sediment[i]; 
+                z_initial[i] = z[i]; 
+                
+                eta[i] = startTide; 
+                if (eta[i] < z[i]) eta[i] = z[i];
+            }
+        }
+
+        window.addEventListener('resize', () => { clearTimeout(window.resizeTimeout); window.resizeTimeout = setTimeout(initDomain, 200); });
+
+        // --- INTERACTION ---
+        const toolBtns = document.querySelectorAll('.tool-btn');
+        toolBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                toolBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active'); activeTool = btn.dataset.tool;
+            });
+        });
+
+        document.getElementById('btnReset').addEventListener('click', resetBeach);
+
+        function handlePointer(x, y, isDown, isMove) {
+            let px = (x - originX) / PPM;
+            let py = (originY - y) / PPM; 
+            if (px < 0 || px > DOMAIN_WIDTH_M) return;
+            let idx = Math.floor(px / dx);
+            if (idx < 1 || idx >= N - 1) return;
+
+            let brushRadius = 4; 
+            if (activeTool === 'wave' && isDown) {
+                let force = isMove ? (px - lastInteractX) * 15.0 : 0;
+                force = Math.max(-5, Math.min(5, force));
+                for (let i = -brushRadius; i <= brushRadius; i++) {
+                    let targetIdx = idx + i;
+                    if (targetIdx > 0 && targetIdx < N-1) {
+                        let weight = Math.cos((i / brushRadius) * Math.PI * 0.5);
+                        if (isMove) u[targetIdx] += force * weight * 0.2; 
+                        else eta[targetIdx] -= 0.5 * weight; 
+                    }
+                }
+            } else if (activeTool === 'add_sand' && isDown) {
+                for (let i = -brushRadius; i <= brushRadius; i++) {
+                    let targetIdx = idx + i;
+                    if (targetIdx > 0 && targetIdx < N-1) {
+                        let weight = Math.cos((i / brushRadius) * Math.PI * 0.5);
+                        sediment[targetIdx] += weight * 0.4; eta[targetIdx] += weight * 0.4; 
+                    }
+                }
+            } else if (activeTool === 'dig' && isDown) {
+                for (let i = -brushRadius; i <= brushRadius; i++) {
+                    let targetIdx = idx + i;
+                    if (targetIdx > 0 && targetIdx < N-1) {
+                        let weight = Math.cos((i / brushRadius) * Math.PI * 0.5);
+                        let digAmt = weight * 0.4;
+                        if (sediment[targetIdx] >= digAmt) { sediment[targetIdx] -= digAmt; eta[targetIdx] -= digAmt; }
+                    }
+                }
+            } else if (activeTool === 'wall' && isDown) {
+                for (let i = -1; i <= 1; i++) {
+                    let targetIdx = idx + i;
+                    if (targetIdx > 0 && targetIdx < N-1) z_bedrock[targetIdx] = Math.max(z_bedrock[targetIdx], py);
+                }
+            }
+            lastInteractX = px; lastInteractY = py;
+        }
+
+        canvas.addEventListener('mousedown', (e) => { isInteracting = true; handlePointer(e.clientX, e.clientY, true, false); });
+        canvas.addEventListener('mousemove', (e) => { if(isInteracting) handlePointer(e.clientX, e.clientY, true, true); });
+        window.addEventListener('mouseup', () => isInteracting = false);
+        canvas.addEventListener('touchstart', (e) => { isInteracting = true; handlePointer(e.touches[0].clientX, e.touches[0].clientY, true, false); e.preventDefault(); }, {passive: false});
+        canvas.addEventListener('touchmove', (e) => { if(isInteracting) handlePointer(e.touches[0].clientX, e.touches[0].clientY, true, true); e.preventDefault(); }, {passive: false});
+        window.addEventListener('touchend', () => isInteracting = false);
+
+        // --- PHYSICS SOLVER ---
+
+        function physicsStep() {
+            if (N < 5) return;
+            
+            let curTide = parseFloat(slTide.value);
+            let curFreq = parseFloat(slFreq.value);
+            let curHeight = parseFloat(slHeight.value);
+
+            if (curHeight > 0.01) {
+                swellPhase += dt_phys * curFreq; 
+                eta[1] = curTide + Math.sin(swellPhase) * curHeight; 
+                u[1] = Math.sin(swellPhase) * curHeight * 1.2; 
+            } else {
+                eta[1] += (curTide - eta[1]) * dt_phys * 0.5; u[1] *= 0.98; 
+            }
+            eta[0] = eta[1]; u[0] = u[1];
+            for (let i = 0; i < N; i++) z[i] = z_bedrock[i] + sediment[i];
+
+            let regimeBias = 0;
+            if (curHeight >= 0.1) regimeBias = (!isStormy) ? 0.3 : -1.0; 
+
+            for (let i = 1; i < N; i++) {
+                let depth = eta[i] - z[i];
+                let eff_u = u[i];
+                
+                if (depth > 0.01 && depth < 4.0) {
+                     let depth_factor = Math.max(0, 1.0 - depth/4.0);
+                     let waveAction = Math.min(1.0, Math.abs(u[i]) / 0.3);
+                     eff_u += regimeBias * depth_factor * waveAction;
+                }
+                
+                let critical_u = 0.15; 
+                if (Math.abs(eff_u) > critical_u) {
+                    let base_Qs = Math.sign(eff_u) * Math.pow(Math.abs(eff_u) - critical_u, 1.5) * 0.4; 
+                    
+                    if (!isStormy) {
+                        if (base_Qs < 0) base_Qs *= 0.2; 
+                    } else {
+                        if (base_Qs > 0) base_Qs *= 0.2;
+                        if (base_Qs < 0) base_Qs *= 1.4;
+                    }
+                    
+                    Qs[i] = base_Qs;
+                } else {
+                    Qs[i] = 0;
+                }
+            }
+            
+            Qs[0] = 0; Qs[N-1] = 0; Qs[N] = 0;
+
+            for (let i = 1; i < N-1; i++) {
+                let dS = -dt_phys * (Qs[i+1] - Qs[i]) / dx;
+                if (sediment[i] + dS < 0) dS = -sediment[i]; 
+                sediment[i] += dS; eta[i] += dS; 
+            }
+            
+            for (let i = 1; i < N-1; i++) {
+                let slopeL = (z[i] - z[i-1]) / dx;
+                let slopeR = (z[i] - z[i+1]) / dx;
+                let smooth = (sediment[i-1] + sediment[i+1]) * 0.5;
+                let diff = smooth - sediment[i];
+                
+                let transferRate = 3.0; 
+                if (Math.abs(slopeL) > 0.35 || Math.abs(slopeR) > 0.35) transferRate = 18.0; 
+                
+                let transfer = diff * transferRate * dt_phys; 
+                if (sediment[i] + transfer < 0) transfer = -sediment[i];
+                sediment[i] += transfer; eta[i] += transfer;
+            }
+            
+            sediment[0] = sediment[1]; sediment[N-1] = sediment[N-2];
+            for (let i = 0; i < N; i++) z[i] = z_bedrock[i] + sediment[i];
+
+            let h_min = 0.01; 
+            for (let i = 1; i < N-1; i++) {
+                let depth = eta[i] - z[i]; let depth_left = eta[i-1] - z[i-1];
+                let avg_depth = (depth + depth_left) * 0.5;
+                if (avg_depth < h_min) { u[i] = 0; continue; }
+                
+                let dEta = (eta[i] - eta[i-1]) / dx; let u_adv = 0;
+                if (u[i] > 0 && i > 1) u_adv = u[i] * (u[i] - u[i-1]) / dx; 
+                else if (u[i] < 0 && i < N-2) u_adv = u[i] * (u[i+1] - u[i]) / dx; 
+                
+                let friction = 0.02 * u[i] * Math.abs(u[i]) / avg_depth;
+                u[i] -= dt_phys * (g * dEta + u_adv + friction);
+            }
+            
+            u[N-1] = 0; u[N] = 0;
+            for (let i = 1; i < N-1; i++) {
+                let hL = Math.max(0, u[i]>0 ? eta[i-1]-Math.max(z[i-1],z[i]) : eta[i]-Math.max(z[i-1],z[i]));
+                let hR = Math.max(0, u[i+1]>0 ? eta[i]-Math.max(z[i],z[i+1]) : eta[i+1]-Math.max(z[i],z[i+1]));
+                let fluxL = hL * u[i]; let fluxR = hR * u[i+1];
+                let new_eta = eta[i] - dt_phys * (fluxR - fluxL) / dx;
+                eta[i] = Math.max(z[i], new_eta);
+            }
+            eta[N-1] = Math.max(z[N-1], eta[N-1] - dt_phys * (-Math.max(0, eta[N-2]-Math.max(z[N-2],z[N-1])) * u[N-1]) / dx);
+        }
+
+        // --- RENDER PIPELINE ---
+
+        function draw(dt_frame) {
+            if (N < 5) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (isStormy && Math.random() < 0.005) { 
+                activeLightningBolts.push(new LightningBolt());
+                playThunder();
+            } 
+            
+            let currentShallowU = 0;
+            for (let i = 1; i < N - 1; i++) {
+                let depth = eta[i] - z[i];
+                if (depth > 0.05 && depth < 0.8) {
+                    if (u[i] > currentShallowU) currentShallowU = u[i];
+                }
+            }
+
+            if (!isStormy) {
+                if (chimeCooldown > 0) chimeCooldown -= dt_frame;
+                
+                if (chimeCooldown <= 0 && currentShallowU > 0.2 && lastShallowU <= 0.2) {
+                    playChime(0);
+                    playChime(0.15 + Math.random() * 0.1);
+                    playChime(0.30 + Math.random() * 0.2);
+                    
+                    let currentFreq = parseFloat(slFreq.value);
+                    chimeCooldown = 1.8 / Math.max(0.1, currentFreq); 
+                }
+            }
+            lastShallowU = currentShallowU;
+
+            for (let i = activeLightningBolts.length - 1; i >= 0; i--) {
+                activeLightningBolts[i].update(dt_frame);
+                activeLightningBolts[i].draw(ctx);
+                if (activeLightningBolts[i].life <= 0) activeLightningBolts.splice(i, 1);
+            }
+
+            let visualEta = new Float32Array(N); 
+            let visualZ = new Float32Array(N); 
+            let visualZInitial = new Float32Array(N); 
+            let visualBedrock = new Float32Array(N);
+            
+            for (let i = 0; i < N; i++) {
+                let prev = i > 0 ? i-1 : i; let next = i < N - 1 ? i+1 : i;
+                visualEta[i] = 0.5 * eta[i] + 0.25 * (eta[prev] + eta[next]);
+                visualZ[i] = 0.5 * z[i] + 0.25 * (z[prev] + z[next]);
+                visualZInitial[i] = 0.5 * z_initial[i] + 0.25 * (z_initial[prev] + z_initial[next]);
+                visualBedrock[i] = 0.5 * z_bedrock[i] + 0.25 * (z_bedrock[prev] + z_bedrock[next]);
+                visualEta[i] = Math.max(visualEta[i], visualZ[i]); 
+            }
+
+            let startX = originX; let endX = originX + (N-1)*dx*PPM; let canvasBottom = canvas.height;
+
+            // 1. Draw Bedrock
+            ctx.beginPath(); ctx.moveTo(startX, canvasBottom);
+            for (let i = 0; i < N; i++) ctx.lineTo(originX + i*dx*PPM, originY - visualBedrock[i]*PPM);
+            ctx.lineTo(endX, canvasBottom); ctx.closePath();
+            
+            let rockGrad = ctx.createLinearGradient(0, originY, 0, canvasBottom);
+            rockGrad.addColorStop(0, '#64748b'); rockGrad.addColorStop(1, '#0f172a'); 
+            ctx.fillStyle = rockGrad; ctx.fill();
+
+            // 2. Draw Thick Sediment
+            ctx.beginPath();
+            for (let i = 0; i < N; i++) ctx.lineTo(originX + i*dx*PPM, originY - visualBedrock[i]*PPM);
+            for (let i = N-1; i >= 0; i--) ctx.lineTo(originX + i*dx*PPM, originY - visualZ[i]*PPM);
+            ctx.closePath();
+            
+            let sandGrad = ctx.createLinearGradient(0, originY - 10*PPM, 0, canvasBottom);
+            sandGrad.addColorStop(0, isStormy ? '#d97706' : '#fcd34d'); sandGrad.addColorStop(1, isStormy ? '#78350f' : '#d97706'); 
+            ctx.fillStyle = sandGrad; ctx.fill();
+            
+            ctx.beginPath(); ctx.moveTo(startX, originY - visualZ[0]*PPM);
+            for (let i = 1; i < N; i++) ctx.lineTo(originX + i*dx*PPM, originY - visualZ[i]*PPM);
+            ctx.strokeStyle = isStormy ? '#b45309' : '#f59e0b'; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.stroke();
+
+            // 3. Draw Water 
+            ctx.beginPath(); ctx.moveTo(startX, originY - visualZ[0]*PPM); ctx.lineTo(startX, originY - visualEta[0]*PPM);
+            for (let i = 1; i < N; i++) ctx.lineTo(originX + i*dx*PPM, originY - visualEta[i]*PPM);
+            ctx.lineTo(originX + (N-1)*dx*PPM, originY - visualZ[N-1]*PPM);
+            for (let i = N-1; i >= 0; i--) ctx.lineTo(originX + i*dx*PPM, originY - visualZ[i]*PPM);
+            ctx.closePath();
+            
+            let waterGrad = ctx.createLinearGradient(0, originY - 5*PPM, 0, originY + 12*PPM);
+            if (isStormy) { waterGrad.addColorStop(0, 'rgba(71, 85, 105, 0.6)'); waterGrad.addColorStop(1, 'rgba(15, 23, 42, 0.9)'); } 
+            else { waterGrad.addColorStop(0, 'rgba(14, 165, 233, 0.4)'); waterGrad.addColorStop(1, 'rgba(3, 105, 161, 0.8)'); }
+            ctx.fillStyle = waterGrad; ctx.fill();
+
+            ctx.beginPath(); ctx.moveTo(startX, originY - visualEta[0]*PPM);
+            let prevWet = true;
+            for (let i = 1; i < N; i++) {
+                let isWet = (visualEta[i] - visualZ[i]) > 0.05;
+                if (isWet) {
+                    if (!prevWet) ctx.moveTo(originX + i*dx*PPM, originY - visualEta[i]*PPM);
+                    else ctx.lineTo(originX + i*dx*PPM, originY - visualEta[i]*PPM);
+                }
+                prevWet = isWet;
+            }
+            ctx.strokeStyle = isStormy ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.6)'; ctx.lineWidth = 2; ctx.stroke();
+            
+            // 4. Draw Original Sediment Profile (Dotted Line)
+            ctx.beginPath();
+            ctx.moveTo(startX, originY - visualZInitial[0]*PPM);
+            for (let i = 1; i < N; i++) {
+                ctx.lineTo(originX + i*dx*PPM, originY - visualZInitial[i]*PPM);
+            }
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = isStormy ? 'rgba(253, 230, 138, 0.4)' : 'rgba(180, 83, 9, 0.4)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 5. Draw Entities (Shells, Particles, Fish)
+            for (let shell of shells) { shell.update(dt_frame); shell.draw(ctx, visualZ); }
+            for (let p of suspendedParticles) { p.update(dt_frame); p.draw(ctx); }
+            if (petFish) { petFish.update(dt_frame); petFish.draw(ctx); }
+        }
+
+        // --- MAIN LOOP ---
+        function loop(timestamp) {
+            let dt = Math.min(0.05, (timestamp - (lastTimestamp || timestamp)) / 1000); 
+            lastTimestamp = timestamp;
+            
+            let steps = Math.ceil(dt / dt_phys);
+            for (let s = 0; s < steps; s++) { physicsStep(); time += dt_phys; }
+            
+            draw(dt); 
+            requestAnimationFrame(loop);
+        }
+
+        initDomain(); 
+        requestAnimationFrame(loop);
+
+    </script>
+</body>
+</html>

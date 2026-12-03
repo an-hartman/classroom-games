@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchment Flood Hydrograph Simulator</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.static{position:static}.absolute{position:absolute}.relative{position:relative}.-left-6{left:-1.5rem}.-right-6{right:-1.5rem}.bottom-2{bottom:.5rem}.left-1\/2{left:50%}.left-4{left:1rem}.top-1\/2{top:50%}.top-4{top:1rem}.z-10{z-index:10}.z-20{z-index:20}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.h-4{height:1rem}.h-6{height:1.5rem}.h-auto{height:auto}.h-full{height:100%}.h-screen{height:100vh}.min-h-\[800px\]{min-height:800px}.w-4{width:1rem}.w-6{width:1.5rem}.w-full{width:100%}.w-screen{width:100vw}.flex-1{flex:1 1 0%}.flex-\[0\.4\]{flex:0.4}.flex-\[0\.6\]{flex:0.6}.flex-shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-rotate-90,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg}.rotate-90{--tw-rotate:90deg}.rotate-90,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-4{gap:1rem}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-3{padding-left:.75rem;padding-right:.75rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-40{padding-top:10rem;padding-bottom:10rem}.pt-4{padding-top:1rem}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-lime-700{--tw-text-opacity:1;color:rgb(77 124 15/var(--tw-text-opacity,1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12/var(--tw-text-opacity,1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-90{opacity:.9}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}@media (min-width:768px){.md\:h-full{height:100%}.md\:w-80{width:20rem}.md\:flex-row{flex-direction:row}.md\:p-8{padding:2rem}}</style>
+    <style>
+        body { margin: 0; background-color: #f8fafc; color: #0f172a; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid rgba(0, 0, 0, 0.1); box-shadow: 2px 0 15px rgba(0,0,0,0.05); }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #0284c7; cursor: pointer; margin-top: -8px; box-shadow: 0 0 5px rgba(2,132,199,0.5); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #cbd5e1; border-radius: 2px; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Sidebar Controls -->
+    <aside class="w-full md:w-80 glass-panel h-auto md:h-full flex flex-col z-20 flex-shrink-0 border-r border-slate-300 overflow-y-auto">
+        <div class="p-5 border-b border-slate-300 bg-slate-100">
+            <h1 class="text-xl font-bold text-sky-700 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Hydrograph Sim
+            </h1>
+            <p class="text-xs text-slate-600 mt-1 font-semibold">Rainfall-Runoff Catchment Model</p>
+        </div>
+
+        <div class="p-5 space-y-6 flex-1">
+            <!-- Storm Intensity -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Storm Event (Rainfall)</label>
+                    <span id="val-rain" class="text-sm font-mono font-bold text-sky-700">50 mm</span>
+                </div>
+                <input type="range" id="slider-rain" min="10" max="150" value="50">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Total precipitation over a 4-hour storm.</p>
+            </div>
+
+            <!-- Urbanization -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Urbanization / Paving</label>
+                    <span id="val-urban" class="text-sm font-mono font-bold text-amber-600">20%</span>
+                </div>
+                <input type="range" id="slider-urban" min="0" max="100" value="20">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Increases impervious surfaces, reducing infiltration.</p>
+            </div>
+
+            <!-- Catchment Slope -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Catchment Steepness</label>
+                    <span id="val-slope" class="text-sm font-mono font-bold text-emerald-600">Gentle</span>
+                </div>
+                <input type="range" id="slider-slope" min="1" max="100" value="20">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Steeper terrain decreases the lag time to peak.</p>
+            </div>
+
+            <!-- Soil Permeability (Geology) -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Soil Permeability</label>
+                    <span id="val-soil" class="text-sm font-mono font-bold text-orange-600">Moderate</span>
+                </div>
+                <input type="range" id="slider-soil" min="0" max="100" value="50">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Clay (Low) vs. Sand (High). Affects baseflow.</p>
+            </div>
+            
+            <!-- Vegetation Cover -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Vegetation Cover</label>
+                    <span id="val-veg" class="text-sm font-mono font-bold text-lime-700">40%</span>
+                </div>
+                <input type="range" id="slider-veg" min="0" max="100" value="40">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Forests intercept rain and slow runoff.</p>
+            </div>
+
+            <!-- Aquifer Permeability -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Aquifer Permeability</label>
+                    <span id="val-aquifer" class="text-sm font-mono font-bold text-indigo-600">Moderate</span>
+                </div>
+                <input type="range" id="slider-aquifer" min="0" max="100" value="50">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Deep geology. Flattens and extends baseflow.</p>
+            </div>
+
+            <!-- Catchment Area -->
+            <div class="pt-4 border-t border-slate-300">
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Catchment Area</label>
+                    <span id="val-area" class="text-sm font-mono font-bold text-pink-600">50 km²</span>
+                </div>
+                <input type="range" id="slider-area" min="5" max="250" value="50">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Scales the total runoff volume directly.</p>
+            </div>
+
+            <!-- Number of Tributaries -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-bold text-slate-800">Number of Tributaries</label>
+                    <span id="val-trib" class="text-sm font-mono font-bold text-cyan-700">3</span>
+                </div>
+                <input type="range" id="slider-trib" min="1" max="15" value="3">
+                <p class="text-[10px] text-slate-500 mt-1 font-medium">Drainage density. Routes water faster.</p>
+            </div>
+
+            <div class="mt-6 p-4 rounded bg-slate-100 border border-slate-300">
+                <h3 class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Simulation Metrics</h3>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <div class="text-slate-700 font-bold">Peak Discharge:</div>
+                    <div class="font-mono font-black text-red-600 text-right" id="metric-peak">0 m³/s</div>
+                    <div class="text-slate-700 font-bold">Lag Time:</div>
+                    <div class="font-mono font-black text-sky-700 text-right" id="metric-lag">0 hrs</div>
+                    <div class="text-slate-700 font-bold">Runoff Vol:</div>
+                    <div class="font-mono font-black text-blue-700 text-right" id="metric-vol">0 ML</div>
+                </div>
+                
+                <button id="btn-play" class="mt-4 w-full py-3 bg-sky-700 hover:bg-sky-600 text-white font-bold rounded shadow-md transition-colors flex justify-center items-center gap-2 text-lg">
+                    ▶ Play Animation
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chart Area -->
+    <main class="flex-1 relative flex flex-col bg-slate-50 overflow-y-auto">
+        <!-- Main Wrapper -->
+        <div class="flex-1 relative w-full h-full p-4 md:p-8 flex flex-col gap-4 min-h-[800px]">
+            
+            <!-- Catchment Profile Canvas -->
+            <div class="flex-[0.4] relative border-2 border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden flex flex-col">
+                <div class="absolute top-4 left-4 text-xs font-black text-slate-800 z-10 bg-white/90 border border-slate-200 px-3 py-1.5 rounded shadow-sm">
+                    CATCHMENT CROSS-SECTION PROFILE
+                </div>
+                <!-- Profile Element -->
+                <canvas id="profileCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Chart Canvas -->
+            <div class="flex-[0.6] relative border-2 border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden flex flex-col">
+                
+                <!-- Chart Legends & Axis Labels -->
+                <div class="absolute top-4 left-4 text-xs font-mono font-bold text-slate-800 z-10 bg-white/95 border border-slate-200 p-3 rounded shadow-sm">
+                    <div class="flex items-center gap-2 mb-2"><div class="w-4 h-4 bg-blue-600 rounded-sm"></div> Precipitation (mm/hr)</div>
+                    <div class="flex items-center gap-2 mb-2"><div class="w-4 h-4 bg-red-600 rounded-sm"></div> Total Discharge (m³/s)</div>
+                    <div class="flex items-center gap-2 mb-2"><div class="w-4 h-4 bg-amber-600 rounded-sm opacity-90"></div> Throughflow (m³/s)</div>
+                    <div class="flex items-center gap-2"><div class="w-4 h-4 bg-emerald-600 rounded-sm opacity-90"></div> Baseflow (m³/s)</div>
+                </div>
+
+                <div class="absolute top-1/2 -left-6 transform -rotate-90 text-sm font-black tracking-widest text-slate-800">DISCHARGE (m³/s)</div>
+                <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-sm font-black tracking-widest text-slate-800">TIME (HOURS)</div>
+                <div class="absolute top-1/2 -right-6 transform rotate-90 text-sm font-black tracking-widest text-slate-800">RAINFALL (mm)</div>
+
+                <!-- Canvas Element -->
+                <canvas id="hydroCanvas" class="w-full h-full block"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const canvas = document.getElementById('hydroCanvas');
+        const ctx = canvas.getContext('2d');
+        const profileCanvas = document.getElementById('profileCanvas');
+        const pCtx = profileCanvas.getContext('2d');
+        
+        const sRain = document.getElementById('slider-rain');
+        const sUrban = document.getElementById('slider-urban');
+        const sSlope = document.getElementById('slider-slope');
+        const sSoil = document.getElementById('slider-soil');
+        const sVeg = document.getElementById('slider-veg');
+        const sAquifer = document.getElementById('slider-aquifer');
+        const sArea = document.getElementById('slider-area');
+        const sTrib = document.getElementById('slider-trib');
+
+        const vRain = document.getElementById('val-rain');
+        const vUrban = document.getElementById('val-urban');
+        const vSlope = document.getElementById('val-slope');
+        const vSoil = document.getElementById('val-soil');
+        const vVeg = document.getElementById('val-veg');
+        const vAquifer = document.getElementById('val-aquifer');
+        const vArea = document.getElementById('val-area');
+        const vTrib = document.getElementById('val-trib');
+
+        const mPeak = document.getElementById('metric-peak');
+        const mLag = document.getElementById('metric-lag');
+        const mVol = document.getElementById('metric-vol');
+        const btnPlay = document.getElementById('btn-play');
+
+        // Simulation Constants
+        const SIM_HOURS = 48;
+        const STORM_START = 4;
+        const STORM_END = 8;
+        let chartRect = { w: 0, h: 0 };
+        let profileRect = { w: 0, h: 0 };
+
+        // Animation State
+        let isAnimating = false;
+        let currentAnimHour = SIM_HOURS;
+        let lastTimestamp = 0;
+        let simData = {}; // Stores calculated data to decouple math from rendering
+
+        function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * 2;
+            canvas.height = rect.height * 2;
+            chartRect = { w: canvas.width, h: canvas.height };
+
+            const pRect = profileCanvas.parentElement.getBoundingClientRect();
+            profileCanvas.width = pRect.width * 2;
+            profileCanvas.height = pRect.height * 2;
+            profileRect = { w: profileCanvas.width, h: profileCanvas.height };
+
+            updateSimulation();
+        }
+        window.addEventListener('resize', resize);
+
+        // Utility Math functions
+        function mapRange(val, in_min, in_max, out_min, out_max) {
+            return (val - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+        }
+
+        // Animation Loop
+        function animationLoop(timestamp) {
+            if (!isAnimating) return;
+
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = timestamp - lastTimestamp;
+            lastTimestamp = timestamp;
+
+            // Advance time: 1 hour every 600ms (5x faster than previous 3000ms)
+            currentAnimHour += (dt / 600);
+
+            if (currentAnimHour >= SIM_HOURS) {
+                currentAnimHour = SIM_HOURS;
+                isAnimating = false;
+                btnPlay.innerHTML = '▶ Play Animation';
+            }
+
+            drawAll();
+
+            if (isAnimating) {
+                requestAnimationFrame(animationLoop);
+            }
+        }
+
+        btnPlay.addEventListener('click', () => {
+            if (isAnimating) {
+                isAnimating = false;
+                btnPlay.innerHTML = '▶ Play Animation';
+            } else {
+                if (currentAnimHour >= SIM_HOURS) currentAnimHour = 0;
+                isAnimating = true;
+                btnPlay.innerHTML = '⏸ Pause Animation';
+                lastTimestamp = performance.now();
+                requestAnimationFrame(animationLoop);
+            }
+        });
+
+        // Main Simulation Engine
+        function updateSimulation() {
+            // 1. Get Values
+            const rain = parseFloat(sRain.value);
+            const urban = parseFloat(sUrban.value) / 100; // 0 to 1
+            const slope = parseFloat(sSlope.value) / 100; // 0 to 1
+            const permeability = parseFloat(sSoil.value) / 100; // 0 to 1
+            const veg = parseFloat(sVeg.value) / 100; // 0 to 1
+            const aquifer = parseFloat(sAquifer.value) / 100; // 0 to 1
+            const area = parseFloat(sArea.value); // km2
+            const tribs = parseFloat(sTrib.value); // count
+
+            // Update UI Labels
+            vRain.innerText = `${rain} mm`;
+            vUrban.innerText = `${Math.round(urban * 100)}%`;
+            vVeg.innerText = `${Math.round(veg * 100)}%`;
+            vArea.innerText = `${area} km²`;
+            vTrib.innerText = `${tribs}`;
+            
+            if (slope < 0.3) vSlope.innerText = "Gentle";
+            else if (slope < 0.7) vSlope.innerText = "Moderate";
+            else vSlope.innerText = "Steep";
+
+            if (permeability < 0.3) vSoil.innerText = "Clay (Low)";
+            else if (permeability < 0.7) vSoil.innerText = "Loam (Mod)";
+            else vSoil.innerText = "Sand (High)";
+
+            if (aquifer < 0.3) vAquifer.innerText = "Solid Rock";
+            else if (aquifer < 0.7) vAquifer.innerText = "Fractured";
+            else vAquifer.innerText = "Karst/Sand";
+
+            // 2. Hydrological Calculations
+            // Effective Rainfall (Vegetation intercepts a percentage before hitting ground)
+            const effectiveRain = rain * (1 - veg * 0.15); // Up to 15% lost to canopy/evaporation
+
+            // Runoff Coefficient (C): heavily influenced by urban paving and soil
+            const baseC = mapRange(permeability, 0, 1, 0.6, 0.1); 
+            // Vegetation slightly reduces runoff coefficient by increasing friction
+            const runoffCoefficient = (urban * 0.95) + ((1 - urban) * baseC * (1 - veg * 0.3));
+            
+            // Total Volumes (Converted to Megaliters: 1mm over 1km2 = 1 ML)
+            const totalVolML = effectiveRain * area;
+            const directRunoffVol = totalVolML * runoffCoefficient;
+            const infiltrationVol = totalVolML * (1 - runoffCoefficient);
+
+            // Split Infiltration into Throughflow (interflow) and Deep Percolation (baseflow)
+            // High aquifer permeability draws water deeper rapidly, reducing lateral throughflow
+            const tfFraction = Math.min(0.8, Math.max(0.1, (slope * 0.6) + ((1 - permeability) * 0.4) - (aquifer * 0.3)));
+            const throughflowVol = infiltrationVol * tfFraction;
+            const percolationVol = infiltrationVol * (1 - tfFraction);
+
+            // Time to Peak (Lag Time): Modified by new factors
+            const baseLag = 16; // hours
+            // Slope/Urban/Veg affect overland flow. Tribs affect channel flow.
+            const lagTime = baseLag 
+                * (1 - urban * 0.5) 
+                * (1 - slope * 0.3) 
+                * (1 + veg * 0.4)
+                * (1 - (tribs/15) * 0.3); // More tributaries = faster routing
+                
+            const peakTime = STORM_START + (STORM_END - STORM_START)/2 + lagTime;
+
+            // Generate Time Series Data (1 data point per hour)
+            const timeData = [];
+            const rainData = [];
+            let maxQ = 0;
+
+            // Baseflow scales with catchment area
+            const baseflowStart = 2 * (area / 10);
+            
+            for (let t = 0; t <= SIM_HOURS; t++) {
+                // Precipitation Hyetograph (Hourly Histogram)
+                let p = 0;
+                if (t === STORM_START) p = rain * 0.15;          // 1st hour: 15%
+                else if (t === STORM_START + 1) p = rain * 0.50; // 2nd hour: 50% (Peak)
+                else if (t === STORM_START + 2) p = rain * 0.25; // 3rd hour: 25%
+                else if (t === STORM_START + 3) p = rain * 0.10; // 4th hour: 10%
+                
+                rainData.push(p);
+
+                // Baseflow Calculation (slow response from deep percolation)
+                let bf = baseflowStart;
+                if (t > STORM_END) {
+                    // Aquifer permeability drastically slows down and flattens baseflow
+                    const bfLag = peakTime + 15 + (aquifer * 30); 
+                    // Distribute percolation volume over a very long curve
+                    const bfAmount = (percolationVol / bfLag) * (1.5 - aquifer * 0.8); 
+                    const t_diff = Math.max(0, t - STORM_END);
+                    // Gentle gamma curve for baseflow
+                    if (t_diff > 0) {
+                        bf += bfAmount * Math.pow(t_diff/bfLag, 1.5) * Math.exp(1.5 * (1 - t_diff/bfLag));
+                    }
+                }
+
+                // Throughflow Calculation (medium response from shallow subsurface)
+                let tfQ = 0;
+                if (t > STORM_START) {
+                    const t_diff = t - STORM_START;
+                    const tfLagTime = lagTime * 2.5; // Slower than surface runoff
+                    const tfShape = 2; // Less peaky
+                    // Convert volume to flow rate
+                    tfQ = (throughflowVol / tfLagTime) * Math.pow(t_diff/tfLagTime, tfShape) * Math.exp(tfShape * (1 - t_diff/tfLagTime));
+                    if (isNaN(tfQ) || tfQ < 0) tfQ = 0;
+                }
+
+                // Direct Surface Runoff Calculation (Synthetic Unit Hydrograph shape)
+                let runoffQ = 0;
+                if (t > STORM_START) {
+                    const t_diff = t - STORM_START;
+                    const shapeFactor = 3; // Determines peakiness
+                    // Convert volume to flow rate (Gamma distribution shape)
+                    runoffQ = (directRunoffVol / lagTime) * 1.5 * Math.pow(t_diff/lagTime, shapeFactor) * Math.exp(shapeFactor * (1 - t_diff/lagTime));
+                }
+
+                // Ensure we don't get NaNs or negative flows
+                if (isNaN(runoffQ) || runoffQ < 0) runoffQ = 0;
+
+                const totalQ = bf + tfQ + runoffQ;
+                if (totalQ > maxQ) maxQ = totalQ;
+
+                timeData.push({ t, p, bf, tf: tfQ, totalQ });
+            }
+
+            // Save state globally so animation loop can access it
+            simData = { timeData, maxQ, rain, area, urban, slope, permeability, veg, aquifer, directRunoffVol, lagTime };
+
+            // Update Metrics
+            mPeak.innerText = `${Math.round(maxQ)} m³/s`;
+            mLag.innerText = `${lagTime.toFixed(1)} hrs`;
+            mVol.innerText = `${Math.round(directRunoffVol)} ML`;
+
+            // If user scrubs a slider while NOT playing, reveal the whole chart
+            if (!isAnimating) {
+                currentAnimHour = SIM_HOURS;
+            }
+            
+            drawAll();
+        }
+
+        function drawAll() {
+            if (!simData.timeData || simData.timeData.length === 0) return;
+
+            // Determine the state at the exact current animation frame
+            let currentQ = 0;
+            let currentP = 0;
+            const maxIdx = simData.timeData.length - 1;
+
+            if (currentAnimHour < SIM_HOURS) {
+                const idx = Math.floor(currentAnimHour);
+                const rem = currentAnimHour - idx;
+                
+                // Safe boundary checks to prevent undefined access
+                const safeIdx = Math.max(0, Math.min(idx, maxIdx));
+                const safeNextIdx = Math.max(0, Math.min(idx + 1, maxIdx));
+                
+                const dataNow = simData.timeData[safeIdx];
+                const dataNext = simData.timeData[safeNextIdx];
+                
+                if (dataNow && dataNext) {
+                    // Interpolate discharge for smooth river movement
+                    currentQ = dataNow.totalQ * (1 - rem) + dataNext.totalQ * rem;
+                    currentP = dataNow.p; // Rain is discrete
+                }
+            } else {
+                // End of simulation state
+                const lastData = simData.timeData[maxIdx];
+                if (lastData) {
+                    currentQ = lastData.totalQ;
+                }
+                currentP = 0;
+            }
+
+            drawChart(simData.timeData, simData.maxQ, simData.rain, simData.area);
+            drawProfile(simData.rain, simData.urban, simData.slope, simData.permeability, simData.veg, simData.aquifer, currentP, currentQ, simData.area);
+        }
+
+        function drawProfile(totalRain, urban, slope, permeability, veg, aquifer, currentP, currentQ, area) {
+            const w = profileRect.w;
+            const h = profileRect.h;
+            
+            pCtx.clearRect(0, 0, w, h);
+            if (w === 0) return;
+
+            // 1. Sky & Background (White for projector)
+            pCtx.fillStyle = '#ffffff';
+            pCtx.fillRect(0, 0, w, h);
+
+            // 2. Weather (Rain) - Dynamically changes based on current animation frame
+            const displayP = currentAnimHour >= SIM_HOURS ? totalRain * 0.1 : currentP; // Show slight rain if static, else exact rain
+            
+            if (displayP > 0) {
+                pCtx.strokeStyle = 'rgba(37, 99, 235, 0.7)'; // High contrast Blue 600
+                pCtx.lineWidth = 3 + (displayP / 15);
+                pCtx.beginPath();
+                const dropCount = Math.min(200, displayP * 4);
+                
+                // Add an offset based on time so rain looks like it falls when animating
+                const tOffset = isAnimating ? performance.now() / 50 : 0;
+                
+                for(let i = 0; i < dropCount; i++) {
+                    // Pseudo-random distribution that scrolls downwards
+                    let rx = ((Math.sin(i * 12.34) * 0.5 + 0.5) * w + tOffset * 10) % w;
+                    let ry = ((Math.cos(i * 43.21) * 0.5 + 0.5) * h + tOffset * 30) % h;
+                    
+                    if (ry < h * 0.8) {
+                        pCtx.moveTo(rx, ry);
+                        pCtx.lineTo(rx - (10 + displayP/5), ry + (20 + displayP/2));
+                    }
+                }
+                pCtx.stroke();
+            }
+
+            // Setup Terrain Coordinates
+            const groundStart = h * 0.1 + (1 - slope) * (h * 0.5); // Y point at far left
+            const riverBankX = w * 0.8;
+            const groundEnd = h * 0.7; // Y point at river bank
+            const soilDepth = 60 + (1-permeability)*40;
+
+            // 3. Aquifer Layer (Deep Subsurface) - Adjust for white background
+            pCtx.beginPath();
+            pCtx.moveTo(0, h);
+            pCtx.lineTo(0, groundStart + soilDepth);
+            pCtx.lineTo(riverBankX, groundEnd + soilDepth);
+            pCtx.lineTo(w, groundEnd + soilDepth);
+            pCtx.lineTo(w, h);
+            pCtx.closePath();
+            // Aquifer color: darker, more solid on white bg
+            pCtx.fillStyle = `rgb(${120 - aquifer*30}, ${130 - aquifer*20}, ${140 + aquifer*20})`;
+            pCtx.fill();
+
+            // 4. Soil Layer (Shallow Subsurface) - Darker earthy tones
+            pCtx.beginPath();
+            pCtx.moveTo(0, groundStart + soilDepth);
+            pCtx.lineTo(riverBankX, groundEnd + soilDepth);
+            pCtx.lineTo(riverBankX, groundEnd);
+            pCtx.lineTo(0, groundStart);
+            pCtx.closePath();
+            // Soil color: Clay (Brown/Orange) to Sand (Yellow/Tan)
+            pCtx.fillStyle = `rgb(${180 + permeability*40}, ${130 + permeability*80}, ${70 + permeability*100})`;
+            pCtx.fill();
+
+            // 5. River/Main Channel (Dynamic Water Level)
+            const floodThreshold = area * 5;
+            const maxRiverRise = h * 0.25; // Maximum rise on canvas
+            const rise = (currentQ / floodThreshold) * (maxRiverRise * 0.6); // 60% of max rise is bankfull
+            const riverSurfaceY = groundEnd - rise;
+
+            pCtx.fillStyle = 'rgba(2, 132, 199, 0.9)'; // High contrast river blue
+            pCtx.fillRect(riverBankX, riverSurfaceY, w - riverBankX, h - riverSurfaceY);
+            
+            // Handle Floodplain Spilling!
+            if (riverSurfaceY < groundEnd) {
+                // Calculate horizontal spill based on the physical slope of the terrain
+                const landSlope = (groundEnd - groundStart) / riverBankX;
+                const spillX = Math.max(0, riverBankX - ((groundEnd - riverSurfaceY) / landSlope));
+                
+                // Draw wedge of water on the land
+                pCtx.beginPath();
+                pCtx.moveTo(spillX, riverSurfaceY);
+                pCtx.lineTo(riverBankX, riverSurfaceY);
+                pCtx.lineTo(riverBankX, groundEnd);
+                pCtx.closePath();
+                pCtx.fillStyle = 'rgba(2, 132, 199, 0.8)';
+                pCtx.fill();
+
+                // Surface line for spilled water
+                pCtx.strokeStyle = '#0284c7';
+                pCtx.lineWidth = 5;
+                pCtx.beginPath(); pCtx.moveTo(spillX, riverSurfaceY); pCtx.lineTo(riverBankX, riverSurfaceY); pCtx.stroke();
+            } else {
+                // Normal River surface line
+                pCtx.strokeStyle = '#0284c7';
+                pCtx.lineWidth = 5;
+                pCtx.beginPath(); pCtx.moveTo(riverBankX, riverSurfaceY); pCtx.lineTo(w, riverSurfaceY); pCtx.stroke();
+            }
+
+            // 6. Surface Line (Grass vs Paving)
+            pCtx.beginPath();
+            pCtx.moveTo(0, groundStart);
+            pCtx.lineTo(riverBankX, groundEnd);
+            pCtx.lineWidth = 10;
+            // Line color shifts to dark grey/black as urban increases for high contrast
+            pCtx.strokeStyle = `rgb(${80 - urban*40}, ${160 - urban*120}, ${80 - urban*40})`; 
+            pCtx.stroke();
+
+            // 7. Surface Features (Buildings and Trees)
+            // We'll place objects along the terrain line based on probabilities
+            const segments = Math.floor(w / 40); // Attempt to place an object every ~40 pixels
+            
+            // Fixed random seed approach so items don't jitter wildly while dragging, 
+            // but we'll just use a pseudo-random array bound to the slider states for stability.
+            let hash = 1;
+            const pseudoRandom = () => {
+                hash = Math.sin(hash) * 10000;
+                return hash - Math.floor(hash);
+            };
+
+            for(let i = 1; i < segments - 2; i++) {
+                const px = (riverBankX / segments) * i;
+                // Interpolate Y along the slope
+                const py = groundStart + ((groundEnd - groundStart) / riverBankX) * px;
+                
+                let r = pseudoRandom();
+                if (r < urban) {
+                    // Draw a building
+                    pCtx.fillStyle = '#334155'; // Darker Slate 700
+                    pCtx.fillRect(px - 15, py - 40, 30, 40);
+                    pCtx.fillStyle = '#0f172a'; // Slate 900 roof
+                    pCtx.beginPath(); pCtx.moveTo(px-18, py-40); pCtx.lineTo(px, py-55); pCtx.lineTo(px+18, py-40); pCtx.fill();
+                    // Window
+                    pCtx.fillStyle = '#bae6fd';
+                    pCtx.fillRect(px - 5, py - 25, 10, 10);
+                } else if (r < urban + veg) {
+                    // Draw a tree
+                    // Trunk
+                    pCtx.fillStyle = '#451a03'; // Very dark brown
+                    pCtx.fillRect(px - 4, py - 15, 8, 15);
+                    // Canopy
+                    pCtx.fillStyle = '#166534'; // High contrast dark green
+                    pCtx.beginPath(); pCtx.arc(px, py - 25, 20, 0, Math.PI*2); pCtx.fill();
+                    pCtx.fillStyle = '#22c55e'; // Bright green highlight
+                    pCtx.beginPath(); pCtx.arc(px - 5, py - 30, 12, 0, Math.PI*2); pCtx.fill();
+                }
+            }
+        }
+
+        function drawChart(data, maxQ, maxRain, area) {
+            const w = chartRect.w;
+            const h = chartRect.h;
+            
+            ctx.clearRect(0, 0, w, h);
+
+            // Padding
+            const padX = 80;
+            const padY = 60;
+            const plotW = w - padX * 2;
+            const plotH = h - padY * 2;
+
+            // Scale calculations
+            // Add headroom to charts
+            const scaleY_Q = plotH / (Math.max(200, maxQ * 1.2)); 
+            const scaleY_P = (plotH * 0.4) / (Math.max(50, maxRain)); // Rain takes up top 40%
+            const scaleX = plotW / SIM_HOURS;
+
+            // Helper drawing functions
+            const getX = (t) => padX + (t * scaleX);
+            const getY_Q = (q) => padY + plotH - (q * scaleY_Q);
+            const getY_P = (p) => padY + (p * scaleY_P); // Inverted (draws from top down)
+
+            // --- DRAW GRID & AXES (High Contrast) ---
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+            ctx.fillStyle = '#0f172a'; // Black/dark text
+            ctx.font = 'bold 20px ui-sans-serif';
+            ctx.textAlign = 'center';
+
+            // X-Axis Grid (Time)
+            for (let t = 0; t <= SIM_HOURS; t += 6) {
+                const x = getX(t);
+                ctx.beginPath(); ctx.moveTo(x, padY); ctx.lineTo(x, padY + plotH); ctx.stroke();
+                // Highlight current time block on axis if animating
+                if (currentAnimHour < SIM_HOURS && t <= currentAnimHour && t + 6 > currentAnimHour) {
+                    ctx.fillStyle = '#0284c7';
+                    ctx.fillText(`+${t}h`, x, padY + plotH + 25);
+                    ctx.fillStyle = '#0f172a';
+                } else {
+                    ctx.fillText(`+${t}h`, x, padY + plotH + 25);
+                }
+            }
+
+            // Y-Axis Grid (Discharge - Left)
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            const qStep = Math.max(50, Math.round((maxQ * 1.2) / 5 / 10) * 10);
+            for (let q = 0; q <= (maxQ * 1.2); q += qStep) {
+                const y = getY_Q(q);
+                ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + plotH, y); ctx.stroke();
+                ctx.fillText(q, padX - 10, y);
+            }
+
+            // Base axes lines
+            ctx.strokeStyle = '#0f172a'; // Solid dark lines for axes
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(padX, padY); ctx.lineTo(padX, padY + plotH); // Left
+            ctx.lineTo(padX + plotW, padY + plotH); // Bottom
+            ctx.lineTo(padX + plotW, padY); // Right
+            ctx.stroke();
+
+            // --- DRAW FLASH FLOOD THRESHOLD (Always visible as reference) ---
+            const floodThreshold = area * 5; 
+            const yFlood = getY_Q(floodThreshold);
+            if (yFlood > padY && yFlood < (padY + plotH)) {
+                ctx.beginPath();
+                ctx.moveTo(padX, yFlood);
+                ctx.lineTo(padX + plotW, yFlood);
+                ctx.strokeStyle = '#d97706'; // Bold Amber
+                ctx.lineWidth = 4;
+                ctx.setLineDash([8, 8]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#b45309';
+                ctx.textAlign = 'left';
+                ctx.font = '900 18px ui-sans-serif';
+                ctx.fillText('BANKFULL / FLOOD STAGE', padX + 20, yFlood - 15);
+            }
+
+            // --- DRAW ANIMATION PLAYHEAD ---
+            if (currentAnimHour < SIM_HOURS) {
+                const pX = getX(currentAnimHour);
+                
+                // Highlight current background area
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(padX, padY, pX - padX, plotH);
+
+                ctx.beginPath();
+                ctx.moveTo(pX, padY);
+                ctx.lineTo(pX, padY + plotH);
+                ctx.strokeStyle = '#2563eb'; // Deep Blue Playhead
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+
+            // ==========================================
+            // CLIPPED REGION: Only draw up to currentAnimHour
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(padX, 0, getX(currentAnimHour) - padX, h);
+            ctx.clip();
+            // ==========================================
+
+            // --- DRAW RAINFALL (Hyetograph / Hourly Histogram - Top Down) ---
+            for (let i = 0; i < data.length - 1; i++) {
+                if (data[i].p > 0) {
+                    const x = getX(data[i].t);
+                    const width = scaleX; // One full hour width
+                    const height = data[i].p * scaleY_P;
+                    
+                    // Fill column - Stronger blue
+                    ctx.fillStyle = 'rgba(37, 99, 235, 0.4)';
+                    ctx.fillRect(x, padY, width, height);
+                    
+                    // Border to create distinct hourly histogram columns
+                    ctx.strokeStyle = '#1d4ed8'; // Darker blue border
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, padY, width, height);
+                }
+            }
+
+            // --- DRAW TOTAL DISCHARGE (Red Area - Background) ---
+            ctx.beginPath();
+            ctx.moveTo(getX(0), getY_Q(0));
+            for (let i = 0; i < data.length; i++) {
+                ctx.lineTo(getX(data[i].t), getY_Q(data[i].totalQ));
+            }
+            ctx.lineTo(getX(SIM_HOURS), getY_Q(0));
+            ctx.closePath();
+            
+            const gradientTotal = ctx.createLinearGradient(0, getY_Q(maxQ), 0, getY_Q(0));
+            gradientTotal.addColorStop(0, 'rgba(220, 38, 38, 0.5)'); // Red 600 top
+            gradientTotal.addColorStop(1, 'rgba(220, 38, 38, 0.05)'); // Fade bottom
+            ctx.fillStyle = gradientTotal;
+            ctx.fill();
+
+            // --- DRAW THROUGHFLOW + BASEFLOW (Amber Area - Middle) ---
+            ctx.beginPath();
+            ctx.moveTo(getX(0), getY_Q(0));
+            for (let i = 0; i < data.length; i++) {
+                ctx.lineTo(getX(data[i].t), getY_Q(data[i].bf + data[i].tf));
+            }
+            ctx.lineTo(getX(SIM_HOURS), getY_Q(0));
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.4)'; // Amber 600 transparent
+            ctx.fill();
+
+            // --- DRAW BASEFLOW (Emerald Area - Foreground) ---
+            ctx.beginPath();
+            ctx.moveTo(getX(0), getY_Q(0));
+            for (let i = 0; i < data.length; i++) {
+                ctx.lineTo(getX(data[i].t), getY_Q(data[i].bf));
+            }
+            ctx.lineTo(getX(SIM_HOURS), getY_Q(0));
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(5, 150, 105, 0.5)'; // Emerald 600 transparent
+            ctx.fill();
+            
+            // --- DRAW LINES ---
+            // Baseflow Line
+            ctx.beginPath();
+            for (let i = 0; i < data.length; i++) {
+                const x = getX(data[i].t);
+                const y = getY_Q(data[i].bf);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = '#047857'; // Emerald 700 line
+            ctx.lineWidth = 4;
+            ctx.setLineDash([6, 6]);
+            ctx.stroke();
+            
+            // Throughflow Line (Top of Throughflow stack)
+            ctx.beginPath();
+            for (let i = 0; i < data.length; i++) {
+                const x = getX(data[i].t);
+                const y = getY_Q(data[i].bf + data[i].tf);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = '#b45309'; // Amber 700 line
+            ctx.lineWidth = 4;
+            ctx.setLineDash([6, 6]);
+            ctx.stroke();
+            ctx.setLineDash([]); // Reset
+
+            // Total Discharge Line
+            ctx.beginPath();
+            for (let i = 0; i < data.length; i++) {
+                const x = getX(data[i].t);
+                const y = getY_Q(data[i].totalQ);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = '#b91c1c'; // Red-700
+            ctx.lineWidth = 6;
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+
+            // ==========================================
+            ctx.restore(); // END CLIPPED REGION
+            // ==========================================
+        }
+
+        // Event Listeners
+        [sRain, sUrban, sSlope, sSoil, sVeg, sAquifer, sArea, sTrib].forEach(slider => {
+            slider.addEventListener('input', updateSimulation);
+        });
+
+        // Init
+        setTimeout(() => {
+            resize();
+            // Optional: trigger slight animations by setting values dynamically on load
+        }, 100);
+
+    </script>
+</body>
+</html>

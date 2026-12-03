@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Gravitational Field Simulation</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.relative{position:relative}.z-10{z-index:10}.col-span-2{grid-column:span 2/span 2}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\/3{height:33.333333%}.h-4{height:1rem}.h-5{height:1.25rem}.h-screen{height:100vh}.w-4{width:1rem}.w-9{width:2.25rem}.w-full{width:100%}.w-screen{width:100vw}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-5{gap:1.25rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81/var(--tw-border-opacity,1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.border-purple-900\/50{border-color:rgba(88,28,135,.5)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-gray-950{--tw-bg-opacity:1;background-color:rgb(3 7 18/var(--tw-bg-opacity,1))}.bg-purple-900\/20{background-color:rgba(88,28,135,.2)}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.pb-1{padding-bottom:.25rem}.pb-3{padding-bottom:.75rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-4:after{content:var(--tw-content);height:1rem}.after\:w-4:after{content:var(--tw-content);width:1rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:border:after{content:var(--tw-content);border-width:1px}.after\:border-gray-300:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(209 213 219/var(--tw-border-opacity,1))}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.peer:checked~.peer-checked\:bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:after\:border-white:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.peer:focus~.peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width:768px){.md\:h-full{height:100%}.md\:w-80{width:20rem}.md\:flex-row{flex-direction:row}.md\:border-b-0{border-bottom-width:0}.md\:border-r{border-right-width:1px}}</style>
+    <script src="three-r128.js"></script>
+    <!-- Add OrbitControls for Zoom, Pan, and better Rotation -->
+    <script src="three-orbit-controls-r128.js"></script>
+    <style>
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #A78BFA;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(167, 139, 250, 0.8);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #374151;
+            border-radius: 2px;
+        }
+        input[type=range]:focus { outline: none; }
+        
+        /* Custom Cyan styling for the new Moon Slider */
+        #probeMassSlider::-webkit-slider-thumb {
+            background: #22D3EE;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+        }
+
+        #canvasContainer {
+            touch-action: none; /* Prevents mobile scrolling */
+            cursor: grab;
+        }
+        #canvasContainer:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white h-screen w-screen overflow-hidden flex flex-col md:flex-row font-sans">
+
+    <!-- Control Panel -->
+    <div class="w-full md:w-80 bg-gray-900 border-b md:border-b-0 md:border-r border-gray-800 p-6 flex flex-col z-10 shadow-2xl flex-shrink-0 overflow-y-auto h-1/3 md:h-full">
+        <h1 class="text-2xl font-bold mb-2 text-purple-400 tracking-tight">3D Gravity Well</h1>
+        <p class="text-sm text-gray-400 mb-6">Rotate, pan, and zoom the camera by dragging or scrolling the background. Drag the cyan probe to measure the curved spacetime.</p>
+
+        <!-- Live Readout Dashboard -->
+        <div class="bg-gray-800 rounded-xl p-4 mb-6 border border-gray-700 shadow-inner">
+            <div id="readoutTitle" class="text-xs text-gray-400 uppercase tracking-wider mb-1">Field Strength at Probe (g)</div>
+            <div class="flex items-end gap-2">
+                <span id="fieldDisplay" class="text-3xl font-mono font-bold text-red-400">0.00</span>
+                <span id="readoutUnit" class="text-gray-400 pb-1">N/kg</span>
+            </div>
+            <div id="readoutFormula" class="mt-2 text-xs font-mono text-gray-500 pb-3 border-b border-gray-700">
+                g = G × M / r²
+            </div>
+            
+            <div class="mt-3 grid grid-cols-2 gap-3">
+                <div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Distance (r)</div>
+                    <div class="font-mono text-sm text-blue-300"><span id="distDisplay">0.00</span> m</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Planet Mass (M)</div>
+                    <div class="font-mono text-sm text-purple-300"><span id="massDisplayReadout">50</span> ×10²⁴ kg</div>
+                </div>
+                <!-- This will appear when Moon mode is toggled -->
+                <div id="probeMassReadoutContainer" class="hidden col-span-2 border-t border-gray-700 pt-2 mt-1">
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Moon Mass (m)</div>
+                    <div class="font-mono text-sm text-cyan-300"><span id="probeMassReadout">10</span> ×10²⁴ kg</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="flex flex-col gap-5">
+            <!-- Planet Mass -->
+            <div>
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-gray-300">Planet Mass</label>
+                    <span id="massVal" class="text-sm font-mono text-purple-300">50</span>
+                </div>
+                <input type="range" id="massSlider" min="10" max="200" value="50" step="1">
+            </div>
+
+            <!-- Moon Toggle -->
+            <div class="flex items-center justify-between border-t border-gray-800 pt-4">
+                <label class="text-sm font-medium text-gray-300">Massive Probe (Moon)</label>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="probeMassToggle" class="sr-only peer">
+                    <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cyan-500"></div>
+                </label>
+            </div>
+
+            <!-- Constant Orbit Toggle -->
+            <div class="flex items-center justify-between border-t border-gray-800 pt-4">
+                <label class="text-sm font-medium text-gray-300">Constant Orbit</label>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="orbitToggle" class="sr-only peer">
+                    <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pink-500"></div>
+                </label>
+            </div>
+
+            <!-- Free Physics Toggle -->
+            <div class="flex items-center justify-between border-t border-gray-800 pt-4">
+                <div>
+                    <label class="text-sm font-medium text-gray-300 block">Free Physics (Throw & Fall)</label>
+                    <span class="text-[10px] text-gray-500">Let go to simulate momentum & gravity</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="freePhysicsToggle" class="sr-only peer">
+                    <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-500"></div>
+                </label>
+            </div>
+
+            <!-- Moon Mass -->
+            <div id="probeMassContainer" class="hidden transition-all duration-300 border-t border-gray-800 pt-4">
+                <div class="flex justify-between mb-1">
+                    <label class="text-sm font-medium text-gray-300">Moon Mass</label>
+                    <span id="probeMassVal" class="text-sm font-mono text-cyan-300">10</span>
+                </div>
+                <input type="range" id="probeMassSlider" min="1" max="100" value="10" step="1">
+            </div>
+        </div>
+
+        <div class="mt-auto pt-6">
+            <div class="bg-purple-900/20 border border-purple-900/50 rounded-lg p-3">
+                <h3 class="text-xs font-bold text-purple-400 mb-1 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Rubber Sheet Analogy
+                </h3>
+                <p class="text-xs text-gray-400">The depth of the grid represents Gravitational Potential ($V$). It curves infinitely downwards towards the mass. The steeper the slope, the stronger the field ($g$).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div class="flex-1 relative bg-black" id="canvasContainer">
+        <!-- Three.js will inject the canvas here -->
+    </div>
+
+    <script>
+        window.onload = function() {
+            // UI Elements
+            const container = document.getElementById('canvasContainer');
+            const massSlider = document.getElementById('massSlider');
+            const massVal = document.getElementById('massVal');
+            const massDisplayReadout = document.getElementById('massDisplayReadout');
+            const fieldDisplay = document.getElementById('fieldDisplay');
+            const distDisplay = document.getElementById('distDisplay');
+            
+            // New UI Elements
+            const probeMassToggle = document.getElementById('probeMassToggle');
+            const probeMassContainer = document.getElementById('probeMassContainer');
+            const probeMassSlider = document.getElementById('probeMassSlider');
+            const probeMassVal = document.getElementById('probeMassVal');
+            const probeMassReadoutContainer = document.getElementById('probeMassReadoutContainer');
+            const probeMassReadout = document.getElementById('probeMassReadout');
+            
+            const orbitToggle = document.getElementById('orbitToggle');
+            const freePhysicsToggle = document.getElementById('freePhysicsToggle');
+            
+            const readoutTitle = document.getElementById('readoutTitle');
+            const readoutUnit = document.getElementById('readoutUnit');
+            const readoutFormula = document.getElementById('readoutFormula');
+
+            // Three.js Setup
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color('#030712'); // Tailwind gray-950
+
+            const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Simulation Math Constants
+            const GRID_SIZE = 200;
+            const GRID_SEGMENTS = 60;
+            const G_CONSTANT_FORCE = 5000; // For the text readout math
+            const G_CONSTANT_VISUAL = 2; // For visual depth multiplier
+            const SOFTENING = 4.5; // Prevents the well depth from going to infinity at r=0
+            
+            let planetMass = parseFloat(massSlider.value);
+            let hasProbeMass = false;
+            let probeMass = parseFloat(probeMassSlider.value);
+            let probeBaseScale = 1.0;
+            
+            let isOrbiting = false;
+            let orbitAngle = 0;
+            const ORBIT_SPEED = 0.005;
+
+            let isFreePhysics = false;
+            let probeVelocity = new THREE.Vector3(0, 0, 0);
+            let lastMoveTime = 0;
+
+            // --- 3D Objects ---
+
+            // 1. The Gravity Well (Rubber Sheet) - Now Dotted Polar Contours
+            const pointsData = [];
+            const MAX_RADIUS = GRID_SIZE / 2;
+            const NUM_RINGS = 45;
+            
+            // Generate concentric dotted rings
+            for (let i = 1; i <= NUM_RINGS; i++) {
+                const r = (i / NUM_RINGS) * MAX_RADIUS;
+                const numDots = Math.max(32, Math.floor(r * 5)); // More dots for larger rings
+                for (let j = 0; j < numDots; j++) {
+                    const theta = (j / numDots) * Math.PI * 2;
+                    pointsData.push(r * Math.cos(theta), 0, r * Math.sin(theta));
+                }
+            }
+            
+            // Generate dotted radial lines to preserve 3D perspective structure
+            const NUM_RADIALS = 16;
+            for (let i = 0; i < NUM_RADIALS; i++) {
+                const theta = (i / NUM_RADIALS) * Math.PI * 2;
+                const numDots = 80;
+                for (let j = 1; j <= numDots; j++) {
+                    const r = (j / numDots) * MAX_RADIUS;
+                    pointsData.push(r * Math.cos(theta), 0, r * Math.sin(theta));
+                }
+            }
+
+            const wellGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(pointsData);
+            wellGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            
+            // Set up vertex colors array
+            const colorsData = new Float32Array(pointsData.length);
+            for(let i=0; i<colorsData.length; i+=3) {
+                colorsData[i] = 1; colorsData[i+1] = 1; colorsData[i+2] = 1; 
+            }
+            wellGeo.setAttribute('color', new THREE.BufferAttribute(colorsData, 3));
+            
+            const wellMat = new THREE.PointsMaterial({ 
+                size: 0.8,
+                transparent: true,
+                opacity: 0.9, // Increased opacity for better visibility
+                vertexColors: true
+            });
+            const wellMesh = new THREE.Points(wellGeo, wellMat);
+            scene.add(wellMesh);
+
+            // 2. The Planet
+            const planetGeo = new THREE.SphereGeometry(3, 32, 32);
+            const planetMat = new THREE.MeshPhongMaterial({ 
+                color: 0x4C1D95, 
+                emissive: 0x4C1D95,
+                emissiveIntensity: 0.5,
+                shininess: 100
+            });
+            const planetMesh = new THREE.Mesh(planetGeo, planetMat);
+            scene.add(planetMesh);
+
+            // Add a glow around the planet
+            const glowGeo = new THREE.SphereGeometry(3.5, 32, 32);
+            const glowMat = new THREE.MeshBasicMaterial({
+                color: 0x8B5CF6,
+                transparent: true,
+                opacity: 0.2,
+                side: THREE.BackSide
+            });
+            const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+            scene.add(glowMesh);
+
+            // 3. The Explorer Probe
+            const probeGeo = new THREE.SphereGeometry(1.5, 16, 16);
+            const probeMat = new THREE.MeshPhongMaterial({ 
+                color: 0x22D3EE, // Cyan
+                emissive: 0x06B6D4,
+                emissiveIntensity: 0.8
+            });
+            const probeMesh = new THREE.Mesh(probeGeo, probeMat);
+            // Initial position
+            probeMesh.position.set(30, 0, 0); 
+            scene.add(probeMesh);
+
+            // 4. Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            const pointLight = new THREE.PointLight(0xA78BFA, 2, 100);
+            scene.add(pointLight);
+
+            // --- Camera & Interaction Controls ---
+            camera.position.set(60, 80, 80);
+            
+            // Initialize OrbitControls
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true; // Smooth inertia
+            controls.dampingFactor = 0.05;
+            controls.maxDistance = 300;    // Max zoom out
+            controls.minDistance = 20;     // Max zoom in
+            controls.target.set(0, -10, 0); // Look slightly below the center
+            
+            let isDraggingProbe = false;
+
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            const intersectionPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+            // Calculate gravity well depth for a given X, Z coordinate
+            function getWellDepth(x, z) {
+                // Central Planet Contribution
+                const rPlanet = Math.sqrt(x*x + z*z);
+                const rPSoft = Math.sqrt(rPlanet*rPlanet + SOFTENING*SOFTENING); 
+                let depth = -(G_CONSTANT_VISUAL * planetMass) / rPSoft;
+
+                // Moon Contribution (if toggled on)
+                if (hasProbeMass) {
+                    const dx = x - probeMesh.position.x;
+                    const dz = z - probeMesh.position.z;
+                    const rMoon = Math.sqrt(dx*dx + dz*dz);
+                    const rMSoft = Math.sqrt(rMoon*rMoon + SOFTENING*SOFTENING);
+                    depth += -(G_CONSTANT_VISUAL * probeMass) / rMSoft;
+                }
+
+                return depth;
+            }
+
+            // Dynamically scale probe geometry based on mass
+            function updateProbeScale() {
+                probeBaseScale = hasProbeMass ? 1.0 + (probeMass / 100) : 1.0;
+                if (!isDraggingProbe) {
+                    probeMesh.scale.set(probeBaseScale, probeBaseScale, probeBaseScale);
+                }
+            }
+
+            // Update the mesh vertices to form the funnel
+            function updateWellGeometry() {
+                const positions = wellGeo.attributes.position;
+                const colors = wellGeo.attributes.color;
+                
+                // Dramatic 4-stage color gradient
+                const colorWeak = new THREE.Color(0xE9D5FF);   // Light Purple
+                const colorMid = new THREE.Color(0xEC4899);    // Neon Pink
+                const colorStrong = new THREE.Color(0xFBBF24); // Amber
+                const colorExtreme = new THREE.Color(0xFFFFFF);// White-Hot
+                
+                for (let i = 0; i < positions.count; i++) {
+                    const x = positions.getX(i);
+                    const z = positions.getZ(i);
+                    const y = getWellDepth(x, z);
+                    positions.setY(i, y);
+
+                    // Calculate true gradient magnitude for vertex color
+                    let gx = 0, gz = 0;
+                    
+                    const rP = Math.sqrt(x*x + z*z);
+                    const rPSoft = Math.sqrt(rP*rP + SOFTENING*SOFTENING);
+                    const gPMag = (G_CONSTANT_VISUAL * planetMass) / (rPSoft * rPSoft);
+                    gx += gPMag * (x / rPSoft);
+                    gz += gPMag * (z / rPSoft);
+
+                    if (hasProbeMass) {
+                        const dxM = x - probeMesh.position.x;
+                        const dzM = z - probeMesh.position.z;
+                        const rM = Math.sqrt(dxM*dxM + dzM*dzM);
+                        const rMSoft = Math.sqrt(rM*rM + SOFTENING*SOFTENING);
+                        const gMMag = (G_CONSTANT_VISUAL * probeMass) / (rMSoft * rMSoft);
+                        gx += gMMag * (dxM / rMSoft);
+                        gz += gMMag * (dzM / rMSoft);
+                    }
+
+                    const gradMag = Math.sqrt(gx*gx + gz*gz);
+                    
+                    // Map gradient to a 0-1 ratio (capped around 20 for extreme gravity)
+                    let ratio = Math.min(1, gradMag / 20); 
+                    ratio = Math.pow(ratio, 0.7); // Curve to push intense colors closer to center
+
+                    let rColor, gColor, bColor;
+                    
+                    // Multi-stop interpolation
+                    if (ratio < 0.33) {
+                        const t = ratio / 0.33;
+                        rColor = THREE.MathUtils.lerp(colorWeak.r, colorMid.r, t);
+                        gColor = THREE.MathUtils.lerp(colorWeak.g, colorMid.g, t);
+                        bColor = THREE.MathUtils.lerp(colorWeak.b, colorMid.b, t);
+                    } else if (ratio < 0.66) {
+                        const t = (ratio - 0.33) / 0.33;
+                        rColor = THREE.MathUtils.lerp(colorMid.r, colorStrong.r, t);
+                        gColor = THREE.MathUtils.lerp(colorMid.g, colorStrong.g, t);
+                        bColor = THREE.MathUtils.lerp(colorMid.b, colorStrong.b, t);
+                    } else {
+                        const t = (ratio - 0.66) / 0.34;
+                        rColor = THREE.MathUtils.lerp(colorStrong.r, colorExtreme.r, t);
+                        gColor = THREE.MathUtils.lerp(colorStrong.g, colorExtreme.g, t);
+                        bColor = THREE.MathUtils.lerp(colorStrong.b, colorExtreme.b, t);
+                    }
+
+                    colors.setXYZ(i, rColor, gColor, bColor);
+                }
+                positions.needsUpdate = true;
+                colors.needsUpdate = true;
+
+                // Move Planet to bottom of the well (evaluating at 0,0 includes the moon's tug on the center!)
+                const deepestPoint = getWellDepth(0, 0);
+                planetMesh.position.y = deepestPoint + 1.5; // Offset by sphere radius
+                glowMesh.position.y = deepestPoint + 1.5;
+                pointLight.position.set(0, deepestPoint + 5, 0);
+
+                // Update Probe Y position based on its X and Z
+                probeMesh.position.y = getWellDepth(probeMesh.position.x, probeMesh.position.z);
+            }
+
+            function updateReadouts() {
+                // Calculate real 2D distance on the XZ plane for physics accuracy
+                const r = Math.sqrt(probeMesh.position.x**2 + probeMesh.position.z**2);
+                
+                // Prevent infinite gravity at center point for math output
+                const safeR = Math.max(r, 4.0); 
+                
+                distDisplay.innerText = Math.round(r);
+
+                if (hasProbeMass) {
+                    // Calculate mutual gravitational force
+                    const force = (G_CONSTANT_FORCE * planetMass * probeMass) / (safeR * safeR);
+                    fieldDisplay.innerText = force.toFixed(1);
+                    
+                    if (force > 500) fieldDisplay.className = "text-3xl font-mono font-bold text-red-500";
+                    else if (force > 150) fieldDisplay.className = "text-3xl font-mono font-bold text-yellow-400";
+                    else fieldDisplay.className = "text-3xl font-mono font-bold text-cyan-400";
+                } else {
+                    // Calculate pure field strength
+                    const g = (G_CONSTANT_FORCE * planetMass) / (safeR * safeR);
+                    fieldDisplay.innerText = g.toFixed(2);
+                    
+                    if (g > 50) fieldDisplay.className = "text-3xl font-mono font-bold text-red-500";
+                    else if (g > 15) fieldDisplay.className = "text-3xl font-mono font-bold text-yellow-400";
+                    else fieldDisplay.className = "text-3xl font-mono font-bold text-blue-400";
+                }
+            }
+
+            // Listeners for existing UI
+            massSlider.addEventListener('input', (e) => {
+                planetMass = parseFloat(e.target.value);
+                massVal.innerText = planetMass;
+                massDisplayReadout.innerText = planetMass;
+                updateWellGeometry();
+                updateReadouts();
+            });
+
+            // Listeners for New Moon UI
+            probeMassToggle.addEventListener('change', (e) => {
+                hasProbeMass = e.target.checked;
+                probeMassContainer.classList.toggle('hidden', !hasProbeMass);
+                probeMassReadoutContainer.classList.toggle('hidden', !hasProbeMass);
+                
+                if (hasProbeMass) {
+                    readoutTitle.innerText = "Gravitational Force (F)";
+                    readoutUnit.innerText = "N";
+                    readoutFormula.innerHTML = "F = G × M × m / r²";
+                } else {
+                    readoutTitle.innerText = "Field Strength at Probe (g)";
+                    readoutUnit.innerText = "N/kg";
+                    readoutFormula.innerHTML = "g = G × M / r²";
+                }
+                
+                updateProbeScale();
+                updateWellGeometry();
+                updateReadouts();
+            });
+
+            probeMassSlider.addEventListener('input', (e) => {
+                probeMass = parseFloat(e.target.value);
+                probeMassVal.innerText = probeMass;
+                probeMassReadout.innerText = probeMass;
+                updateProbeScale();
+                updateWellGeometry();
+                updateReadouts();
+            });
+
+            orbitToggle.addEventListener('change', (e) => {
+                isOrbiting = e.target.checked;
+                if (isOrbiting) {
+                    // Start orbiting from current angle to prevent snapping
+                    orbitAngle = Math.atan2(probeMesh.position.z, probeMesh.position.x);
+                    
+                    // Turn off Free Physics if Orbit is turned on
+                    freePhysicsToggle.checked = false;
+                    isFreePhysics = false;
+                }
+            });
+
+            freePhysicsToggle.addEventListener('change', (e) => {
+                isFreePhysics = e.target.checked;
+                if (isFreePhysics) {
+                    probeVelocity.set(0, 0, 0); // Reset momentum when turned on
+                    
+                    // Turn off Orbit if Free Physics is turned on
+                    orbitToggle.checked = false;
+                    isOrbiting = false;
+                }
+            });
+
+            // --- Pointer Events (Handles Mouse & Touch flawlessly alongside OrbitControls) ---
+            function getIntersects(clientX, clientY) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(mouse, camera);
+                return raycaster.intersectObject(probeMesh);
+            }
+
+            renderer.domElement.addEventListener('pointerdown', (e) => {
+                const intersects = getIntersects(e.clientX, e.clientY);
+                if (intersects.length > 0) {
+                    isDraggingProbe = true;
+                    controls.enabled = false; // Disable camera orbiting while dragging probe
+                    probeVelocity.set(0, 0, 0); // Stop it dead when grabbed
+                    
+                    probeMesh.scale.set(probeBaseScale * 1.3, probeBaseScale * 1.3, probeBaseScale * 1.3);
+                    renderer.domElement.setPointerCapture(e.pointerId);
+                }
+            });
+
+            renderer.domElement.addEventListener('pointermove', (e) => {
+                if (isDraggingProbe) {
+                    const rect = renderer.domElement.getBoundingClientRect();
+                    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                    raycaster.setFromCamera(mouse, camera);
+                    
+                    const target = new THREE.Vector3();
+                    raycaster.ray.intersectPlane(intersectionPlane, target);
+                    
+                    if (target) {
+                        const limit = GRID_SIZE / 2;
+                        const newX = Math.max(-limit, Math.min(limit, target.x));
+                        const newZ = Math.max(-limit, Math.min(limit, target.z));
+                        
+                        // Calculate throw velocity based on frame-by-frame drag movement
+                        probeVelocity.x = newX - probeMesh.position.x;
+                        probeVelocity.z = newZ - probeMesh.position.z;
+                        lastMoveTime = performance.now();
+
+                        probeMesh.position.x = newX;
+                        probeMesh.position.z = newZ;
+                        
+                        if (isOrbiting) {
+                            orbitAngle = Math.atan2(probeMesh.position.z, probeMesh.position.x);
+                        }
+                        
+                        updateWellGeometry(); 
+                        updateReadouts();
+                    }
+                }
+            });
+
+            renderer.domElement.addEventListener('pointerup', (e) => {
+                if (isDraggingProbe) {
+                    isDraggingProbe = false;
+                    controls.enabled = true; // Re-enable camera orbiting
+                    
+                    // If the user held the mouse still for >100ms before releasing, drop it with 0 velocity
+                    if (performance.now() - lastMoveTime > 100) {
+                        probeVelocity.set(0, 0, 0);
+                    }
+
+                    probeMesh.scale.set(probeBaseScale, probeBaseScale, probeBaseScale);
+                    renderer.domElement.releasePointerCapture(e.pointerId);
+                }
+            });
+
+            // Resize Handler
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Initial Calculations
+            updateWellGeometry();
+            updateReadouts();
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // Update OrbitControls for damping effect
+                controls.update();
+                
+                if (isOrbiting && !isDraggingProbe) {
+                    const r = Math.sqrt(probeMesh.position.x**2 + probeMesh.position.z**2);
+                    orbitAngle -= ORBIT_SPEED; 
+                    probeMesh.position.x = r * Math.cos(orbitAngle);
+                    probeMesh.position.z = r * Math.sin(orbitAngle);
+                    
+                    if (hasProbeMass) {
+                        updateWellGeometry(); // Recalculate full 3D well dynamically
+                    } else {
+                        // Optimization: A massless probe doesn't alter the main grid
+                        probeMesh.position.y = getWellDepth(probeMesh.position.x, probeMesh.position.z);
+                    }
+                    updateReadouts();
+                }
+
+                if (isFreePhysics && !isDraggingProbe) {
+                    const rx = probeMesh.position.x;
+                    const rz = probeMesh.position.z;
+                    const r2 = rx*rx + rz*rz;
+                    const r = Math.sqrt(r2);
+                    
+                    // Limit = don't let it fly off the grid entirely
+                    const limit = GRID_SIZE / 2;
+
+                    if (r > 3.2) { // 3.2 is just slightly above the planet mesh surface
+                        // Calculate acceleration vector (a = G*M/r^2)
+                        const G_PHYSICS = 0.05; 
+                        const accelMag = (G_PHYSICS * planetMass) / (r2 + SOFTENING);
+                        
+                        // Apply acceleration towards center
+                        probeVelocity.x -= accelMag * (rx / r);
+                        probeVelocity.z -= accelMag * (rz / r);
+                        
+                        // Apply velocity to position
+                        probeMesh.position.x += probeVelocity.x;
+                        probeMesh.position.z += probeVelocity.z;
+                        
+                        // Handle bouncing off the grid boundary walls
+                        if (Math.abs(probeMesh.position.x) > limit || Math.abs(probeMesh.position.z) > limit) {
+                            if (Math.abs(probeMesh.position.x) > limit) {
+                                probeVelocity.x *= -0.8; // Lose a little energy on bounce
+                                probeMesh.position.x = Math.sign(probeMesh.position.x) * limit;
+                            }
+                            if (Math.abs(probeMesh.position.z) > limit) {
+                                probeVelocity.z *= -0.8;
+                                probeMesh.position.z = Math.sign(probeMesh.position.z) * limit;
+                            }
+                        }
+                    } else {
+                        // Crash into planet! Stop moving.
+                        probeVelocity.set(0, 0, 0);
+                        // Push slightly out to prevent clipping completely inside
+                        probeMesh.position.x = (rx / r) * 3.2;
+                        probeMesh.position.z = (rz / r) * 3.2;
+                    }
+
+                    // Dynamically warp spacetime if massive, or just sit on the sheet if massless
+                    if (hasProbeMass) {
+                        updateWellGeometry(); 
+                    } else {
+                        probeMesh.position.y = getWellDepth(probeMesh.position.x, probeMesh.position.z);
+                    }
+                    updateReadouts();
+                }
+
+                // Subtle idle rotation for the glowing ring
+                glowMesh.rotation.y += 0.01;
+                
+                renderer.render(scene, camera);
+            }
+            animate();
+        };
+    </script>
+</body>
+</html>

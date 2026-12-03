@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch the Fringe</title>
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --bg-color: #050508;
+            --neon-cyan: #66fcf1;
+            --neon-green: #45a29e;
+            --alert-red: #ff3366;
+            --success-green: #39ff14;
+            --text-muted: #8892b0;
+            --font-main: 'Courier New', Courier, monospace;
+        }
+
+        /* --- Mobile-First Reset --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body {
+            background-color: var(--bg-color); color: var(--neon-cyan);
+            font-family: var(--font-main); display: flex; flex-direction: column;
+            height: 100vh; width: 100vw; overflow: hidden;
+        }
+
+        /* --- Top Section (Screen, HUD, Laser) --- */
+        #top-section {
+            flex: 1; position: relative; display: flex; flex-direction: column;
+        }
+
+        /* The Projection Screen */
+        #projection-screen {
+            height: 150px; width: 100%; background: radial-gradient(ellipse at bottom, #111118 0%, #050508 100%);
+            border-bottom: 1px solid #222; position: relative; z-index: 10;
+            overflow: hidden;
+        }
+
+        /* Screen Labels */
+        .screen-label {
+            position: absolute; bottom: 5px; font-size: 0.55rem; color: #444; letter-spacing: 1px;
+        }
+        .label-left { left: 5%; }
+        .label-center { left: 50%; transform: translateX(-50%); }
+        .label-right { right: 5%; }
+
+        /* Reticle & Fringes */
+        .reticle {
+            position: absolute; bottom: 25px; width: 16px; height: 16px;
+            border: 1px dashed rgba(255, 255, 255, 0.3); border-radius: 50%;
+            transform: translateX(-50%); z-index: 11; transition: all 0.3s;
+        }
+        
+        .diffraction-dot {
+            position: absolute; bottom: 29px; width: 8px; height: 8px;
+            border-radius: 50%; transform: translateX(-50%); opacity: 0; 
+            transition: opacity 0.5s ease-in, transform 0.2s; z-index: 12;
+        }
+
+        /* Floating Score Board & Lives */
+        #score-board {
+            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+            text-align: center; z-index: 20; pointer-events: none;
+        }
+        #score-value {
+            font-size: 1.5rem; color: var(--neon-cyan); font-weight: bold;
+            letter-spacing: 3px; text-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+        }
+        #streak-value {
+            font-size: 0.6rem; color: var(--success-green); text-transform: uppercase;
+            letter-spacing: 2px; margin-top: 4px; height: 10px;
+        }
+        #lives-container {
+            display: flex; gap: 6px; justify-content: center; margin-top: 8px;
+        }
+        .life-dot {
+            width: 6px; height: 6px; border: 1px solid var(--alert-red);
+            background-color: transparent; transition: all 0.3s ease;
+        }
+        .life-dot.active {
+            background-color: var(--alert-red); box-shadow: 0 0 5px var(--alert-red);
+        }
+
+        /* The Minimalist Ghost HUD */
+        .hud-container {
+            position: absolute; top: 20px; left: 0; right: 0;
+            display: flex; justify-content: space-between;
+            padding: 0 20px; pointer-events: none; z-index: 5;
+        }
+
+        .hud-box { display: flex; flex-direction: column; gap: 15px; }
+        .hud-box.right { align-items: flex-end; text-align: right; }
+        
+        .readout-line { display: flex; flex-direction: column; }
+        .label { color: var(--text-muted); font-size: 0.55rem; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;}
+        .value { font-size: 0.95rem; font-weight: normal; color: #e6f1ff; }
+        .target-val { font-size: 1.1rem; color: var(--neon-cyan); text-shadow: 0 0 8px rgba(102, 252, 241, 0.4); }
+
+        /* --- Center Section: Laser & Grating --- */
+        #laser-container {
+            position: absolute; top: 150px; bottom: 0; left: 0; right: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+            z-index: 1;
+        }
+
+        #grating-container {
+            position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; z-index: 4;
+        }
+
+        .grating-glass {
+            width: 140px; height: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 2px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.05); 
+        }
+
+        .grating-label {
+            font-size: 0.5rem; color: #555; margin-top: 6px;
+            text-transform: uppercase; letter-spacing: 3px;
+        }
+        
+        #laser-emitter {
+            width: 24px; height: 15px; background: #111; border: 1px solid #333;
+            border-bottom: none; border-radius: 3px 3px 0 0; z-index: 2;
+        }
+
+        #laser-beam {
+            width: 4px; height: 0%; background-color: transparent;
+            position: absolute; bottom: 15px; transition: height 0.3s ease-out;
+            z-index: 1; border-radius: 2px;
+        }
+
+        /* --- Bottom Section (Controls) --- */
+        #bottom-section {
+            padding: 10px 20px 30px 20px; display: flex; flex-direction: column; align-items: center;
+            z-index: 10;
+        }
+
+        .n-controls {
+            display: flex; align-items: center; justify-content: center; gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .btn-adjust {
+            background-color: transparent; color: var(--text-muted); border: 1px solid #333;
+            border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; font-weight: lighter;
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+            touch-action: manipulation; transition: all 0.2s;
+        }
+        .btn-adjust:active { background-color: var(--text-muted); color: var(--bg-color); border-color: var(--text-muted); transform: scale(0.9); }
+
+        #n-display-container { text-align: center; width: 50px; }
+        #n-display-label { font-size: 0.55rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        #n-display { font-size: 2rem; font-weight: normal; color: var(--neon-cyan); }
+
+        .btn-fire {
+            background-color: transparent; color: var(--neon-cyan); 
+            border: 1px solid var(--neon-cyan); border-radius: 30px;
+            width: 100%; max-width: 220px; padding: 12px; font-size: 0.9rem; font-weight: normal;
+            font-family: var(--font-main); text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; touch-action: manipulation; transition: all 0.2s ease;
+        }
+        .btn-fire:active { background-color: var(--neon-cyan); color: var(--bg-color); box-shadow: 0 0 15px var(--neon-cyan); transform: scale(0.95); }
+
+        #feedback-area {
+            height: 40px; margin-top: 15px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; width: 100%;
+        }
+        #feedback-status { font-size: 0.9rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+        #feedback-hint { font-size: 0.65rem; color: #666; letter-spacing: 1px;}
+
+        .success-text { color: var(--success-green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+        .miss-text { color: var(--alert-red); text-shadow: 0 0 8px rgba(255, 51, 102, 0.4); }
+        
+        .pulse { animation: dotPulse 1.2s infinite alternate ease-in-out; }
+        @keyframes dotPulse { 
+            from { transform: translateX(-50%) scale(1); box-shadow: 0 0 4px currentColor; } 
+            to { transform: translateX(-50%) scale(1.6); box-shadow: 0 0 12px currentColor; } 
+        }
+
+        /* --- Game Over Overlay --- */
+        #game-over-modal {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(5, 5, 8, 0.95); z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        }
+        #game-over-modal.visible { opacity: 1; pointer-events: all; }
+        
+        #game-over-title {
+            color: var(--alert-red); font-size: 1.5rem; letter-spacing: 8px; 
+            text-transform: uppercase; margin-bottom: 30px; text-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+        }
+        #final-score-text {
+            color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+        }
+        #final-score {
+            color: var(--neon-cyan); font-size: 3rem; margin-bottom: 50px; 
+            letter-spacing: 4px; text-shadow: 0 0 15px rgba(102, 252, 241, 0.4);
+        }
+        #restart-hint {
+            color: var(--text-muted); font-size: 0.9rem; letter-spacing: 3px; 
+            animation: blinkHint 1.5s infinite; cursor: pointer; padding: 20px;
+        }
+        @keyframes blinkHint { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+    </style>
+</head>
+<body>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-modal" onclick="restartGame()">
+        <div id="game-over-title">Signal Lost</div>
+        <div id="final-score-text">Final Score</div>
+        <div id="final-score">00000</div>
+        <div id="restart-hint">TAP TO RESTART</div>
+    </div>
+
+    <div id="top-section">
+        <div id="projection-screen">
+            
+            <div id="score-board">
+                <div id="score-value">00000</div>
+                <div id="streak-value"></div>
+                <!-- 3 Lives Representation -->
+                <div id="lives-container">
+                    <div class="life-dot active"></div>
+                    <div class="life-dot active"></div>
+                    <div class="life-dot active"></div>
+                </div>
+            </div>
+
+            <span class="screen-label label-left">-90&deg;</span>
+            <span class="screen-label label-center">0&deg;</span>
+            <span class="screen-label label-right">+90&deg;</span>
+            
+            <div class="hud-container">
+                <div class="hud-box">
+                    <div class="readout-line"><span class="label">Wavelength</span><span class="value" id="display-lambda">--</span></div>
+                    <div class="readout-line"><span class="label">Spacing</span><span class="value" id="display-d">--</span></div>
+                </div>
+                <div class="hud-box right">
+                    <div class="readout-line"><span class="label">Target &theta;</span><span class="value target-val" id="display-theta">--&deg;</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="laser-container">
+            <div id="grating-container">
+                <div class="grating-glass" id="grating-glass"></div>
+                <div class="grating-label">Grating</div>
+            </div>
+
+            <div id="laser-beam"></div>
+            <div id="laser-emitter"></div>
+        </div>
+    </div>
+
+    <div id="bottom-section">
+        <div class="n-controls">
+            <button class="btn-adjust" onclick="changeN(-1)">-</button>
+            <div id="n-display-container">
+                <div id="n-display-label">Order</div>
+                <div id="n-display">1</div>
+            </div>
+            <button class="btn-adjust" onclick="changeN(1)">+</button>
+        </div>
+        <button class="btn-fire" onclick="fireLaser()">Fire Laser</button>
+        <div id="feedback-area">
+            <div id="feedback-status"></div>
+            <div id="feedback-hint"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- Audio Engine Setup ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'success') {
+                osc.type = 'sawtooth';
+                const freq = 800 - ((currentLambda - 400) / 300) * 500; 
+                osc.frequency.setValueAtTime(freq * 0.4, now);
+                osc.frequency.exponentialRampToValueAtTime(freq, now + 0.1);
+                
+                const lfo = audioCtx.createOscillator();
+                lfo.type = 'sine';
+                lfo.frequency.value = 35; 
+                const lfoGain = audioCtx.createGain();
+                lfoGain.gain.value = freq * 0.08; 
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+                
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.15, now + 0.05); 
+                gainNode.gain.setValueAtTime(0.15, now + 1.0); 
+                gainNode.gain.linearRampToValueAtTime(0, now + 1.5); 
+
+                lfo.start(now); osc.start(now);
+                lfo.stop(now + 1.5); osc.stop(now + 1.5);
+
+            } else if (type === 'miss') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(20, now + 0.15);
+                
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.25, now + 0.02);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                
+                osc.start(now); osc.stop(now + 0.2);
+            } else if (type === 'gameover') {
+                // Heavy power down bass drop
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.exponentialRampToValueAtTime(10, now + 1.5);
+                
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.3, now + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 1.5);
+                
+                osc.start(now); osc.stop(now + 1.5);
+            }
+        }
+
+        // --- Game State Variables ---
+        let targetN = 1;
+        let currentN = 1;
+        let currentLambda = 500;
+        let currentD_nm = 1000;
+        let targetTheta = 0;
+        let isAnimating = false;
+        let laserColorStr = "";
+        
+        let score = 0;
+        let streak = 0;
+        let lives = 3;
+
+        function updateScoreDisplay() {
+            document.getElementById('score-value').innerText = score.toString().padStart(5, '0');
+            let streakEl = document.getElementById('streak-value');
+            if (streak > 1) {
+                streakEl.innerText = `Streak x${streak}`;
+            } else {
+                streakEl.innerText = "";
+            }
+
+            // Update 3 minimalist lives dots
+            let dots = document.querySelectorAll('.life-dot');
+            dots.forEach((dot, index) => {
+                if (index < lives) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function wavelengthToRGB(lambda) {
+            let r = 0, g = 0, b = 0;
+            if (lambda >= 400 && lambda < 440) { r = -(lambda - 440) / (440 - 400); b = 1.0; } 
+            else if (lambda >= 440 && lambda < 490) { g = (lambda - 440) / (490 - 440); b = 1.0; } 
+            else if (lambda >= 490 && lambda < 510) { g = 1.0; b = -(lambda - 510) / (510 - 490); } 
+            else if (lambda >= 510 && lambda < 580) { r = (lambda - 510) / (580 - 510); g = 1.0; } 
+            else if (lambda >= 580 && lambda < 645) { r = 1.0; g = -(lambda - 645) / (645 - 580); } 
+            else if (lambda >= 645 && lambda <= 700) { r = 1.0; }
+            
+            let factor = 1.0;
+            if (lambda >= 400 && lambda < 420) factor = 0.3 + 0.7 * (lambda - 400) / (420 - 400);
+            else if (lambda >= 680 && lambda <= 700) factor = 0.3 + 0.7 * (700 - lambda) / (700 - 680);
+
+            r = Math.round(255 * Math.pow(r * factor, 0.8));
+            g = Math.round(255 * Math.pow(g * factor, 0.8));
+            b = Math.round(255 * Math.pow(b * factor, 0.8));
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function generateLevel() {
+            currentN = 1;
+            updateNDisplay();
+            clearFeedback();
+            document.getElementById('laser-beam').style.height = "0%";
+            let screen = document.getElementById('projection-screen');
+            
+            document.querySelectorAll('.diffraction-dot, .reticle').forEach(el => el.remove());
+
+            let validScenario = false;
+            let linesPerMm;
+
+            while (!validScenario) {
+                targetN = Math.floor(Math.random() * 5) + 1; // 1 to 5
+                currentLambda = Math.floor(Math.random() * 301) + 400; // 400 to 700 nm
+                const standardGratings = [100, 200, 250, 300, 400, 500];
+                linesPerMm = standardGratings[Math.floor(Math.random() * standardGratings.length)];
+                currentD_nm = 1000000 / linesPerMm;
+
+                let sinTheta = (targetN * currentLambda) / currentD_nm;
+                if (sinTheta > 0 && sinTheta <= 0.98) {
+                    validScenario = true;
+                    targetTheta = Math.asin(sinTheta) * (180 / Math.PI);
+                }
+            }
+
+            let scenario = Math.floor(Math.random() * 3);
+            let dDisplayText = "";
+            if (scenario === 0) dDisplayText = `${currentD_nm.toFixed(1)} nm`;
+            else if (scenario === 1) dDisplayText = `${(currentD_nm / 1000).toFixed(3)} &mu;m`;
+            else dDisplayText = `N = ${linesPerMm} /mm`;
+
+            document.getElementById('display-lambda').innerHTML = `${currentLambda} nm`;
+            document.getElementById('display-d').innerHTML = dDisplayText;
+            document.getElementById('display-theta').innerHTML = `${targetTheta.toFixed(2)}&deg;`;
+
+            laserColorStr = wavelengthToRGB(currentLambda);
+            let beam = document.getElementById('laser-beam');
+            beam.style.backgroundColor = laserColorStr;
+            beam.style.boxShadow = `0 0 10px ${laserColorStr}, 0 0 20px ${laserColorStr}`;
+
+            let lineSpacingPixels = Math.max(2, 1200 / linesPerMm); 
+            let gratingGlass = document.getElementById('grating-glass');
+            gratingGlass.style.background = `repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2) 1px, transparent 1px, transparent ${lineSpacingPixels}px)`;
+
+            let xPosPercent = 50 + (targetTheta / 90) * 45; 
+            let reticle = document.createElement('div');
+            reticle.className = 'reticle';
+            reticle.style.left = `${xPosPercent}%`;
+            screen.appendChild(reticle);
+
+            let nMax = Math.floor(currentD_nm / currentLambda);
+            for (let i = -nMax; i <= nMax; i++) {
+                let fringeSinTheta = (i * currentLambda) / currentD_nm;
+                if(Math.abs(fringeSinTheta) <= 1) {
+                    let fringeTheta = Math.asin(fringeSinTheta) * (180 / Math.PI);
+                    let dotPos = 50 + (fringeTheta / 90) * 45;
+                    
+                    let dot = document.createElement('div');
+                    dot.className = 'diffraction-dot';
+                    dot.style.left = `${dotPos}%`;
+                    dot.style.backgroundColor = laserColorStr;
+                    dot.style.color = laserColorStr; 
+                    
+                    if(i === targetN) dot.id = 'target-fringe';
+                    screen.appendChild(dot);
+                }
+            }
+        }
+
+        function changeN(delta) {
+            if (isAnimating) return;
+            currentN += delta;
+            if (currentN < 1) currentN = 1;
+            updateNDisplay();
+        }
+
+        function updateNDisplay() { document.getElementById('n-display').innerText = currentN; }
+        function clearFeedback() {
+            let st = document.getElementById('feedback-status');
+            st.innerText = ""; st.className = "";
+            document.getElementById('feedback-hint').innerHTML = "";
+        }
+
+        function fireLaser() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            let beam = document.getElementById('laser-beam');
+            beam.style.height = "calc(100% - 15px)"; 
+
+            let statusEl = document.getElementById('feedback-status');
+            let hintEl = document.getElementById('feedback-hint');
+
+            if (currentN === targetN) {
+                playSound('success');
+                
+                streak++;
+                score += 100 * streak;
+                updateScoreDisplay();
+
+                statusEl.innerText = "Target Hit";
+                statusEl.className = "success-text";
+                hintEl.innerText = "Interference pattern revealed.";
+                
+                setTimeout(() => {
+                    document.querySelectorAll('.diffraction-dot').forEach(d => {
+                        d.style.opacity = 1;
+                        d.style.boxShadow = `0 0 8px ${laserColorStr}`;
+                    });
+                    let correctFringe = document.getElementById('target-fringe');
+                    if(correctFringe) correctFringe.classList.add('pulse');
+                    
+                    document.querySelector('.reticle').style.borderColor = "var(--success-green)";
+                }, 300);
+                
+                setTimeout(() => {
+                    beam.style.height = "0%";
+                    setTimeout(() => { generateLevel(); isAnimating = false; }, 300);
+                }, 3500); 
+
+            } else {
+                playSound('miss');
+                streak = 0;
+                lives--;
+                updateScoreDisplay();
+
+                statusEl.innerText = lives > 0 ? "Miss" : "System Failure";
+                statusEl.className = "miss-text";
+                hintEl.innerHTML = "Formula: d &middot; sin(&theta;) = n &middot; &lambda;";
+                
+                document.querySelector('.reticle').style.borderColor = "var(--alert-red)";
+
+                setTimeout(() => {
+                    beam.style.height = "0%";
+                    document.querySelector('.reticle').style.borderColor = "rgba(255,255,255,0.3)";
+                    
+                    if (lives <= 0) {
+                        showGameOver();
+                    } else {
+                        isAnimating = false;
+                    }
+                }, 1500);
+            }
+        }
+
+        function showGameOver() {
+            playSound('gameover');
+            document.getElementById('final-score').innerText = score.toString().padStart(5, '0');
+            document.getElementById('game-over-modal').classList.add('visible');
+        }
+
+        function restartGame() {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            document.getElementById('game-over-modal').classList.remove('visible');
+            
+            score = 0;
+            streak = 0;
+            lives = 3;
+            updateScoreDisplay();
+            
+            generateLevel();
+            isAnimating = false;
+        }
+
+        window.onload = () => {
+            updateScoreDisplay();
+            generateLevel();
+        }
+    </script>
+</body>
+</html>

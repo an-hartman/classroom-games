@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendulum Timer</title>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.w-full{width:100%}.max-w-4xl{max-width:56rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-none{border-style:none}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (min-width:768px){.md\:w-1\/2{width:50%}.md\:flex-row{flex-direction:row}}</style>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Pastel Animated Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #bae1ff; /* Pastel Blue */
+            top: -100px;
+            left: -100px;
+        }
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #baffc9; /* Pastel Green */
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #ffb3ba; /* Pastel Pink */
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border-radius: 24px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 3px rgba(186, 225, 255, 0.5);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, rgba(255,255,255,1), rgba(255,255,255,0.8));
+        }
+        .glass-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Pendulum Workspace Styles */
+        .workspace {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pivot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #4a5568;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .pendulum-arm {
+            position: absolute;
+            top: 37px; /* Aligned with pivot */
+            width: 2px;
+            height: 220px;
+            background: #718096;
+            transform-origin: top center;
+            z-index: 5;
+            box-shadow: 1px 0 2px rgba(0,0,0,0.1);
+        }
+
+        .bob {
+            position: absolute;
+            bottom: -20px;
+            left: -19px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, #9ca3af);
+            box-shadow: inset -2px -2px 6px rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* Stop watch styles */
+        .stopwatch-container {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            border: 1px inset rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+    </style>
+<style>#workspace-frame{width:100%;max-width:360px;height:360px;margin-inline:auto;overflow:hidden}.workspace{transform-origin:top left;margin:0}body>.glass-panel{padding:clamp(12px,2.5vw,32px);gap:16px;min-width:0}body>.glass-panel>div{min-width:0}.whitespace-nowrap{white-space:normal}@media(max-width:460px){body{padding:8px}body>.glass-panel h1{font-size:1.6rem}}</style></head>
+<body class="text-gray-700 p-4">
+
+    <!-- Background decorative blobs -->
+    <div aria-hidden="true" style="position:fixed;inset:0;overflow:hidden;pointer-events:none"><div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div></div>
+
+    <!-- Main App Container -->
+    <div class="glass-panel w-full max-w-4xl p-8 flex flex-col md:flex-row gap-10">
+        
+        <!-- Left Panel: Controls -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <h1 class="text-3xl font-bold mb-2 text-gray-800 tracking-tight">Pendulum Timer</h1>
+            <p id="instructions" class="text-sm text-gray-600 mb-6 font-medium">Click Start, carefully count the number of <b>oscillations</b> (full back and forth cycles), and use the final time on the stopwatch to calculate the pendulum's period.</p>
+
+            <div class="space-y-4">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Swings Input -->
+                    <div class="glass-panel p-4 border-none shadow-sm bg-white/30 transition-all duration-300">
+                        <label class="font-semibold text-gray-800 flex items-center gap-2 mb-2 text-sm whitespace-nowrap">
+                            <span class="text-blue-500 font-bold">#</span> <span id="count-label-text">Number of Oscillations</span>
+                        </label>
+                        <input type="number" id="input-count" min="1" step="1"
+                               class="glass-input w-full p-2 rounded-xl text-lg font-medium text-center text-gray-800" 
+                               placeholder="e.g. 5">
+                    </div>
+
+                    <!-- Total Time Input -->
+                    <div class="glass-panel p-4 border-none shadow-sm bg-white/30 transition-all duration-300">
+                        <label class="font-semibold text-gray-800 flex items-center gap-2 mb-2 text-sm whitespace-nowrap">
+                            <span class="text-green-500 font-bold">⏱</span> Total Time
+                        </label>
+                        <input type="number" id="input-time" min="0.1" step="0.01"
+                               class="glass-input w-full p-2 rounded-xl text-lg font-medium text-center text-gray-800" 
+                               placeholder="Seconds">
+                    </div>
+                </div>
+
+                <!-- Calculated Value Input -->
+                <div class="glass-panel p-4 border-none shadow-sm bg-white/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="font-semibold text-gray-800 flex items-center gap-2" id="calc-label-text">
+                            Calculated Period (T)
+                        </label>
+                        <span class="text-xs font-bold text-gray-500" id="calc-unit-text">Seconds / Oscillation</span>
+                    </div>
+                    <input type="number" id="input-calc" min="0.01" step="0.01"
+                           class="glass-input w-full p-3 rounded-xl text-xl font-bold text-center text-gray-800" 
+                           placeholder="Period in seconds">
+                    <span id="calc-formula-text" class="text-xs text-gray-500 block mt-2 font-medium text-center">Period (T) = Total Time ÷ Number of Oscillations</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-2">
+                    <button id="btn-start" onclick="startPendulum()" class="glass-button w-full py-3 rounded-xl font-bold text-indigo-900 text-md tracking-wide">
+                        Start Pendulum
+                    </button>
+                    <button id="btn-check" onclick="checkAnswer()" disabled class="glass-button w-full py-3 rounded-xl font-bold text-gray-700 text-md tracking-wide">
+                        Check Answer
+                    </button>
+                </div>
+
+                <!-- Feedback Display -->
+                <div id="feedback-panel" class="p-4 rounded-xl text-center hidden font-medium transition-all">
+                    <!-- Feedback text goes here -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Panel: Visualization -->
+        <div class="w-full md:w-1/2 flex flex-col items-center justify-center bg-white/20 rounded-2xl p-6 border border-white/40">
+            
+            <!-- Digital Stopwatch -->
+            <div class="stopwatch-container flex flex-col items-center justify-center">
+                <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Stopwatch</span>
+                <div id="stopwatch" class="text-4xl font-mono font-bold text-gray-800 tracking-wider">
+                    0.00 s
+                </div>
+            </div>
+
+            <!-- Pendulum Graphic -->
+            <div id="workspace-frame"><div class="workspace" id="workspace">
+                <div class="pivot"></div>
+                <div class="pendulum-arm" id="pendulum-arm">
+                    <div class="bob"></div>
+                </div>
+            </div></div>
+
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        const countTerms = ['swings', 'oscillations'];
+        const calcTerms = ['Period', 'Frequency'];
+        let currentCountTerm = 'oscillations';
+        let currentCalcTerm = 'Period';
+        
+        let targetOscillations = 0; // Number of full back-and-forth cycles
+        let expectedCountValue = 0; // The number the user should input (depends on term)
+        let actualPeriodMs = 0; 
+        let totalExpectedTimeMs = 0; 
+        let startTime = 0;
+        let animationId = null;
+        const MAX_ANGLE = 28; // maximum swing angle in degrees
+
+        // Elements
+        const pendulumArm = document.getElementById('pendulum-arm');
+        const stopwatchDisplay = document.getElementById('stopwatch');
+        const btnStart = document.getElementById('btn-start');
+        const btnCheck = document.getElementById('btn-check');
+        
+        const inputCount = document.getElementById('input-count');
+        const inputTime = document.getElementById('input-time');
+        const inputCalc = document.getElementById('input-calc');
+        const feedbackPanel = document.getElementById('feedback-panel');
+
+        function initPendulum() {
+            // Randomize terminology
+            currentCountTerm = countTerms[Math.floor(Math.random() * countTerms.length)];
+            currentCalcTerm = calcTerms[Math.floor(Math.random() * calcTerms.length)];
+
+            // Update UI text based on terminology
+            const capCount = currentCountTerm.charAt(0).toUpperCase() + currentCountTerm.slice(1);
+            
+            let cycleDef = currentCountTerm === 'oscillations' ? '(full back and forth cycles)' : '(single movements from one side to the other)';
+            document.getElementById('instructions').innerHTML = `Click Start, carefully count the number of <b>${currentCountTerm}</b> ${cycleDef}, and use the final time on the stopwatch to calculate the pendulum's ${currentCalcTerm.toLowerCase()}.`;
+            document.getElementById('count-label-text').innerText = `Number of ${capCount}`;
+            
+            if (currentCalcTerm === 'Period') {
+                document.getElementById('calc-label-text').innerText = 'Calculated Period (T)';
+                document.getElementById('calc-unit-text').innerText = `Seconds / Oscillation`;
+                inputCalc.placeholder = "Period in seconds";
+                
+                if (currentCountTerm === 'oscillations') {
+                    document.getElementById('calc-formula-text').innerText = `Period (T) = Total Time ÷ Number of Oscillations`;
+                } else {
+                    document.getElementById('calc-formula-text').innerText = `Period (T) = (Total Time ÷ Number of Swings) × 2`;
+                }
+            } else {
+                document.getElementById('calc-label-text').innerText = 'Calculated Frequency (f)';
+                document.getElementById('calc-unit-text').innerText = `Hertz (Hz)`;
+                inputCalc.placeholder = "Frequency in Hz";
+                
+                if (currentCountTerm === 'oscillations') {
+                    document.getElementById('calc-formula-text').innerText = `Frequency (f) = Number of Oscillations ÷ Total Time`;
+                } else {
+                    document.getElementById('calc-formula-text').innerText = `Frequency (f) = (Number of Swings ÷ 2) ÷ Total Time`;
+                }
+            }
+
+            // Randomize between 3 and 7 full cycles (oscillations)
+            targetOscillations = Math.floor(Math.random() * 5) + 3; 
+            
+            // Expected count depends on the requested term (1 oscillation = 2 swings)
+            expectedCountValue = currentCountTerm === 'swings' ? targetOscillations * 2 : targetOscillations;
+            
+            // Randomize period between 1.50s and 3.00s
+            actualPeriodMs = parseFloat((Math.random() * 1.5 + 1.5).toFixed(2)) * 1000; 
+            totalExpectedTimeMs = targetOscillations * actualPeriodMs;
+            
+            // Reset UI
+            stopwatchDisplay.innerText = '0.00 s';
+            setPendulumAngle(MAX_ANGLE); // Start pulled back
+            
+            btnStart.disabled = false;
+            btnCheck.disabled = true;
+            
+            inputCount.value = '';
+            inputTime.value = '';
+            inputCalc.value = '';
+            
+            feedbackPanel.classList.add('hidden');
+            feedbackPanel.classList.remove('bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+        }
+
+        function setPendulumAngle(angle) {
+            pendulumArm.style.transform = `rotate(${angle}deg)`;
+        }
+
+        function updateStopwatch(ms) {
+            stopwatchDisplay.innerText = (ms / 1000).toFixed(2) + ' s';
+        }
+
+        function startPendulum() {
+            btnStart.disabled = true;
+            btnStart.innerText = 'Swinging...';
+            btnCheck.disabled = true;
+            
+            startTime = performance.now();
+            animationId = requestAnimationFrame(animatePendulum);
+        }
+
+        function animatePendulum(currentTime) {
+            let elapsed = currentTime - startTime;
+            
+            // Check if animation should end
+            if (elapsed >= totalExpectedTimeMs) {
+                elapsed = totalExpectedTimeMs;
+                updateStopwatch(elapsed);
+                setPendulumAngle(MAX_ANGLE); // Snap perfectly to end position
+                
+                // Switch button state to act as a reset
+                btnStart.innerText = 'New Pendulum';
+                btnStart.disabled = false;
+                btnStart.onclick = function() {
+                    initPendulum();
+                    btnStart.innerText = 'Start Pendulum';
+                    btnStart.onclick = startPendulum;
+                };
+                
+                btnCheck.disabled = false;
+                return;
+            }
+            
+            updateStopwatch(elapsed);
+            
+            // Formula for angle: theta(t) = max_angle * cos((2 * pi / Period) * t)
+            let angle = MAX_ANGLE * Math.cos((2 * Math.PI * elapsed) / actualPeriodMs);
+            setPendulumAngle(angle);
+            
+            animationId = requestAnimationFrame(animatePendulum);
+        }
+
+        function checkAnswer() {
+            const vCount = parseInt(inputCount.value);
+            const vTime = parseFloat(inputTime.value);
+            const vCalc = parseFloat(inputCalc.value);
+
+            feedbackPanel.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (isNaN(vCount) || isNaN(vTime) || isNaN(vCalc)) {
+                feedbackPanel.classList.add('bg-red-100', 'text-red-800');
+                feedbackPanel.innerHTML = "⚠️ Please fill in all the calculation fields.";
+                return;
+            }
+
+            const expectedTimeS = parseFloat((totalExpectedTimeMs / 1000).toFixed(2));
+            
+            let expectedCalcValue;
+            if (currentCalcTerm === 'Period') {
+                if (currentCountTerm === 'oscillations') {
+                    expectedCalcValue = parseFloat((expectedTimeS / expectedCountValue).toFixed(2));
+                } else {
+                    expectedCalcValue = parseFloat(((expectedTimeS / expectedCountValue) * 2).toFixed(2));
+                }
+            } else { // Frequency
+                if (currentCountTerm === 'oscillations') {
+                    expectedCalcValue = parseFloat((expectedCountValue / expectedTimeS).toFixed(2));
+                } else {
+                    expectedCalcValue = parseFloat(((expectedCountValue / 2) / expectedTimeS).toFixed(2));
+                }
+            }
+
+            const capCount = currentCountTerm.charAt(0).toUpperCase() + currentCountTerm.slice(1);
+            let errors = [];
+
+            if (vCount !== expectedCountValue) {
+                errors.push(`Number of ${capCount}`);
+            }
+            if (Math.abs(vTime - expectedTimeS) > 0.01) { // Allowing tiny floating point diff
+                errors.push("Total Time");
+            }
+            if (Math.abs(vCalc - expectedCalcValue) > 0.02) { // Margin of error for rounding
+                errors.push(`Calculated ${currentCalcTerm}`);
+            }
+
+            if (errors.length === 0) {
+                feedbackPanel.classList.add('bg-green-100', 'text-green-800');
+                let unitStr = currentCalcTerm === 'Period' ? 's' : 'Hz';
+                feedbackPanel.innerHTML = `🎉 <b>Perfect!</b> You accurately measured the pendulum's ${currentCalcTerm.toLowerCase()} as ${expectedCalcValue} ${unitStr}.`;
+            } else {
+                feedbackPanel.classList.add('bg-red-100', 'text-red-800');
+                feedbackPanel.innerHTML = `❌ Incorrect. Double check your <b>${errors.join(" and ")}</b>.`;
+            }
+        }
+
+        // Initialize pendulum on page load
+        window.onload = initPendulum;
+
+    </script>
+<script>const workspaceFrame = document.querySelector("#workspace-frame");
+new ResizeObserver(() => {const scale=Math.min(1,workspaceFrame.clientWidth/360);document.querySelector("#workspace").style.transform="scale("+scale+")";workspaceFrame.style.height=(360*scale)+"px";}).observe(workspaceFrame);</script></body>
+</html>
