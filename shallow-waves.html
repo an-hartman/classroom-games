@@ -28,115 +28,77 @@
             background: #334155; border-radius: 3px;
         }
     </style>
+<style>
+
+body{padding:12px;color:#edf5ff;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#103746,transparent 52%),#081623}
+.wave-lab{max-width:980px;margin:auto;min-width:0}
+.wave-head{margin:0 0 10px}.wave-head p{margin:0 0 3px;color:#91d9f1;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.72rem}
+.wave-head h1{margin:0;font-weight:750;line-height:1.1;font-size:clamp(1.6rem,5vw,2.45rem)}
+.wave-demo{padding:10px;border:1px solid #4c6b80;border-radius:14px;background:#12283b}
+.quick-setting{padding:0 2px 8px}
+.setting-label{display:flex;justify-content:space-between;gap:10px;font-size:.94rem;font-weight:700;align-items:center}
+.setting-label output{font-family:monospace;color:#a6e7ff}
+input[type=range]{height:38px;width:100%;padding:0;margin:0;display:block;accent-color:#7fd9f1}
+.regime-row{min-height:29px;font-size:.83rem}
+#waveTypeIndicator{display:inline-block;border:1px solid #597685;color:#d1e6f0;background:#1c3545;border-radius:6px;padding:3px 7px;font-weight:700}
+#waveTypeIndicator[data-regime=storm]{background:#472833;border-color:#9b5b69;color:#ffc8d0}
+#waveTypeIndicator[data-regime=swell]{background:#153a3e;border-color:#438283;color:#c5f3e9}
+.wave-scene{position:relative;height:clamp(163px,39vh,390px);overflow:hidden;background:linear-gradient(#102641,#172943 60%,#091220);border:1px solid #506d83;border-radius:8px}
+#waveCanvas{width:100%;height:100%;touch-action:pan-y;cursor:default}
+#waveCanvas.sculpt{touch-action:none;cursor:crosshair}
+.scene-label{position:absolute;top:5px;pointer-events:none;font-size:.72rem;font-weight:700;color:#d6e4ee}
+.scene-label.ocean{left:8px}.scene-label.beach{right:8px}
+.wave-predict{font-size:.8rem;color:#d6e5ef;margin:7px 0 0}
+.wave-drawers{display:grid;gap:8px;margin-top:10px}
+.wave-panel{padding:0 11px;border-radius:12px}.wave-panel[open]{padding-bottom:10px}
+.wave-panel summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:700;font-size:.9rem}
+.wave-panel p{color:#cddce9;font-size:.82rem;margin:0 0 7px}
+.wave-buttons{display:flex;flex-wrap:wrap;gap:6px}.wave-buttons button,#sculpt-jump{min-height:44px;padding:5px 11px;border-radius:7px;background:#203950;border:1px solid #64889e;color:#edf5ff;font-weight:700;font-size:.85rem}
+.wave-buttons button[aria-pressed=true]{background:#0b5374;border-color:#8cdcf8}
+#sculpt-jump{margin-top:7px}
+.wave-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.88rem}.wave-check input{width:20px;height:20px;accent-color:#6edcf9}
+.telemetry{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:7px 0;font: .8rem monospace}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #aff1ff;outline-offset:2px}
+button{touch-action:manipulation}
+@media(min-width:730px){body{padding:22px}.wave-scene{height:clamp(260px,52vh,470px)}.wave-drawers{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+@media(max-height:450px){.wave-scene{height:148px}.wave-predict{margin-top:5px}}
+</style>
 </head>
-<body class="min-h-screen p-3 md:p-6 flex flex-col items-center font-sans">
 
-    <div class="max-w-7xl w-full">
-        <!-- Header -->
-        <header class="mb-4 lg:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 border-b border-slate-800 pb-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2 lg:gap-3">
-                    <svg class="w-7 h-7 lg:w-8 lg:h-8 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                    Shallow Wave Simulator
-                </h1>
-                <p class="text-slate-400 text-xs sm:text-sm mt-1">1D Non-Linear Shallow Water (NLSWE) & Exner Equations</p>
-            </div>
-            <div class="flex w-full sm:w-auto">
-                <button id="btnResetSand" class="w-full sm:w-auto px-5 py-3 lg:py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg transition-colors border border-slate-700 shadow-sm flex justify-center items-center gap-2 font-medium">
-                    <svg class="w-5 h-5 lg:w-4 lg:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                    Reset Beach
-                </button>
-            </div>
-        </header>
-
-        <!-- Main Layout Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6">
-            
-            <!-- Main Simulation View -->
-            <div class="lg:col-span-3 lg:col-start-2 lg:row-start-1 flex flex-col">
-                <div class="relative rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-slate-900 w-full h-[50vh] min-h-[350px] lg:h-[600px]">
-                    <!-- Data HUD -->
-                    <div class="absolute top-2 right-2 lg:top-4 lg:right-4 z-10 pointer-events-none text-right space-y-0.5 lg:space-y-1 bg-slate-900/60 lg:bg-slate-900/50 p-2 lg:p-3 rounded border border-slate-700/50 backdrop-blur-sm">
-                        <div class="text-[10px] lg:text-xs text-slate-400 uppercase tracking-widest font-bold mb-1 lg:mb-2">Telemetry</div>
-                        <div class="text-xs lg:text-sm"><span class="text-slate-500">Nodes:</span> <span id="hudNodes" class="font-mono text-emerald-400">0</span></div>
-                        <div class="text-xs lg:text-sm"><span class="text-slate-500">Max Vel:</span> <span id="hudVel" class="font-mono text-amber-400">0.0 m/s</span></div>
-                        <div class="text-xs lg:text-sm"><span class="text-slate-500">Particles:</span> <span id="hudParticles" class="font-mono text-purple-400">0</span></div>
-                    </div>
-
-                    <canvas id="waveCanvas" class="w-full h-full bg-gradient-to-b from-slate-900 via-slate-800 to-black"></canvas>
-                </div>
-            </div>
-
-            <!-- Controls Sidebar -->
-            <div class="lg:col-span-1 lg:col-start-1 lg:row-start-1 flex flex-col gap-4 sm:grid sm:grid-cols-2 lg:flex lg:flex-col lg:gap-6">
-                
-                <!-- Tool Instructions -->
-                <div class="glass-panel p-4 lg:p-5 rounded-xl sm:col-span-2 lg:col-span-1">
-                    <h2 class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2 flex items-center gap-2">
-                        Interactive Sand
-                    </h2>
-                    <p class="text-xs lg:text-sm text-slate-300 mb-3 lg:mb-4 leading-relaxed">
-                        <strong>Drag</strong> on the water to shape the sand. User-placed sand forms fresh lighter layers.
-                    </p>
-                    <div class="flex gap-2">
-                        <button id="toolDig" class="flex-1 py-3 lg:py-2 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95">⛏️ Dig</button>
-                        <button id="toolBuild" class="flex-1 py-3 lg:py-2 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95">🧱 Build</button>
-                    </div>
-                </div>
-
-                <!-- Physics Controls -->
-                <div class="glass-panel p-4 lg:p-5 rounded-xl">
-                    <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 lg:mb-5">Wave Forcing</h2>
-                    
-                    <div class="space-y-5 lg:space-y-6">
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <label class="text-xs lg:text-sm font-semibold text-slate-200">Height (H)</label>
-                                <span id="valH0" class="text-xs lg:text-sm font-mono text-sky-400 font-bold">1.5 m</span>
-                            </div>
-                            <input type="range" id="slideH0" min="0.0" max="4.0" step="0.1" value="1.5" class="w-full">
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <label class="text-xs lg:text-sm font-semibold text-slate-200">Period (T)</label>
-                                <span id="valT" class="text-xs lg:text-sm font-mono text-purple-400 font-bold">6.0 s</span>
-                            </div>
-                            <input type="range" id="slideT" min="3.0" max="15.0" step="0.5" value="6.0" class="w-full">
-                        </div>
-                        
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <label class="text-xs lg:text-sm font-semibold text-slate-200">Tide (SWL)</label>
-                                <span id="valTide" class="text-xs lg:text-sm font-mono text-emerald-400 font-bold">0.0 m</span>
-                            </div>
-                            <input type="range" id="slideTide" min="-2.0" max="4.0" step="0.1" value="0.0" class="w-full">
-                        </div>
-
-                        <div id="waveTypeIndicator" class="text-[11px] lg:text-xs font-bold text-center py-2 rounded transition-colors duration-300 mt-2 lg:mt-4 shadow-inner">
-                            -
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Display Options -->
-                <div class="glass-panel p-4 lg:p-5 rounded-xl flex flex-col gap-2">
-                    <label class="flex items-center gap-3 p-2 hover:bg-slate-800/50 rounded-lg cursor-pointer transition-colors border border-transparent hover:border-slate-700">
-                        <input type="checkbox" id="chkMorpho" class="w-5 h-5 lg:w-4 lg:h-4 accent-amber-500 rounded" checked>
-                        <span class="text-sm font-medium text-amber-200">Live Sand Transport</span>
-                    </label>
-                    <label class="flex items-center gap-3 p-2 hover:bg-slate-800/50 rounded-lg cursor-pointer transition-colors border border-transparent hover:border-slate-700">
-                        <input type="checkbox" id="chkParticles" class="w-5 h-5 lg:w-4 lg:h-4 accent-sky-500 rounded" checked>
-                        <span class="text-sm font-medium text-slate-300">Splash Particles</span>
-                    </label>
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-
-    <script>
+<body>
+<main class="wave-lab">
+ <header class="wave-head"><p>Coastal processes</p><h1>Shallow wave simulator</h1></header>
+ <section class="wave-demo" aria-label="Wave height and live cross-section">
+  <div class="quick-setting">
+   <div class="setting-label"><label for="slideH0">Wave height</label><output id="valH0" for="slideH0">1.5 m</output></div>
+   <input type="range" id="slideH0" min="0.0" max="4.0" step="0.1" value="1.5">
+   <div class="regime-row"><span id="waveTypeIndicator" aria-live="polite" aria-atomic="true">Starting waves…</span></div>
+  </div>
+  <div class="wave-scene">
+   <canvas id="waveCanvas" aria-label="Animated cross-section of waves moving from deep water towards a sandy beach"></canvas>
+   <span class="scene-label ocean">Offshore</span><span class="scene-label beach">Beach</span>
+  </div>
+  <p class="wave-predict"><strong>Try:</strong> Lower the height, then watch how the waves reach the beach.</p>
+ </section>
+ <div class="wave-drawers">
+   <details id="sculpt-panel" class="glass-panel wave-panel"><summary>Sculpt the beach</summary>
+     <p>Choose a tool, then drag across the scene. Switch the tool off to scroll over the scene again.</p>
+     <div class="wave-buttons"><button id="toolDig" type="button" aria-pressed="false">Dig</button><button id="toolBuild" type="button" aria-pressed="false">Build</button><button id="btnResetSand" type="button">Reset beach</button></div>
+     <button type="button" id="sculpt-jump" hidden>Go to the scene ↑</button>
+   </details>
+   <details class="glass-panel wave-panel"><summary>Wave period and tide</summary>
+     <div class="setting-label"><label for="slideT">Wave period</label><output id="valT" for="slideT">6.0 s</output></div><input type="range" id="slideT" min="3.0" max="15.0" step="0.5" value="6.0">
+     <div class="setting-label"><label for="slideTide">Still-water level</label><output id="valTide" for="slideTide">0.0 m</output></div><input type="range" id="slideTide" min="-2.0" max="4.0" step="0.1" value="0.0">
+   </details>
+   <details class="glass-panel wave-panel"><summary>Display options and model details</summary>
+    <label class="wave-check"><input type="checkbox" id="chkMorpho" checked> Live sand transport</label>
+    <label class="wave-check"><input type="checkbox" id="chkParticles" checked> Splash particles</label>
+    <dl class="telemetry"><dt>Nodes</dt><dd id="hudNodes">0</dd><dt>Max. velocity</dt><dd id="hudVel">0.0 m/s</dd><dt>Particles</dt><dd id="hudParticles">0</dd></dl>
+    <p>1D nonlinear shallow-water and Exner equations. The regime is a simplified model label based on wave height divided by period, not a prediction for a real beach.</p>
+   </details>
+ </div>
+</main>
+<script>
         /**
          * WAVE MECHANICS V4.1 - ERROR FIX
          */
@@ -254,34 +216,24 @@
             }
         }
 
-        canvas.addEventListener('mousedown', (e) => { isMouseDrawing = true; modifySand(e); });
-        canvas.addEventListener('mousemove', modifySand);
-        window.addEventListener('mouseup', () => isMouseDrawing = false);
-        canvas.addEventListener('mouseleave', () => isMouseDrawing = false);
-        canvas.addEventListener('touchstart', (e) => { isMouseDrawing = true; modifySand(e); e.preventDefault(); }, {passive: false});
-        canvas.addEventListener('touchmove', (e) => { modifySand(e); e.preventDefault(); }, {passive: false});
-        window.addEventListener('touchend', () => isMouseDrawing = false);
-
-        UI.btnDig.addEventListener('click', () => {
-            if (currentTool === 'dig') {
-                currentTool = null;
-                UI.btnDig.className = "flex-1 py-3 lg:py-2 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95";
-            } else {
-                currentTool = 'dig';
-                UI.btnDig.className = "flex-1 py-3 lg:py-2 bg-sky-900 border border-sky-500 text-sky-100 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95";
-                UI.btnBuild.className = "flex-1 py-3 lg:py-2 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95";
-            }
-        });
-        UI.btnBuild.addEventListener('click', () => {
-            if (currentTool === 'build') {
-                currentTool = null;
-                UI.btnBuild.className = "flex-1 py-3 lg:py-2 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95";
-            } else {
-                currentTool = 'build';
-                UI.btnBuild.className = "flex-1 py-3 lg:py-2 bg-amber-900 border border-amber-500 text-amber-100 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95";
-                UI.btnDig.className = "flex-1 py-3 lg:py-2 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg lg:rounded text-sm lg:text-xs font-bold transition-all shadow-md active:scale-95";
-            }
-        });
+        canvas.addEventListener('mousedown',e=>{if(!currentTool)return;isMouseDrawing=true;modifySand(e);});
+        canvas.addEventListener('mousemove',modifySand);
+        window.addEventListener('mouseup',()=>isMouseDrawing=false);
+        canvas.addEventListener('mouseleave',()=>isMouseDrawing=false);
+        canvas.addEventListener('touchstart',e=>{if(!currentTool)return;isMouseDrawing=true;modifySand(e);if(e.cancelable)e.preventDefault();},{passive:false});
+        canvas.addEventListener('touchmove',e=>{if(!currentTool||!isMouseDrawing)return;modifySand(e);if(e.cancelable)e.preventDefault();},{passive:false});
+        for(const e of ['touchend','touchcancel'])window.addEventListener(e,()=>isMouseDrawing=false);
+        const jump=document.getElementById('sculpt-jump');
+        function setTool(tool){
+            currentTool=tool;isMouseDrawing=false;
+            UI.btnDig.setAttribute('aria-pressed',String(tool==='dig'));
+            UI.btnBuild.setAttribute('aria-pressed',String(tool==='build'));
+            canvas.classList.toggle('sculpt',!!tool);jump.hidden=!tool;
+        }
+        UI.btnDig.onclick=()=>setTool(currentTool==='dig'?null:'dig');
+        UI.btnBuild.onclick=()=>setTool(currentTool==='build'?null:'build');
+        document.getElementById('sculpt-panel').addEventListener('toggle',e=>{if(!e.target.open)setTool(null);});
+        jump.onclick=()=>canvas.scrollIntoView({block:'nearest',behavior:'instant'});
 
         function updateUIValues() {
             let h0 = parseFloat(UI.H0.value);
@@ -294,16 +246,11 @@
             let ind = document.getElementById('waveTypeIndicator');
             if (ind) {
                 let steepness = h0 / t;
-                if (steepness > 0.12) {
-                    ind.innerText = "Storm Waves (Erosive)";
-                    ind.className = "text-[11px] lg:text-xs font-bold text-center py-2 rounded bg-red-900/40 text-red-300 mt-2 lg:mt-4 border border-red-800/60 transition-colors shadow-inner tracking-wide";
-                } else if (steepness < 0.08) {
-                    ind.innerText = "Swell Waves (Constructive)";
-                    ind.className = "text-[11px] lg:text-xs font-bold text-center py-2 rounded bg-emerald-900/40 text-emerald-300 mt-2 lg:mt-4 border border-emerald-800/60 transition-colors shadow-inner tracking-wide";
-                } else {
-                    ind.innerText = "Transitional (Neutral)";
-                    ind.className = "text-[11px] lg:text-xs font-bold text-center py-2 rounded bg-slate-800 text-slate-400 mt-2 lg:mt-4 border border-slate-700 transition-colors shadow-inner tracking-wide";
-                }
+                let [mode,text] = h0 === 0 ? ['calm','No waves at this height'] :
+                    steepness > 0.12 ? ['storm','Storm waves · erosive tendency'] :
+                    steepness < 0.08 ? ['swell','Swell waves · constructive tendency'] :
+                    ['mixed','Transitional wave regime'];
+                if(ind.dataset.regime!==mode){ind.dataset.regime=mode;ind.textContent=text;}
             }
         }
 

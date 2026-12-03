@@ -1,288 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bridge Circuit & Potential Graph Simulation</title>
-    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.order-1{order:1}.order-2{order:2}.order-3{order:3}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.aspect-square{aspect-ratio:1/1}.h-full{height:100%}.min-h-\[250px\]{min-height:250px}.min-h-\[300px\]{min-height:300px}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-\[320px\]{max-width:320px}.flex-grow{flex-grow:1}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.gap-4{gap:1rem}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-4{padding-left:1rem;padding-right:1rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}@media (min-width:768px){.md\:max-w-md{max-width:28rem}.md\:gap-8{gap:2rem}.md\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.md\:p-6{padding:1.5rem}.md\:p-8{padding:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:1024px){.lg\:order-1{order:1}.lg\:order-2{order:2}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:text-left{text-align:left}}</style>
-    <script src="chart-4.4.9.js"></script>
-    <style>
-        body { background-color: #f8fafc; }
-        .slider { -webkit-appearance: none; width: 100%; height: 8px; background: #cbd5e1; border-radius: 5px; outline: none; }
-        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; background: #3b82f6; cursor: pointer; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-        canvas { background: white; border-radius: 8px; width: 100% !important; height: 100% !important; }
-        .resistor-body { fill: #f1f5f9; stroke: #334155; stroke-width: 2; }
-        .wire { stroke: #334155; stroke-width: 2; fill: none; }
-        
-        .main-current {
-            stroke: #94a3b8;
-            stroke-width: 2;
-            stroke-dasharray: 5, 15;
-            fill: none;
-            animation: flow 1.5s linear infinite;
-            opacity: 0.4;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Voltage Bridge & Potential Graph</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1426;--card:#142239;--edge:#354864;--ink:#edf5ff;--muted:#c2d0e4;--accent:#a1c9ff}
+*{box-sizing:border-box}
+html{font:16px/1.45 Arial,sans-serif}
+body{margin:0;background:linear-gradient(160deg,#132947,var(--bg) 390px);color:var(--ink);min-height:100vh}
+main{max-width:1030px;padding:12px clamp(10px,3vw,24px) 26px;margin:auto}
+header{margin:1px 0 10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.42rem,6vw,2.25rem);line-height:1.05;letter-spacing:-.025em}
+h2{font-size:1.04rem}h3{font-size:.92rem}
+.subtitle{color:var(--muted);font-size:.88rem;margin-top:4px}
+.panel{background:linear-gradient(154deg,#1c304d,var(--card) 84%);border:1px solid var(--edge);border-radius:14px;padding:12px;min-width:0}
+button,select{font:inherit;color:var(--ink);background:#233852;border:1px solid #637d9e;border-radius:9px;padding:0 11px;min-height:44px}
+button{font-weight:bold;cursor:pointer;touch-action:manipulation}
+button[disabled]{opacity:.6;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#0a213e}
+:focus-visible{outline:3px solid #ffe292;outline-offset:2px}
+input[type=range]{width:100%;height:34px;margin:0;accent-color:#a1c9ff;display:block;cursor:pointer}
+details>summary{font-weight:bold;min-height:44px;padding:10px 2px;cursor:pointer}
+output,.numeric{font-variant-numeric:tabular-nums}
+.note{font-size:.81rem;color:var(--muted)}
+.chart-container{height:220px;margin-top:6px;position:relative}
+[hidden]{display:none!important}
 
-        .voltmeter-wire {
-            stroke: #f59e0b;
-            stroke-width: 2;
-            fill: none;
-        }
-
-        .energy-charge {
-            fill: #3b82f6;
-            filter: drop-shadow(0 0 2px rgba(59, 130, 246, 0.5));
-        }
-
-        @keyframes flow {
-            to { stroke-dashoffset: -40; }
-        }
-
-        /* Ensure smooth scrolling on mobile */
-        html { scroll-behavior: smooth; }
-    </style>
+.rail{display:grid;grid-template-columns:minmax(135px,.95fr) minmax(111px,1fr);gap:9px;align-items:center;position:sticky;top:0;z-index:5;margin-bottom:10px;background:#192d4a;box-shadow:0 6px 12px #080f20a0}
+.rail figure{margin:0;min-width:0}
+.rail svg{display:block;width:100%;height:auto;max-height:178px}
+.meter{min-width:0;padding:8px 0}
+.meter h2{font-size:.85rem}.meter .read{font-size:clamp(1.35rem,6vw,2.13rem);color:#ffe28c;font-weight:bold;white-space:nowrap;display:block;line-height:1.12;padding:4px 0}
+#mid-read{margin-top:3px;line-height:1.35}
+#balance-preset{font-size:.78rem;width:100%;margin-top:5px;padding:0 4px}
+.controls h2{margin-bottom:5px}.range-text{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.84rem}
+.range-text strong{color:#b1d1ff;text-align:right;font-variant-numeric:tabular-nums}
+.resistors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.branch{border:1px solid #627593;background:#10223f;border-radius:8px;padding:7px;min-width:0}
+.branch.right{background:#352132;border-color:#845c74}
+.branch h3{font-size:.8rem;margin:0 0 4px}.branch>div+div{margin-top:2px}
+.after{margin-top:10px}canvas{width:100%;height:100%;display:block}
+.wire{stroke:#9eb9d8;stroke-width:2.6;fill:none}.resistor-body{fill:#233c5c;stroke:#abc6df;stroke-width:2}
+.v-wire{stroke:#ffdc7b;stroke-width:2;fill:none}.node{stroke:#152743;stroke-width:2;fill:#d8e8f9}
+.left-node{fill:#82b8ff}.right-node{fill:#ff9eac}
+svg text{font:700 20px Arial,sans-serif;fill:#e4f1ff}
+svg .pol{fill:#ffdc7b;font-size:16px}
+.energy-charge{stroke:#131e34;stroke-width:1.5}
+@media(max-height:540px) and (min-width:565px){.experiment{display:grid;grid-template-columns:minmax(210px,.9fr) minmax(240px,1fr);gap:9px;align-items:start}.rail{margin-bottom:0;top:6px}.rail svg{max-height:158px}}
+@media(min-width:800px){.experiment{display:grid;grid-template-columns:minmax(350px,1.1fr) minmax(350px,1fr);gap:12px;align-items:start}.rail{margin-bottom:0;top:6px}.rail svg{max-height:235px}}
+</style>
+<script defer src="chart-4.4.9.js"></script>
 </head>
-<body class="p-2 md:p-8">
-    <div class="max-w-7xl mx-auto">
-        <header class="mb-6 text-center px-4">
-            <h1 class="text-2xl md:text-3xl font-bold text-slate-800">CIE 9702 Bridge Analyzer</h1>
-            <p class="text-sm md:text-base text-slate-600">Potential drops across a Wheatstone Bridge.</p>
-        </header>
-
-        <!-- Use a responsive grid: 1 col on mobile, 3 cols on desktop -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
-            
-            <!-- Column 1: Controls -->
-            <div class="bg-white p-4 md:p-6 rounded-xl shadow-sm border border-slate-200 order-2 lg:order-1">
-                <h2 class="text-lg font-semibold mb-4 text-slate-700">Circuit Controls</h2>
-                
-                <div class="mb-6">
-                    <div class="flex justify-between mb-2">
-                        <label class="text-sm font-medium text-slate-700">Supply Voltage (E)</label>
-                        <span class="text-sm font-bold text-blue-600"><span id="e-val">12</span>V</span>
-                    </div>
-                    <input type="range" id="E" min="2" max="24" value="12" class="slider">
-                </div>
-
-                <div class="space-y-4 md:space-y-6">
-                    <!-- Branch Group 1 -->
-                    <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
-                        <h3 class="font-bold text-blue-700 text-xs mb-3 uppercase tracking-wider">Left Branch (ABC)</h3>
-                        <div class="mb-4">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">R1: <span id="r1-val">100</span>Ω</label>
-                            <input type="range" id="R1" min="10" max="500" value="100" class="slider">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">R2: <span id="r2-val">100</span>Ω</label>
-                            <input type="range" id="R2" min="10" max="500" value="100" class="slider">
-                        </div>
-                    </div>
-
-                    <!-- Branch Group 2 -->
-                    <div class="p-3 bg-red-50 rounded-lg border border-red-100">
-                        <h3 class="font-bold text-red-700 text-xs mb-3 uppercase tracking-wider">Right Branch (ADC)</h3>
-                        <div class="mb-4">
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">R3: <span id="r3-val">100</span>Ω</label>
-                            <input type="range" id="R3" min="10" max="500" value="100" class="slider">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">R4: <span id="r4-val">200</span>Ω</label>
-                            <input type="range" id="R4" min="10" max="500" value="200" class="slider">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6 p-4 bg-slate-900 rounded-lg text-white">
-                    <div class="text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Digital Multimeter</div>
-                    <div class="flex justify-between items-baseline">
-                        <span class="text-xs font-medium text-slate-300">V<sub>BC</sub>:</span>
-                        <span id="v-reading" class="text-2xl font-mono font-bold text-yellow-400">-- V</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Column 2: Circuit Diagram -->
-            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 order-1 lg:order-2 flex flex-col items-center">
-                <h2 class="text-lg font-semibold mb-2 text-slate-700 w-full text-center lg:text-left">Circuit Map</h2>
-                <div class="w-full max-w-[320px] md:max-w-md aspect-square relative">
-                    <svg id="circuit-svg" viewBox="0 0 400 400" class="w-full h-full">
-                        <line x1="50" y1="50" x2="350" y2="50" class="wire" />
-                        <line x1="50" y1="350" x2="350" y2="350" class="wire" />
-                        <line x1="50" y1="50" x2="50" y2="350" class="wire" />
-                        <line x1="150" y1="50" x2="150" y2="350" class="wire" />
-                        <line x1="300" y1="50" x2="300" y2="350" class="wire" />
-
-                        <path class="voltmeter-wire" d="M 150 200 L 225 200 M 225 200 L 300 200" />
-                        <circle cx="225" cy="200" r="18" fill="white" stroke="#f59e0b" stroke-width="2" />
-                        <text x="219" y="206" font-size="16" font-weight="bold" fill="#f59e0b">V</text>
-
-                        <path class="main-current" d="M 50 185 L 50 50 L 350 50" />
-                        <path class="main-current" d="M 150 50 L 150 350" />
-                        <path class="main-current" d="M 300 50 L 300 350" />
-                        <path class="main-current" d="M 350 350 L 50 350 L 50 215" />
-                        
-                        <rect x="30" y="185" width="40" height="30" fill="white" />
-                        <line x1="30" y1="185" x2="70" y2="185" stroke="black" stroke-width="3" />
-                        <line x1="40" y1="195" x2="60" y2="195" stroke="black" stroke-width="1.5" />
-                        <line x1="30" y1="205" x2="70" y2="205" stroke="black" stroke-width="3" />
-                        <line x1="40" y1="215" x2="60" y2="215" stroke="black" stroke-width="1.5" />
-                        
-                        <rect x="135" y="80" width="30" height="60" class="resistor-body" />
-                        <text x="110" y="115" font-size="12" font-weight="bold">R1</text>
-                        <rect x="135" y="260" width="30" height="60" class="resistor-body" />
-                        <text x="110" y="295" font-size="12" font-weight="bold">R2</text>
-                        <rect x="285" y="80" width="30" height="60" class="resistor-body" />
-                        <text x="320" y="115" font-size="12" font-weight="bold">R3</text>
-                        <rect x="285" y="260" width="30" height="60" class="resistor-body" />
-                        <text x="320" y="295" font-size="12" font-weight="bold">R4</text>
-
-                        <circle id="p1" r="5" class="energy-charge" />
-                        <circle id="p2" r="5" class="energy-charge" />
-
-                        <circle cx="150" cy="50" r="4" fill="#334155" />
-                        <text x="155" y="45" font-size="12" font-weight="bold">A</text>
-                        <circle cx="150" cy="200" r="6" fill="#2563eb" />
-                        <text x="130" y="205" font-size="12" font-weight="bold">B</text>
-                        <circle cx="300" cy="200" r="6" fill="#dc2626" />
-                        <text x="315" y="205" font-size="12" font-weight="bold">C</text>
-                        <circle cx="150" cy="350" r="4" fill="#334155" />
-                        <text x="155" y="365" font-size="12" font-weight="bold">D</text>
-                    </svg>
-                </div>
-            </div>
-
-            <!-- Column 3: Graph -->
-            <div class="bg-white p-4 md:p-6 rounded-xl shadow-sm border border-slate-200 order-3 flex flex-col min-h-[300px]">
-                <h2 class="text-lg font-semibold mb-4 text-slate-700">Potential Gradient</h2>
-                <div class="flex-grow h-full min-h-[250px] relative">
-                    <canvas id="potGraph"></canvas>
-                </div>
-                <p class="mt-4 text-[10px] md:text-xs text-slate-500 italic">
-                    Markers show current energy level. Vertical gap at 'Mid' is the PD.
-                </p>
-            </div>
-
-        </div>
+<body><main>
+<header><h1>Voltage Bridge</h1><p class="subtitle">Change a resistor to see when the midpoints balance.</p></header>
+<div class="experiment">
+<section class="panel rail" aria-label="Bridge circuit and voltmeter">
+    <figure>
+        <svg id="circuit-svg" viewBox="24 26 316 350" role="img" aria-labelledby="circuit-name">
+            <title id="circuit-name">Wheatstone bridge. A is the positive supply, C the return, B the left midpoint, and D the right midpoint. The voltmeter measures B minus D.</title>
+            <path class="wire" d="M52 185 V50 H300 V350 H52 V215 M150 50 V350"/>
+            <path class="v-wire" d="M150 200 H300"/>
+            <circle cx="225" cy="200" r="20" fill="#182d4a" stroke="#ffdc7b" stroke-width="2.4"/>
+            <text x="225" y="207" class="pol" text-anchor="middle">V</text>
+            <text x="178" y="190" class="pol">+</text><text x="264" y="190" class="pol">−</text>
+            <line x1="32" y1="185" x2="72" y2="185" stroke="#e5f2ff" stroke-width="3"/>
+            <line x1="42" y1="195" x2="62" y2="195" stroke="#e5f2ff" stroke-width="2"/>
+            <line x1="32" y1="205" x2="72" y2="205" stroke="#e5f2ff" stroke-width="3"/>
+            <line x1="42" y1="215" x2="62" y2="215" stroke="#e5f2ff" stroke-width="2"/>
+            <text x="34" y="240">E</text>
+            <rect x="135" y="82" width="30" height="65" class="resistor-body"/>
+            <text x="94" y="121">R1</text><rect x="135" y="253" width="30" height="65" class="resistor-body"/>
+            <text x="94" y="292">R2</text>
+            <rect x="285" y="82" width="30" height="65" class="resistor-body"/>
+            <text x="241" y="121">R3</text><rect x="285" y="253" width="30" height="65" class="resistor-body"/>
+            <text x="241" y="292">R4</text>
+            <circle cx="150" cy="50" r="5" class="node"/><text x="162" y="43">A</text>
+            <circle cx="150" cy="200" r="7" class="node left-node"/><text x="121" y="207">B</text>
+            <circle cx="300" cy="200" r="7" class="node right-node"/><text x="315" y="207">D</text>
+            <circle cx="150" cy="350" r="5" class="node"/><text x="164" y="370">C</text>
+            <circle id="p1" r="6" class="energy-charge"/><circle id="p2" r="6" class="energy-charge"/>
+        </svg>
+    </figure>
+    <div class="meter">
+        <h2>Meter: V<sub>B</sub> − V<sub>D</sub></h2>
+        <output id="v-reading" class="read" aria-live="off">−2.00 V</output>
+        <p class="note" id="mid-read">B 6.00 V · D 8.00 V</p>
+        <p class="note" id="meter-state" role="status">D is higher</p>
+        <button type="button" class="primary" id="balance-preset">Balanced preset</button>
     </div>
+</section>
+<section class="panel controls" aria-label="Circuit sliders">
+    <h2>Circuit controls</h2>
+    <div><label class="range-text" for="E"><span>Supply (E)</span>
+        <strong><span id="e-val">12</span> V</strong></label>
+        <input type="range" id="E" min="2" max="24" value="12" step="1"></div>
+    <div class="resistors">
+        <div class="branch"><h3>Left · A–B–C</h3><div><label class="range-text" for="R1"><span>R1</span>
+        <strong><span id="r1-val">100</span> Ω</strong></label>
+        <input type="range" id="R1" min="10" max="500" value="100" step="1"></div><div><label class="range-text" for="R2"><span>R2</span>
+        <strong><span id="r2-val">100</span> Ω</strong></label>
+        <input type="range" id="R2" min="10" max="500" value="100" step="1"></div></div>
+        <div class="branch right"><h3>Right · A–D–C</h3><div><label class="range-text" for="R3"><span>R3</span>
+        <strong><span id="r3-val">100</span> Ω</strong></label>
+        <input type="range" id="R3" min="10" max="500" value="100" step="1"></div><div><label class="range-text" for="R4"><span>R4</span>
+        <strong><span id="r4-val">200</span> Ω</strong></label>
+        <input type="range" id="R4" min="10" max="500" value="200" step="1"></div></div>
+    </div>
+    <p class="subtitle">The bridge balances when R1/R2 = R3/R4. C is the 0 V reference.</p>
+</section>
+</div>
+<section class="panel after" aria-label="Potential graph">
+    <h2>Potential along each branch</h2>
+    <p class="note">The vertical gap at “Midpoint” is the meter difference in magnitude.</p>
+    <div class="chart-container"><canvas id="potGraph" role="img" aria-label="Potential along branches A–B–C and A–D–C"></canvas><p id="bridge-chart-message" class="note" hidden>Graph unavailable. The circuit and meter still work.</p></div>
+</section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
 
-    <script>
-        const ctx = document.getElementById('potGraph').getContext('2d');
-        let chart;
-        let animationFrame;
-        let progress = 0;
+const $=id=>document.getElementById(id);
+const controls=['E','R1','R2','R3','R4'];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const ctx=$('potGraph').getContext('2d');
+let chart=null, values=null, frame=0, t0=0, currentIndex=-1;
 
-        const inputs = ['E', 'R1', 'R2', 'R3', 'R4'];
+function format(v){return (Math.abs(v)<.0005 ? 0 : v).toFixed(2).replace('-','−');}
 
-        function calculate() {
-            const E = parseFloat(document.getElementById('E').value);
-            const R1 = parseFloat(document.getElementById('R1').value);
-            const R2 = parseFloat(document.getElementById('R2').value);
-            const R3 = parseFloat(document.getElementById('R3').value);
-            const R4 = parseFloat(document.getElementById('R4').value);
+function calculate(){
+    const [E,R1,R2,R3,R4]=controls.map(id=>Number($(id).value));
+    controls.forEach((id,i)=>$(id.toLowerCase()+'-val').textContent=[E,R1,R2,R3,R4][i]);
+    const B=E*R2/(R1+R2), D=E*R4/(R3+R4);
+    const balanced=R1*R4===R2*R3;
+    const diff=balanced?0:B-D;
+    const display=balanced?'0.00 V':(Math.abs(diff)<.005?(diff>0?'+<0.01 V':'−<0.01 V'):(diff>0?'+':'')+format(diff)+' V');
+    $('v-reading').value=display;
+    $('mid-read').textContent='B '+format(B)+' V · D '+format(D)+' V';
+    const status=balanced?'Balanced':diff>0?'B is higher':'D is higher';
+    if($('meter-state').textContent!==status) $('meter-state').textContent=status;
+    values={E,B,D};
+    updateGraph();
+    if(motion.matches) setMarkers(.5);
+}
 
-            document.getElementById('e-val').innerText = E;
-            document.getElementById('r1-val').innerText = R1;
-            document.getElementById('r2-val').innerText = R2;
-            document.getElementById('r3-val').innerText = R3;
-            document.getElementById('r4-val').innerText = R4;
+function updateGraph(){
+    if(!window.Chart||!ctx){$('bridge-chart-message').hidden=false;return;}
+    const {E,B,D}=values;
+    const columns=['A','R1 / R3','Midpoint','R2 / R4','C'];
+    const a=[E,E,B,B,0];
+    const b=[E,E,D,D,0];
+    const config=(label,data,borderColor,borderDash=[])=>({
+        label,data,borderColor,backgroundColor:borderColor,borderDash,tension:0,borderWidth:2,
+        pointRadius:context=>context.dataIndex===currentIndex ? 6:3
+    });
+    if(!chart){
+        Chart.defaults.color='#d0ddf0';
+        chart=new Chart(ctx,{
+            type:'line',data:{labels:columns,datasets:[config('A–B–C',a,'#8db9ff'),config('A–D–C',b,'#ff9eae',[6,4])]},
+            options:{responsive:true,maintainAspectRatio:false,animation:false,
+                scales:{y:{beginAtZero:true,max:E,title:{display:true,text:'Potential / V'},grid:{color:'#637d9e44'}},x:{grid:{display:false}}},
+                plugins:{legend:{position:'bottom',labels:{boxWidth:15}}}}
+        });
+    }else{
+        chart.data.datasets[0].data=a;
+        chart.data.datasets[1].data=b;
+        chart.options.scales.y.max=E;
+        chart.update('none');
+    }
+}
 
-            const potentials = {
-                'A': E,
-                'B': E * (R2 / (R1 + R2)),
-                'C': E * (R4 / (R3 + R4)),
-                'D': 0
-            };
+function setMarkers(progress){
+    if(!values)return;
+    const {E,B,D}=values;
+    const y=50+300*progress;
+    const v=mid=>progress<=.5 ? E-2*progress*(E-mid) : mid*(2-2*progress);
+    for(const [id,x,mid] of [['p1',150,B],['p2',300,D]]){
+        const marker=$(id);
+        marker.setAttribute('cx',x);marker.setAttribute('cy',y);
+        marker.setAttribute('fill','hsl('+(40+180*v(mid)/E)+',90%,74%)');
+    }
+    const index=Math.min(4,Math.round(progress*4));
+    if(index!==currentIndex){
+        currentIndex=index;
+        if(chart)chart.update('none');
+    }
+}
 
-            const diff = Math.abs(potentials['B'] - potentials['C']);
-            document.getElementById('v-reading').innerText = diff.toFixed(2) + " V";
-            
-            updateChart(E, potentials);
-            animate(E, potentials);
-        }
+function animate(now){
+    if(!t0)t0=now;
+    setMarkers(((now-t0)%4000)/4000);
+    frame=requestAnimationFrame(animate);
+}
 
-        function animate(E, potentials) {
-            progress += 0.005;
-            if (progress > 1) progress = 0;
+function syncMotion(){
+    cancelAnimationFrame(frame);
+    if(motion.matches) setMarkers(.5);
+    else if(!document.hidden){t0=0;frame=requestAnimationFrame(animate);}
+}
+if(motion.addEventListener)motion.addEventListener('change',syncMotion);
+else if(motion.addListener)motion.addListener(syncMotion);
+document.addEventListener('visibilitychange',syncMotion);
+controls.forEach(id=>$(id).addEventListener('input',calculate));
+$('balance-preset').addEventListener('click',()=>{
+    $('R3').value=$('R1').value;
+    $('R4').value=$('R2').value;
+    calculate();
+});
+calculate();syncMotion();
 
-            const p1 = document.getElementById('p1');
-            const p2 = document.getElementById('p2');
-
-            const y = 50 + (progress * 300);
-            p1.setAttribute('cx', 150);
-            p1.setAttribute('cy', y);
-            p2.setAttribute('cx', 300);
-            p2.setAttribute('cy', y);
-
-            const getCol = (v) => `hsl(${220 * (v / E)}, 80%, 60%)`;
-            
-            let v_left = y < 200 ? E - (E-potentials['B'])*((y-50)/150) : potentials['B'] - (potentials['B']*((y-200)/150));
-            p1.setAttribute('fill', getCol(v_left));
-
-            let v_right = y < 200 ? E - (E-potentials['C'])*((y-50)/150) : potentials['C'] - (potentials['C']*((y-200)/150));
-            p2.setAttribute('fill', getCol(v_right));
-
-            if (chart && chart.data.datasets.length > 0) {
-                const step = progress * 5;
-                const idx = Math.floor(step);
-                chart.data.datasets.forEach((ds) => {
-                    ds.pointRadius = (context) => (context.dataIndex === idx ? 8 : 4);
-                    ds.pointHoverRadius = (context) => (context.dataIndex === idx ? 8 : 4);
-                });
-                chart.update('none');
-            }
-
-            cancelAnimationFrame(animationFrame);
-            animationFrame = requestAnimationFrame(() => calculate());
-        }
-
-        function updateChart(E, potentials) {
-            const labels = ['Wire A', 'Top R', 'Mid', 'Bot R', 'Wire D', 'End'];
-            
-            const datasets = [
-                {
-                    label: 'Path B',
-                    data: [E, E, potentials['B'], potentials['B'], 0, 0],
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                    borderWidth: 2,
-                    tension: 0,
-                    pointRadius: 4,
-                },
-                {
-                    label: 'Path C',
-                    data: [E, E, potentials['C'], potentials['C'], 0, 0],
-                    borderColor: '#dc2626',
-                    backgroundColor: 'rgba(220, 38, 38, 0.1)',
-                    borderWidth: 2,
-                    tension: 0,
-                    pointRadius: 4,
-                }
-            ];
-
-            if (chart) {
-                chart.data.datasets = datasets;
-                chart.options.scales.y.max = E > 12 ? Math.ceil(E/4)*4 : 12;
-                chart.update('none');
-            } else {
-                chart = new Chart(ctx, {
-                    type: 'line',
-                    data: { labels, datasets },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        scales: {
-                            y: { beginAtZero: true, max: 12, title: { display: true, text: 'V' } },
-                            x: { grid: { display: false } }
-                        },
-                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
-                    }
-                });
-            }
-        }
-
-        inputs.forEach(id => document.getElementById(id).addEventListener('input', calculate));
-        window.onload = () => { calculate(); };
-    </script>
+});
+</script>
 </body>
 </html>

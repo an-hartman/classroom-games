@@ -1,354 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Fall & Air Resistance Simulator</title>
-    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.absolute{position:absolute}.relative{position:relative}.left-0{left:0}.top-0{top:0}.z-10{z-index:10}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mr-2{margin-right:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-6{height:1.5rem}.w-12{width:3rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-4{border-width:4px}.border-none{border-style:none}.bg-cyan-900\/30{background-color:rgba(22,78,99,.3)}.bg-fuchsia-900\/30{background-color:rgba(112,26,117,.3)}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(240 171 252/var(--tw-text-opacity,1))}.text-fuchsia-400{--tw-text-opacity:1;color:rgb(232 121 249/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.accent-cyan-400{accent-color:#22d3ee}.accent-fuchsia-400{accent-color:#e879f9}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow-md{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in{transition-timing-function:cubic-bezier(.4,0,1,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.checked\:left-6:checked{left:1.5rem}.checked\:border-cyan-400:checked{--tw-border-opacity:1;border-color:rgb(34 211 238/var(--tw-border-opacity,1))}@media (min-width:1024px){.lg\:w-5\/12{width:41.666667%}.lg\:w-7\/12{width:58.333333%}.lg\:flex-row{flex-direction:row}}</style>
-    <script src="chart-4.4.9.js"></script>
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-            color: #e2e8f0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-            position: relative;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Free Fall & Air Resistance Simulator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1426;--card:#142239;--edge:#354864;--ink:#edf5ff;--muted:#c2d0e4;--accent:#a1c9ff}
+*{box-sizing:border-box}
+html{font:16px/1.45 Arial,sans-serif}
+body{margin:0;background:linear-gradient(160deg,#132947,var(--bg) 390px);color:var(--ink);min-height:100vh}
+main{max-width:1030px;padding:12px clamp(10px,3vw,24px) 26px;margin:auto}
+header{margin:1px 0 10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.42rem,6vw,2.25rem);line-height:1.05;letter-spacing:-.025em}
+h2{font-size:1.04rem}h3{font-size:.92rem}
+.subtitle{color:var(--muted);font-size:.88rem;margin-top:4px}
+.panel{background:linear-gradient(154deg,#1c304d,var(--card) 84%);border:1px solid var(--edge);border-radius:14px;padding:12px;min-width:0}
+button,select{font:inherit;color:var(--ink);background:#233852;border:1px solid #637d9e;border-radius:9px;padding:0 11px;min-height:44px}
+button{font-weight:bold;cursor:pointer;touch-action:manipulation}
+button[disabled]{opacity:.6;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#0a213e}
+:focus-visible{outline:3px solid #ffe292;outline-offset:2px}
+input[type=range]{width:100%;height:34px;margin:0;accent-color:#a1c9ff;display:block;cursor:pointer}
+details>summary{font-weight:bold;min-height:44px;padding:10px 2px;cursor:pointer}
+output,.numeric{font-variant-numeric:tabular-nums}
+.note{font-size:.81rem;color:var(--muted)}
+.chart-container{height:220px;margin-top:6px;position:relative}
+[hidden]{display:none!important}
 
-        /* Brilliant Crystal Background Blobs */
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: 0;
-            animation: float 12s infinite ease-in-out alternate;
-            opacity: 0.4;
-        }
-        .blob-1 { width: 400px; height: 400px; background: #06b6d4; top: -100px; left: -100px; }
-        .blob-2 { width: 500px; height: 500px; background: #d946ef; bottom: -150px; right: -100px; animation-delay: -5s; }
-        .blob-3 { width: 300px; height: 300px; background: #8b5cf6; top: 40%; left: 50%; transform: translate(-50%, -50%); animation-delay: -2s; }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 50px) scale(1.1); }
-        }
-
-        /* Dark Glassmorphism Styles */
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-            border-radius: 24px;
-            z-index: 10;
-            position: relative;
-        }
-
-        .glass-input {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(4px);
-            transition: all 0.3s ease;
-        }
-        .glass-input:focus {
-            outline: none;
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.5);
-        }
-
-        .glass-button {
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            color: white;
-        }
-        .glass-button:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px 0 rgba(6, 182, 212, 0.3);
-            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.1));
-        }
-        .glass-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* Simulation Area Styles */
-        .simulation-container {
-            position: relative;
-            height: 400px;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
-            display: flex;
-            justify-content: space-around;
-            padding: 0 20px;
-        }
-
-        .ruler {
-            position: absolute;
-            left: 10px;
-            top: 0;
-            bottom: 30px;
-            width: 20px;
-            border-right: 2px solid rgba(255,255,255,0.1);
-        }
-
-        .ruler-mark {
-            position: absolute;
-            right: 0;
-            width: 10px;
-            border-top: 2px solid rgba(255,255,255,0.1);
-            font-size: 10px;
-            color: #94a3b8;
-            transform: translateY(-50%);
-            display: flex;
-            align-items: center;
-        }
-        .ruler-mark span {
-            position: absolute;
-            left: 15px;
-        }
-
-        .ground {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 30px;
-            background: rgba(15, 23, 42, 0.8);
-            border-top: 2px dashed rgba(6, 182, 212, 0.5);
-            border-radius: 0 0 16px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: #38bdf8;
-            letter-spacing: 2px;
-            box-shadow: 0 -5px 15px rgba(6, 182, 212, 0.1);
-            z-index: 20;
-        }
-
-        .track {
-            position: relative;
-            width: 100px;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Crystal Glowing Objects */
-        .falling-object {
-            position: absolute;
-            bottom: 30px; 
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-            transition: width 0.3s, height 0.3s;
-            transform: translateX(-50%);
-            left: 50%;
-            z-index: 10; /* Keep active objects above ghosts */
-        }
-
-        .obj-a { 
-            background: radial-gradient(circle at 30% 30%, #a5f3fc, #06b6d4, #164e63); 
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.8), inset -4px -4px 10px rgba(0,0,0,0.6);
-            border: 2px solid rgba(165, 243, 252, 0.8);
-        }
-        .obj-b { 
-            background: radial-gradient(circle at 30% 30%, #fbcfe8, #d946ef, #701a75); 
-            box-shadow: 0 0 25px rgba(217, 70, 239, 0.8), inset -4px -4px 10px rgba(0,0,0,0.6);
-            border: 2px solid rgba(251, 207, 232, 0.8);
-        }
-
-        /* Ghost Snapshot Style */
-        .ghost {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.25;
-            pointer-events: none;
-            transform: translateX(-50%);
-            left: 50%;
-            z-index: 5;
-            transition: bottom 0.1s linear;
-        }
-
-        /* Custom Toggle Switch */
-        .toggle-checkbox:checked {
-            right: 0;
-            border-color: #06b6d4;
-        }
-        .toggle-checkbox:checked + .toggle-label {
-            background-color: #06b6d4;
-        }
-        
-        .chart-container {
-            position: relative;
-            height: 200px;
-            width: 100%;
-        }
-    </style>
+:root{--a:#80e5ff;--b:#ffb0eb}
+.drop-layout{display:grid;gap:10px}
+#run-state{max-width:76%;font-size:.86rem;color:var(--muted)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-height:28px}
+#global-timer{font-size:1.15rem;font-weight:bold;min-width:4.4em;text-align:right}
+.scene-key{padding:0 0 3px 42px;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:2px;font-size:.79rem;font-weight:bold}
+.a{color:var(--a)}.b{color:var(--b)}
+.simulation-container{height:clamp(168px,35svh,295px);height:clamp(168px,35vh,295px);position:relative;display:grid;grid-template-columns:repeat(2,1fr);padding-left:42px;background:linear-gradient(#07131e,#0e2439);isolation:isolate;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.track{position:relative;min-width:0;height:100%}
+.track:before{content:"";position:absolute;left:50%;top:3px;bottom:28px;border-left:1px dashed #4a6a8a}
+.ruler{position:absolute;left:0;top:0;bottom:0;width:42px;z-index:5;pointer-events:none}
+.ruler-mark{position:absolute;right:0;width:8px;border-top:1px solid #718aa9;transform:translateY(50%);color:#d3def0;font-size:.67rem}
+.ruler-mark span{position:absolute;right:10px;top:0;transform:translateY(-50%);white-space:nowrap}
+.ruler-mark:first-child span{transform:translateY(-95%)}
+.ground{position:absolute;inset:auto 0 0;height:30px;border-top:2px solid #6ba6cd;background:#142b44;z-index:4;text-align:center;padding-top:5px;font-size:.76rem;color:#c2def1}
+.falling-object,.ghost{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;color:#10213a;font-weight:bold;text-shadow:none;z-index:2}
+.obj-a{background:#80e5ff;border:2px solid #b1f0ff}.obj-b{background:#ffb0eb;border:2px solid #ffd8f2}
+.ghost{opacity:.27;pointer-events:none;z-index:1}
+.actions,.comparison-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.comparison-stats>div{border:1px solid var(--edge);border-radius:8px;padding:6px 8px;min-width:0;background:#101e34}
+.comparison-stats b{font-size:.78rem}.comparison-stats output{display:block;font-weight:bold}.comparison-stats small{color:var(--muted);display:block;min-height:1.2em;font-size:.76rem}
+.preset{display:flex;gap:6px 9px;align-items:center;flex-wrap:wrap}
+.preset button{margin-right:2px}.preset .note{flex:1 1 150px}
+.field-grid{display:grid;gap:10px}
+.fields{display:grid;gap:7px;padding:8px;border:1px solid var(--edge);border-radius:9px}
+.fields label{display:block;font-size:.85rem}.fields select{width:100%;margin-top:3px}
+.switches{display:flex;flex-wrap:wrap;gap:2px 15px;margin:3px 0 5px}
+.switches label{display:flex;align-items:center;gap:6px;min-height:42px;font-size:.87rem}
+.switches input{height:19px;width:19px;margin:0;accent-color:var(--accent)}
+#env-desc{font-size:.82rem;color:var(--muted);margin:5px 0 9px}
+@media(min-width:490px){.field-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:780px){.drop-layout{grid-template-columns:1.07fr 1fr;align-items:start}.scene{grid-row:span 2}.graph{grid-column:1/-1}}
+</style>
+<script defer src="chart-4.4.9.js"></script>
 </head>
-<body class="text-gray-200 p-4 py-10">
-
-    <div aria-hidden="true" style="position:fixed;inset:0;overflow:hidden;pointer-events:none"><div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div></div>
-
-    <div class="glass-panel w-full max-w-6xl p-6 flex flex-col lg:flex-row gap-8">
-        
-        <!-- Left Panel: Controls -->
-        <div class="w-full lg:w-5/12 flex flex-col justify-between">
-            <div>
-                <h1 class="text-3xl font-bold mb-1 text-white tracking-tight">Free Fall Simulator</h1>
-                <p class="text-sm text-gray-300 mb-4 font-medium">Compare how mass, size, air resistance, and <b class="text-cyan-400">planetary gravity</b> affect falling objects.</p>
-
-                <!-- Environment Settings -->
-                <div class="glass-panel p-4 border-none shadow-sm bg-white/5 mb-4">
-                    <h3 class="font-bold text-white mb-3 flex items-center gap-2">🌍 Environment</h3>
-                    
-                    <!-- Air Resistance Toggle -->
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-semibold text-gray-200">Air Resistance (Drag)</span>
-                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
-                            <input type="checkbox" name="toggle" id="air-resistance" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-slate-800 border-4 appearance-none cursor-pointer transition-all duration-300 z-10 top-0 left-0 checked:left-6 checked:border-cyan-400"/>
-                            <label for="air-resistance" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer transition-colors duration-300"></label>
-                        </div>
-                    </div>
-                    
-                    <!-- Ghost Snapshot Toggle -->
-                    <div class="flex items-center justify-between mt-3">
-                        <span class="text-sm font-semibold text-gray-200">Ghost Snapshots (1s intervals)</span>
-                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
-                            <input type="checkbox" id="ghost-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-slate-800 border-4 appearance-none cursor-pointer transition-all duration-300 z-10 top-0 left-0 checked:left-6 checked:border-cyan-400"/>
-                            <label for="ghost-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer transition-colors duration-300"></label>
-                        </div>
-                    </div>
-                    
-                    <p class="text-xs text-gray-400 mt-3" id="env-desc">Objects will experience drag proportional to their size and speed.</p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <!-- Object A Controls -->
-                    <div class="glass-panel p-4 border-none shadow-sm bg-cyan-900/30">
-                        <h3 class="font-bold text-cyan-400 mb-3 drop-shadow-md">💎 Object A</h3>
-                        
-                        <label class="block text-xs font-semibold text-gray-300 mb-1">Location:</label>
-                        <select id="planet-a" class="w-full glass-input bg-transparent text-white p-1.5 rounded-lg mb-2 text-xs outline-none">
-                            <option value="9.81" class="text-black">Earth (9.81 m/s²)</option>
-                            <option value="1.62" class="text-black">Moon (1.62 m/s²)</option>
-                            <option value="3.71" class="text-black">Mars (3.71 m/s²)</option>
-                            <option value="8.87" class="text-black">Venus (8.87 m/s²)</option>
-                            <option value="24.79" class="text-black">Jupiter (24.79 m/s²)</option>
-                        </select>
-
-                        <label class="block text-xs font-semibold text-gray-300 mb-1 mt-2">Mass (kg): <span id="val-mass-a" class="text-cyan-300">10</span></label>
-                        <input type="range" id="mass-a" min="0.1" max="50" step="0.1" value="10" class="w-full accent-cyan-400">
-                        
-                        <label class="block text-xs font-semibold text-gray-300 mb-1 mt-3">Radius (m): <span id="val-rad-a" class="text-cyan-300">0.5</span></label>
-                        <input type="range" id="rad-a" min="0.1" max="2" step="0.1" value="0.5" class="w-full accent-cyan-400">
-                        
-                        <label class="block text-xs font-semibold text-gray-300 mb-1 mt-3">Drop Height (m): <span id="val-height-a" class="text-cyan-300">100</span></label>
-                        <input type="range" id="height-a" min="10" max="100" step="5" value="100" class="w-full accent-cyan-400">
-                    </div>
-
-                    <!-- Object B Controls -->
-                    <div class="glass-panel p-4 border-none shadow-sm bg-fuchsia-900/30">
-                        <h3 class="font-bold text-fuchsia-400 mb-3 drop-shadow-md">💎 Object B</h3>
-                        
-                        <label class="block text-xs font-semibold text-gray-300 mb-1">Location:</label>
-                        <select id="planet-b" class="w-full glass-input bg-transparent text-white p-1.5 rounded-lg mb-2 text-xs outline-none">
-                            <option value="9.81" class="text-black">Earth (9.81 m/s²)</option>
-                            <option value="1.62" class="text-black">Moon (1.62 m/s²)</option>
-                            <option value="3.71" class="text-black" selected>Mars (3.71 m/s²)</option>
-                            <option value="8.87" class="text-black">Venus (8.87 m/s²)</option>
-                            <option value="24.79" class="text-black">Jupiter (24.79 m/s²)</option>
-                        </select>
-
-                        <label class="block text-xs font-semibold text-gray-300 mb-1 mt-2">Mass (kg): <span id="val-mass-b" class="text-fuchsia-300">10</span></label>
-                        <input type="range" id="mass-b" min="0.1" max="50" step="0.1" value="10" class="w-full accent-fuchsia-400">
-                        
-                        <label class="block text-xs font-semibold text-gray-300 mb-1 mt-3">Radius (m): <span id="val-rad-b" class="text-fuchsia-300">0.5</span></label>
-                        <input type="range" id="rad-b" min="0.1" max="2" step="0.1" value="0.5" class="w-full accent-fuchsia-400">
-                        
-                        <label class="block text-xs font-semibold text-gray-300 mb-1 mt-3">Drop Height (m): <span id="val-height-b" class="text-fuchsia-300">100</span></label>
-                        <input type="range" id="height-b" min="10" max="100" step="5" value="100" class="w-full accent-fuchsia-400">
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 mt-6">
-                <button id="btn-reset" onclick="resetSimulation()" class="glass-button w-full py-3 rounded-xl font-bold text-gray-300 text-md tracking-wide">
-                    Reset
-                </button>
-                <button id="btn-start" onclick="startSimulation()" class="glass-button w-full py-3 rounded-xl font-bold text-white text-md tracking-wide">
-                    Drop Objects
-                </button>
-            </div>
-        </div>
-
-        <!-- Right Panel: Visualization -->
-        <div class="w-full lg:w-7/12 flex flex-col items-center">
-            
-            <div class="glass-panel px-6 py-2 mb-4 w-full flex justify-between items-center bg-white/5">
-                <span class="font-bold text-gray-400 uppercase tracking-widest text-sm">Timer</span>
-                <span id="global-timer" class="text-3xl font-mono font-bold text-white">0.00 s</span>
-            </div>
-
-            <div class="simulation-container" id="sim-container">
-                <div id="ruler" class="ruler"></div>
-                <div class="ground">GROUND</div>
-
-                <!-- Track A -->
-                <div class="track" id="track-a">
-                    <div id="obj-a-visual" class="falling-object obj-a">A</div>
-                </div>
-
-                <!-- Track B -->
-                <div class="track" id="track-b">
-                    <div id="obj-b-visual" class="falling-object obj-b">B</div>
-                </div>
-            </div>
-
-            <!-- Live Stats -->
-            <div class="grid grid-cols-2 w-full gap-4 mt-4">
-                <div class="glass-panel p-3 border-none shadow-sm bg-cyan-900/30 text-center">
-                    <div class="text-xs font-bold text-cyan-400 uppercase">Object A Speed</div>
-                    <div id="stat-speed-a" class="text-xl font-mono font-bold text-white">0.0 m/s</div>
-                    <div id="stat-time-a" class="text-xs text-cyan-300 mt-1 h-4"></div>
-                </div>
-                <div class="glass-panel p-3 border-none shadow-sm bg-fuchsia-900/30 text-center">
-                    <div class="text-xs font-bold text-fuchsia-400 uppercase">Object B Speed</div>
-                    <div id="stat-speed-b" class="text-xl font-mono font-bold text-white">0.0 m/s</div>
-                    <div id="stat-time-b" class="text-xs text-fuchsia-300 mt-1 h-4"></div>
-                </div>
-            </div>
-
-            <!-- Velocity vs Time Graph -->
-            <div class="glass-panel p-4 mt-4 w-full bg-white/5 border-none shadow-sm">
-                <div class="text-xs font-bold text-gray-300 uppercase mb-2">Velocity vs. Time</div>
-                <div class="chart-container">
-                    <canvas id="velocityChart"></canvas>
-                </div>
-            </div>
-
-        </div>
+<body><main>
+<header><h1>Free Fall</h1><p class="subtitle">Same drop. Does air resistance change when each object lands?</p></header>
+<div class="drop-layout">
+<section class="panel scene" aria-label="Drop experiment">
+  <div class="topline"><p id="run-state" role="status">Ready to drop.</p><output id="global-timer" class="numeric" aria-label="Elapsed time" aria-live="off">0.00 s</output></div>
+  <div class="scene-key"><span id="label-a" class="a">A · No drag</span><span id="label-b" class="b">B · With drag</span></div>
+  <div class="simulation-container" id="sim-container" aria-label="Two side-by-side drop tracks">
+      <div id="ruler" class="ruler" aria-hidden="true"></div>
+      <div class="track" id="track-a"><div id="obj-a-visual" class="falling-object obj-a" aria-hidden="true">A</div></div>
+      <div class="track" id="track-b"><div id="obj-b-visual" class="falling-object obj-b" aria-hidden="true">B</div></div>
+      <div class="ground">Ground</div>
+  </div>
+  <div class="actions"><button id="btn-start" type="button" class="primary">Drop</button><button id="btn-reset" type="button">Reset</button></div>
+  <div class="comparison-stats" aria-label="Speed and landing time">
+      <div><b class="a">A · Speed</b><output id="stat-speed-a" aria-live="off">0.0 m/s</output><small id="stat-time-a"></small></div>
+      <div><b class="b">B · Speed</b><output id="stat-speed-b" aria-live="off">0.0 m/s</output><small id="stat-time-b"></small></div>
+  </div>
+</section>
+<section class="panel preset" aria-label="Comparison preset">
+    <button type="button" id="drag-preset">Same drop preset</button>
+    <p class="note">Same height, gravity, mass and radius. Only B experiences drag.</p>
+</section>
+<details class="panel" id="custom-drop">
+    <summary>Custom setup</summary>
+    <div class="switches">
+        <label><input type="checkbox" id="air-resistance" checked> Drag in custom mode</label>
+        <label><input type="checkbox" id="ghost-toggle"> Show 1 s position trails</label>
     </div>
+    <p id="env-desc">Change a setting to switch to custom mode. The drag switch then applies to both objects.</p>
+    <div class="field-grid"><fieldset class="fields"><legend class="a">Object A</legend><label for="planet-a">Gravity<select id="planet-a"><option value="9.81">Earth (9.81 m/s²)</option><option value="1.62">Moon (1.62 m/s²)</option><option value="3.71">Mars (3.71 m/s²)</option><option value="8.87">Venus (8.87 m/s²)</option><option value="24.79">Jupiter (24.79 m/s²)</option></select></label><label for="mass-a">Mass (kg): <output for="mass-a" id="val-mass-a">10</output><input id="mass-a" type="range" min="0.1" max="50" step="0.1" value="10"></label><label for="rad-a">Radius (m): <output for="rad-a" id="val-rad-a">0.5</output><input id="rad-a" type="range" min="0.1" max="2" step="0.1" value="0.5"></label><label for="height-a">Drop height (m): <output for="height-a" id="val-height-a">100</output><input id="height-a" type="range" min="10" max="100" step="5" value="100"></label></fieldset><fieldset class="fields"><legend class="b">Object B</legend><label for="planet-b">Gravity<select id="planet-b"><option value="9.81">Earth (9.81 m/s²)</option><option value="1.62">Moon (1.62 m/s²)</option><option value="3.71">Mars (3.71 m/s²)</option><option value="8.87">Venus (8.87 m/s²)</option><option value="24.79">Jupiter (24.79 m/s²)</option></select></label><label for="mass-b">Mass (kg): <output for="mass-b" id="val-mass-b">10</output><input id="mass-b" type="range" min="0.1" max="50" step="0.1" value="10"></label><label for="rad-b">Radius (m): <output for="rad-b" id="val-rad-b">0.5</output><input id="rad-b" type="range" min="0.1" max="2" step="0.1" value="0.5"></label><label for="height-b">Drop height (m): <output for="height-b" id="val-height-b">100</output><input id="height-b" type="range" min="10" max="100" step="5" value="100"></label></fieldset></div>
+</details>
+<details class="panel graph">
+    <summary>Velocity–time graph</summary>
+    <p class="note">Downward velocity is positive. Both objects stop when they reach the ground.</p>
+    <div class="chart-container"><canvas id="velocityChart" role="img" aria-label="Velocity versus time for objects A and B"></canvas><p id="drop-chart-message" class="note" hidden>Graph unavailable. The simulation and landing times still work.</p></div>
+</details>
+</div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
 
-    <script>
         // Physics Constants
         const rho = 1.225; // Air density (kg/m^3)
         const Cd = 0.47; // Drag coefficient for a smooth sphere
@@ -373,6 +129,22 @@
 
         // State
         let isRunning = false;
+        let compareDrag = true;
+        const $=id=>document.getElementById(id);
+        const setupControls=['air-resistance','mass-a','rad-a','height-a','planet-a','mass-b','rad-b','height-b','planet-b'];
+        const setStatus=text=>$('run-state').textContent=text;
+        const setRunning=running=>{
+            isRunning=running;
+            btnStart.disabled=running;
+            $('drag-preset').disabled=running;
+            setupControls.forEach(id=>$(id).disabled=running);
+        };
+        function refreshLabels(){
+            const drag=$('air-resistance').checked;
+            $('label-a').textContent=compareDrag ? 'A · No drag' : 'A · '+(drag ? 'With drag' : 'No drag');
+            $('label-b').textContent='B · '+(drag ? 'With drag' : 'No drag');
+            $('env-desc').textContent=compareDrag ? 'Change a setting to switch to custom mode. The drag switch then applies to both objects.' : drag ? 'Both objects experience drag. The model uses fixed air density and drag proportional to cross-sectional area and speed squared.' : 'Both objects fall without drag. The location settings change gravity only.';
+        }
         let animationId = null;
         let lastTimestamp = 0;
         let globalTime = 0;
@@ -386,16 +158,16 @@
         let lastChartUpdate = 0;
 
         let objA = { y: 100, v: 0, m: 10, r: 0.5, g: 9.81, landed: false, landedTime: 0 };
-        let objB = { y: 100, v: 0, m: 10, r: 0.5, g: 3.71, landed: false, landedTime: 0 };
+        let objB = { y: 100, v: 0, m: 10, r: 0.5, g: 9.81, landed: false, landedTime: 0 };
 
         let pxPerMeter = 1;
 
         function initRuler() {
-            const containerHeight = simContainer.clientHeight - GROUND_OFFSET_PX;
+            const containerHeight = Math.max(1, simContainer.clientHeight - GROUND_OFFSET_PX - 57);
             pxPerMeter = containerHeight / MAX_CANVAS_HEIGHT_M;
 
             ruler.innerHTML = '';
-            for (let i = 0; i <= MAX_CANVAS_HEIGHT_M; i += 10) {
+            for (let i = 0; i <= MAX_CANVAS_HEIGHT_M; i += 20) {
                 let mark = document.createElement('div');
                 mark.className = 'ruler-mark';
                 mark.style.bottom = `${(i * pxPerMeter) + GROUND_OFFSET_PX}px`;
@@ -405,7 +177,8 @@
         }
 
         function initChart() {
-            const ctx = document.getElementById('velocityChart').getContext('2d');
+            const ctx = $('velocityChart').getContext('2d');
+            if(!window.Chart || !ctx){$('drop-chart-message').hidden=false;return;}
             Chart.defaults.color = '#94a3b8';
             Chart.defaults.font.family = "'Poppins', sans-serif";
 
@@ -433,26 +206,29 @@
         }
 
         function attachInputListeners() {
-            const inputs = ['mass-a', 'rad-a', 'height-a', 'mass-b', 'rad-b', 'height-b'];
-            inputs.forEach(id => {
-                const el = document.getElementById(id);
-                el.addEventListener('input', (e) => {
-                    document.getElementById('val-' + id).innerText = e.target.value;
-                    if (!isRunning) updateObjectsFromInputs();
-                });
+            setupControls.forEach(id=>$(id).addEventListener('input',()=>{
+                if(isRunning)return;
+                compareDrag=false;
+                if($('val-'+id)) $('val-'+id).textContent=$(id).value;
+                refreshLabels();
+                resetSimulation();
+            }));
+            $('drag-preset').addEventListener('click',()=>{
+                if(isRunning)return;
+                compareDrag=true;
+                $('air-resistance').checked=true;
+                for(const side of ['a','b']){
+                    for(const [param,val] of Object.entries({planet:'9.81',mass:'10',rad:'0.5',height:'100'})){
+                        const id=param+'-'+side;
+                        $(id).value=val;
+                        if($('val-'+id)) $('val-'+id).textContent=val;
+                    }
+                }
+                refreshLabels();
+                resetSimulation();
             });
-
-            ['planet-a', 'planet-b'].forEach(id => {
-                document.getElementById(id).addEventListener('change', () => {
-                    if (!isRunning) updateObjectsFromInputs();
-                });
-            });
-
-            document.getElementById('air-resistance').addEventListener('change', (e) => {
-                const desc = document.getElementById('env-desc');
-                desc.innerText = e.target.checked ? "Objects will experience drag proportional to their size and speed." : "Vacuum mode. Objects fall in a perfect vacuum with no air resistance.";
-                desc.className = e.target.checked ? "text-xs text-gray-400 mt-3" : "text-xs text-fuchsia-400 font-semibold mt-3";
-            });
+            btnStart.addEventListener('click',startSimulation);
+            $('btn-reset').addEventListener('click',resetSimulation);
         }
 
         function updateObjectsFromInputs() {
@@ -478,8 +254,8 @@
         }
 
         function updateVisuals() {
-            const sizeA = 20 + (objA.r * 20);
-            const sizeB = 20 + (objB.r * 20);
+            const sizeA = 17 + (objA.r * 17);
+            const sizeB = 17 + (objB.r * 17);
 
             visualA.style.width = `${sizeA}px`;
             visualA.style.height = `${sizeA}px`;
@@ -505,7 +281,7 @@
 
         function createGhost(obj, type) {
             const ghost = document.createElement('div');
-            const size = 20 + (obj.r * 20);
+            const size = 17 + (obj.r * 17);
             ghost.className = `ghost obj-${type}`;
             ghost.style.width = `${size}px`;
             ghost.style.height = `${size}px`;
@@ -520,9 +296,9 @@
 
         function resetSimulation() {
             cancelAnimationFrame(animationId);
-            isRunning = false;
-            btnStart.disabled = false;
-            btnStart.innerText = "Drop Objects";
+            setRunning(false);
+            btnStart.innerText="Drop";
+            setStatus("Ready to drop.");
             
             clearGhosts();
 
@@ -540,9 +316,9 @@
             updateObjectsFromInputs();
             clearGhosts();
             
-            isRunning = true;
-            btnStart.disabled = true;
-            btnStart.innerText = "Falling...";
+            setRunning(true);
+            btnStart.innerText="Falling…";
+            setStatus("Objects in free fall.");
             
             globalTime = 0;
             lastChartUpdate = 0;
@@ -580,7 +356,8 @@
                 if (o.y > 0) {
                     allLanded = false;
                     let area = Math.PI * o.r * o.r;
-                    let F_drag = hasAir ? (0.5 * rho * Cd * area * o.v * o.v) : 0;
+                    const applyDrag = hasAir && (!compareDrag || data.type==='b');
+                    let F_drag = applyDrag ? (0.5 * rho * Cd * area * o.v * o.v) : 0;
                     let F_grav = o.m * o.g;
                     let a = (F_grav - F_drag) / o.m;
                     
@@ -589,16 +366,18 @@
 
                     if (o.y <= 0) {
                         o.y = 0;
+                        data.statV.textContent = '0.0 m/s';
                         o.v = 0;
                         o.landed = true;
                         o.landedTime = globalTime + dt;
-                        data.statT.innerHTML = `<span class="font-bold">Landed:</span> ${o.landedTime.toFixed(2)}s`;
+                        data.statT.textContent = `Landed: ${o.landedTime.toFixed(2)} s`;
                     } else {
                         data.statV.innerText = `${o.v.toFixed(1)} m/s`;
                     }
                 }
             });
 
+            allLanded = objA.landed && objB.landed;
             globalTime += dt;
             timerDisplay.innerText = `${globalTime.toFixed(2)} s`;
 
@@ -621,25 +400,24 @@
             }
 
             if (allLanded) {
-                isRunning = false;
-                btnStart.disabled = false;
-                btnStart.innerText = "Drop Again";
+                setRunning(false);
+                btnStart.innerText="Replay";
+                const gap=Math.abs(objA.landedTime-objB.landedTime);
+                const earlier=objA.landedTime<objB.landedTime?'A':'B';
+                setStatus(gap<0.005?'Both landed together.':earlier+' landed '+gap.toFixed(2)+' s earlier.');
             } else {
                 animationId = requestAnimationFrame(physicsLoop);
             }
         }
 
-        window.onload = () => {
-            initRuler();
-            initChart();
-            attachInputListeners();
-            updateObjectsFromInputs();
-        };
+        initRuler(); initChart(); attachInputListeners(); updateObjectsFromInputs(); refreshLabels();
         
         window.addEventListener('resize', () => {
             initRuler();
             updateVisuals();
         });
-    </script>
+    
+});
+</script>
 </body>
 </html>

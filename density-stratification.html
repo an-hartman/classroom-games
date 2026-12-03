@@ -313,90 +313,120 @@
         }
 
     </style>
+<style>
+
+body{padding:12px;min-width:0;font-family:Arial,sans-serif;color:#232339;display:block}
+.density-lab{width:100%;max-width:850px;margin:0 auto;position:relative}
+.density-lab h1,.density-lab h2{font-family:inherit}
+.density-head{margin-bottom:10px}.density-head p{margin:0 0 2px;font-size:.74rem;letter-spacing:.12em;color:#5b21a3;font-weight:700;text-transform:uppercase}
+.density-head h1{font-size:clamp(1.6rem,5vw,2.35rem);line-height:1.1;margin:0;font-weight:750}
+.density-demo{padding:12px;border-radius:18px}
+.density-predict{font-size:.87rem;margin:0 0 5px;line-height:1.35}
+.density-stage{display:grid;grid-template-columns:minmax(106px,42%) minmax(0,1fr);gap:12px;min-height:225px;align-items:start}
+.column-model{height:225px;display:flex;justify-content:center;overflow:visible;position:relative}
+.column-canvas{position:relative;width:160px;height:500px;transform:scale(.47);transform-origin:top center;flex:none}
+.liquid-layer{font-size:1rem;color:#231b2d;text-shadow:0 0 3px #fff,0 0 5px #fff}.liquid-layer .inline-density{font-size:.92rem}.grad-mark.major::after{font-size:14px}
+.readout{margin:10px 0 5px;min-width:0}
+.readout h2{font-size:.95rem;font-weight:750;margin:0}.readout-order{color:#514c65;font-size:.75rem;margin:2px 0 4px}
+#column-data{font-size:.78rem;line-height:1.25}
+.depth-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:5px;border-bottom:1px solid #26024020;padding:4px 0}
+.swatch{width:9px;height:9px;border-radius:20px;border:1px solid #1f172c40}
+.depth-density{font-variant-numeric:tabular-nums}.object-result{font-size:.79rem;line-height:1.35;margin-top:7px;color:#382555;border-top:1px solid #26024020;padding-top:6px}
+.starter-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.starter-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:49px;border-radius:9px;font-weight:700;font-size:.85rem;line-height:1.1}
+.starter-actions small{font-size:.7rem;font-weight:normal;margin-top:4px}
+.starter-actions #quick-bead{border-color:#9783bf;background:#efe8ff}
+.toggle-btn.active{background:#ede0ff;border:2px solid #7046a9}
+.density-extras{display:grid;gap:8px;margin-top:10px}
+.extras{padding:0 11px;border-radius:12px}.extras[open]{padding-bottom:11px}
+.extras summary{padding:11px 0;min-height:44px;cursor:pointer;font-size:.9rem;font-weight:700}
+.density-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.density-options button{min-height:46px;width:100%;line-height:1.2;border-radius:9px;padding:6px;font-size:.8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
+.density-options small{font-size:.71rem;color:#4f4b61}.object-btn:hover{transform:none}
+.clear-objects,.custom-btn{min-height:44px;padding:6px 12px;border-radius:9px;margin-top:8px}.custom-row{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.86rem}
+.custom-row input[type=number]{width:88px;font-size:16px;border-radius:6px;padding:4px 6px}
+#teacher-explanation,.model-limit{font-size:.88rem;line-height:1.45}.model-limit{margin:8px 0 0;color:#514c65}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #593990;outline-offset:2px}
+button{touch-action:manipulation}
+@media (min-width:700px){body{padding:21px}.density-stage{min-height:340px}.column-model{height:340px}.column-canvas{transform:scale(.7)}.density-extras{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.density-demo{padding:16px}}
+@media (prefers-reduced-motion:reduce){.liquid-layer,.dropped-object{transition:none}.wave-front,.wave-back,.floating{animation:none}}
+</style>
+
+<style id="glass-materials-v2">
+:root{color-scheme:dark;--ink:#e9edf8;--muted:#b9c0d7;--accent:#d7baff;--line:#56617c;--glass:rgba(33,41,64,.78);--card:#182039;--deep:#101628}
+body{background:radial-gradient(ellipse at 16% 0%,#31264b 0%,transparent 66%),radial-gradient(ellipse at 94% 85%,#1c3454 0,transparent 62%),#101629;color:var(--ink);font-family:Arial,sans-serif}
+.density-lab{color:var(--ink)}
+.density-head p{color:var(--accent);font-size:.73rem;letter-spacing:.13em}
+.density-head h1{color:#f1edf9;letter-spacing:-.035em;font-weight:750}
+.density-demo,.extras{background:linear-gradient(145deg,#28314a,#192238);border:1px solid #6574929c;box-shadow:inset 0 1px #dadfff24,0 9px 27px #080d1c55;color:var(--ink)}
+.density-demo{padding:11px}
+.density-predict{color:#d3dbea;margin:0 2px 9px;line-height:1.4}
+.density-predict strong{color:#edddff}
+.density-stage{position:relative;isolation:isolate;gap:10px;min-height:226px;grid-template-columns:minmax(102px,45%) minmax(0,1fr);border-radius:13px;padding:10px 8px 0;margin:0 0 8px;background:radial-gradient(ellipse at 20% 47%,#4a5779a0 0,transparent 58%),linear-gradient(145deg,#1c2942,#141c32);border:1px solid #66759657}
+.density-stage:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:linear-gradient(#c7d8ff08 1px,transparent 1px),linear-gradient(90deg,#c7d8ff08 1px,transparent 1px);background-size:14px 14px;mask-image:linear-gradient(90deg,#000 0,transparent 72%);pointer-events:none}
+.column-model{height:223px;overflow:visible}
+.column-canvas{width:204px;transform:scale(.47);isolation:isolate}
+.column-canvas::after{content:"";position:absolute;z-index:-1;left:8%;right:6%;bottom:4px;height:28px;background:#05071577;border-radius:50%;filter:blur(8px)}
+.cylinder-base{left:2%;width:96%;height:40px;bottom:9px;border:2px solid #b8cdeb99;box-shadow:inset 0 3px 8px #d6ecff44,inset 0 -8px 12px #0c182cbd,0 7px 20px #060e2190;background:linear-gradient(95deg,#445b76,#cae4f77a 24%,#405575cc 55%,#8ab6d68c 81%,#324e69)}
+.cylinder-container{left:9%;width:82%;border:1.5px solid #adc7eabc;border-bottom:3px solid #bddaffbd;border-radius:0 0 25% 25% / 0 0 4% 4%;background:linear-gradient(92deg,#94a9d12c,#e6f6ff34 12%,#668aaa16 23%,#1632501e 39%,#709ad12c 84%,#d4eaff68 95%,#20426b5e);box-shadow:inset 4px 0 12px #b8deff74,inset -5px 0 15px #202b45be,inset 0 -7px 12px #c5e9ff6e}
+.cylinder-rim-front,.cylinder-rim-back{left:8%;width:84%;height:22px;box-shadow:none}
+.cylinder-rim-back{border:2px solid #b6dafb9c;background:radial-gradient(ellipse at 50% 65%,#121b2d9a,#7ba3d94e 56%,#b0d5f891);box-shadow:inset 0 3px 4px #152033c2,0 -1px 1px #e8f4ffbd}
+.cylinder-rim-front{border:2px solid #d1edffb8;border-top-color:transparent;border-bottom:4px solid #d8efffdf}
+.cylinder-spout{background:#cce7fb2e;border-color:#c8e7fac9;backdrop-filter:none}
+.shading-overlay{z-index:24;background:linear-gradient(90deg,#132a4d4a,transparent 6%,#d8f4ff90 8%,#e7f6ff30 11%,transparent 17%,transparent 75%,#d2efff0c 82%,#d8f5ff4d 91%,#d9f3ff74 93%,#14274371 99%);pointer-events:none}
+.cylinder-scale{position:absolute;inset:0;z-index:26;pointer-events:none}
+.grad-mark{width:13px;border-bottom:1.7px solid rgba(239,247,255,.82);box-shadow:0 1px 0 #0e203d8c}
+.grad-mark.major{width:19px;border-bottom:2px solid #edf7ffcf}
+.grad-mark.major::after{left:24px;top:-9px;font:700 17px/1.1 Arial,sans-serif;color:#f3f8ff;letter-spacing:0;text-shadow:0 1px 2px #0c172c,1px 0 2px #0c172c,-1px 0 2px #0c172c}
+.scale-unit{position:absolute;left:17px;top:20px;font:700 17px/1.2 Arial,sans-serif;color:#f3f8ff;text-shadow:0 1px 3px #172740}
+.liquid-layer{background:linear-gradient(90deg,#14315a53,#fff3 14%,#ffffff13 29%,transparent 46%,#142f4d25 75%,#42658360 94%,#0b24497d),linear-gradient(180deg,#e0efff25,transparent 27%,#16344c23 77%,#14283951),var(--fluid);transition:none}
+.liquid-interface{position:absolute;left:0;right:0;top:-5px;height:10px;border-radius:50%;background:linear-gradient(100deg,#203b5e65,#fff3 31%,#eff7ff3b 72%,#23476a88),var(--fluid);border-bottom:1px solid #e8f4ff7a;box-shadow:0 2px 5px #0f203751;pointer-events:none}
+.liquid-layer[data-surface="top"] .liquid-interface{top:-9px;height:18px;background:radial-gradient(ellipse at 44% 32%,#eff8ff78,transparent 68%),linear-gradient(120deg,#96bfe54a,#badbf15c,#244b7478),var(--fluid);border:1px solid #e8f4ff98;border-bottom:2px solid #e8f4ffcf}
+.dropped-object{z-index:23;filter:drop-shadow(0 3px 3px #10202a88);transform:translate(-50%,35%);text-shadow:0 0 1px #141b22}
+.dropped-object[data-kind="bead"]{border-radius:50%;background:radial-gradient(circle at 34% 23%,#fffbea 0 6%,#f9a8f0 16%,#d35bc7 37%,#952190 59%,#410e57 80%,#210a38 96%);border:1px solid #f5daf795;box-shadow:inset 0 -4px 5px #360a61ad,inset 1px 1px 4px #fff8}
+@keyframes material-bob{50%{transform:translate(-50%,25%)}}
+.floating{animation:material-bob 3s ease-in-out infinite}
+.readout{margin-top:5px}
+.readout h2{color:#f0f2ff;font-size:.94rem}
+.readout-order,.model-limit{color:var(--muted)}
+#column-data{color:#e1e9fb}
+.depth-row{font-size:.76rem;grid-template-columns:9px minmax(0,1fr) auto;border-bottom:1px solid #9baacf48}
+.swatch{border:1px solid #f2f3ff55;box-shadow:inset 0 1px 2px #ffffff74}
+.depth-density{color:#efe9ff}
+.object-result{color:#f0ddff;border-top:1px solid #97a9cf72}
+.starter-actions button,.density-options button,.custom-btn,.clear-objects{color:var(--ink);background:#2c3851;border:1px solid #697b99}
+.starter-actions #quick-bead{background:#433461;border:1px solid #9a82c7}
+.starter-actions #quick-oil[aria-pressed=true]{background:#544521;border-color:#dfbd70;color:#fff0c9}
+.starter-actions #quick-water[aria-pressed=true]{background:#234867;border-color:#80bcdf;color:#dff4ff}
+.starter-actions small,.density-options small,.control-panel .custom-row{color:var(--muted)}
+.density-options .active,.custom-btn.active{background:#453668;border-color:#b89ce9}
+.glass-input{background:#131d37;color:var(--ink);border-color:#7986ad}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #eaddff;outline-offset:2px}
+@media (min-width:700px){.density-stage{gap:21px;padding:13px 20px 0;min-height:355px}.column-model{height:343px}.column-canvas{transform:scale(.70)}.density-demo{padding:16px}.readout{margin-top:15px}.depth-row{font-size:.89rem}}
+@media(prefers-reduced-motion:reduce){.dropped-object{transition:none;animation:none}}
+</style>
 </head>
-<body class="p-4 md:p-8 text-slate-700">
 
-    <!-- Background decorative blobs -->
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+<body>
+<main class="density-lab">
+  <header class="density-head"><p>Density &amp; buoyancy</p><h1>Liquid stratification</h1></header>
+  <section class="control-panel density-demo" aria-label="Liquid column and starter controls">
+    <p class="density-predict"><strong>Predict:</strong> Where will a plastic bead stop in oil and water?</p>
+    <div class="density-stage">
+      <div class="column-model" aria-label="Simulated graduated cylinder"><div class="column-canvas">
 
-    <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left Column: Controls (5 cols) -->
-        <div class="lg:col-span-4 flex flex-col gap-6">
-            
-            <div class="mb-2">
-                <p class="text-violet-500 font-bold tracking-widest text-xs uppercase mb-1">Density & Buoyancy</p>
-                <h1 class="text-4xl font-bold text-slate-800 leading-tight">Liquid<br>Stratification</h1>
-                <p class="mt-3 text-sm text-slate-500 leading-relaxed">
-                    Welcome to our virtual lab! Discover how liquids stack into perfect layers based on their mass per unit volume (density).
-                </p>
-            </div>
 
-            <!-- Liquids Panel -->
-            <div class="control-panel p-5">
-                <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
-                    <span class="text-xl">🧪</span> Add Liquids
-                </h2>
-                <div class="space-y-2" id="liquids-container">
-                    <!-- Liquid buttons injected via JS -->
-                </div>
-                
-                <!-- Custom Liquid Section -->
-                <div class="mt-5 pt-4 border-t border-white/60">
-                    <h3 class="text-sm font-bold mb-3 text-slate-700 flex items-center gap-2"><span class="text-lg">✨</span> Liquid X</h3>
-                    <div class="flex flex-col gap-3 bg-white/30 p-3 rounded-xl border border-white/50 shadow-sm">
-                        <div class="flex items-center justify-between gap-3">
-                            <label class="text-xs font-semibold text-slate-500">Color</label>
-                            <input type="color" id="custom-color" value="#a855f7" class="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent p-0">
-                        </div>
-                        <div class="flex items-center justify-between gap-3">
-                            <label class="text-xs font-semibold text-slate-500">Density</label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" id="custom-density" value="1.20" step="0.01" min="0.01" max="20" class="glass-input w-20 p-1.5 text-sm rounded-lg font-mono text-slate-700 text-right">
-                                <span class="text-xs text-slate-500 font-medium">g/cm³</span>
-                            </div>
-                        </div>
-                        <button id="btn-custom" class="toggle-btn w-full mt-1 p-2 rounded-lg text-sm font-medium transition-colors" onclick="toggleCustomLiquid()">
-                            Add Liquid X
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Objects Panel -->
-            <div class="control-panel p-5">
-                <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
-                    <span class="text-xl">🏓</span> Drop Objects
-                </h2>
-                <div class="flex flex-wrap gap-3" id="objects-container">
-                    <!-- Object buttons injected via JS -->
-                </div>
-                <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
-                    <span class="text-xs text-slate-400">Click to drop into cylinder</span>
-                    <button onclick="clearObjects()" class="text-xs font-semibold text-rose-500 hover:text-rose-600 transition-colors">Clear Objects</button>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Middle Column: The Cylinder (4 cols) -->
-        <div class="lg:col-span-4 flex justify-center items-center py-10 relative">
-            
-            <div class="relative w-[160px] h-[500px]">
-                
                 <!-- Base -->
                 <div class="cylinder-base"></div>
-                
+
                 <!-- Back Rim -->
                 <div class="cylinder-rim-back"></div>
 
                 <!-- Main Cylinder Body (overflow-hidden to contain liquids) -->
                 <div class="cylinder-container" id="cylinder">
-                    
+
                     <!-- Graduations Overlay mapped to 85% fill -->
-                    <div class="absolute inset-0 z-20 pointer-events-none">
+                    <div class="cylinder-scale" aria-hidden="true"><span class="scale-unit">mL</span>
                         <div class="grad-mark major absolute left-[5px] bottom-[85%]" data-label="500"></div>
                         <div class="grad-mark absolute left-[5px] bottom-[76.5%]"></div>
                         <div class="grad-mark major absolute left-[5px] bottom-[68%]" data-label="400"></div>
@@ -418,34 +448,32 @@
                     <div class="cylinder-spout"></div>
                 </div>
 
-            </div>
-        </div>
 
-        <!-- Right Column: Teacher's Explanation (3 cols) -->
-        <div class="lg:col-span-4 flex flex-col gap-6">
-            
-            <div class="control-panel teacher-note p-6 shadow-md relative overflow-hidden">
-                <div class="absolute -right-4 -top-4 text-6xl opacity-10">👩‍🔬</div>
-                <h3 class="text-xl font-bold mb-3 text-violet-900 serif italic">Teacher's Notes</h3>
-                
-                <div id="teacher-explanation" class="text-sm text-slate-700 space-y-3 leading-relaxed">
-                    <p>Hello class! Let's start building our density column. Try adding some liquids from the panel on the left.</p>
-                    <p>Remember: <strong>Density</strong> is simply how much "stuff" (mass) is packed into a certain amount of space (volume).</p>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-violet-200/50">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-2">Column Data:</h4>
-                    <div id="column-data" class="text-xs font-mono text-slate-600 space-y-1">
-                        Cylinder is currently empty.
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
+      </div></div>
+      <div class="readout"><h2>Liquid layers</h2>
+        <p class="readout-order">Top to bottom · g/cm³</p>
+        <div id="column-data" aria-live="polite" aria-atomic="true"></div>
+        <div id="object-result" class="object-result" aria-live="polite" hidden></div>
+      </div>
     </div>
-
-    <script>
+    <div class="starter-actions" aria-label="Starter actions">
+      <button type="button" class="toggle-btn" id="quick-oil" aria-pressed="false"><span>Oil</span><small>0.92 g/cm³</small></button>
+      <button type="button" class="toggle-btn" id="quick-water" aria-pressed="false"><span>Water</span><small>1.00 g/cm³</small></button>
+      <button type="button" class="toggle-btn" id="quick-bead"><span>Drop bead</span><small>0.95 g/cm³</small></button>
+    </div>
+  </section>
+  <div class="density-extras">
+    <details class="control-panel extras"><summary>All liquids</summary><div id="liquids-container" class="density-options"></div></details>
+    <details class="control-panel extras"><summary>All drop objects</summary><div id="objects-container" class="density-options"></div><button type="button" class="toggle-btn clear-objects" onclick="clearObjects()">Clear objects</button></details>
+    <details class="control-panel extras"><summary>Custom liquid</summary>
+      <div class="custom-row"><label for="custom-color">Colour</label><input type="color" id="custom-color" value="#a855f7"></div>
+      <div class="custom-row"><label for="custom-density">Density (g/cm³)</label><input type="number" id="custom-density" value="1.20" step="0.01" min="0.01" max="20" class="glass-input"></div>
+      <button id="btn-custom" type="button" class="toggle-btn custom-btn" onclick="toggleCustomLiquid()" aria-pressed="false">Add Liquid X</button>
+    </details>
+    <details class="control-panel extras"><summary>Why layers form</summary><div id="teacher-explanation"></div><p class="model-limit">This model keeps liquids separate. Real liquids that mix do not stay in layers.</p></details>
+  </div>
+</main>
+<script>
         // --- DATA DEFINITIONS ---
 
         // Liquids with varying densities (g/cm^3)
@@ -480,6 +508,11 @@
         const objectsContainer = document.getElementById('objects-container');
         const teacherExplanation = document.getElementById('teacher-explanation');
         const columnData = document.getElementById('column-data');
+        const objectResult = document.getElementById('object-result');
+        const quickWater = document.getElementById('quick-water');
+        const quickOil = document.getElementById('quick-oil');
+        const quickBead = document.getElementById('quick-bead');
+        const liquidButtons = new Map();
 
         // --- INITIALIZATION ---
         function init() {
@@ -494,29 +527,30 @@
             // Render Liquid Toggles
             allLiquids.forEach(liquid => {
                 const btn = document.createElement('button');
-                btn.className = 'toggle-btn w-full flex items-center justify-between p-3 rounded-xl text-sm font-medium';
+                btn.type = 'button';
+                btn.className = 'toggle-btn';
+                btn.setAttribute('aria-pressed','false');
+                liquidButtons.set(liquid.id,btn);
                 btn.onclick = () => toggleLiquid(liquid.id, btn);
                 
-                btn.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-4 h-4 rounded-full shadow-inner" style="background: ${liquid.color}"></div>
-                        ${liquid.name}
-                    </div>
-                    <span class="text-xs text-slate-400 font-mono">${liquid.density.toFixed(2)} g/cm³</span>
-                `;
+                btn.innerHTML = '<span class="swatch" style="background:'+liquid.color+'"></span><span>'+liquid.name+'</span><small>'+liquid.density.toFixed(2)+'</small>';
                 liquidsContainer.appendChild(btn);
             });
 
             // Render Object Drop Buttons
             allObjects.forEach(obj => {
                 const btn = document.createElement('button');
-                btn.className = 'object-btn w-12 h-12 rounded-full bg-white shadow-sm border border-slate-200 text-2xl flex items-center justify-center';
+                btn.type = 'button'; btn.className = 'object-btn';
                 btn.title = `${obj.name} (${obj.density} g/cm³)`;
                 btn.onclick = () => dropObject(obj);
-                btn.innerText = obj.emoji;
+                btn.innerHTML = '<span aria-hidden="true">'+obj.emoji+'</span><span>'+obj.name+'</span><small>'+obj.density+'</small>';
                 objectsContainer.appendChild(btn);
             });
         }
+
+        quickWater.onclick = () => toggleLiquid('water', quickWater);
+        quickOil.onclick = () => toggleLiquid('oil', quickOil);
+        quickBead.onclick = () => dropObject(allObjects.find(o=>o.id==='bead'));
 
         // --- LOGIC ---
 
@@ -527,6 +561,10 @@
             } else {
                 activeLiquids.add(id);
                 btnElement.classList.add('active');
+            }
+            for (const [key,button] of [...liquidButtons,['water',quickWater],['oil',quickOil]]) {
+                button.classList.toggle('active',activeLiquids.has(key));
+                button.setAttribute('aria-pressed',String(activeLiquids.has(key)));
             }
             updateSimulation();
         }
@@ -542,6 +580,7 @@
                 btn.classList.add('active');
                 btn.innerText = 'Remove Liquid X';
             }
+            btn.setAttribute('aria-pressed',String(activeLiquids.has('custom')));
             updateSimulation();
         }
 
@@ -553,7 +592,9 @@
             // Create DOM element at top of cylinder
             const el = document.createElement('div');
             el.className = 'dropped-object';
-            el.innerText = objDef.emoji;
+            el.dataset.kind = objDef.id;
+            el.setAttribute('aria-hidden','true');
+            if(objDef.id!=='bead')el.innerText = objDef.emoji;
             el.id = id;
             
             // Random horizontal placement for visual variety
@@ -590,7 +631,7 @@
                 const g = parseInt(hexColor.substr(3,2), 16);
                 const b = parseInt(hexColor.substr(5,2), 16);
                 customLiquidData.color = `rgba(${r}, ${g}, ${b}, 0.95)`;
-                customLiquidData.density = parseFloat(document.getElementById('custom-density').value) || 1;
+                customLiquidData.density = Math.min(20, Math.max(.01, parseFloat(document.getElementById('custom-density').value) || 1));
                 currentLiquids.push(customLiquidData);
             }
 
@@ -612,19 +653,14 @@
                 // Higher z-index for lower layers so their wave perfectly overlaps the flat bottom of the layer above
                 layer.style.zIndex = 10 - index;
 
-                layer.style.background = liquid.color;
+                layer.style.setProperty('--fluid',liquid.color);
+                layer.dataset.surface=index===currentLiquids.length-1?'top':'interface';
+                layer.setAttribute('aria-hidden','true');
                 layer.style.height = `${layerHeightPercent}%`;
                 layer.style.bottom = `${index * layerHeightPercent}%`;
                 
-                layer.innerHTML = `
-                    <div class="wave-back"></div>
-                    <div class="wave-front"></div>
-                    <div class="flex flex-col items-center justify-center h-full w-full relative z-10">
-                        <span class="tracking-wide">${liquid.name}</span>
-                        <span class="opacity-75 text-xs">${liquid.density.toFixed(2)}</span>
-                    </div>
-                `;
-                
+                layer.innerHTML='<div class="liquid-interface"></div>';
+
                 // Insert before objects so they render behind the objects
                 cylinder.insertBefore(layer, cylinder.firstChild);
             });
@@ -680,40 +716,20 @@
         }
 
         function updateTeacherNotes(currentLiquids) {
-            let explanationHtml = '';
-            let dataHtml = '';
-
-            if (currentLiquids.length === 0) {
-                explanationHtml = `
-                    <p>The cylinder is empty! Add some liquids using the toggles.</p>
-                    <p>When you add liquids, they will automatically sort themselves. The heaviest liquids will sink to the bottom.</p>
-                `;
-                dataHtml = `Cylinder is empty.`;
-            } else if (currentLiquids.length === 1) {
-                explanationHtml = `
-                    <p>We have one liquid: <strong>${currentLiquids[0].name}</strong>.</p>
-                    <p>Try adding another! If you add a liquid with a lower density, it will float on top. If you add a denser one, it will sink to the bottom.</p>
-                `;
-                dataHtml = `<div class="flex justify-between"><span>Layer 1:</span> <span>${currentLiquids[0].name} (${currentLiquids[0].density})</span></div>`;
-            } else {
-                explanationHtml = `
-                    <p>Look at those beautiful layers!</p>
-                    <p>Because <strong>${currentLiquids[0].name}</strong> has the highest density (${currentLiquids[0].density} g/cm³), gravity pulls it to the very bottom.</p>
-                    <p><strong>${currentLiquids[currentLiquids.length-1].name}</strong> has the lowest density (${currentLiquids[currentLiquids.length-1].density} g/cm³), so it floats right at the top.</p>
-                    <p class="mt-2 font-medium text-violet-800">Now, try dropping some objects in! They will sink until they reach a liquid layer that is denser than they are.</p>
-                `;
-                
-                // Build text representation from top to bottom
-                dataHtml = [...currentLiquids].reverse().map((l, i) => 
-                    `<div class="flex justify-between border-b border-slate-100 last:border-0 pb-1 mb-1">
-                        <span>L${currentLiquids.length - i} (Top):</span> 
-                        <span class="font-semibold" style="color:${l.color.replace('0.95','1').replace('0.85','1')}">${l.name} (${l.density})</span>
-                    </div>`
-                ).join('');
+            const sorted = [...currentLiquids].reverse();
+            columnData.innerHTML = sorted.length ? sorted.map(l=>
+                '<div class="depth-row"><span class="swatch" style="background:'+l.color+'"></span><span>'+l.name+'</span><strong class="depth-density">'+l.density.toFixed(2)+'</strong></div>'
+            ).join('') : 'Empty. Add a liquid below.';
+            teacherExplanation.textContent = sorted.length < 2
+              ? 'Add two liquids to compare. A denser liquid sits below a less dense one when the liquids stay separate.'
+              : sorted[0].name+' is at the top because it is least dense. '+sorted[sorted.length-1].name+' is at the bottom because it is most dense. An object sinks through a liquid that is less dense than the object.';
+            const obj = droppedObjects[droppedObjects.length-1];
+            objectResult.hidden = !obj;
+            if (obj){
+                const i = sorted.findIndex(l=>obj.density<=l.density);
+                const place = i<0 ? 'rests at the bottom' : i===0 ? 'stops at the surface of '+sorted[0].name : 'stops between '+sorted[i-1].name+' and '+sorted[i].name;
+                objectResult.textContent = obj.name+' ('+obj.density.toFixed(2)+' g/cm³) '+place+'.';
             }
-
-            teacherExplanation.innerHTML = explanationHtml;
-            columnData.innerHTML = dataHtml;
         }
 
         // Run setup
