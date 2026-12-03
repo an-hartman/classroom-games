@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Graph Workshop | Cambridge AS Physics</title><style>:root{color-scheme:dark;--bg:#081326;--panel:#122541;--line:#395674;--ink:#f1f7ff;--muted:#bed0e3;--cyan:#a4ebe0;--gold:#ffd78d;--blue:#a8ccff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#162c49,var(--bg) 60vh);font:16px/1.45 Arial,sans-serif;color:var(--ink)}
+main{max-width:690px;margin:auto;padding:15px 13px 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:5px 0 11px}
+.kicker,.step,.badge{font-size:.74rem;letter-spacing:.08em;font-weight:bold;color:var(--cyan)}
+.kicker{margin:0 0 2px;text-transform:uppercase}
+h1{font-size:clamp(1.55rem,6vw,2.24rem);margin:0;line-height:1.13}
+h2{font-size:1.13rem;margin:0 0 5px}
+p{margin:0 0 9px}
+[hidden]{display:none!important}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;margin:8px 0}
+.intro p,.action p,.notes p,.caption{color:var(--muted)}
+.badge{display:inline-block;background:#183c50;padding:3px 8px;border-radius:6px}
+#cases{display:grid;gap:7px}
+.mode{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 12px}
+.mode strong,.mode small{display:block}
+.mode small{font-weight:normal;color:var(--muted);margin-top:2px}
+button,select,input:not([type=range]){font:inherit;min-height:43px;border:1px solid #5b7793;border-radius:9px;color:var(--ink);background:#172f4c;padding:6px 10px}
+button{font-weight:bold;cursor:pointer;touch-action:manipulation}
+button:hover{background:#20405d}
+.primary{display:block;width:100%;background:#b0d1ff;color:#0d2441;border-color:#accdfc;margin-top:7px}
+.primary:hover{background:#c7e0ff}
+.quiet{margin-top:6px;background:#12243c}
+button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#214456}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--blue)}
+.notes summary{cursor:pointer;font-weight:bold;color:#dae9f6;padding:7px 0;min-height:39px}
+.notes p,.notes label{font-size:.9rem}
+.step{margin:0}
+.chart-card{padding:8px}
+#chartGuide{margin:0 0 2px;color:#e1effc;font-size:.87rem}
+#chart{width:100%;height:auto;display:block;background:#0b1e35;border-radius:8px;touch-action:pan-y}
+#chart.is-fit,#chart.is-read{touch-action:none}
+#chart text{font:15px Arial,sans-serif;fill:#dcecff}
+#chart .axis-label{font-weight:bold;font-size:17px}
+#chart .minor{stroke:#243c55;stroke-width:.55}
+#chart .major{stroke:#415d79;stroke-width:.82}
+#chart .axis{stroke:#a9c1dc;stroke-width:1.2}
+#chart .point{stroke:#f1f6ff;stroke-width:2;pointer-events:none}
+#chart .flag{fill:none;stroke:#ffd78d;stroke-width:2;pointer-events:none}
+#chart .chosen{fill:#ffd78d;stroke:#0b1e35;stroke-width:2}
+#chart .triangle{fill:none;stroke:#ffd78d;stroke-width:1.5;stroke-dasharray:5 4}
+#chart .data-tap,#chart .grab{cursor:pointer}
+#chart .grab{cursor:ns-resize;touch-action:none}
+#chart .fitted{stroke:#8be4e1;stroke-width:2.2;pointer-events:none}
+.caption{margin:5px 0 0;font-size:.78rem}
+.select-row{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:.88rem}
+.select-row select{max-width:48%;width:44%}
+input[type=range]{width:100%;height:38px;accent-color:#9de7e1}
+.answers,.read-controls,.twocol,.eq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.twocol label,.eq-grid label{display:grid;gap:4px;font-size:.87rem;color:var(--muted)}
+.twocol input,.eq-grid input,.eq-grid select{width:100%;min-width:0}
+.coordinates{color:var(--gold)!important;font-variant-numeric:tabular-nums;font-size:.9rem}
+.feedback{white-space:pre-line;background:#192f4a;border-left:3px solid var(--gold);border-radius:5px;padding:8px 10px;margin:7px 0;color:#fbf4e9!important}
+.equation{display:block;margin:10px 0;padding:8px;font-weight:bold;background:#0c1f37;color:var(--cyan);border-radius:6px}
+#interpret{border-top:1px solid var(--line);margin-top:11px;padding-top:11px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:6px 0}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:350px){main{padding-inline:10px}.chart-card{padding:5px}.select-row{font-size:.83rem}.select-row select{padding-inline:3px}}
+@media print{body{background:white;color:black}.card{color:black;background:white;border-color:#333} #chart,.action,#menuBtn,#printBtn,.caption,.step,#chartGuide{display:none!important}a{color:black} #dataDetails{display:block}}
+#chart text{font-size:17px}
+#chart .axis-label{font-size:19px}
+</style></head><body>
+<main>
+<section id="menu">
+ <header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1>Graph Workshop</h1></div></header>
+ <div class="card intro"><h2>What does your line actually tell you?</h2><p>Fit experimental data, take read-offs, then turn your own line into a physics equation.</p><span class="badge">Paper 3 · Question 1 practice</span></div>
+ <div id="cases"></div>
+ <details class="card notes"><summary>Teacher notes and Cambridge sources</summary><p>These are original practice datasets, not copies of exam questions. The fit feedback is a practice guide, not an official marking algorithm. For the exam, do a hand plot and show your working.</p><p>Cambridge assesses a balanced fit across the full length. One clearly identified anomaly may be disregarded when at least five points remain in the specimen scheme. Check the plotting or measurement before excluding it. In this workshop the point stays on the graph.</p><p><a href="https://www.cambridgeinternational.org/Images/751274-2022-specimen-mark-scheme-paper-3.pdf#page=7">Paper 3 specimen mark scheme</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=46">9702 practical graph skills</a></p></details>
+</section>
+<section id="workshop" hidden>
+<header><div><p class="kicker">Graph Workshop</p><h1 id="caseTitle"></h1></div><button id="menuBtn" type="button">Menu</button></header>
+<p class="step" id="stageLabel"></p>
+<div class="card chart-card">
+ <p id="chartGuide"></p>
+ <svg id="chart" viewBox="0 0 580 394" role="graphics-document" aria-labelledby="chartTitle">
+  <title id="chartTitle">Graph of the experimental data</title>
+  <defs><clipPath id="plotClip"><rect x="68" y="34" width="485" height="306"/></clipPath></defs>
+  <g id="grid"></g>
+  <g id="marks" clip-path="url(#plotClip)"><g id="dataLayer"></g><g id="lineLayer"></g><g id="triangleLayer"></g></g>
+  <g id="handleLayer"></g>
+ </svg>
+ <p id="chartText" class="caption"></p>
+</div>
+<section id="transformPanel" class="card action" hidden>
+ <h2>Make it a straight-line plot</h2><p>A simple pendulum is modelled by <b>T = 2π√(L/g)</b>. Keep length <b>L</b> on the horizontal axis. What should go on the vertical axis?</p>
+ <div class="answers" id="transformChoices"><button data-transform="T">T</button><button data-transform="T2">T²</button><button data-transform="invT">1/T</button></div>
+ <p id="transformFeedback" role="status" class="feedback" hidden></p>
+</section>
+<section id="fitPanel" class="card action" hidden>
+ <h2>Draw one straight line</h2>
+ <label class="select-row" for="anomaly"><span>Flag an outlier, only if justified</span><select id="anomaly"></select></label>
+ <details class="notes"><summary>Adjust the line without dragging</summary>
+  <label for="fitLeft">Left handle height <output id="leftHeight"></output></label><input type="range" id="fitLeft">
+  <label for="fitRight">Right handle height <output id="rightHeight"></output></label><input type="range" id="fitRight">
+ </details>
+ <button class="primary" id="checkFit">Check my line</button>
+ <p id="fitFeedback" role="status" class="feedback" hidden></p>
+ <button class="primary" id="lockFit" hidden>Use this line</button>
+</section>
+<section id="mathPanel" class="card action" hidden>
+ <h2 id="mathHeading">Calculate the gradient and intercept</h2>
+ <div id="readSection">
+  <p>Select two far-apart points along your line, not the original dots. The app shows their coordinates so you can calculate from your own fit.</p>
+  <div class="read-controls"><button id="chooseA" aria-pressed="true">Place A</button><button id="chooseB" aria-pressed="false">Place B</button></div>
+  <details class="notes"><summary>Place points without tapping the graph</summary>
+   <label for="readA">Horizontal position of A</label><input type="range" id="readA"><label for="readB">Horizontal position of B</label><input type="range" id="readB">
+  </details>
+  <p class="coordinates" id="readings">A: not set · B: not set</p>
+  <form id="mathForm" novalidate><div class="twocol">
+   <label>Gradient <span id="slopeUnit"></span><input id="slope" inputmode="text" autocomplete="off" placeholder="Signed value"></label>
+   <label>Intercept <span id="interceptUnit"></span><input id="intercept" inputmode="text" autocomplete="off" placeholder="At horizontal value 0"></label>
+  </div><button class="primary" id="checkMath">Check my calculation</button></form>
+  <button class="quiet" id="backFit">Adjust my line</button>
+  <p class="feedback" role="status" id="mathFeedback" hidden></p>
+  <button class="primary" id="nextMath" hidden>Write the equation</button>
+ </div>
+</section>
+<section id="equationPanel" class="card action" hidden>
+ <h2>Write the line equation</h2><p id="equationGuide"></p>
+ <form id="eqForm" novalidate>
+  <div class="eq-grid">
+   <label>Vertical variable<select id="eqY"></select></label>
+   <label>Horizontal variable<select id="eqX"></select></label>
+   <label>Signed coefficient<input id="eqM" inputmode="text" autocomplete="off"></label>
+   <label>Signed constant<input id="eqC" inputmode="text" autocomplete="off"></label>
+  </div>
+  <output id="eqPreview" class="equation">□ = □ × □ + □</output>
+  <button class="primary" id="checkEq">Check my equation</button>
+ </form>
+ <p id="eqFeedback" class="feedback" role="status" hidden></p><button class="quiet" id="eqBackFit">Adjust my line</button>
+ <div id="interpret" hidden>
+  <h2>What do the coefficients mean?</h2><p id="physicalPrompt"></p>
+  <form id="physForm" novalidate><div id="physInputs" class="twocol"></div><button class="primary" id="checkPhys">Check physical values</button></form>
+  <p class="feedback" id="physFeedback" role="status" hidden></p>
+  <button class="primary" id="finish" hidden>Choose another case</button>
+ </div>
+</section>
+<details id="dataDetails" class="card notes"><summary>See the original readings</summary><div id="dataTable"></div><button class="quiet" id="printBtn">Print readings for a hand plot</button></details>
+</section>
+</main><script>'use strict';
+const $=id=>document.getElementById(id);
+const layouts=[
+ {title:'Terminal voltage',sub:'Negative gradient and a real intercept',lead:'Fit terminal voltage V against current I for a cell under load.',
+ x:'I',y:'V',xu:'A',yu:'V',xdom:[0,.7],ydom:[1,1.7],xstep:.1,ystep:.1,
+ data:[[.10,1.52],[.20,1.43],[.30,1.37],[.40,1.28],[.50,1.23],[.60,1.14]],
+ init:[1.39,1.38], anomaly:-1, vars:['V','I','r','ε'],
+ model:'The cell model is V = ε − rI. Use your gradient and intercept to find both constants.',
+ phys:[['e.m.f. ε (V)',(m,c)=>c],['Internal resistance r (Ω)',(m,c)=>-m]],
+ physicalNote:'The model gives c = ε and m = −r. Resistance is the negative of the gradient, not a negative resistance.'},
+ {title:'Force calibration',sub:'One anomaly, a false origin and two constants',lead:'Fit force F against the sum of two lengths, p + r. Neither scale starts at zero.',
+ x:'p + r',y:'F',xu:'cm',yu:'N',xdom:[10,26],ydom:[1.75,4.25],xstep:2,ystep:.5,
+ data:[[12,2.06],[14,2.27],[16,2.55],[18,3.75],[20,3.03],[22,3.21],[24,3.50]],
+ init:[2.48,3.04], anomaly:3, vars:['F','p + r','p','Q','S'],
+ model:'The calibration model is F = (3.00/Q)(p + r) + S/Q. Use your own line to determine Q and S.',
+ phys:[['Q (cm/N)',(m,c)=>3/m],['S (cm)',(m,c)=>c*3/m]],
+ physicalNote:'Match coefficients: m = 3.00/Q and c = S/Q. So Q = 3.00/m and S = cQ. The left edge of this graph is not x = 0.'},
+ {title:'Pendulum: from curve to line',sub:'Choose a transformation before fitting',lead:'Measure period T at different lengths L, then choose a plot that tests the simple-pendulum model.',
+ x:'L',y:'T²',xu:'m',yu:'s²',xdom:[0,1.6],ydom:[0,7],xstep:.2,ystep:1,
+ raw:[[.25,1.012],[.5,1.424],[.75,1.737],[1,2.013],[1.25,2.24],[1.5,2.467]],
+ init:[1.2,5.4], anomaly:-1, vars:['T','T²','1/T','L','g'],
+ model:'For a simple pendulum, T² = (4π²/g)L. Find g from the gradient. The ideal intercept is zero, but that does not mean you should force your experimental line through zero.',
+ phys:[['g (m/s²)',(m,c)=>4*Math.PI**2/m]],
+ physicalNote:'Match m = 4π²/g, then rearrange to g = 4π²/m. The small intercept is a feature of the fitted data, not a term in the ideal model.'}
+];
+layouts[2].data=layouts[2].raw.map(([x,t])=>[x,t*t]);
+const bound={l:68,r:553,t:34,b:340};
+const pkey='paper3-graph-workshop-v1';
+let progress={};
+try{progress=JSON.parse(localStorage.getItem(pkey))||{}}catch(_){}
+let k=0,s=null,drag=null,chosen='A';
+const dataset=()=>layouts[k];
+const nfmt=(v,n=4)=>Number.isFinite(v)?String(Number(v.toPrecision(n))):'—';
+const number=v=>{const clean=v.trim().replace(/−/g,'-').replace(/,/g,'.');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(clean)?Number(clean):NaN;};
+const within=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const scale=()=>s.stage==='transform'?{...dataset(),y:'T',yu:'s',ydom:[.75,2.75],ystep:.25,data:dataset().raw}:dataset();
+const frac=(v,r)=> (v-r[0])/(r[1]-r[0]);
+const toX=(v,d=scale())=>bound.l+(bound.r-bound.l)*frac(v,d.xdom);
+const toY=(v,d=scale())=>bound.b-(bound.b-bound.t)*frac(v,d.ydom);
+const fromX=(v,d=scale())=>d.xdom[0]+(d.xdom[1]-d.xdom[0])*(v-bound.l)/(bound.r-bound.l);
+const fromY=(v,d=scale())=>d.ydom[0]+(d.ydom[1]-d.ydom[0])*(bound.b-v)/(bound.b-bound.t);
+const handleX=()=>{const [a,b]=dataset().xdom;return [a+.075*(b-a),a+.925*(b-a)];};
+const coeff=()=>{const [x1,x2]=handleX();const m=(s.heights[1]-s.heights[0])/(x2-x1);return[m,s.heights[0]-m*x1];};
+const ysnap=(v,d=dataset())=>{const p=d.ystep/25;return Number(Math.min(d.ydom[1],Math.max(d.ydom[0],d.ydom[0]+Math.round((v-d.ydom[0])/p)*p)).toFixed(8));};
+const xsnap=(v,d=dataset())=>{const p=d.xstep/5;return Number(Math.min(d.xdom[1],Math.max(d.xdom[0],d.xdom[0]+Math.round((v-d.xdom[0])/p)*p)).toFixed(8));};
+function save(){try{localStorage.setItem(pkey,JSON.stringify(progress));}catch(_){}}
+function visibleLine(){
+ const d=dataset(),[m,c]=coeff(),a=d.xdom[0],b=d.xdom[1];
+ if(Math.abs(m)<1e-10)return[a,b];
+ const mapped=d.ydom.map(y=>(y-c)/m).sort((x,y)=>x-y);
+ return[Math.max(a,mapped[0]),Math.min(b,mapped[1])];
+}
+const report=(id,msg)=>{const p=$(id);p.textContent=msg;p.hidden=!msg;};
+function focus(id){const e=$(id);e.tabIndex=-1;e.focus({preventScroll:true});}
+const fresh=i=>({stage:i===2?'transform':'fit',heights:layouts[i].init.slice(),outlier:-1,reads:[null,null],checked:false,complete:false});
+function menu(){
+ $('menu').hidden=false;$('workshop').hidden=true;
+ $('cases').replaceChildren();
+ layouts.forEach((d,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='mode';b.dataset.case=i;
+  const span=document.createElement('span'), name=document.createElement('strong'), note=document.createElement('small');
+  name.textContent=d.title;note.textContent=d.sub+(progress[i]?.complete?' · Complete':'');
+  span.append(name,note);b.append(span, document.createTextNode('›'));b.onclick=()=>openCase(i);$('cases').append(b);
+ });window.scrollTo(0,0);
+}
+function openCase(i){
+ k=i;s=progress[k]||fresh(k);progress[k]=s;
+ ['fitFeedback','mathFeedback','eqFeedback','physFeedback','transformFeedback'].forEach(id=>report(id,''));
+ s.checked=false;$('lockFit').hidden=true;$('nextMath').hidden=true;$('interpret').hidden=true;$('finish').hidden=true;
+ ['slope','intercept','eqM','eqC'].forEach(id=>$(id).value='');
+ $('menu').hidden=true;$('workshop').hidden=false;
+ const d=dataset();$('caseTitle').textContent=d.title;
+ for(const id of ['eqY','eqX'])$(id).replaceChildren(new Option('Choose variable',''),...d.vars.map(v=>new Option(v,v)));
+ $('anomaly').replaceChildren(new Option('Keep all points','-1'),...d.data.map(([x,y],i)=>new Option('Point '+(i+1)+' · '+nfmt(x)+', '+nfmt(y),String(i))));
+ $('dataDetails').open=false;
+ update();focus('caseTitle');window.scrollTo(0,0);
+}
+function drawTable(){
+ const d=dataset(), transformed=d.raw&&s.stage!=='transform';
+ $('dataTable').innerHTML='<table><thead><tr><th>Point</th><th>'+d.x+' / '+d.xu+'</th><th>'+(d.raw?'T / s':d.y+' / '+d.yu)+'</th>'+(transformed?'<th>T² / s²</th>':'')+'</tr></thead><tbody>'+(d.raw||d.data).map(([x,y],i)=>'<tr><td>'+(i+1)+'</td><td>'+x+'</td><td>'+y+'</td>'+(transformed?'<td>'+nfmt(d.data[i][1])+'</td>':'')+'</tr>').join('')+'</tbody></table>';
+}
+function drawGrid(d){
+ let st='';
+ for(const [axis,dom,step] of [['x',d.xdom,d.xstep],['y',d.ydom,d.ystep]]){
+  const minor=step/5, first=Math.ceil((dom[0]-1e-8)/minor);
+  for(let j=first;j*minor<=dom[1]+1e-8;j++){
+   const v=j*minor, major=j%5===0, cls=major?'major':'minor';
+   if(axis==='x'){const x=toX(v,d);st+='<path class="'+cls+'" d="M'+x+' '+bound.t+'V'+bound.b+'"/>';if(major)st+='<text x="'+x+'" y="362" text-anchor="middle">'+nfmt(v)+'</text>';}
+   else {const y=toY(v,d);st+='<path class="'+cls+'" d="M'+bound.l+' '+y+'H'+bound.r+'"/>';if(major)st+='<text x="60" y="'+(y+5)+'" text-anchor="end">'+nfmt(v)+'</text>';}
+  }
+ }
+ $('grid').innerHTML=st+'<path class="axis" fill="none" d="M68 34V340H553"/><text class="axis-label" x="69" y="24">'+d.y+' / '+d.yu+'</text><text class="axis-label" x="550" y="384" text-anchor="end">'+d.x+' / '+d.xu+'</text>';
+}
+function draw(){
+ const d=scale(), mode=s.stage, [m,c]=coeff(), xs=handleX();
+ $('dataLayer').innerHTML=d.data.map(([x,y],i)=>{
+  const X=toX(x,d),Y=toY(y,d);
+  return '<path class="point" d="M'+(X-4)+' '+Y+'h8M'+X+' '+(Y-4)+'v8"/>'+(i===s.outlier?'<circle class="flag" cx="'+X+'" cy="'+Y+'" r="11"/>':'')+(mode==='fit'?'<circle class="data-tap" data-point="'+i+'" cx="'+X+'" cy="'+Y+'" r="13" fill="transparent"/>':'');
+ }).join('');
+ $('lineLayer').innerHTML=mode==='transform'?'':'<line class="fitted" x1="'+bound.l+'" x2="'+bound.r+'" y1="'+toY(m*d.xdom[0]+c)+'" y2="'+toY(m*d.xdom[1]+c)+'"/>';
+ $('handleLayer').innerHTML=mode!=='fit'?'':xs.map((x,i)=>'<circle class="grab" data-handle="'+i+'" cx="'+toX(x)+'" cy="'+toY(s.heights[i])+'" r="21" fill="transparent"/><circle cx="'+toX(x)+'" cy="'+toY(s.heights[i])+'" r="8" fill="#8be4e1" stroke="#11263e" stroke-width="2" pointer-events="none"/>').join('');
+ let triangle='';const [a,b]=s.reads;
+ if(mode==='math'||mode==='equation'){
+  if(a!==null&&b!==null)triangle='<path class="triangle" d="M'+toX(a)+' '+toY(m*a+c)+'V'+toY(m*b+c)+'H'+toX(b)+'"/>';
+  triangle+=s.reads.map((x,i)=>x===null?'':'<circle class="chosen" cx="'+toX(x)+'" cy="'+toY(m*x+c)+'" r="5"/><text x="'+(toX(x)-7)+'" y="'+(toY(m*x+c)-10)+'">'+'AB'[i]+'</text>').join('');
+ }
+ $('triangleLayer').innerHTML=triangle;
+ if(mode==='fit'){
+  $('fitLeft').value=s.heights[0];$('fitRight').value=s.heights[1];
+  $('leftHeight').textContent=nfmt(s.heights[0])+' '+d.yu;$('rightHeight').textContent=nfmt(s.heights[1])+' '+d.yu;
+  $('anomaly').value=s.outlier;
+ }
+ if(mode==='math'||mode==='equation'){
+  $('readings').textContent=s.reads.map((x,i)=>'AB'[i]+': '+(x===null?'not set':'('+nfmt(x)+', '+nfmt(m*x+c)+')')).join(' · ');
+  if(a!==null)$('readA').value=a;if(b!==null)$('readB').value=b;
+ }
+}
+function update(){
+ const d=dataset(), st=s.stage;
+ const str={transform:['Before you fit · Choose the axes',d.lead],fit:['1 of 3 · Fit the line','Drag the two teal handles. Tap an anomalous point only if justified.'],math:['2 of 3 · Take read-offs','Tap along the line to place A and B. Use as much of the line as you can.'],equation:['3 of 3 · Write and interpret','Use the variables actually plotted.']};
+ const [label,guide]=str[st]||str.fit;
+ $('stageLabel').textContent=label;$('chartGuide').textContent=guide;
+ $('chartText').textContent=st==='transform'?'Raw measurements: period against length.':st==='fit'?'The amber ring marks a point to disregard when fitting. It stays on the graph.':'The dashed triangle uses your read-offs, not the original data points.';
+ $('chart').classList.toggle('is-fit',st==='fit');$('chart').classList.toggle('is-read',st==='math');
+ $('chartTitle').textContent='Graph of '+scale().y+' against '+d.x+'. Use the table below for the original data.';
+ for(const [id,want] of [['transformPanel','transform'],['fitPanel','fit'],['mathPanel','math'],['equationPanel','equation']])$(id).hidden=st!==want;
+ for(const id of ['fitLeft','fitRight']){
+  $(id).min=d.ydom[0];$(id).max=d.ydom[1];$(id).step=d.ystep/25;
+ }
+ for(const [i,id] of ['readA','readB'].entries()){
+  $(id).min=d.xdom[0];$(id).max=d.xdom[1];$(id).step=d.xstep/5;
+  $(id).value=s.reads[i]??d.xdom[0];
+ }
+ $('slopeUnit').textContent='('+d.yu+'/'+d.xu+')';$('interceptUnit').textContent='('+d.yu+')';
+ $('equationGuide').textContent='Use your signed gradient and intercept. Think: vertical variable = gradient × horizontal variable + constant.';
+ drawGrid(scale());drawTable();draw();previewEq();
+}
+function changedFit(){
+ s.checked=false;$('lockFit').hidden=true;report('fitFeedback','');s.reads=[null,null];save();draw();
+}
+function setOut(i){s.outlier=s.outlier===i?-1:i;changedFit();}
+function localPoint(e){const svg=$('chart'),q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(svg.getScreenCTM().inverse());}
+$('chart').onpointerdown=e=>{
+ if(s.stage==='fit'&&e.target.hasAttribute('data-handle')){
+  drag=Number(e.target.getAttribute('data-handle'));$('chart').setPointerCapture(e.pointerId);e.preventDefault();
+ }
+};
+$('chart').onpointermove=e=>{if(drag===null)return;s.heights[drag]=ysnap(fromY(localPoint(e).y));changedFit();};
+$('chart').onpointerup=()=>{drag=null;};$('chart').onpointercancel=()=>{drag=null;};
+$('chart').onclick=e=>{
+ if(s.stage==='fit'&&e.target.hasAttribute('data-point'))return setOut(Number(e.target.getAttribute('data-point')));
+ if(s.stage!=='math')return;
+ const q=localPoint(e),[m,c]=coeff(),x=xsnap(fromX(q.x));
+ if(q.x<bound.l-5||q.x>bound.r+5||Math.abs(q.y-toY(m*x+c))>31){report('mathFeedback','Tap near the teal line, or use the horizontal sliders.');return;}
+ place(chosen==='A'?0:1,x);
+};
+$('anomaly').onchange=e=>setOut(Number(e.target.value));
+$('fitLeft').oninput=e=>{s.heights[0]=ysnap(Number(e.target.value));changedFit();};
+$('fitRight').oninput=e=>{s.heights[1]=ysnap(Number(e.target.value));changedFit();};
+function evaluateFit(){
+ const d=dataset(),[m,c]=coeff(), pts=d.data.filter((_,i)=>i!==s.outlier), range=d.ydom[1]-d.ydom[0];
+ const offsets=pts.map(([x,y])=>y-(m*x+c));
+ const avg=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+ const split=Math.floor(offsets.length/2), left=avg(offsets.slice(0,split)),right=avg(offsets.slice(split));
+ const flags=[];
+ if(s.outlier>=0&&d.anomaly!==s.outlier)flags.push('Check the circled point. It looks like ordinary scatter, not a clear anomaly.');
+ if(d.anomaly>=0&&s.outlier<0)flags.push('Look for one point well away from the trend. First check it is plotted as recorded.');
+ if(Math.abs(avg(offsets))>range*.033)flags.push(avg(offsets)>0?'The line generally runs below the readings. Try nudging it up.':'The line generally runs above the readings. Try nudging it down.');
+ if(Math.abs(right-left)>range*.06)flags.push(right>left?'The line rises too little across the graph. Rotate it so the right side is higher relative to the left.':'The line rises too much across the graph. Rotate it so the right side is lower relative to the left.');
+ if(offsets.every(v=>v>.008*range)||offsets.every(v=>v<-.008*range))flags.push('Most or all points are on one side. Aim for balance.');
+ report('fitFeedback',flags.length?flags.join('\n'):'The line follows the trend with reasonably balanced scatter. You can still refine it before using it.');
+}
+$('checkFit').onclick=()=>{s.checked=true;evaluateFit();$('lockFit').hidden=false;};
+$('lockFit').onclick=()=>{
+ const [x1,x2]=visibleLine();
+ if(x2-x1<(dataset().xdom[1]-dataset().xdom[0])*.35){report('fitFeedback','Too little of this line is visible for a useful triangle. Adjust the slope or height first.');return;}
+ s.stage='math';s.reads=[null,null];select('A');save();update();focus('mathHeading');
+};
+$('transformChoices').onclick=e=>{
+ const v=e.target.dataset.transform;if(!v)return;
+ if(v!=='T2'){report('transformFeedback',v==='T'?'The raw curve does not have a constant gradient. Which operation removes the square root in the model?':'Taking the reciprocal does not remove the square root. Instead try squaring both sides.');return;}
+ s.stage='fit';save();update();focus('stageLabel');
+};
+function select(v){chosen=v;$('chooseA').setAttribute('aria-pressed',v==='A');$('chooseB').setAttribute('aria-pressed',v==='B');}
+$('chooseA').onclick=()=>select('A');$('chooseB').onclick=()=>select('B');
+function clearMath(){report('mathFeedback','');$('nextMath').hidden=true;}
+function place(i,x){
+ const [l,r]=visibleLine();if(x<l-1e-6||x>r+1e-6){report('mathFeedback','That part of the line lies outside the visible graph. Choose a visible position.');return;}
+ s.reads[i]=x;select(i===0?'B':'A');clearMath();save();draw();
+}
+$('readA').oninput=e=>place(0,Number(e.target.value));$('readB').oninput=e=>place(1,Number(e.target.value));
+$('slope').oninput=$('intercept').oninput=clearMath;
+$('backFit').onclick=$('eqBackFit').onclick=()=>{s.stage='fit';$('interpret').hidden=true;$('nextMath').hidden=true;changedFit();update();focus('stageLabel');};
+function mtol(){const d=dataset();return .009*(d.ydom[1]-d.ydom[0])/(d.xdom[1]-d.xdom[0]);}
+function ctol(){const d=dataset();return .016*(d.ydom[1]-d.ydom[0]);}
+$('mathForm').onsubmit=e=>{
+ e.preventDefault();const [a,b]=s.reads, [start,end]=visibleLine(), [m,c]=coeff();
+ if(a===null||b===null){report('mathFeedback','Choose two positions on your fitted line first.');return;}
+ if(Math.abs(b-a)<=(end-start)/2+1e-8){report('mathFeedback','Choose positions farther apart. The triangle should span more than half the length of the line.');return;}
+ const gm=number($('slope').value),ic=number($('intercept').value);
+ const answerM=within(gm,m,mtol()), answerC=within(ic,c,ctol()+Math.abs(a)*mtol());
+ if(!answerM||!answerC){
+  report('mathFeedback',!answerM?'Recheck Δ(vertical) ÷ Δ(horizontal) using A and B. Keep the sign.':'Use one of your line points in c = vertical − gradient × horizontal. The graph edge is not necessarily horizontal value 0.');
+  return;
+ }
+ report('mathFeedback','Both values agree with your line. Now put them into an equation with the plotted variables.');$('nextMath').hidden=false;
+};
+$('nextMath').onclick=()=>{
+ s.stage='equation';save();update();focus('equationGuide');
+};
+function previewEq(){
+ const y=$('eqY').value||'□',x=$('eqX').value||'□',raw=$('eqC').value.trim(),v=number(raw),m=$('eqM').value.trim();
+ $('eqPreview').textContent=y+' = '+(m||'□')+' × '+x+(v<0?' − ':' + ')+(raw?(v<0?nfmt(-v):raw):'□');
+}
+for(const id of ['eqY','eqX','eqM','eqC'])$(id).oninput=()=>{previewEq();$('interpret').hidden=true;report('eqFeedback','');};
+$('eqForm').onsubmit=e=>{
+ e.preventDefault();const d=dataset(),[m,c]=coeff(),em=number($('eqM').value),ec=number($('eqC').value);
+ if($('eqY').value!==d.y||$('eqX').value!==d.x){report('eqFeedback','Use '+d.y+' as the vertical variable and '+d.x+' as the horizontal variable, just as on the axes.');return;}
+ if(!within(em,m,mtol())||!within(ec,c,ctol()+Math.abs(s.reads[0]||0)*mtol())){report('eqFeedback','The coefficient must be your signed gradient and the constant must be your intercept.');return;}
+ report('eqFeedback','Your variables and coefficients agree with the line you drew.');
+ $('interpret').hidden=false;$('finish').hidden=true;report('physFeedback','');$('physicalPrompt').textContent=d.model;
+ $('physInputs').replaceChildren();
+ d.phys.forEach(([label],i)=>{
+  const el=document.createElement('label'),input=document.createElement('input');el.textContent=label;input.id='phys'+i;input.inputMode='text';input.autocomplete='off';el.append(input);$('physInputs').append(el);
+ });
+};
+$('physForm').onsubmit=e=>{
+ e.preventDefault();const d=dataset(),[m,c]=coeff(),em=number($('eqM').value),ec=number($('eqC').value);
+ if((k===0&&m>=0)||(k!==0&&m<=0)){report('physFeedback','That gradient has the wrong sign for this model. Use Adjust my line and compare the trend of the readings.');return;}
+ const ok=d.phys.every(([label,fn],i)=>{const v=fn(em,ec);return within(number($('phys'+i).value),v,Math.max(.01,.025*Math.abs(v)));});
+ report('physFeedback',(ok?'Correct. ':'Not quite. ')+d.physicalNote);
+ if(ok){s.complete=true;save();$('finish').hidden=false;}
+};
+$('finish').onclick=menu;$('menuBtn').onclick=menu;
+$('printBtn').onclick=()=>{$('dataDetails').open=true;window.print();};
+menu();
+</script></body></html>
