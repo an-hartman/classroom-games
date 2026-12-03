@@ -12,7 +12,19 @@
         input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #0284c7; cursor: pointer; margin-top: -8px; box-shadow: 0 0 5px rgba(2,132,199,0.5); }
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #cbd5e1; border-radius: 2px; }
     </style>
-</head>
+<style>@media(max-width:767px){
+body{height:auto!important;width:100%!important;min-height:100dvh;overflow:visible!important;background:#f8fafc;padding-top:clamp(185px,42dvh,282px)}
+body>main,body>main>div{display:contents!important}
+body>aside{z-index:1;border-right:0;overflow:visible;width:100%}
+#hydro-panel{order:-2;position:fixed;top:0;left:0;z-index:100;width:100%;height:clamp(185px,42dvh,282px);flex:none;border-radius:0}
+#profile-panel{height:240px;flex:none;margin:12px 10px}
+#hydro-legend{top:4px;left:auto;right:3px;font-size:8px;padding:3px 4px;line-height:1.08}
+#hydro-legend div{margin-bottom:2px}#hydro-legend div div{width:5px;height:5px;margin:0 4px 0 0}
+#hydro-panel>div:not(#hydro-legend){font-size:9px}
+aside input[type=range]{height:44px;margin:-6px 0;touch-action:pan-y;display:block}
+aside input[type=range]::-webkit-slider-thumb{height:26px;width:26px;margin-top:-11px}
+aside>.space-y-6{padding:12px}.space-y-6>:not([hidden])~:not([hidden]){margin-top:12px}
+}</style></head>
 <body class="h-screen w-screen flex flex-col md:flex-row overflow-hidden">
 
     <!-- Sidebar Controls -->
@@ -31,7 +43,7 @@
             <!-- Storm Intensity -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Storm Event (Rainfall)</label>
+                    <label for="slider-rain" class="text-sm font-bold text-slate-800">Storm Event (Rainfall)</label>
                     <span id="val-rain" class="text-sm font-mono font-bold text-sky-700">50 mm</span>
                 </div>
                 <input type="range" id="slider-rain" min="10" max="150" value="50">
@@ -41,7 +53,7 @@
             <!-- Urbanization -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Urbanization / Paving</label>
+                    <label for="slider-urban" class="text-sm font-bold text-slate-800">Urbanization / Paving</label>
                     <span id="val-urban" class="text-sm font-mono font-bold text-amber-600">20%</span>
                 </div>
                 <input type="range" id="slider-urban" min="0" max="100" value="20">
@@ -51,7 +63,7 @@
             <!-- Catchment Slope -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Catchment Steepness</label>
+                    <label for="slider-slope" class="text-sm font-bold text-slate-800">Catchment Steepness</label>
                     <span id="val-slope" class="text-sm font-mono font-bold text-emerald-600">Gentle</span>
                 </div>
                 <input type="range" id="slider-slope" min="1" max="100" value="20">
@@ -61,7 +73,7 @@
             <!-- Soil Permeability (Geology) -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Soil Permeability</label>
+                    <label for="slider-soil" class="text-sm font-bold text-slate-800">Soil Permeability</label>
                     <span id="val-soil" class="text-sm font-mono font-bold text-orange-600">Moderate</span>
                 </div>
                 <input type="range" id="slider-soil" min="0" max="100" value="50">
@@ -71,7 +83,7 @@
             <!-- Vegetation Cover -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Vegetation Cover</label>
+                    <label for="slider-veg" class="text-sm font-bold text-slate-800">Vegetation Cover</label>
                     <span id="val-veg" class="text-sm font-mono font-bold text-lime-700">40%</span>
                 </div>
                 <input type="range" id="slider-veg" min="0" max="100" value="40">
@@ -81,7 +93,7 @@
             <!-- Aquifer Permeability -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Aquifer Permeability</label>
+                    <label for="slider-aquifer" class="text-sm font-bold text-slate-800">Aquifer Permeability</label>
                     <span id="val-aquifer" class="text-sm font-mono font-bold text-indigo-600">Moderate</span>
                 </div>
                 <input type="range" id="slider-aquifer" min="0" max="100" value="50">
@@ -91,7 +103,7 @@
             <!-- Catchment Area -->
             <div class="pt-4 border-t border-slate-300">
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Catchment Area</label>
+                    <label for="slider-area" class="text-sm font-bold text-slate-800">Catchment Area</label>
                     <span id="val-area" class="text-sm font-mono font-bold text-pink-600">50 km²</span>
                 </div>
                 <input type="range" id="slider-area" min="5" max="250" value="50">
@@ -101,7 +113,7 @@
             <!-- Number of Tributaries -->
             <div>
                 <div class="flex justify-between mb-1">
-                    <label class="text-sm font-bold text-slate-800">Number of Tributaries</label>
+                    <label for="slider-trib" class="text-sm font-bold text-slate-800">Number of Tributaries</label>
                     <span id="val-trib" class="text-sm font-mono font-bold text-cyan-700">3</span>
                 </div>
                 <input type="range" id="slider-trib" min="1" max="15" value="3">
@@ -132,7 +144,7 @@
         <div class="flex-1 relative w-full h-full p-4 md:p-8 flex flex-col gap-4 min-h-[800px]">
             
             <!-- Catchment Profile Canvas -->
-            <div class="flex-[0.4] relative border-2 border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden flex flex-col">
+            <div id="profile-panel" class="flex-[0.4] relative border-2 border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden flex flex-col">
                 <div class="absolute top-4 left-4 text-xs font-black text-slate-800 z-10 bg-white/90 border border-slate-200 px-3 py-1.5 rounded shadow-sm">
                     CATCHMENT CROSS-SECTION PROFILE
                 </div>
@@ -141,7 +153,7 @@
             </div>
 
             <!-- Chart Canvas -->
-            <div class="flex-[0.6] relative border-2 border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden flex flex-col">
+            <div id="hydro-panel" class="flex-[0.6] relative border-2 border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden flex flex-col">
                 
                 <!-- Chart Legends & Axis Labels -->
                 <div class="absolute top-4 left-4 text-xs font-mono font-bold text-slate-800 z-10 bg-white/95 border border-slate-200 p-3 rounded shadow-sm">
