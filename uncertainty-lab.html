@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Uncertainty Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+.unc-graph{margin:8px 0;border:1px solid #456580;border-radius:9px;background:#11243d;text-align:center}
+.unc-graph svg{display:block;max-height:223px;width:100%;font:13px Arial;color:#cfe0f4}
+.unc-graph svg text:not([fill]){fill:currentColor}
+.unc-grid path{fill:none;stroke:#36536c;stroke-width:.75}
+.ref p{line-height:1.5}
+@media(max-width:360px){.unc-graph svg{max-height:180px}}
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Uncertainty Lab</h1></div></header>
+<div class="hero card"><h2>How much can you trust a measurement?</h2><p class="summary">Spot a biased reading, calculate an uncertainty, or decide whether your results support a claim.</p><div class="equation-demo" aria-hidden="true"><span>12.40</span> ± <span>0.10 cm</span></div></div>
+<div class="menu">
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode primary full" data-topic="1"><span><strong>Uncertainty calculations</strong><small>Choose the rule, then work out the uncertainty.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="0"><span><strong>Errors and measurements</strong><small>Bias, scatter, zero errors and precision.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Paper 3 practical skills</strong><small>Measurements, comparisons and graphs.</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples and coverage</strong><small>Check the method and the syllabus map.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Uncertainty Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p><div id="graphHost" hidden></div>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Uncertainty Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Choose the rule first</h2><ol class="rules"><li>For sums and differences, add absolute uncertainties.</li><li>For products and quotients, add percentage or fractional uncertainties.</li><li>For raising a quantity to a power, multiply its fractional or percentage uncertainty by the magnitude of the power.</li><li>Use these AS rules for small uncertainties in the stated model. Keep working digits until the end.</li></ol></section>
+<section class="card"><h2>Worked examples</h2>
+<details class="ref"><summary>Zero error and bias</summary><p>A balance reads +0.03 g empty and 18.64 g with the sample. The corrected mass is 18.61 g. Repeats alone do not remove that offset.</p></details>
+<details class="ref"><summary>Half-range and percentage</summary><p>Readings 9.8, 10.0, 10.2 cm give mean 10.0 cm and half-range 0.2 cm. If half-range is appropriate, report (10.0 ± 0.2) cm. The percentage uncertainty is 2%. An observed range of zero does not establish zero uncertainty.</p></details>
+<details class="ref"><summary>Subtract readings, add uncertainty</summary><p>Readings (12.6 ± 0.1) cm and (4.2 ± 0.1) cm give a difference of (8.4 ± 0.2) cm. A small difference can have a large percentage uncertainty.</p></details>
+<details class="ref"><summary>Products, quotients and powers</summary><p>In ρ = m/V with V ∝ r³, a 1% mass uncertainty and 2% radius uncertainty give 1% + 3 × 2% = 7% for density. The constant is exact and adds no uncertainty.</p></details>
+<details class="ref"><summary>Paper 3: compare and conclude</summary><p>If the percentage difference is 4% and the question gives a 6% criterion, the results support the relationship within that criterion. That does not prove the relationship universally. Use the comparison criterion specified in the question.</p></details>
+<details class="ref"><summary>Paper 3: slope and intercept</summary><p>Take widely separated positions on the line of best fit. Calculate rise ÷ run, including units. If the graph does not show x = 0, calculate the intercept using c = y − mx. Error bars and worst acceptable lines are treated separately in the full A Level Paper 5 syllabus.</p></details>
+</section>
+<section class="card"><h2>Coverage checklist</h2>
+<p><strong>AS theory §1.3(1):</strong> recognise and explain random, systematic and zero errors; correct offsets; select suitable improvements.</p>
+<p><strong>AS theory §1.3(2):</strong> compare spread with agreement to a reference; identify accurate or precise results independently.</p>
+<p><strong>AS theory §1.3(3):</strong> absolute, fractional and percentage forms; sums, differences, products, quotients, powers, roots, exact factors and multistep propagation.</p>
+<p><strong>AS Paper 3:</strong> estimate uncertainty realistically, use half-range where appropriate, convert between forms, choose recording precision, compare two derived constants against the given criterion, justify a conclusion, identify limitations and propose relevant improvements. Graph exercises cover best-fit choice, gradient and intercept.</p>
+<p>These are original questions modelled on representative past-paper formats, not a reproduction of the paper archive.</p>
+<p class="footer"><a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=16">2025–27 syllabus</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=16">2028–30 syllabus</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=46">Paper 3 practical objectives</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2024-examiner-report.pdf#page=30">June 2024 examiner report</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf#page=48">June 2023 examiner report</a></p>
+</section>
+</section>
+</main><script>const M=(q,o,a,w,h,f='',graph='')=>({q,o,a,w,h,f,graph,t:'pick'});
+const N=(q,a,label,w,h,f='',graph='')=>({q,a,label,w,h,f,graph,t:'number'});
+const data=[
+{name:'Errors and measurements',tag:'AS theory · Errors and readings',q:[
+M('A balance shows +0.03 g when empty. It reads 18.64 g with a sample. What is the corrected mass?',['18.61 g','18.64 g','18.67 g'],0,'Subtract the positive zero offset: 18.64 − 0.03 = 18.61 g.','Find the offset with no load.'),
+N('Closed calipers display −0.02 mm. The displayed width of an object is 5.15 mm. Calculate its corrected width.',5.17,'mm','Corrected reading = displayed reading − zero reading = 5.15 − (−0.02) = 5.17 mm.','Subtract a negative offset.'),
+M('A voltmeter always reads 0.12 V too high. Which action addresses this error?',['Average ten readings','Check the calibration and apply the correction','Record more decimal places'],1,'A fixed positive bias is systematic. Repeating with the same bias does not remove it.','A mean reduces the influence of random scatter, not a fixed bias.'),
+M('A handheld stopwatch gives slightly different fall times on repeats. What is the most plausible source of random error?',['The same 0.20 s zero offset each time','Using seconds rather than milliseconds','The operator’s start and stop reactions vary'],2,'Variable reaction time creates scatter between repeats. A light gate is a practical way to reduce this source.','Look for an effect that differs between readings.'),
+M('A reference mass is 10.00 g. Results are 10.49 g, 10.50 g and 10.51 g. Describe these results.',['Precise but not accurate','Accurate but not precise','Accurate and precise'],0,'The readings cluster tightly, so they are precise. They are far from 10.00 g, so they are not accurate.','Compare the spread and then compare with the reference.'),
+M('Which dataset is more precise for measuring a known 8.00 mm width?',['7.90, 8.00, 8.10 mm','8.10, 8.11, 8.12 mm','They are equally precise'],1,'Set B has a smaller spread. Set A has a mean closer to the reference, which is a different judgment.','Precision does not ask which mean is near the reference.'),
+M('The average of a widely scattered set is close to the accepted value. What is the best conclusion?',['Every reading is precise','The experiment has no uncertainty','The mean is close to the accepted value, but individual readings have low precision'],2,'Agreement of the mean with a reference does not remove the spread in individual results.','Separate the mean from the individual readings.'),
+M('Several readings of a difficult width measurement are identical. What should you report about its uncertainty?',['It must be zero','It is not zero; consider resolution and how the width was located','It must be exactly half the smallest division'],1,'Identical readings do not prove exactness. A fair estimate reflects limits of the instrument and the method.','A zero observed range can hide uncertainty smaller than a displayed increment.'),
+N('Estimate the absolute uncertainty using half the range.',0.2,'cm','Range = 12.6 − 12.2 = 0.4 cm. Half-range = 0.2 cm.','Use the largest and smallest readings; do not use the full range.','Readings: 12.2, 12.4, 12.6 cm.'),
+M('A scale has 1 mm divisions, but the position of a fuzzy edge can only be judged within about ±2 mm. Which is the better estimate for this reading?',['±2 mm, because locating the edge is the main limitation','±0.5 mm, regardless of the edge','±0 mm, because the divisions are clear'],0,'Resolution is not the only limitation. The fuzzy edge makes ±2 mm the better estimate here.','Which effect is larger in this example?'),
+M('A ruler is tilted and the scale is always read from the same off-centre direction. What is a sensible fix?',['Use a calculator with more digits','Read with the line of sight perpendicular to the scale','Repeat from the same angle until the mean settles'],1,'Viewing the scale straight on reduces parallax. Repeating the same viewing error may preserve a bias.','Change the source of the error.'),
+M('Which is the clearest way to report a length measured as 12.40 cm with an absolute uncertainty of 0.10 cm?',['12.4 ± 0.1% cm','12.4000 cm ± 0.10','(12.40 ± 0.10) cm'],2,'State both value and absolute uncertainty with their unit. The value and uncertainty end at the same decimal place in this report.','The uncertainty supplied is in centimetres, not percent.')
+]},
+{name:'Uncertainty calculations',tag:'AS theory · Propagation',q:[
+N('Convert an absolute uncertainty to a percentage uncertainty.',4,'%','(0.10 ÷ 2.50) × 100 = 4.0%.','Divide the uncertainty by the reading.','Diameter = (2.50 ± 0.10) mm.'),
+N('Convert the percentage uncertainty to an absolute uncertainty.',0.24,'V','ΔV = 12.0 × 0.020 = 0.24 V.','Convert the percentage to a fraction before multiplying.','Voltage = 12.0 V with 2.0% uncertainty.'),
+N('Express the uncertainty as a fraction, not as a percentage.',0.025,'decimal fraction','0.20 ÷ 8.00 = 0.025, equivalently 2.5%.','No multiplication by 100 is needed.','A measurement is (8.00 ± 0.20) cm.'),
+N('Calculate the absolute uncertainty in the total length.',0.5,'cm','Absolute uncertainties add for a sum: 0.2 + 0.3 = 0.5 cm.','Both uncertainties are already absolute.','Two segments: (14.0 ± 0.2) cm and (8.0 ± 0.3) cm.'),
+N('The thickness is found by subtracting two ruler readings. Calculate its absolute uncertainty.',0.2,'cm','The reading differences give the thickness, but the uncertainty bounds add: 0.1 + 0.1 = 0.2 cm.','Subtract the readings, not the uncertainty magnitudes.','Readings: (12.6 ± 0.1) cm and (4.2 ± 0.1) cm.'),
+M('Subtract two currents to find a small change. Which result is correctly reported?',['(0.10 ± 0.00) A','(0.10 ± 0.04) A','(0.10 ± 0.02) A'],1,'0.80 − 0.70 = 0.10 A, and the absolute uncertainties add to 0.04 A.','Calculate the difference and uncertainty separately.','I₁ = (0.80 ± 0.02) A; I₂ = (0.70 ± 0.02) A.'),
+N('Calculate the percentage uncertainty in power.',5,'%','P = VI, so add percentage uncertainties: 2% + 3% = 5%.','Use percentage uncertainties for a product.','Voltage uncertainty 2%; current uncertainty 3%.'),
+N('Calculate the percentage uncertainty in resistance.',5,'%','R = V/I, so add the percentage uncertainties, even for division: 1.5% + 3.5% = 5%.','Subtracting the quantities’ powers does not mean subtracting their uncertainty magnitudes.','V uncertainty 1.5%; I uncertainty 3.5%.'),
+N('Calculate the percentage uncertainty in the area of a circle.',4,'%','A = πr². With the AS small-uncertainty rule, 2 × 2% = 4%. π contributes no uncertainty.','The exponent is 2.','The uncertainty in r is 2%.'),
+N('Calculate the percentage uncertainty in the volume of a sphere.',3,'%','V ∝ r³, so its percentage uncertainty is 3 × 1% = 3%.','Use the magnitude of the exponent.','The uncertainty in r is 1%.'),
+N('Calculate the percentage uncertainty in the wave speed calculated from this model.',3,'%','v ∝ √T. Multiply the 6% uncertainty by ½ to get 3%. The mass per unit length is exact for this question.','A square root is a power of ½.','v = √(T/μ); T has uncertainty 6%; treat μ as exact.'),
+N('Calculate the percentage uncertainty in density.',7,'%','ρ ∝ m/r³, so the contributions add: 1% + 3 × 2% = 7%.','The inverse power makes no contribution negative.','A sphere has mass with 1% uncertainty and radius with 2% uncertainty.'),
+N('Calculate the absolute uncertainty in the calculated power.',0.6,'W','Add the percentage uncertainties to obtain 5%; then ΔP = 0.05 × 12.0 = 0.60 W.','Do not add volts and amperes. Convert the final percentage to watts.','P = 12.0 W. V contributes 2%; I contributes 3%.'),
+N('Calculate the absolute uncertainty in the period, T.',0.02,'s','T = t/20. Since 20 is an exact count, ΔT = 0.40/20 = 0.020 s.','Scaling by an exact number scales the absolute uncertainty too.','Time for exactly 20 oscillations: (24.00 ± 0.40) s.'),
+N('First find the change in extension. Then calculate the percentage uncertainty in the product W = FΔx.',12,'%','Δx = 5.0 cm and its absolute uncertainty is 0.5 cm, so it contributes 10%. Add 2% from F to give 12%.','Use absolute uncertainties for the difference before switching to percentages for the product.','x₂ = (9.0 ± 0.3) cm; x₁ = (4.0 ± 0.2) cm. F has 2% uncertainty.')
+]},
+{name:'Paper 3 practical skills',tag:'AS practical · Paper 3',q:[
+M('Which method reduces the percentage uncertainty in the period of an oscillation when timing by hand?',['Time one oscillation and write more digits','Time 20 consecutive oscillations and divide by 20','Round to the nearest whole second'],1,'A similar start/stop uncertainty is a smaller fraction of the longer interval. Count oscillations carefully.','Compare the timing uncertainty to the measured interval.'),
+N('Calculate the percentage uncertainty in the mean length using half the range.',2,'%','Mean = 10.0 cm; half-range = (10.2 − 9.8)/2 = 0.2 cm. Percentage uncertainty = 2%.','Calculate the mean and half-range before converting.','Lengths: 9.8, 10.0 and 10.2 cm.'),
+M('Which limitation is specific enough for a practical evaluation?',['Human error','The apparatus was bad','The string’s centre was hard to align with the ruler, so the measured length was uncertain'],2,'Name the quantity and explain what made its measurement uncertain.','A generic error label does not identify the mechanism.'),
+M('A ruler was used to measure the diameter of a small cylinder. What is a specific improvement?',['Use calipers to measure its diameter directly','Be more careful','Do the same experiment more accurately'],0,'Calipers locate opposite sides directly and normally provide finer resolution than a ruler.','Name a practical change in apparatus or procedure.'),
+M('A drop time is too short to measure reliably using a handheld stopwatch. Which change directly addresses the timing problem?',['Take fewer readings','Use two light gates connected to a timer','Use a ruler with finer divisions'],1,'Light gates reduce human reaction-time effects when timing the motion.','Target the largest uncertainty source, not an unrelated instrument.'),
+N('Calculate the percentage difference between the two values of k, using k₁ as the reference.',4,'%','|2.60 − 2.50| ÷ 2.50 × 100 = 4.0%.','Use the reference specified by the question.','k₁ = 2.50; k₂ = 2.60.'),
+M('The percentage difference between two values of k is 4%, and the question gives a 6% comparison criterion. What conclusion is justified?',['The data support the proposed relationship within this criterion','The relationship has been proved','The relationship is not supported because the values are not identical'],0,'4% is less than 6%, so the data support the relationship within the stated test. This is not proof.','Compare the percentage difference with the given criterion.'),
+M('The percentage difference between two values of k is 9%. The question gives a 5% comparison criterion. Which conclusion is best?',['The data support the relationship because both numbers are percentages','The data do not support the relationship within this criterion','The relationship is disproved for all conditions'],1,'9% exceeds 5%, so these results do not support the relationship under this test.','State the conclusion for these data, not every possible experiment.'),
+M('Which candidate is the best straight line through the plotted points?',['Line A','Line B','Line C'],1,'Line B follows the trend with small, balanced departures. Do not force the best-fit line through the origin.','Look for a line that balances the scatter rather than joining neighbouring points.','','candidates'),
+M('Which two positions should you use to calculate the gradient of the best-fit line?',['Any two neighbouring plotted points','Two far-apart positions on the best-fit line','The first and last raw data points, whether or not they lie on the line'],1,'Use well-separated positions on the fitted line. A larger triangle reduces the relative effect of reading the graph.','Choose from the line, not from individual plotted dots.','','best'),
+N('Calculate the gradient of the best-fit line from the two labelled coordinates.',2,'cm/s','Gradient = (11 − 3)/(5 − 1) = 8/4 = 2 cm/s.','Divide the change on the vertical axis by the change on the horizontal axis.','','best'),
+N('Calculate the y-intercept. The graph begins at t = 2.0 s, so you cannot read the intercept directly.',1.2,'cm','c = x − mt = 6.2 − 2.5 × 2.0 = 1.2 cm.','The intercept is where t = 0, not where the printed axis begins.','A point on the line is (2.0 s, 6.2 cm). Gradient = 2.5 cm/s.'),
+M('Which table entry best matches lengths recorded to the nearest millimetre, with lengths reported in cm?',['Heading “Length”; cells 4 cm, 5.12 cm, 6 cm','Heading “L / cm”; cells 4.0, 5.1, 6.0','Heading “L / cm”; cells 4.000, 5.100, 6.000'],1,'Put the unit in the heading and use consistent recording precision. Nearest millimetre corresponds to 0.1 cm.','Do not invent extra precision or repeat units in each cell.'),
+M('A calculated value is obtained by multiplication. The least precise input in terms of significant figures has 2 s.f. What is the syllabus convention for Paper 3 calculated values of this kind?',['Always exactly 1 s.f.','Usually 2 or 3 significant figures, unless the question specifies otherwise','All calculator digits'],1,'Cambridge’s Paper 3 convention for this kind of calculated value allows n or n + 1 significant figures, where n is the smallest input count. Follow a specific question instruction.','This is about recording calculated values, not pretending the instrument is more precise.')
+]}];
+
+function plotQuestion(kind){
+ const host=document.getElementById('graphHost');host.hidden=!kind;
+ if(!kind){host.replaceChildren();return;}
+ const x=t=>46+t*49,y=v=>198-v*14;
+ const dots=[[1,3.2],[2,4.8],[3,7],[4,9.1],[5,10.9]];
+ const lines=kind==='candidates'?[['A',0,2,'#efb690','5 4'],['B',1,2,'#8be8e0',''],['C',1.5,2.3,'#c3aefc','2 4']]:[['',1,2,'#8be8e0','']];
+ const grid=Array.from({length:7},(_,i)=>i*2).map(v=>'<path d="M46 '+y(v)+'H299"/><text x="39" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>').join('')+
+ Array.from({length:6},(_,i)=>i).map(t=>'<path d="M'+x(t)+' 30V198"/><text x="'+x(t)+'" y="215" text-anchor="middle">'+t+'</text>').join('');
+ const traces=lines.map(([label,c,m,color,dash])=>{const t=kind==='candidates'?(label==='C'?4.4:5.05):5.05;return '<line x1="46" y1="'+y(c)+'" x2="'+x(t)+'" y2="'+y(c+m*t)+'" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+dash+'"/>'+(label?'<text x="'+(x(t)+4)+'" y="'+(y(c+m*t)+4)+'" fill="'+color+'">'+label+'</text>':'');}).join('');
+ const points=dots.map(([t,v])=>'<circle cx="'+x(t)+'" cy="'+y(v)+'" r="3.5" fill="#f0f7ff"/>').join('');
+ const marks=kind==='best'?'<circle cx="'+x(1)+'" cy="'+y(3)+'" r="5" stroke="#8be8e0" fill="#13263f"/><text x="'+(x(1)+8)+'" y="'+(y(3)+17)+'">(1, 3)</text><circle cx="'+x(5)+'" cy="'+y(11)+'" r="5" stroke="#8be8e0" fill="#13263f"/><text x="'+(x(5)-8)+'" y="'+(y(11)-8)+'" text-anchor="end">(5, 11)</text>':'';
+ const desc=kind==='candidates'?'Distance against time. Points near (1, 3.2), (2, 4.8), (3, 7), (4, 9.1) and (5, 10.9). Line A rises from (0, 0) to (5, 10). B rises from (0, 1) to (5, 11). C rises from (0, 1.5) to (4, 10.7).':'Best-fit line with marked coordinates (1 second, 3 centimetres) and (5 seconds, 11 centimetres).';
+ host.innerHTML='<figure class="unc-graph"><svg viewBox="0 0 325 236" role="img" aria-labelledby="unc-plot-title"><title id="unc-plot-title">'+desc+'</title><g class="unc-grid">'+grid+'</g><path d="M46 30V198H302" fill="none" stroke="#9eb6cd"/>'+traces+points+marks+'<text x="12" y="18">x / cm</text><text x="258" y="231">t / s</text></svg></figure>';
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='uncertainty-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);focus(title);
+}
+function home(){
+ show('home','homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ plotQuestion(q.graph);
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:q.a.toLocaleString('en',{maximumFractionDigits:8})+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions across all three areas.';
+setupPowers();home();
+</script></body></html>

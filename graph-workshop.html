@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Graph Workshop | Cambridge AS Physics</title><style>:root{color-scheme:dark;--bg:#081326;--panel:#122541;--line:#395674;--ink:#f1f7ff;--muted:#bed0e3;--cyan:#a4ebe0;--gold:#ffd78d;--blue:#a8ccff}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Physics Practical Workshop | Cambridge AS Physics</title><style>:root{color-scheme:dark;--bg:#081326;--panel:#122541;--line:#395674;--ink:#f1f7ff;--muted:#bed0e3;--cyan:#a4ebe0;--gold:#ffd78d;--blue:#a8ccff}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#162c49,var(--bg) 60vh);font:16px/1.45 Arial,sans-serif;color:var(--ink)}
 main{max-width:690px;margin:auto;padding:15px 13px 36px}
@@ -64,12 +64,26 @@ th:first-child,td:first-child{text-align:left}
 @media print{body{background:white;color:black}.card{color:black;background:white;border-color:#333} #chart,.action,#menuBtn,#printBtn,.caption,.step,#chartGuide{display:none!important}a{color:black} #dataDetails{display:block}}
 #chart text{font-size:17px}
 #chart .axis-label{font-size:19px}
+
+#q2CaseList{display:grid;gap:7px}
+#q2entry{margin-top:12px}
+#q2entry .mode{border-color:#77bcb8}
+.qfield{display:grid;gap:4px;margin:7px 0;font-size:.88rem;color:var(--muted)}
+.qfield select,.qfield input,.qpair select{width:100%;min-width:0}
+#q2work td,#q2work th{padding:6px 4px;font-size:clamp(.77rem,3.15vw,.93rem)}
+#q2work h2{margin-top:5px}
+#q2work .step{color:var(--cyan)}
+.qpair{display:grid;gap:6px;margin:9px 0;border:1px solid var(--line);background:#0f2139;border-radius:8px;padding:7px 8px}
+.qpair label{font-size:.9rem}
+.qpair.good{border-color:#78c1ad}
+.qpair select{font-size:.85rem}
+#q2Finish{margin-top:8px}
 </style></head><body>
 <main>
 <section id="menu">
- <header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1>Graph Workshop</h1></div></header>
- <div class="card intro"><h2>What does your line actually tell you?</h2><p>Fit experimental data, take read-offs, then turn your own line into a physics equation.</p><span class="badge">Paper 3 · Question 1 practice</span></div>
- <div id="cases"></div>
+ <header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1>Physics Practical Workshop</h1></div></header>
+ <div class="card intro"><h2>Practise Cambridge Paper 3</h2><p>Fit a line and work out what its coefficients mean, or decide how much to trust a set of experimental results.</p></div>
+ <p class="kicker">Question 1 · Graphing</p><div id="cases"></div><div id="q2entry"><p class="kicker">Question 2 · Evaluation</p><button class="mode" id="q2OpenBtn"><span><strong>Evaluate an experiment</strong><small>Estimate uncertainty, compare two k values and improve the method.</small></span>›</button></div>
  <details class="card notes"><summary>Teacher notes and Cambridge sources</summary><p>These are original practice datasets, not copies of exam questions. The fit feedback is a practice guide, not an official marking algorithm. For the exam, do a hand plot and show your working.</p><p>Cambridge assesses a balanced fit across the full length. One clearly identified anomaly may be disregarded when at least five points remain in the specimen scheme. Check the plotting or measurement before excluding it. In this workshop the point stays on the graph.</p><p><a href="https://www.cambridgeinternational.org/Images/751274-2022-specimen-mark-scheme-paper-3.pdf#page=7">Paper 3 specimen mark scheme</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=46">9702 practical graph skills</a></p></details>
 </section>
 <section id="workshop" hidden>
@@ -141,6 +155,56 @@ th:first-child,td:first-child{text-align:left}
  </div>
 </section>
 <details id="dataDetails" class="card notes"><summary>See the original readings</summary><div id="dataTable"></div><button class="quiet" id="printBtn">Print readings for a hand plot</button></details>
+</section>
+<section id="q2cases" hidden>
+ <header><div><p class="kicker">Cambridge AS Physics · Paper 3</p><h1>Evaluate an experiment</h1></div><button class="mainMenu">Menu</button></header>
+ <div class="card intro"><h2>Would you trust these results?</h2><p>Read the method, estimate what the measurement can actually tell you, and decide whether the data support the proposed relationship.</p></div>
+ <div id="q2CaseList"></div>
+</section>
+<section id="q2work" hidden>
+ <header><div><p class="kicker">Paper 3 · Question 2</p><h1 id="q2Title"></h1></div><button id="q2WorkBack">Cases</button></header>
+ <div class="card">
+  <p id="q2Story"></p>
+  <details class="notes" id="q2Readings" open><summary>Method and readings</summary><p id="q2Instrument"></p><div id="q2Table"></div></details>
+ </div>
+ <section class="card action" id="q2estimate">
+  <p class="step">1 of 3 · Estimate uncertainty</p>
+  <h2>What limits the first measurement?</h2><p id="q2EstimatePrompt"></p>
+  <form id="q2UncForm" novalidate>
+   <label class="qfield">Basis for your estimate<select id="q2Basis"></select></label>
+   <div class="twocol">
+    <label>Absolute uncertainty <span id="q2AbsUnit"></span><input inputmode="text" autocomplete="off" id="q2Abs"></label>
+    <label>Percentage uncertainty (%)<input inputmode="text" autocomplete="off" id="q2Pct"></label>
+   </div>
+   <button class="primary">Check estimate</button>
+  </form>
+  <p class="feedback" id="q2UncFb" role="status" hidden></p>
+  <button class="primary" type="button" id="q2ToTest" hidden>Test the relationship</button>
+ </section>
+ <section class="card action" id="q2test" hidden>
+  <p class="step">2 of 3 · Test the relationship</p>
+  <h2>Compare the two k values</h2>
+  <p id="q2KPrompt"></p>
+  <p><strong>Criterion:</strong> calculate |k₂ − k₁| ÷ |k₁| × 100%. A difference of 5% or less supports the proposed relationship for this question.</p>
+  <form id="q2KForm" novalidate>
+   <div class="twocol">
+    <label>k₁ <span id="q2KUnit1"></span><input inputmode="text" autocomplete="off" id="q2K1"></label>
+    <label>k₂ <span id="q2KUnit2"></span><input inputmode="text" autocomplete="off" id="q2K2"></label>
+   </div>
+   <label class="qfield">Percentage difference (%)<input inputmode="text" autocomplete="off" id="q2Diff"></label>
+   <label class="qfield">Conclusion<select id="q2Conclusion"><option value="">Choose a conclusion</option><option value="yes">The data support the relationship within the stated criterion.</option><option value="no">The data do not support the relationship within the stated criterion.</option><option value="prove">The data prove or disprove the relationship in general.</option></select></label>
+   <button class="primary">Check comparison</button>
+  </form>
+  <p class="feedback" id="q2KFb" role="status" hidden></p>
+  <button class="primary" id="q2ToImprove" hidden>Improve the experiment</button>
+ </section>
+ <section class="card action" id="q2improve" hidden>
+  <p class="step">3 of 3 · Evaluate the method</p>
+  <h2>Match each limitation with a specific improvement</h2><p>For paper practice, write the quantity, the cause of the difficulty, and what you would change before checking your matches.</p>
+  <form id="q2ImproveForm"><div id="q2Pairs"></div><button class="primary">Check improvements</button></form>
+  <p class="feedback" id="q2ImproveFb" role="status" hidden></p>
+  <button class="primary" id="q2Finish" hidden>Back to Q2 cases</button><button class="quiet" type="button" id="q2New">Restart this case</button>
+ </section>
 </section>
 </main><script>'use strict';
 const $=id=>document.getElementById(id);
@@ -378,4 +442,132 @@ $('physForm').onsubmit=e=>{
 $('finish').onclick=menu;$('menuBtn').onclick=menu;
 $('printBtn').onclick=()=>{$('dataDetails').open=true;window.print();};
 menu();
+
+const q2Data=[
+ {name:'Pendulum timing',short:'When reaction time dominates',story:'A student tests whether k = T²/L stays constant for a simple pendulum.',
+ detail:'They start and stop a digital stopwatch by hand. Its display increments are 0.01 s. Each trial times 10 complete oscillations. The start and stop judgements vary from trial to trial.',
+ headers:['L / m','Trial 1 / s','Trial 2 / s','Trial 3 / s'],rows:[['0.500','14.00','14.20','14.40'],['0.800','17.80','18.00','18.20']],
+ uprompt:'Estimate the absolute and percentage uncertainty in the mean time for 10 oscillations at the first length.',
+ uChoices:['Half the range of repeated total times','Only the 0.01 s display increment','The full range of repeated times','The half-range plus a second allowance for the same reaction-time scatter'],
+ uCorrect:0,abs:.20,pct:100*.20/14.20,unit:'s',
+ uReason:'The scatter is much larger than the display increment. Half the range is (14.40 − 14.00)/2 = 0.20 s. The mean is 14.20 s, so the percentage uncertainty is 1.41%. The scatter already reflects the variable reaction and judgement in these trials; do not count it twice.',
+ kprompt:'For each length, find the mean time for 10 oscillations, then divide by 10 to get T. Use k = T²/L. Keep the unrounded k values for the comparison.',
+ k:[1.42**2/.500,1.8**2/.800],ku:'s²/m',
+ kReason:'T₁ = 1.420 s and T₂ = 1.800 s. So k₁ = 4.0328 and k₂ = 4.0500 s²/m, with a difference of about 0.43%. This is below 5%, so the results support constant k within this criterion. A shared bias in measuring L could still affect both values.',
+ pairs:[
+  ['Starting and stopping by hand adds random scatter to the total time.','Time more complete oscillations per trial, then divide by that count.','A similar start/stop uncertainty is a smaller fraction of a longer total time.'],
+  ['The exact crossing of the centre is hard to judge by eye.','Put a fixed fiducial marker behind the pendulum at its equilibrium position and watch from directly in front.','A fixed reference makes crossings easier to judge consistently.'],
+  ['The position of the bob’s centre is hard to judge when measuring L.','Measure from the pivot to the top of the bob, then add the radius measured with calipers.','This locates the centre without an eyeballed centre mark.'],
+  ['The starting angle varies between trials, and some swings are large.','Use the same small marked starting angle and release without pushing.','This controls the release and keeps the small-angle model appropriate.']
+ ]},
+ {name:'Resistance of a wire',short:'When the meter resolution sets the limit',story:'A student tests whether resistance R is proportional to the measured length L of a wire. They calculate k = R/L at two lengths.',
+ detail:'The current is held at 0.200 A; treat it as fixed for this calculation. The voltage reading is stable while each length is held fixed. For this meter and range, use an absolute display allowance of ±0.01 V when repeat readings cannot resolve variation.',
+ headers:['L / m','Trial 1 / V','Trial 2 / V','Trial 3 / V'],rows:[['0.300','0.36','0.36','0.36'],['0.600','0.66','0.66','0.66']],
+ uprompt:'Estimate the absolute and percentage uncertainty in the first mean voltage reading.',
+ uChoices:['Zero because the repeat readings agree','The stated display allowance for this meter, ±0.01 V','The voltage difference between the two wire lengths','An allowance for human stopwatch reactions'],
+ uCorrect:1,abs:.01,pct:100*.01/.36,unit:'V',
+ uReason:'A zero spread does not establish zero uncertainty. In this case use the stated ±0.01 V allowance; 0.01/0.36 × 100 = 2.78%. The two lengths are different conditions, not repeat readings.',
+ kprompt:'Find R = V/I at each length. Then calculate k = R/L. Use the first k as the reference for your percentage difference.',
+ k:[.36/.20/.30,.66/.20/.60],ku:'Ω/m',
+ kReason:'R₁ = 1.80 Ω and R₂ = 3.30 Ω. k₁ = 6.00 Ω/m and k₂ = 5.50 Ω/m. The difference is 0.50/6.00 × 100 = 8.33%, exceeding the 5% criterion. These data do not support constant k within the stated criterion. This does not identify the cause by itself.',
+ pairs:[
+  ['The voltmeter connection includes the voltage across the current clips and their contacts.','Use separate voltage-sensing contacts on the wire, just inside the current clips.','Measuring p.d. across the test section only reduces the effect of contact resistance.'],
+  ['The wire bows away from the ruler, so the true measured section can be longer than the ruler reading.','Secure the wire straight alongside the ruler and align the measuring contacts with its scale.','This makes the scale correspond to the length between the contacts.'],
+  ['The wire warms up while current flows, changing its resistance.','Read promptly at low current and switch off between readings so the wire cools.','This reduces temperature change and helps keep temperature consistent.'],
+  ['The meter cannot resolve small changes in the voltage reading on the chosen range.','Use a lower suitable voltmeter range or a meter with finer voltage resolution.','This reduces the display step without over-ranging the meter.']
+ ]}
+];
+
+const q2Key='paper3-evaluation-v1';
+let q2Progress={};try{q2Progress=JSON.parse(localStorage.getItem(q2Key))||{};}catch(_){}
+let q2Index=0;
+const qcase=()=>q2Data[q2Index];
+const q2State=()=>q2Progress[q2Index];
+function q2Save(){try{localStorage.setItem(q2Key,JSON.stringify(q2Progress));}catch(_){}}
+function q2Mode(which){
+ for(const id of ['menu','workshop','q2cases','q2work'])$(id).hidden=id!==which;
+ window.scrollTo(0,0);
+}
+function q2Menu(){
+ q2Mode('q2cases');$('q2CaseList').replaceChildren();
+ q2Data.forEach((d,i)=>{
+  const btn=document.createElement('button');btn.className='mode';btn.type='button';btn.dataset.qcase=i;
+  const wrap=document.createElement('span'),label=document.createElement('strong'),note=document.createElement('small');
+  label.textContent=d.name;note.textContent=d.short+(q2Progress[i]?.complete?' · Complete':q2Progress[i]?.stage>1?' · Continue':'');
+  wrap.append(label,note);btn.append(wrap,document.createTextNode('›'));btn.onclick=()=>q2Open(i);$('q2CaseList').append(btn);
+ });$('q2cases').querySelector('h1').tabIndex=-1;$('q2cases').querySelector('h1').focus({preventScroll:true});
+}
+function q2Open(i, reset=false){
+ q2Index=i;if(reset||!q2Progress[i])q2Progress[i]={stage:1,complete:false};
+ const d=qcase(),st=q2State();
+ q2Save();q2Mode('q2work');
+ $('q2Title').textContent=d.name;$('q2Story').textContent=d.story;$('q2Instrument').textContent=d.detail;
+ $('q2EstimatePrompt').textContent=d.uprompt;$('q2KPrompt').textContent=d.kprompt;
+ $('q2AbsUnit').textContent='('+d.unit+')';
+ $('q2KUnit1').textContent=$('q2KUnit2').textContent='('+d.ku+')';
+ $('q2Readings').open=true;
+ $('q2Table').innerHTML='<table><thead><tr>'+d.headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ $('q2Basis').replaceChildren(new Option('Choose an estimate',''),...d.uChoices.map((x,j)=>new Option(x,String(j))));
+ for(const id of ['q2Abs','q2Pct','q2K1','q2K2','q2Diff','q2Conclusion'])$(id).value='';
+ for(const f of ['q2UncFb','q2KFb','q2ImproveFb'])report(f,'');
+ $('q2ToTest').hidden=$('q2ToImprove').hidden=$('q2Finish').hidden=true;
+ $('q2Pairs').replaceChildren();
+ d.pairs.forEach(([problem],j)=>{
+  const wrap=document.createElement('div');wrap.className='qpair';
+  const label=document.createElement('label');label.htmlFor='q2Pair'+j;label.textContent=(j+1)+'. '+problem;
+  const box=document.createElement('select');box.id='q2Pair'+j;
+  box.append(new Option('Choose an improvement',''));
+  [2,0,4,3,1].forEach(k=>box.append(new Option(k===4?'Write extra decimal places without changing the method.':d.pairs[k][1],String(k))));
+  box.onchange=()=>{wrap.classList.remove('good');$('q2Finish').hidden=true;report('q2ImproveFb','');};
+  wrap.append(label,box);$('q2Pairs').append(wrap);
+ });
+ q2Stage(st.stage,false);
+ focus('q2Title');
+}
+function q2Stage(j, move=true){
+ q2State().stage=j;
+ for(const [i,id] of ['q2estimate','q2test','q2improve'].entries())$(id).hidden=i+1!==j;
+ q2Save();
+ if(move){
+  const id=['q2estimate','q2test','q2improve'][j-1];const e=$(id).querySelector('h2');e.tabIndex=-1;e.focus({preventScroll:true});$(id).scrollIntoView({block:'start'});
+ }
+}
+function qval(id){return number($(id).value);}
+$('q2UncForm').onsubmit=e=>{
+ e.preventDefault();const d=qcase();
+ const goodBasis=$('q2Basis').value===String(d.uCorrect),goodAbs=within(qval('q2Abs'),d.abs,.00105),goodPct=within(qval('q2Pct'),d.pct,.062);
+ const good=goodBasis&&goodAbs&&goodPct;
+ $('q2ToTest').hidden=!good;
+ if(good){report('q2UncFb','Correct. '+d.uReason);return;}
+ if(!goodBasis){report('q2UncFb',q2Index===0?'Compare the size of the spread with the display increment. How can the repeats estimate the effect of inconsistent starting and stopping?':'These repeats cannot resolve variation below the display step. What allowance is specified for this instrument?');return;}
+ if(!goodAbs){report('q2UncFb',q2Index===0?'Take half the range of the first row’s repeated times, not half the mean or the full range.':'Use the instrument’s stated absolute allowance, not the range across the two conditions.');return;}
+ report('q2UncFb','Divide your absolute uncertainty by the first mean reading, then multiply by 100. Use the same units on top and bottom.');
+};
+$('q2KForm').onsubmit=e=>{
+ e.preventDefault();const d=qcase(),[a,b]=d.k,dp=100*Math.abs(b-a)/Math.abs(a),expected=dp<=5?'yes':'no';
+ const values=within(qval('q2K1'),a,.011)&&within(qval('q2K2'),b,.011);
+ const pc=within(qval('q2Diff'),dp,.085),con=$('q2Conclusion').value===expected;
+ $('q2ToImprove').hidden=!(values&&pc&&con);
+ if(!values){report('q2KFb',q2Index===0?'Use the mean time for 10 swings, then divide by 10 before squaring T. Use the matching length for each value.':'Find R from mean V divided by I first. Then divide by the matching length in metres.');return;}
+ if(!pc){report('q2KFb','Use the difference in the unrounded k values, divide by the first k, and multiply by 100. Report a positive magnitude.');return;}
+ if(!con){report('q2KFb','Compare your percentage difference with 5%. Decide what these data support within the criterion; do not claim proof.');return;}
+ report('q2KFb','Correct. '+d.kReason);
+};
+$('q2ImproveForm').onsubmit=e=>{
+ e.preventDefault();const d=qcase(),miss=[];
+ d.pairs.forEach(([_,answer,why],j)=>{
+  const good=$('q2Pair'+j).value===String(j);$('q2Pair'+j).parentElement.classList.toggle('good',good);if(!good)miss.push(j+1);
+ });
+ const ok=!miss.length;$('q2Finish').hidden=!ok;
+ if(!ok){report('q2ImproveFb','Revisit '+(miss.length===1?'limitation ':'limitations ')+miss.join(', ')+'. Choose a procedure that directly removes or reduces each named problem.');return;}
+ q2State().complete=true;q2Save();
+ report('q2ImproveFb','All four matched.\n'+d.pairs.map((p,i)=>(i+1)+'. '+p[2]).join('\n'));
+};
+for(const [ids,btn] of [[['q2Basis','q2Abs','q2Pct'],'q2ToTest'],[['q2K1','q2K2','q2Diff','q2Conclusion'],'q2ToImprove']])
+ for(const id of ids)$(id).oninput=()=>{$(btn).hidden=true;};
+$('q2ToTest').onclick=()=>q2Stage(2);$('q2ToImprove').onclick=()=>q2Stage(3);
+$('q2WorkBack').onclick=q2Menu;$('q2Finish').onclick=q2Menu;
+$('q2OpenBtn').onclick=q2Menu;
+$('q2New').onclick=()=>q2Open(q2Index,true);
+document.querySelectorAll('.mainMenu').forEach(b=>b.onclick=()=>{q2Mode('menu');menu();});
 </script></body></html>

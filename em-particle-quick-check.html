@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EM Spectrum &amp; Particle Physics | Quick Check</title>
+<style>
+:root{color-scheme:dark;--ink:#eef9fa;--muted:#aabec6;--teal:#75ead6;--line:#52767ca6;--glass:#17343b91;--deep:#0c2027}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.55 Arial,sans-serif;background:radial-gradient(ellipse at 7% 0%,#154951 0,transparent 54%),radial-gradient(ellipse at 100% 80%,#152d42 0,transparent 54%),#081820;min-height:100vh}main{max-width:760px;margin:auto;padding:clamp(14px,4vw,34px)}h1{margin:.3rem 0;font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;letter-spacing:-.045em}p{margin:.45rem 0}a{color:var(--teal);text-underline-offset:3px}.eyebrow,.tag{font-size:.76rem;color:var(--teal);letter-spacing:.12em;font-weight:bold;text-transform:uppercase}.glass{background:linear-gradient(145deg,#2544508a,#142a3499);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px #e5fffd24,0 10px 35px #0003}.note,footer{color:var(--muted);font-size:.92rem}.toolbar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.8rem 0}.toolbar label{font-weight:bold}select,button{background:#112b36;color:var(--ink);border:1px solid #809fa7;border-radius:10px;min-height:44px;font:inherit;padding:6px 11px}button{cursor:pointer;font-weight:bold}button.primary{background:#8be7d9;color:#092a2c;border-color:#8be7d9}button:hover{filter:brightness(1.18)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffe18b;outline-offset:3px}[hidden]{display:none!important}.count{margin-left:auto;font-size:.9rem;color:var(--muted)}progress{width:100%;height:8px;accent-color:var(--teal);display:block;margin-bottom:10px}article{min-height:350px;padding:clamp(13px,3.5vw,26px)}h2{line-height:1.26;font-size:clamp(1.25rem,4vw,1.8rem);margin:.35rem 0 .7rem}#answer{border-top:1px solid var(--line);padding-top:9px;margin-top:12px}#answer p{margin:.4rem 0}figure{margin:10px 0 0;border:1px solid #537f86;border-radius:12px;overflow:hidden;background:#112832}svg{display:block;width:100%;height:auto;max-height:225px}figcaption{border-top:1px solid #537f86;padding:5px 10px;font-size:.8rem;color:#c3d6d9}footer{margin-top:1rem} .moving{animation:travel 2.4s linear infinite;animation-play-state:paused;offset-distance:0%}.animate .moving{animation-play-state:running}@keyframes travel{to{offset-distance:100%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}.floodpath{fill:none;stroke:#76ead6;stroke-width:3.5}.axis{fill:none;stroke:#b9d4d9;stroke-width:1.2}.t{fill:#ebfafc;font:12px Arial,sans-serif}
+
+button.secondary{background:#1a343f;color:#daf4f1}.toolbar select{flex:1;max-width:100%;min-width:0}.toolbar .count{flex:1 0 100%;margin-left:0;display:flex;justify-content:space-between;gap:4px}.tag{overflow-wrap:anywhere}.sub{color:var(--muted);font-size:.86rem}.coverage{margin-top:14px;padding:clamp(9px,2vw,16px)}summary{cursor:pointer;font-weight:bold}.objlist{list-style:none;padding:0;display:grid;gap:.35rem}.objlist>li button{width:100%;text-align:left;line-height:1.2;font-size:.9rem}.objlist strong{color:var(--teal)}.sourcebar{font-size:.81rem;color:var(--muted);margin:9px 0 4px}.sourcebar a{display:inline-block;margin-right:10px}.meta{margin-bottom:1rem} #selection{display:flex;min-width:0;gap:8px;align-items:center;margin:0;flex:1 0 100%}.paper{color:var(--teal)}.status{color:var(--muted);font-size:.85rem;margin:0}button:disabled{opacity:.53;cursor:default}@media(min-width:650px){#selection{flex:1}.toolbar .count{flex:1} }
+#flipCard{perspective:1100px}#cardFace{transform-origin:center;backface-visibility:hidden;min-width:0}#backHeading{color:var(--teal)}.face-label{margin:.45rem 0 0;font-size:.73rem;font-weight:bold;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}.smallref{font-size:.82rem;color:var(--muted)}.command-help{margin-top:.8rem}.command-help summary{font-size:.9rem}
+:root{--ink:#edf6f8;--muted:#b4c8d0;--teal:#8ce6d4;--line:#52767c99;--glass:#17343b91}
+body{background:radial-gradient(ellipse at 15% 0%,#163f4a 0,transparent 60%),#09191f;line-height:1.5}
+main{max-width:680px;padding:0 clamp(12px,4vw,26px) 24px}p{margin:.4rem 0}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;color:#e7f6f6;font-weight:bold;font-size:.88rem}
+.course{padding:3px 9px;border:1px solid var(--line);border-radius:50px;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.hero,.report{padding:clamp(18px,5vw,30px)}.hero h1,.report h1{font-size:clamp(2rem,6vw,2.8rem);margin:.28rem 0 .5rem}
+.lead,.muted,.micro{color:var(--muted)}.lead{max-width:34ch}
+.chooser{margin:20px 0 10px;display:grid;gap:7px}.chooser label{font-size:.9rem;font-weight:bold}.chooser select{width:100%;min-height:50px}
+button{touch-action:manipulation;min-height:48px;border-color:#547980;-webkit-tap-highlight-color:#85e8d632}button.primary{background:#89e5d3;border-color:#89e5d3;color:#09292b}
+button:disabled{cursor:default}button.quiet{background:transparent;min-height:44px;border-color:transparent;color:var(--teal);font-size:.88rem;padding:4px 8px}
+@media(hover:none){button:hover{filter:none}button:active{filter:brightness(.94)}}
+.wide{width:100%}.micro{font-size:.84rem}.hero .micro{text-align:center;margin:10px 0 0}
+.drawer{margin-top:12px;background:#122b347d;border:1px solid var(--line);border-radius:13px;padding:0 13px}
+.drawer>summary{padding:12px 0;min-height:44px;font-size:.9rem;cursor:pointer;font-weight:bold}
+.drawer[open]{padding-bottom:13px}.drawer p,.drawer li{font-size:.9rem}
+#coverage>details{margin-top:8px;border-top:1px solid #48646b}.objectives{list-style:none;display:grid;gap:6px;padding:0}
+.objectives button{width:100%;text-align:left;font-size:.9rem;font-weight:normal}
+.resume{padding:13px;margin-top:12px;align-items:center;justify-content:space-between;gap:12px;display:flex}.resume p{font-size:.85rem;margin:0}
+main.playing{height:100vh;height:100dvh;min-height:350px;display:flex;flex-direction:column;padding-bottom:0}
+.mast{flex:none}.playing .mast{min-height:40px;border-bottom:1px solid #45616b55}
+#session{display:flex;flex:1;min-height:0;flex-direction:column}
+.sessionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0 5px}
+.sessioncontext{min-width:0;line-height:1.25}.sessioncontext strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.98rem}
+#counter{font-size:.8rem;color:var(--muted);margin:.25rem 0 0;font-variant-numeric:tabular-nums}
+#progress{appearance:none;height:5px;margin:0 0 10px;border:0;border-radius:6px;background:#29454d;overflow:hidden}
+#progress::-webkit-progress-bar{background:#29454d}#progress::-webkit-progress-value{background:#8ce6d4;transition:width 160ms ease-out}#progress::-moz-progress-bar{background:#8ce6d4}
+.studyarea{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:1px 1px 9px;scrollbar-width:thin}
+.perspective{perspective:1000px}
+.studycard{min-height:clamp(190px,43vh,350px);padding:clamp(14px,4vw,24px);border-radius:18px;background:linear-gradient(148deg,#294952a6,#152d37e5);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
+.cardmeta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+#code{font-size:.77rem;color:var(--muted);text-align:right}
+#question{font-size:clamp(1.3rem,5.1vw,1.85rem);line-height:1.22;margin:.12rem 0 .7rem;letter-spacing:-.018em}
+#answerTitle{font-size:clamp(1.17rem,4vw,1.38rem);color:var(--teal);margin:.12rem 0 .45rem}#answer{border:0;padding:0;margin:0;line-height:1.53;font-size:clamp(1rem,3vw,1.15rem);white-space:pre-line}
+#sources{margin-top:12px;font-size:.81rem}#sources a{display:block}
+#visual button{margin-top:6px;font-size:.86rem}#visual svg{max-height:188px}
+.controls{flex:none;padding:6px 0 max(10px,env(safe-area-inset-bottom));background:#10262e;border-top:1px solid #45616b80;box-shadow:0 -5px 16px #0618204d}
+.controls .micro{text-align:center;margin:0 0 6px}.actionhead{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 3px 0 6px;color:var(--muted);font-size:.85rem}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.controls button:not(.quiet){min-height:51px}
+#questionControls{padding-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.stats>div{border:1px solid var(--line);background:#112d36;border-radius:12px;padding:9px 10px;display:grid}.stats strong{font-size:1.6rem;color:var(--teal);line-height:1.12}.stats span{font-size:.84rem;color:var(--muted)}
+.report>button+button{margin-top:8px}#targets li{margin:.55rem 0}#targets li strong{display:block;color:var(--teal);font-size:.78rem}#targets ul{padding-left:18px;margin:0}
+:focus-visible{outline-offset:2px}h1[tabindex]:focus,h2[tabindex]:focus{outline:none}
+@media(max-height:540px){.playing .mast{display:none}.studycard{min-height:155px}.cardmeta{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){#progress::-webkit-progress-value{transition:none}}
+
+#questionControls{padding:0}.controls .preflip{display:grid;place-items:center;min-height:44px;margin:0}
+
+
+:root{--teal:#a4c8ff;--muted:#bacce8;--line:#5078a8aa}
+body{background:radial-gradient(ellipse at 15% 0%,#1a3f70 0,transparent 60%),#07172b}
+.glass{background:linear-gradient(145deg,#24466ea6,#142d4ce5)}
+.studycard{background:linear-gradient(145deg,#24466ea6,#142d4ce5)}
+.controls{background:#10243f;box-shadow:0 -5px 16px #07172b4d}
+button,select,.stats>div,.drawer{background:#0e2445;border-color:#5078a8}
+button.primary{background:#a4c8ff;border-color:#a4c8ff;color:#07172b}
+#progress,#progress::-webkit-progress-bar{background:#142d4c}
+#progress::-webkit-progress-value{background:#a4c8ff}
+#yearBox{display:grid;gap:6px;margin:13px 0 0}#yearBox label{font-size:.89rem;font-weight:bold}#yearBox select{width:100%}
+#coverage details{border-top:1px solid var(--line);padding:.25rem .15rem}
+#coverage details>summary{padding:.35rem .1rem}
+#coverage details details{margin:.2rem 0 .2rem .65rem}
+#coverage details button{text-align:left;width:100%;margin:.18rem 0;font-weight:normal;line-height:1.35}
+#full{margin:4px 0 12px}
+.fnotes{margin:.25rem 0 .7rem;color:var(--muted);font-size:.85rem}
+</style></head>
+<body>
+<main>
+<header class="mast"><span>AS Physics</span><span class="course">Cambridge 9702</span></header>
+<section id="home">
+ <div class="hero glass">
+  <p class="eyebrow">AS revision · §§7.4 and 11</p>
+  <h1>EM &amp; particles</h1>
+  <p class="lead">Pick a topic for an eight-card round. Try each question from memory, then flip to check.</p>
+  <div id="yearBox"><label for="examYear">Exam year</label><select id="examYear"></select></div><p id="variantNote" class="fnotes" hidden></p><div class="chooser"><label for="scope">Topic</label><select id="scope"></select></div>
+  <button class="primary wide" id="start"></button>
+  <p class="micro">No timer. You decide which answers need another look.</p>
+ </div>
+ <div class="resume glass" id="resumeBox" hidden><div><strong>Pick up where you left off</strong><p id="resumeInfo" class="muted"></p></div><button id="resume">Resume</button></div>
+ <details class="drawer" id="more"><summary>Full deck and syllabus objectives</summary>
+  <p class="muted">Use the selected topic for a longer session, or practise a numbered objective.</p>
+  <button id="full" class="wide"></button>
+  <div id="coverage"></div>
+ </details>
+ <details class="drawer"><summary>Cambridge command words and sources</summary>
+  <p class="muted">Identify or state: name or give a clear answer. Describe: set out the features. Explain: give the reasons or mechanism. Compare: make direct comparisons. Calculate: work it out from the information given. Assess or evaluate: make a reasoned judgement. Suggest: give a plausible response based on what you know.</p>
+  <p class="muted">70 original cards, mapped to all 21 objectives across §§7.4, 11.1 and 11.2. Diagrams are schematic. Wavelength band boundaries are approximate. Cambridge specifies about 400–700 nm for visible light.</p>
+  <p id="referenceLinks"></p>
+ </details>
+</section>
+<section id="session" hidden aria-label="Flashcard session">
+ <header class="sessionhead"><div class="sessioncontext"><strong id="sessionName"></strong><p id="counter"></p></div><button id="pause" class="quiet">Pause</button></header>
+ <progress id="progress" aria-label="Cards completed this round"></progress>
+ <div class="studyarea" id="scrollarea">
+  <div class="perspective"><article class="glass studycard" id="card">
+   <div class="cardmeta"><span id="label" class="eyebrow"></span><span id="code"></span></div>
+   <div id="front"><h2 id="question" tabindex="-1"></h2></div>
+   <div id="back" hidden><h2 id="answerTitle" tabindex="-1">Model answer</h2><p id="answer"></p></div>
+   <div id="visual"></div>
+   <div id="sources" hidden></div>
+  </article></div>
+ </div>
+ <div class="controls" id="controls">
+  <div id="questionControls"><p class="micro preflip">Say it to yourself before you flip.</p><button class="primary wide" id="reveal" aria-controls="back" aria-expanded="false">Show answer</button></div>
+  <div id="answerControls" hidden><div class="actionhead"><span id="gradeTip">Did you get the key points?</span><button class="quiet" id="flipBack">See question</button></div><div class="grade"><button id="again">Revise again</button><button id="known" class="primary">Got it</button></div></div>
+ </div>
+</section>
+<section id="summary" class="glass report" hidden>
+ <p class="eyebrow" id="summaryTag">Check complete</p>
+ <h1 id="summaryHeading" tabindex="-1"></h1>
+ <p class="muted" id="summaryCopy"></p>
+ <div class="stats"><div><strong id="right"></strong><span>Got it</span></div><div><strong id="missed"></strong><span>To revisit</span></div></div>
+ <button id="retry" class="primary wide"></button>
+ <button id="finish" class="wide"></button>
+ <details class="drawer" id="targets" hidden><summary>What to revisit</summary><ul id="list"></ul></details>
+</section>
+</main>
+<script>
+'use strict';
+
+
+const figsStyle='<style>text{font:12px Arial,sans-serif;fill:#deecff}.sm{font-size:10px}.msg{font-size:11px;fill:#bad1ec}.axes{stroke:#7b9abc;stroke-width:1.25;fill:none}.mark{stroke:#9dceff;fill:none;stroke-width:2.4}</style>';
+const svg=(inside,alt)=>'<svg viewBox="0 0 360 150" role="img" aria-label="'+alt+'">'+figsStyle+inside+'</svg>';
+const figures={
+ spectrum:svg(
+  '<defs><linearGradient id="visibleSpectrum"><stop offset="0%" stop-color="#ee594c"/><stop offset="20%" stop-color="#f89f54"/><stop offset="37%" stop-color="#f8dd63"/><stop offset="53%" stop-color="#64ce85"/><stop offset="71%" stop-color="#58a4f1"/><stop offset="100%" stop-color="#a875ef"/></linearGradient></defs>'+
+  '<text class="msg" x="14" y="20">Longer wavelength</text><text class="msg" x="346" y="20" text-anchor="end">Shorter wavelength</text><path class="axes" d="M15 31h330l-6-4m6 4-6 4"/>'+
+  ['Radio','Microwave','Infrared','Visible','Ultraviolet','X-ray','Gamma'].map((t,i)=>{const x=10+i*49;return '<rect x="'+x+'" y="53" width="47" height="34" rx="3" fill="'+['#456f9f','#466486','#8b5669','url(#visibleSpectrum)','#6f5597','#5d69a3','#696099'][i]+'"/><text class="sm" x="'+(x+23.5)+'" y="104" text-anchor="middle">'+t+'</text>';}).join('')+
+  '<text class="msg" x="14" y="126">Lower frequency</text><text class="msg" x="346" y="126" text-anchor="end">Higher frequency</text><path class="axes" d="M15 137h330l-6-4m6 4-6 4"/>',
+  'Spectrum sequence from longest to shortest wavelength: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. Frequency increases in this direction.'),
+ scattering:svg(
+  '<text class="msg" x="14" y="14">Incident α-particles</text><text class="msg" x="345" y="149" text-anchor="end">Paths are schematic, not a frequency count</text>'+
+  '<g class="mark"><path d="M13 32H339l-7-4m7 4-7 4 M13 48H339l-7-4m7 4-7 4 M13 91H339l-7-4m7 4-7 4 M13 110H339l-7-4m7 4-7 4"/></g>'+
+  '<path d="M13 62h125q13 0 16-6l23-36l-8 4m8-4 1 8 M13 75h116q10 0 7 5L59 129l9-1m-9 1 4-7" stroke="#ffcd8e" stroke-width="2" fill="none"/><circle r="4.1" cx="160" cy="75" fill="#ffd4af"/>'+
+  '<text class="sm" x="170" y="74">Nucleus</text>',
+  'Most alpha-particle paths pass through. A close approach bends a path, and a rare path deflects sharply backwards.'),
+ alphaSpectrum:svg(
+  '<path class="axes" d="M45 115H336M45 115V15"/><path class="mark" d="M136 115V70 M230 115V29 M277 115V62"/><text x="247" y="140">α-particle energy</text><text x="55" y="16">Counts</text><text class="msg" x="173" y="55">Discrete lines</text>',
+  'Schematic alpha spectrum with distinct energy lines.'),
+ betaSpectrum:svg(
+  '<path class="axes" d="M45 115H336M45 115V15"/><path class="mark" d="M45 115 C74 99 88 37 137 34 C180 32 225 78 300 115"/><text x="247" y="140">β-particle energy</text><text x="55" y="16">Counts</text><text class="msg" x="190" y="52">Continuous range</text>',
+  'Schematic beta spectrum with a continuous spread of energies and a maximum.'),
+};
+
+const variants={"2025–30":{"names":{"7":"Electromagnetic spectrum","11":"Particle physics"},"objectives":{"7.4.1":"Electromagnetic wave type and speed","7.4.2":"Wavelengths across the spectrum","7.4.3":"Visible wavelengths","11.1.1":"Alpha scattering and the nucleus","11.1.2":"The nuclear atom","11.1.3":"Proton and nucleon numbers","11.1.4":"Isotopes","11.1.5":"Nuclide notation","11.1.6":"Nuclear conservation laws","11.1.7":"Alpha, beta and gamma radiation","11.1.8":"Particles and antiparticles","11.1.9":"Neutrinos and antineutrinos","11.1.10":"Alpha and beta energies","11.1.11":"Decay equations","11.1.12":"Unified atomic mass unit","11.2.1":"Quarks and flavours","11.2.2":"Quark charges","11.2.3":"Quark content of nucleons","11.2.4":"Baryons and mesons","11.2.5":"Quark changes in beta decay","11.2.6":"Leptons"},"cards":[["7",["7.4.1"],"State the type and speed of all electromagnetic waves in free space.","They are transverse and travel at c = 3.00 × 10⁸ m s⁻¹ in free space.",""],["7",["7.4.1"],"Compare the speeds of a radio wave and a gamma ray in a vacuum.","They are equal: both travel at c. Their frequencies and wavelengths can be very different.",""],["7",["7.4.1"],"Explain what “transverse” means for a light wave.","The oscillating electric and magnetic fields are perpendicular to the direction of travel.",""],["7",["7.4.2"],"State the seven main electromagnetic regions in order of increasing frequency.","Radio → microwave → infrared → visible → ultraviolet → X-ray → gamma. In this direction, wavelength decreases.","spectrum"],["7",["7.4.1","7.4.2"],"Compare the frequencies and wavelengths of ultraviolet and infrared radiation in a vacuum.","Ultraviolet has higher frequency and shorter wavelength. Both travel at the same speed, so f = c/λ.",""],["7",["7.4.2"],"State the approximate wavelengths for the radio region, when microwaves are listed separately.","Radio is the long-wavelength end: commonly above about 0.1–1 m in a school-level split. Many radio waves are metres or much longer. In a wider convention, microwaves are themselves a part of the radio spectrum.",""],["7",["7.4.2"],"State the approximate wavelength range of microwaves.","About 1 mm to tens of centimetres. Some conventions extend the range to about 1 m. An interior example is 3 cm.",""],["7",["7.4.2"],"State the approximate wavelength range of infrared radiation.","About 700 nm to 1 mm (approximately 7 × 10⁻⁷ to 10⁻³ m). A representative value is 10 μm.",""],["7",["7.4.2","7.4.3"],"State the visible wavelength range specified in Cambridge 9702.","Approximately 400–700 nm in free space, or 4 × 10⁻⁷ to 7 × 10⁻⁷ m. Violet is at the short-wavelength end and red at the long-wavelength end.","spectrum"],["7",["7.4.2"],"State the approximate wavelength range of ultraviolet radiation.","About 10–400 nm (10⁻⁸ to 4 × 10⁻⁷ m). For example, 200 nm is ultraviolet.",""],["7",["7.4.2"],"State a useful approximate wavelength range for X-rays.","Roughly 0.01–10 nm (10⁻¹¹ to 10⁻⁸ m). The high-energy end overlaps gamma rays; the boundary is not exact.",""],["7",["7.4.2"],"State the rough wavelength scale of gamma radiation.","Gamma radiation is at the very short-wave end. A typical exam-scale guide is below about 10⁻¹¹ m (0.01 nm), with an overlap with X-rays.",""],["7",["7.4.3"],"Convert the endpoints 400 nm and 700 nm to metres.","400 nm = 4 × 10⁻⁷ m. 700 nm = 7 × 10⁻⁷ m. Multiply a value in nm by 10⁻⁹.",""],["7",["7.4.2","7.4.3"],"Identify the regions of three waves with wavelengths 200 nm, 550 nm and 10 μm.","200 nm: ultraviolet. 550 nm: visible. 10 μm: infrared (10,000 nm).",""],["7",["7.4.2"],"Identify the regions of waves with wavelengths 30 m, 3 cm and 0.1 nm.","30 m: radio. 3 cm: microwave. 0.1 nm: X-ray.",""],["7",["7.4.2"],"Identify which typically has the shorter wavelength: an X-ray or an infrared wave.","The X-ray. The X-ray wavelength is commonly measured in fractions of a nanometre; infrared wavelengths can be measured in micrometres.",""],["7",["7.4.1","7.4.3"],"Calculate the frequency of light of wavelength 640 nm in a vacuum. Give two significant figures.","f = c/λ = (3.00 × 10⁸)/(6.4 × 10⁻⁷) ≈ 4.7 × 10¹⁴ Hz.",""],["7",["7.4.1","7.4.2"],"Calculate the wavelength of an EM wave of frequency 3.0 × 10¹⁰ Hz in a vacuum and identify the region.","λ = c/f = 1.0 × 10⁻² m = 1.0 cm. It is a microwave.",""],["7",["7.4.1","7.4.3"],"Calculate which end of the visible band, 400 nm or 700 nm, has the higher frequency.","400 nm gives 7.5 × 10¹⁴ Hz; 700 nm gives 4.3 × 10¹⁴ Hz. The shorter wavelength has the higher frequency.",""],["7",["7.4.2"],"Determine the ratio of radio to microwave frequencies if the radio wavelength is ten times the microwave wavelength in free space.","f(radio) : f(microwave) = 1 : 10. At fixed wave speed, frequency is inversely proportional to wavelength.",""],["7",["7.4.1"],"Predict what happens to frequency and wavelength when the source frequency doubles and the wave still travels in free space.","The frequency doubles and the wavelength halves. The speed remains c.",""],["7",["7.4.2"],"State why adjacent spectrum bands should not be treated as perfectly sharp wavelength cut-offs.","The boundaries are approximate conventions. Some regions overlap, particularly high-energy X-rays and gamma radiation; typical examples away from boundaries are easier to classify.",""],["11",["11.1.1"],"State the main observations from alpha-particle scattering by a thin foil.","Most particles pass through essentially undeflected. A small number deflect appreciably; very few turn through a large angle or backscatter.","scattering"],["11",["11.1.1"],"Explain what the many undeflected alpha particles imply about the atom.","Most of the atom is empty space. Most alpha particles do not pass close enough to the small nucleus to be appreciably deflected.",""],["11",["11.1.1"],"Explain why rare large deflections imply a very small, positively charged nucleus.","A positive alpha particle can be strongly repelled by a concentrated positive charge. Few particles pass close to it, so the nucleus occupies only a small part of the atom.",""],["11",["11.1.1"],"Explain why a diffuse positive charge cannot account for the occasional strong backscatter.","A spread-out positive charge would usually produce only small deflections. A close encounter with a concentrated positive nucleus can turn a positive alpha particle through a large angle.",""],["11",["11.1.2"],"Describe a simple nuclear model of an atom.","A tiny central nucleus contains protons and neutrons. Electrons occupy the much larger region around it. Protons carry +e, neutrons are neutral, and electrons carry −e.",""],["11",["11.1.2","11.1.3"],"A neutral atom contains 13 protons and 14 neutrons. State its proton number, nucleon number and number of electrons.","Z = 13; A = 13 + 14 = 27; electrons = 13 because the atom is neutral.",""],["11",["11.1.3","11.1.5"],"Interpret the numbers in ³¹₁₅P and determine its neutron number.","A = 31 is the number of nucleons. Z = 15 is the proton number. Neutrons = A − Z = 16.",""],["11",["11.1.4"],"Define isotopes of one element.","They have the same proton number but different neutron numbers. Hence they have different nucleon numbers.",""],["11",["11.1.4","11.1.5"],"Explain why ³⁵₁₇Cl and ³⁷₁₇Cl are isotopes and calculate their neutron numbers.","They both have 17 protons. Their neutron numbers are 35 − 17 = 18 and 37 − 17 = 20, respectively.",""],["11",["11.1.4"],"Two nuclides have equal nucleon numbers but different proton numbers. Are they isotopes of each other?","No. Different Z means different elements. Isotopes of one element require the same Z and different neutron numbers.",""],["11",["11.1.5"],"An atom of neon has 10 protons and 12 neutrons. Write its nuclide symbol.","²²₁₀Ne. Write total nucleons (22) as the upper number and protons (10) as the lower number.",""],["11",["11.1.6"],"State the two totals to check when balancing a nuclear equation at AS.","Total nucleon number and total electric charge are conserved. Check the sum of the upper numbers and the charge numbers on both sides.",""],["11",["11.1.7"],"State what an alpha particle is and give its approximate mass and charge.","A helium-4 nucleus: 2 protons and 2 neutrons. Mass ≈ 4 u; charge +2e.",""],["11",["11.1.7"],"Compare the particle type, rest mass and charge of β⁻ and β⁺ radiation.","β⁻ is an electron, charge −e. β⁺ is a positron, charge +e. They have equal rest masses, about 9.11 × 10⁻³¹ kg or 5.49 × 10⁻⁴ u.",""],["11",["11.1.7"],"State the nature, rest mass and charge of gamma radiation.","Gamma radiation consists of photons of electromagnetic radiation. A photon has zero rest mass and zero electric charge; gamma radiation travels at c in free space.",""],["11",["11.1.7"],"Determine which has the greatest rest mass: α, β⁻, β⁺ or γ.","Alpha. It contains four nucleons (≈ 4 u). β⁻ and β⁺ both have a much smaller electron-sized rest mass; γ has zero rest mass.",""],["11",["11.1.8"],"Compare the rest mass and electric charge of a particle and its antiparticle.","The rest masses are equal and the electric charges have opposite sign. For a neutral pair the electric charge is zero for both.",""],["11",["11.1.8"],"State the antiparticle of the electron and give its electric charge.","The positron, e⁺, with charge +e. It has the same rest mass as the electron.",""],["11",["11.1.9"],"State the neutral light particle emitted with an electron in β⁻ decay.","An electron antineutrino, ν̄ₑ.",""],["11",["11.1.9"],"State the neutral light particle emitted with a positron in β⁺ decay.","An electron neutrino, νₑ.",""],["11",["11.1.10"],"Describe the energy spectrum of alpha particles from a nuclide.","Alpha particles have discrete energies. More than one discrete line can occur if the decays reach different daughter energy levels.","alphaSpectrum"],["11",["11.1.10"],"Explain why beta particles from one decay branch have a continuous range of energies.","The available energy is shared between the beta particle, the neutrino or antineutrino, and the recoiling daughter. The beta particle can receive different shares.","betaSpectrum"],["11",["11.1.10"],"Explain why a single alpha decay branch can be monoenergetic while a beta decay branch is not.","An α branch has two principal final bodies, the α particle and the daughter. For a given transition their energies are fixed by conservation. Beta decay has an extra light particle, so its energy partition can vary.",""],["11",["11.1.6","11.1.11"],"Write the α-decay equation for ²¹⁰₈₄Po. The daughter element is lead, Pb.","²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂He. Subtract 4 from A and 2 from Z; both totals balance.",""],["11",["11.1.6","11.1.11"],"Alpha decay produces ²²⁶₈₈Ra. Determine the proton and nucleon numbers of the parent.","A = 226 + 4 = 230; Z = 88 + 2 = 90. The emitted α particle contributes 4 nucleons and +2e.",""],["11",["11.1.6","11.1.9","11.1.11"],"Write the β⁻ decay equation for ³₁H. The daughter is helium.","³₁H → ³₂He + ⁰₋₁e + electron antineutrino (ν̄ₑ). A stays 3; charge numbers balance: 1 = 2 − 1.",""],["11",["11.1.6","11.1.9","11.1.11"],"Write the β⁺ decay equation for ¹¹₆C. The daughter is boron.","¹¹₆C → ¹¹₅B + ⁰₊₁e + electron neutrino (νₑ). A stays 11; charge numbers balance: 6 = 5 + 1.",""],["11",["11.1.6","11.1.11"],"A nucleus keeps the same nucleon number in a decay, but its proton number decreases by one. Identify the beta decay type.","β⁺. The proton becomes a neutron and the emitted positron carries +e. An electron neutrino is also emitted.",""],["11",["11.1.6","11.1.11"],"A nucleus emits only a gamma photon as it loses excitation energy. Describe the changes to A and Z.","Neither changes. A gamma photon takes some energy, but carries no nucleons or electric charge.",""],["11",["11.1.12"],"State what one unified atomic mass unit means and give its approximate SI equivalent.","1 u is one twelfth of the mass of a neutral carbon-12 atom in its ground state at rest. 1 u ≈ 1.66 × 10⁻²⁷ kg.",""],["11",["11.1.12"],"Calculate the mass in kg of a particle with mass 2.00 u.","2.00 × 1.66 × 10⁻²⁷ = 3.32 × 10⁻²⁷ kg.",""],["11",["11.1.12"],"A particle has a mass of 1.66 × 10⁻²⁶ kg. Convert it to u.","Divide by 1.66 × 10⁻²⁷ kg per u to obtain 10.0 u.",""],["11",["11.2.1"],"State the six quark flavours and say whether quarks are fundamental.","Up, down, charm, strange, top and bottom. Quarks are fundamental particles in the Standard Model.",""],["11",["11.2.2"],"Group the six quark flavours by their electric charge.","Up, charm and top have +2e/3. Down, strange and bottom have −e/3.",""],["11",["11.2.2"],"State the charges of anti-up, anti-charm, anti-down and anti-strange.","Anti-up and anti-charm: −2e/3 each. Anti-down and anti-strange: +e/3 each. Each antiquark has the opposite charge to its corresponding quark.",""],["11",["11.2.2"],"Calculate the charge, in coulombs, of a charm quark. Take e = 1.60 × 10⁻¹⁹ C.","Q = +(2/3)e = +1.07 × 10⁻¹⁹ C (3 significant figures).",""],["11",["11.2.2","11.2.3"],"Give the quark composition of a proton and show how it gives charge +e.","uud. Charge = (+2/3 + 2/3 − 1/3)e = +e.",""],["11",["11.2.2","11.2.3"],"Give the quark composition of a neutron and show how it gives zero charge.","udd. Charge = (+2/3 − 1/3 − 1/3)e = 0.",""],["11",["11.2.3"],"Explain why protons and neutrons are not fundamental particles.","They are composite particles: each has three valence quarks. A proton is uud and a neutron is udd.",""],["11",["11.2.4"],"Compare a baryon and a meson in the AS quark model.","Both are hadrons. A baryon consists of three quarks (e.g. proton); a meson consists of one quark and one antiquark.",""],["11",["11.2.2","11.2.4"],"A hadron contains an up quark and an anti-down quark. Classify it and determine its charge.","It is a meson. Up contributes +2e/3; anti-down contributes +e/3, for total +e.",""],["11",["11.2.2","11.2.4"],"A meson contains a strange quark and an anti-down quark. Calculate its electric charge.","Strange has −e/3, anti-down has +e/3. The total is zero. It is still a meson because it contains a quark and an antiquark.",""],["11",["11.2.5"],"Describe the change to one quark and to the nucleon in β⁻ decay.","One down quark becomes an up quark: udd → uud, so a neutron becomes a proton.",""],["11",["11.2.5"],"Describe the change to one quark and to the nucleon in β⁺ decay.","One up quark becomes a down quark: uud → udd, so a proton becomes a neutron.",""],["11",["11.1.6","11.2.2","11.2.5"],"Show how charge is conserved when a down quark changes into an up quark in β⁻ decay.","Down charge is −e/3. After the change, up charge +2e/3 plus electron charge −e totals −e/3; the electron antineutrino is neutral.",""],["11",["11.1.6","11.2.2","11.2.5"],"Show how charge is conserved when an up quark changes into a down quark in β⁺ decay.","Up charge is +2e/3. Down charge −e/3 plus positron charge +e totals +2e/3; the electron neutrino is neutral.",""],["11",["11.2.6"],"State which are fundamental leptons: electron, electron neutrino, proton and neutron.","Electron and electron neutrino are fundamental leptons. Proton and neutron are composite baryons.",""],["11",["11.2.4","11.2.6"],"Distinguish an electron from a meson using the particle families.","The electron is a fundamental lepton. A meson is a composite hadron made from a quark and an antiquark.",""]],"sources":[{"label":"Cambridge 9702 · 2025–27 · Electromagnetic spectrum §7.4","url":"https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=21"},{"label":"Cambridge 9702 · 2025–27 · Particle physics §11","url":"https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=25"},{"label":"Cambridge 9702 · 2028–30 · Electromagnetic spectrum §7.4","url":"https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=21"},{"label":"Cambridge 9702 · 2028–30 · Particle physics §11","url":"https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=25"},{"label":"Cambridge 9702 · Paper 1 specimen · spectrum ordering pattern","url":"https://www.cambridgeinternational.org/Images/751262-2022-specimen-paper-1.pdf#page=12"},{"label":"Cambridge 9702 · June 2024 Paper 21 · decay and energy pattern","url":"https://www.cambridgeinternational.org/Images/567863-june-2024-mark-scheme-paper-21.pdf#page=15"},{"label":"NASA · Electromagnetic spectrum bands and overlap conventions","url":"https://science.nasa.gov/earth/earth-observatory/remote-sensing/"}],"id":"em-particles-9702-v1","year":"2025–30","sections":{"7.4":"Electromagnetic spectrum","11.1":"Atoms, nuclei and radiation","11.2":"Fundamental particles"}}};
+const subject="EM and Particles";
+const $=id=>document.getElementById(id);
+const pickSize=8, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const names={}, chapterOrder=[];
+let cards=[], objectives={}, sections={}, cfg, key, ids=[], snapshot=null, state=null, face=$('card'), motionToken=0, animating=false, back=false;
+const answerDiagrams=new Set(['spectrum','scattering','alphaSpectrum','betaSpectrum']);
+const topicOf=i=>cards[i][0];
+const objOf=i=>cards[i][1];
+const scopeName=s=>s==='all'?'Mixed topics':names[s]||sections[s]||objectives[s]||s;
+const pool=s=>ids.filter(i=>s==='all'||topicOf(i)===s||objOf(i).some(o=>o===s||o.startsWith(s+'.')));
+function restore(){
+ try{
+  const x=JSON.parse(localStorage.getItem(key));
+  if(x&&typeof x.scope==='string'&&(x.scope==='all'||pool(x.scope).length)&&[x.queue,x.missed].every(a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n)&&n>=0&&n<cards.length))&&Number.isInteger(x.total)&&Number.isInteger(x.roundSize)&&x.total>=x.roundSize&&x.roundSize>=x.queue.length&&x.total<=cards.length&&x.queue.length+x.missed.length>0)return x;
+ }catch(_){}
+ return null;
+}
+function save(x){
+ snapshot=x?JSON.parse(JSON.stringify(x)):null;
+ try{if(x)localStorage.setItem(key,JSON.stringify(x));else localStorage.removeItem(key);}catch(_){}
+}
+function shuffle(a){
+ const b=a.slice();
+ for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+ return b;
+}
+function quick(scope){
+ const p=shuffle(pool(scope));
+ if(scope!=='all')return p.slice(0,pickSize);
+ const first=shuffle(chapterOrder).map(k=>p.find(i=>topicOf(i)===k)).filter(i=>i!==undefined).slice(0,pickSize);
+ return shuffle(first.concat(p.filter(i=>!first.includes(i)).slice(0,pickSize-first.length)));
+}
+function view(id){
+ for(const page of ['home','session','summary'])$(page).hidden=page!==id;
+ document.querySelector('main').classList.toggle('playing',id==='session');
+ window.scrollTo(0,0);
+}
+function label(i){return sections[objOf(i)[0].split('.').slice(0,2).join('.')]||names[topicOf(i)];}
+function home(focus=false){
+ stopMotion();view('home');showSetup();
+ $('resumeBox').hidden=!snapshot;
+ if(snapshot)$('resumeInfo').textContent=scopeName(snapshot.scope)+' · '+(snapshot.queue.length?snapshot.queue.length+' left in this round':snapshot.missed.length+' marked for review');
+ if(focus)$(snapshot?'resume':'start').focus({preventScroll:true});
+}
+function showSetup(){
+ const count=pool($('scope').value).length;
+ $('start').textContent='Start quick check · '+Math.min(pickSize,count)+' cards';
+ $('full').textContent='Practise all '+count+' cards in this selection';
+}
+function goSource(){
+ const refs=$('referenceLinks');refs.replaceChildren();
+ for(const x of cfg.sources){
+  const a=document.createElement('a');a.textContent=x.label;a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a,document.createElement('br'));
+ }
+}
+function change(year, focus=false){
+ if(!variants[year])return;
+ cfg=variants[year];
+ for(const k in names)delete names[k];
+ Object.assign(names,cfg.names);chapterOrder.splice(0,chapterOrder.length,...Object.keys(cfg.names));
+ cards=cfg.cards;objectives=cfg.objectives;sections=cfg.sections||{};ids=cards.map((_,i)=>i);
+ key='quick-check-science-v1-'+cfg.id;
+ snapshot=restore();
+ try{localStorage.setItem('quick-check-year-'+subject,year);}catch(_){}
+ const select=$('scope');
+ select.replaceChildren(new Option('Mixed topics','all'),...chapterOrder.map(k=>new Option(names[k],k)));
+ if(snapshot&&names[snapshot.scope])select.value=snapshot.scope;
+ $('variantNote').textContent=cfg.note||'';$('variantNote').hidden=!cfg.note;
+ goSource();makeIndex();home(focus);
+}
+$('scope').onchange=showSetup;
+function start(scope,short){
+ if(snapshot&&!window.confirm('Start a new check and replace the saved round?'))return;
+ const queue=short?quick(scope):pool(scope);
+ if(!queue.length)return;
+ state={scope,queue,missed:[],total:queue.length,roundSize:queue.length,round:1};
+ save(state);view('session');renderCard();
+}
+$('start').onclick=()=>start($('scope').value,true);
+$('full').onclick=()=>start($('scope').value,false);
+$('resume').onclick=()=>{
+ if(!snapshot)return;
+ state=JSON.parse(JSON.stringify(snapshot));
+ if(state.queue.length){view('session');renderCard();}else summary();
+};
+$('pause').onclick=()=>{save(state);home(true);};
+function stopMotion(){motionToken++;animating=false;face.getAnimations?.().forEach(x=>x.cancel());}
+function renderCard(){
+ stopMotion();
+ const i=state.queue[0], [topic,tags,q,a,fig]=cards[i];
+ $('sessionName').textContent=scopeName(state.scope);
+ const done=state.roundSize-state.queue.length;
+ $('counter').textContent=(state.round>1?'Retry · ':'')+'Card '+(done+1)+' of '+state.roundSize;
+ $('progress').max=state.roundSize;$('progress').value=done;
+ $('code').textContent=topic==='P'?'Practical skills':tags.length===1?'Objective '+tags[0]:'Topic '+topic;
+ $('question').textContent=q;$('answer').textContent=a;
+ $('visual').replaceChildren();
+ if(fig&&figures[fig])$('visual').innerHTML='<figure>'+figures[fig]+'<figcaption>Original schematic · not to scale</figcaption></figure>';
+ $('sources').replaceChildren();
+ setFace(false);$('scrollarea').scrollTop=0;$('question').focus({preventScroll:true});
+}
+function showScrollHint(){
+ const el=$('scrollarea');
+ const more=el.scrollHeight-el.clientHeight-el.scrollTop>12;
+ document.querySelector('.preflip').textContent=more?'Scroll for more of the question.':'Say it to yourself before you flip.';
+ $('gradeTip').textContent=more?'Scroll for the rest of the answer.':'Did you get the key points?';
+}
+$('scrollarea').addEventListener('scroll',showScrollHint,{passive:true});
+window.addEventListener('resize',showScrollHint,{passive:true});
+function setFace(show){
+ back=show;$('visual').hidden=!show&&answerDiagrams.has(cards[state.queue[0]]?.[4]);$('label').textContent=show?'Answer':'Question';
+ $('front').hidden=show;$('back').hidden=!show;$('sources').hidden=true;
+ $('questionControls').hidden=show;$('answerControls').hidden=!show;
+ $('reveal').setAttribute('aria-expanded',String(show));
+ $('scrollarea').scrollTop=0;showScrollHint();
+}
+async function flip(show){
+ if(animating||back===show)return;
+ const heading=$(show?'answerTitle':'question');
+ if(reduced.matches||!face.animate){setFace(show);heading.focus({preventScroll:true});return;}
+ const id=++motionToken;animating=true;
+ try{
+  const first=face.animate([{transform:'rotateY(0)'},{transform:'rotateY('+(show?'-':'')+'87deg)'}],{duration:105,easing:'ease-in',fill:'forwards'});
+  await first.finished;if(id!==motionToken)return;
+  first.cancel();setFace(show);
+  const last=face.animate([{transform:'rotateY('+(show?'':'-')+'87deg)'},{transform:'rotateY(0)'}],{duration:145,easing:'ease-out'});
+  heading.focus({preventScroll:true});
+  await last.finished;
+ }catch(_){}finally{if(motionToken===id)animating=false;}
+}
+face=$('card');
+$('reveal').onclick=()=>flip(true);
+$('flipBack').onclick=()=>flip(false);
+function grade(ok){
+ if(!back||!state.queue.length)return;
+ // A tap just after the answer appears should count, even while the flip settles.
+ stopMotion();
+ const i=state.queue.shift();if(!ok)state.missed.push(i);
+ save(state.queue.length||state.missed.length?state:null);
+ if(state.queue.length)renderCard();else summary();
+}
+$('again').onclick=()=>grade(false);
+$('known').onclick=()=>grade(true);
+function summary(){
+ stopMotion();view('summary');
+ const m=state.missed.length, got=state.total-m;
+ $('summaryTag').textContent=state.round===1?'Check complete':'Review complete';
+ $('summaryHeading').textContent=m?'Round done.':'All caught up.';
+ $('summaryCopy').textContent=m?'Retry just the cards you marked, or leave them for next time.':'You marked all '+state.total+' cards “Got it” in this check.';
+ $('right').textContent=got;$('missed').textContent=m;
+ $('retry').hidden=!m;$('retry').textContent='Retry '+m+' '+(m===1?'card':'cards');
+ $('finish').textContent=m?'Finish for now':'Back to topics';$('finish').classList.toggle('primary',!m);
+ $('targets').hidden=!m;$('targets').open=false;$('list').replaceChildren();
+ for(const i of state.missed){
+   const li=document.createElement('li'), bold=document.createElement('strong');
+   bold.textContent=label(i);li.append(bold,document.createTextNode(cards[i][2]));$('list').append(li);
+ }
+ $('summaryHeading').focus({preventScroll:true});
+}
+$('retry').onclick=()=>{
+ state.queue=state.missed;state.missed=[];state.round++;state.roundSize=state.queue.length;save(state);
+ view('session');renderCard();
+};
+$('finish').onclick=()=>home(true);
+
+function addDetails(container,text){
+ const d=document.createElement('details'),s=document.createElement('summary');
+ s.textContent=text;d.append(s);container.append(d);return d;
+}
+function makeIndex(){
+ const el=$('coverage');el.replaceChildren();
+ for(const k of chapterOrder){
+  const d=addDetails(el,names[k]+' ('+pool(k).length+')');
+  const subgroups=[...new Set(Object.keys(objectives).filter(x=>x.split('.')[0]===k).map(x=>x.split('.').slice(0,2).join('.')))];
+  for(const sk of subgroups){
+   const label=sections[sk]||objectives[sk]||sk;
+   const branch=addDetails(d,sk+' · '+label);
+   const b=document.createElement('button');
+   b.textContent='Practise this section · '+pool(sk).length+' cards';b.onclick=()=>start(sk,false);branch.append(b);
+   for(const i of pool(sk)){
+    const q=document.createElement('p');q.className='fnotes';
+    q.textContent=cards[i][1].filter(x=>x===sk||x.startsWith(sk+'.')).join(', ')+' · '+cards[i][2];branch.append(q);
+   }
+  }
+ }
+}
+const y=$('examYear');let initial=Object.keys(variants)[0];
+for(const k of Object.keys(variants))y.add(new Option(k,k));
+try{const saved=localStorage.getItem('quick-check-year-'+subject);if(saved&&variants[saved])initial=saved;}catch(_){}
+y.value=initial;y.onchange=()=>change(y.value);$('yearBox').hidden=y.length===1;
+change(initial);
+
+</script></body></html>

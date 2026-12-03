@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Proportionality Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+#plot{margin:8px 0 12px;border:1px solid #52708a;background:#0c1b30;border-radius:8px;padding:5px}#plot svg{display:block;width:100%;max-height:218px}.plot-grid{stroke:#385670;stroke-width:1}.plot-axes{fill:none;stroke:#a5bdd4;stroke-width:1.5}.plot-labels{font:12px Arial;fill:#deedfc}.plot-line{stroke:#8aeed8;stroke-width:2.4;fill:none;stroke-linejoin:round}.plot-points{fill:#c3fbea;stroke:#11283c;stroke-width:1}.equation-demo span{margin:0 2px}
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Proportionality Lab</h1></div></header>
+<div class="hero card"><h2>If you double one quantity, what happens to the other?</h2><p class="summary">Predict the change, read the graph, and check whether the data support your model.</p><div class="equation-demo" aria-hidden="true"><span>y ∝ x</span> <span>y ∝ 1/x²</span> <span>y ∝ √x</span></div></div>
+<div class="menu">
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode primary full" data-topic="0"><span><strong>Read the relationship</strong><small>Direct, inverse and powers</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Calculate the change</strong><small>Scale up, scale down, or solve backwards</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Interpret the graphs</strong><small>Read gradients and choose axes</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="3"><span><strong>Test a model</strong><small>Check controls, patterns and uncertainty</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>Use the method guide or view the teacher checklist.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Proportionality Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<figure id="plot" hidden></figure>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Proportionality Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Choose a test before you calculate</h2>
+<details class="ref" open><summary>Direct proportionality · Is the ratio constant?</summary><p>If y ∝ x, then y = kx and y/x is constant. A straight line with a non-zero intercept does not show direct proportionality. In F = kx, the same spring within its limit of proportionality keeps k constant.</p></details>
+<details class="ref"><summary>Inverse proportionality · Is the product constant?</summary><p>If y ∝ 1/x, then xy = k. With the same wave speed, fλ = v; tripling λ gives one third of the frequency.</p></details>
+<details class="ref"><summary>Powers and roots · Apply the exponent to the factor</summary><p>If y ∝ xⁿ, then y₂/y₁ = (x₂/x₁)ⁿ. For an inverse-square model n = −2; a distance factor of 2 gives ¼ of the intensity. If n = ½, take the square root. To work backwards from y, invert the exponent.</p></details>
+<details class="ref"><summary>Graphing · Turn a curve into a straight line</summary><p>For I = k/r², plot I against 1/r²: the gradient is k. A good fit supports the model; it does not prove it. For a non-zero intercept or a graph with a false origin, use c = y − mx at a point on the fitted line.</p></details>
+<details class="ref"><summary>Practical model check · Compare constants or use a graph</summary><p>Use the quantities that should stay fixed or test the relation with a suitable transformation. If the question gives a percentage criterion, compare it with the calculated percentage difference before stating a conclusion. On paper, show the quantities, substituted values, units, and reasoning; this app checks your selected or numerical answer.</p></details></section>
+<section class="card"><h2>Teacher checklist</h2><p>Original questions model recurring Cambridge formats. This is not a catalogue of every past-paper question.</p>
+<ul class="rules"><li>Papers 1–2: identify relationships, predict scale factors both ways, substitute or rearrange, compare traces, and recognise when other variables must be fixed.</li><li>Papers 1–2: apply Hooke’s law, the wave equation and intensity–amplitude proportionality using familiar AS contexts. Where a model is beyond recall (e.g. the pendulum or a point-source inverse-square model), the relationship is supplied.</li><li>Paper 3: test a relationship from data, choose transformed axes, calculate gradient or intercept (even with a false origin), compare constants against a stated uncertainty criterion, and justify controls or a conclusion.</li></ul>
+<p><a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=53">2025–27 syllabus</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=53">2028–30 syllabus</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf#page=28">June 2023 examiner report: amplitude and intensity</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2024-examiner-report.pdf#page=29">June 2024 examiner report: slope and intercept</a></p></section>
+</section>
+</main><script>const M=(q,o,a,w,h,f='',plot=null)=>({q,o,a,w,h,f,plot,t:'pick'});
+const N=(q,a,label,w,h,f='',plot=null)=>({q,a,label,w,h,f,plot,t:'number'});
+const points={spring:{x:'Extension / cm',y:'Force / N',xmax:6,ymax:12,xt:6,yt:6,p:[[0,0],[1,2],[2,4],[3,6],[4,8],[5,9],[6,9.6]]},
+start:{x:'Time / s',y:'Velocity / m s⁻¹',xmax:4,ymax:10,xt:4,yt:5,p:[[0,2],[1,4],[2,6],[3,8],[4,10]]},
+resistor:{x:'Current / A',y:'Voltage / V',xmax:4,ymax:12,xt:4,yt:6,p:[[0,0],[1,3],[2,6],[3,9],[4,12]]},
+sphere:{x:'Distance / m',y:'Intensity / W m⁻²',xmax:6,ymax:36,xt:6,yt:6,p:Array.from({length:51},(_,i)=>{let r=1+i/10;return [r,36/r**2];}),dots:[[1,36],[2,9],[3,4],[6,1]]},
+line:{x:'(1/r²) / m⁻²',y:'Intensity / W m⁻²',xmax:1,ymax:8,xt:4,yt:4,p:[[0,0],[0.25,2],[0.5,4],[0.75,6],[1,8]]},
+load:{x:'Load / N',y:'Length / cm',xmax:4,ymax:16,xt:4,yt:4,p:[[0,8],[1,10],[2,12],[3,14],[4,16]]}};
+const data=[
+{name:'Read the relationship',tag:'Patterns and constants',q:[
+M('Which relationship means y is directly proportional to x?',['y = 4x','y = 4x + 3','y = 4/x'],0,'y/x = 4 for every non-zero x. The graph is a straight line through the origin.','Direct proportionality has a constant ratio y/x.'),
+M('Which test checks whether y is inversely proportional to x?',['Check whether y/x is constant','Check whether xy is constant','Check whether x + y is constant'],1,'If y = k/x, multiplying by x gives xy = k.','Rearrange y = k/x to isolate k.'),
+M('Which statement is true if y ∝ 1/x²?',['Doubling x halves y','Doubling x doubles y','Doubling x gives one quarter of y'],2,'The distance factor of 2 becomes 2² in the denominator.','Apply the square before taking the reciprocal.'),
+M('Which graph indicates direct proportionality between y and x?',['A horizontal line','A straight line with a non-zero y-intercept','A non-horizontal straight line through the origin'],2,'A straight line y = kx must pass through (0,0), not merely have a constant gradient.','Think about what happens when x = 0.'),
+M('The relationship is v = fλ. Under which condition is f inversely proportional to λ?',['When wave speed v is fixed','When wave frequency f is fixed','When both v and λ double'],0,'With speed fixed, fλ = v is constant. If speed changes, this inverse relationship need not hold.','Which expression equals the product fλ?'),
+M('For V = IR, when can you infer that doubling I doubles V?',['Whenever the component carries any current','When resistance R stays constant','When current I stays constant'],1,'V/I = R. The ratio is constant only if R is unchanged, for example for an ohmic resistor at constant temperature.','Which parameter multiplies current?'),
+M('What remains fixed when plotting the pressure due to liquid against depth to test p ∝ h?',['Depth only','Pressure only','Liquid density and gravitational field strength'],2,'In p = ρgh, the constant of proportionality is ρg. Both factors must stay the same.','Identify the multiplier of h.'),
+M('If y ∝ √x, what happens when x increases by a factor of 9?',['y increases by a factor of 3','y increases by a factor of 9','y increases by a factor of 81'],0,'Take the square root of the input factor: √9 = 3.','The exponent is ½, not 2.')
+]},
+{name:'Calculate the change',tag:'Scale factors',q:[
+N('For a spring within its limit of proportionality, an extension of 2.0 cm needs 4.0 N. Calculate the force for 5.0 cm.',10,'N','The extension factor is 5.0/2.0 = 2.5. The same spring needs 4.0 × 2.5 = 10 N.','Check that the same spring constant applies.','F = kx'),
+N('A wave of fixed speed has a frequency of 150 Hz at wavelength 2.0 m. Calculate the frequency when the wavelength is 5.0 m.',60,'Hz','f₂ = 150 × 2.0/5.0 = 60 Hz because fλ stays constant.','The longer wavelength means a smaller frequency.','v = fλ'),
+N('An ideal point source produces an intensity of 72 W m⁻² at 1.0 m. Calculate the intensity at 3.0 m.',8,'W m⁻²','The distance triples, so intensity is divided by 3² = 9. I₂ = 8 W m⁻².','Keep the source power unchanged.','Given: I ∝ 1/r² for this source'),
+N('A progressive wave has intensity 4.0 W m⁻². Its amplitude increases by a factor of 1.5 with everything else unchanged. Calculate the new intensity.',9,'W m⁻²','Intensity changes by 1.5² = 2.25. I₂ = 4.0 × 2.25 = 9.0 W m⁻².','Square the amplitude ratio before applying it.','I ∝ amplitude²'),
+N('A sphere of one material has mass 24 g. Find the mass of a sphere of the same material with half the radius.',3,'g','At fixed density, mass follows r³. Halving radius gives (½)³ = ⅛ of the mass, or 3 g.','Volume is proportional to the cube of radius.','m = ρ(4πr³/3)'),
+N('In a supplied model, a pendulum has period 2.0 s for length 1.0 m. What period is predicted for length 2.25 m at the same location?',3,'s','The length changes by 2.25, so the period changes by √2.25 = 1.5. T₂ = 3.0 s.','Apply the square root to the length ratio.','Given: T = 2π√(L/g)'),
+N('A progressive wave’s intensity increases from 12 to 48 W m⁻². By what factor does its amplitude increase?',2,'a dimensionless factor','The intensity factor is 4, so the amplitude factor is √4 = 2.','This time solve backwards from intensity to amplitude.','I ∝ amplitude²'),
+N('For this model, output y is 18 when x is 2. Find the positive value of x when y is 72.',1,'units of x','y increases by a factor of 4, so x must fall by a factor of √4 = 2. x₂ = 1.','Write y₂/y₁ = (x₁/x₂)².','y ∝ 1/x²')
+]},
+{name:'Interpret the graphs',tag:'Graphs and linearisation',q:[
+M('Is the velocity directly proportional to time on the displayed line?',['Yes, because the gradient is constant','No, because velocity is not zero at time zero','No, because acceleration increases'],1,'The velocity follows v = 2 + 2t. The gradient is constant, but the line has a 2 m s⁻¹ intercept.','Inspect the y-intercept.','', 'start'),
+N('Calculate resistance from the gradient of the graph.',3,'Ω','Gradient = ΔV/ΔI = 12 V/4 A = 3 Ω. The line goes through the origin.','Check which quantity is on which axis.','V = IR','resistor'),
+N('Estimate the largest plotted extension that still follows the initial straight-line relationship.',4,'cm','The initial points up to 4 cm lie on F = 2x, with x in cm. Later points lie below that extrapolated line.','Follow the trend from the origin, then look for the first departure.','', 'spring'),
+M('What should you plot on the horizontal axis to test the model using a straight line through the origin? The vertical axis remains intensity.',['r²','r','1/r²'],2,'I = k(1/r²). Plot I vertically against 1/r² horizontally to obtain slope k and intercept zero.','Choose the whole expression multiplied by k.','Given: I = k/r²','sphere'),
+N('Find the constant k in I = k/r² from the transformed graph.',8,'W','With I on the vertical axis and 1/r² horizontal, slope = 8 ÷ 1 = 8 W. The m⁻² cancels.','Use the units of both axes when calculating the gradient.','I = k(1/r²)','line'),
+M('Loaded length L is plotted against force F. Which quantity is directly proportional to F?',['The full length L','The extension L − L₀','The original length L₀'],1,'The graph starts at L₀ = 8 cm. Subtracting that offset gives the extension, which is proportional to force in this range.','L₀ is the length at zero load.','', 'load'),
+M('Which plot should be a straight line through the origin for the equation shown?',['E on the y-axis against x on the x-axis','E on the y-axis against √x on the x-axis','E on the y-axis against x² on the x-axis'],2,'At fixed k, E = (k/2)x² is a straight line against x². It is not a straight line against x.','Rewrite in the form y = mX.','E = ½kx²'),
+N('On a straight graph of T² (s²) against L (m), the gradient is 4.0 s² m⁻¹. Use the supplied model to calculate g, to 2 significant figures.',9.9,'m s⁻²','T² = (4π²/g)L, so gradient = 4π²/g. Thus g = 4π²/4.0 = 9.8696… ≈ 9.9 m s⁻².','Square both sides to identify the gradient before rearranging.','Given: T = 2π√(L/g)')
+]},
+{name:'Test a model',tag:'Data and controls',q:[
+M('Which model fits these idealised measurements?',['y ∝ x','y ∝ 1/x','y ∝ 1/x²'],1,'The products are 2 × 12 = 3 × 8 = 6 × 4 = 24. A constant product supports y ∝ 1/x.','Calculate a product or a ratio for every row.','Data: (x, y) = (2, 12), (3, 8), (6, 4)'),
+M('Which model fits these measurements?',['y ∝ x','y ∝ x²','y ∝ √x'],1,'The ratios y/x² are 5/1, 20/4 and 45/9, all 5.','A factor of 3 in x creates a factor of 9 in y.','Data: (x, y) = (1, 5), (2, 20), (3, 45)'),
+M('Which data check directly tests the proposed model?',['Check whether I/r stays constant','Check whether Ir stays constant','Check whether Ir² stays constant'],2,'Multiplying both sides of I = k/r² by r² gives Ir² = k.','Isolate the constant k.','Hypothesis: I ∝ 1/r²'),
+M('A student tests R ∝ L for a wire. Which changes should they avoid?',['Changing both wire material and cross-sectional area','Changing only the length of the test section','Using different lengths from the same wire'],0,'R = ρL/A. To isolate length, keep resistivity (including temperature) and cross-sectional area fixed.','What variables set the multiplier of L?','R = ρL/A'),
+M('A data set shows y rises by 3 every time x rises by 1. What else must you check before claiming direct proportionality?',['That y = 0 at x = 0 within uncertainty','That y and x have the same units','That the slope is 1'],0,'Constant rise only establishes a straight line. Direct proportionality additionally requires a zero intercept within uncertainty.','Compare y = mx and y = mx + c.'),
+M('Calculated values of k are 2.0, 2.1 and 1.9, each with uncertainty ±0.2. What is a defensible conclusion?',['The constant-k model is consistent with the data','The model is disproved because the values differ','The model is proven true'],0,'The uncertainty ranges overlap, so the results are compatible with a single k. This supports but does not prove the model.','Can one value lie in all three uncertainty ranges?'),
+M('For a test of I ∝ 1/r², the intensity sensor reads 2 W m⁻² even with the test source off. What is the best first change?',['Use the raw intensity without adjustment','Subtract the background if it is stable and re-test','Include the background power in the distance'],1,'A stable background adds an offset. Subtracting it lets you test the predicted relationship for the source alone.','Does the detector measure only light from the test source?'),
+N('The voltage at 0.20 A is 3.0 V and at 0.40 A it is 4.0 V. Calculate the intercept c for a linear model V = mI + c.',2,'V','Gradient = (4.0 − 3.0)/(0.40 − 0.20) = 5.0 V/A. Then c = 3.0 − 5.0 × 0.20 = 2.0 V. A non-zero intercept rules out direct proportionality.','Find the gradient first, then substitute one point.','Use V = mI + c')
+]}
+];
+points.falseOrigin={x:'Time / s',y:'Reading / V',xmin:2,xmax:6,ymax:8,xt:4,yt:4,p:[[2,1],[3,2.5],[4,4],[5,5.5],[6,7]]};
+points.amplitude={x:'Time / ms',y:'Displacement / mm',xmax:4,ymin:-4,ymax:4,xt:4,yt:4,p:Array.from({length:81},(_,i)=>{let t=i/20;return [t,4*Math.sin(Math.PI*t)]}),dots:[]};
+data[1].q.push(N('A wire is replaced by one of the same material at the same temperature. The new length is 3 times as large and its cross-sectional area is 2 times as large. Find its resistance if the original resistance is 6.0 Ω.',9,'Ω','The length contributes a factor of 3 and the larger area contributes ½. R₂ = 6.0 × 3/2 = 9.0 Ω.','Apply both changes independently before multiplying.','R = ρL/A'));
+data[2].q.push(N('Calculate the y-intercept of the plotted straight line. The visible left edge is at t = 2 s, not zero.',-2,'V','The gradient is (7 − 1)/(6 − 2) = 1.5 V s⁻¹. At (2 s, 1 V), c = 1 − 1.5 × 2 = −2 V.','Use y = mt + c rather than reading the left edge.','', 'falseOrigin'),
+M('The graph shows a wave before its intensity is reduced to one quarter. What should a sketch of the replacement trace show if frequency stays fixed?',['Peaks of ±1 mm and the same period','Peaks of ±2 mm and the same period','Peaks of ±2 mm and half the period'],1,'Quartering intensity halves the amplitude from 4 mm to 2 mm. The unchanged frequency means the same period.','When sketching, change only the property the question changes.','I ∝ amplitude²','amplitude'));
+data[3].q.push(N('For a proposed y = kx² model, two experiments give k₁ = 2.50 and k₂ = 2.70. Calculate the percentage difference using k₁ as the reference.',8,'%','Percentage difference here is 100 × |2.70 − 2.50|/2.50 = 8.0%. State the reference used.','The numerator uses the size of the difference, not its sign.','Use k₁ as reference for this question.'),
+M('A test gives an 8% difference between the two values of k. The question gives a 5% comparison criterion. What conclusion follows?',['The data support the model because 8% is small','The data do not support the model under the stated criterion','The model is proven false in all situations'],1,'The difference exceeds the given criterion, so these data do not support a constant k under this test.','Compare with the given criterion rather than using a universal threshold.'));
+
+function renderPlot(key){
+ const box=$('plot');
+ box.hidden=!key;
+ if(!key){box.replaceChildren();return;}
+ const d=points[key], xmin=d.xmin??0,ymin=d.ymin??0, xmax=d.xmax,ymax=d.ymax;
+ const X=x=>51+317*(x-xmin)/(xmax-xmin),Y=y=>200-166*(y-ymin)/(ymax-ymin);
+ const xs=Array.from({length:d.xt+1},(_,i)=>xmin+i*(xmax-xmin)/d.xt);
+ const ys=Array.from({length:d.yt+1},(_,i)=>ymin+i*(ymax-ymin)/d.yt);
+ const lines=[...xs.map(x=>'<line x1="'+X(x)+'" x2="'+X(x)+'" y1="34" y2="200"/>'),...ys.map(y=>'<line x1="51" x2="368" y1="'+Y(y)+'" y2="'+Y(y)+'"/>')].join('');
+ const labels=[...xs.map(x=>'<text x="'+X(x)+'" y="220" text-anchor="middle">'+x+'</text>'),...ys.map(y=>'<text x="44" y="'+(Y(y)+4)+'" text-anchor="end">'+y+'</text>')].join('');
+ const dots=(d.dots??d.p).map(([x,y])=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.3"/>').join('');
+ const graphLine=d.p.map(([x,y])=>X(x)+','+Y(y)).join(' ');
+ const alt=(d.dots??(d.p.length>20?[[.5,4],[1.5,-4],[2.5,4],[3.5,-4]]:d.p)).map(pt=>pt.join(', ')).join('; ');
+ box.innerHTML='<svg viewBox="0 0 392 250" role="img" aria-label="'+d.y+' against '+d.x+'. Sample coordinates: '+alt+'"><g class="plot-grid">'+lines+'</g><path class="plot-axes" d="M51 34 V200 H368"/><g class="plot-labels">'+labels+'<text x="51" y="19">'+d.y+'</text><text x="368" y="243" text-anchor="end">'+d.x+'</text></g><polyline class="plot-line" points="'+graphLine+'"/><g class="plot-points">'+dots+'</g></svg>';
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='proportionality-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);focus(title);
+}
+function home(){
+ show('home','homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ renderPlot(q.plot);
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:q.a.toLocaleString('en-GB', {maximumSignificantDigits:8})+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions · Allow 20–30 min with working.';
+setupPowers();home();
+</script></body></html>

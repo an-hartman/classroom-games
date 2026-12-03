@@ -1,0 +1,327 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Collision Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+.selector{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.selector label{font-size:.78rem;color:var(--dim)}.selector select{display:block;width:100%;font:inherit;color:var(--ink);background:#10263f;border:1px solid var(--line);border-radius:8px;min-height:42px;margin-top:3px;padding:4px}.arena{display:block;width:100%;max-height:235px;background:#0b1d30;border:1px solid #58758e;border-radius:9px}.arena text{font:15px Arial;font-weight:bold}.arena .arena-text{font:11px Arial;fill:#d4e8f9}.playbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.playbar button{padding:4px 8px;min-height:43px}.playbar span{font-size:.78rem;color:var(--dim)}.read-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.read-grid div,.speeds{padding:7px 8px;background:#10253e;border:1px solid #43607b;border-radius:8px}.read-grid span,.speeds span{display:block;font-size:.73rem;color:var(--dim)}.read-grid strong,.speeds strong{display:block;font-size:1.02rem;color:#d2ecff;margin:3px 0}.read-grid small{color:var(--dim);font-size:.68rem}.speeds{margin-top:7px}#collExplain,.components{font-size:.86rem;color:var(--dim);margin:8px 0 5px}.components{display:grid;grid-template-columns:1fr 1fr;gap:9px}.components b{color:var(--ink)}
+@media(max-width:350px){.bench-card{padding:10px}.playbar button{font-size:.81rem}.read-grid strong{font-size:.9rem}.selector select{padding:3px}.arena{max-height:156px}}
+.bench-card .mass-read{font-size:.75rem;color:var(--dim);margin:-4px 0 6px}
+.read-grid .momentum-lines{border:0;padding:0;background:transparent}
+.momentum-lines strong{font-size:.93rem}
+.components span span{display:block}
+@media(max-width:350px){.momentum-lines strong,.components{font-size:.79rem}}
+</style></head><body><main>
+<section id="bench" hidden>
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="benchTitle">Collision Lab</h1></div><button id="benchPractice" type="button" class="quiet">Practice</button></header>
+<div class="card bench-card">
+<div class="selector"><label>Motion<select id="dim"><option value="1">1D</option><option value="2">Coplanar (2D)</option></select></label><label>Collision<select id="kind"><option value="elastic">Elastic</option><option value="soft">Inelastic rebound</option><option value="stick">Inelastic · stick</option><option id="glideOpt" value="glide" hidden>Slide apart (2D)</option></select></label></div>
+<p id="massRead" class="mass-read"></p>
+<svg class="arena" viewBox="0 0 440 222" role="img" aria-label="Animation of two colliding bodies with velocity arrows">
+<defs><marker id="markA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3L0 6Z" fill="#90ccff"/></marker><marker id="markB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3L0 6Z" fill="#ffdb8b"/></marker><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#243d58" stroke-width="1"/></pattern></defs>
+<rect width="440" height="222" fill="url(#grid)"/>
+<path id="guideLine" d="M0 110H440" stroke="#54738d" stroke-width="1.2" stroke-dasharray="5 6"/>
+<path d="M30 191H63m-5-4 5 4-5 4 M30 191V161m-4 5 4-5 4 5" stroke="#a7bdd2" fill="none"/>
+<text x="68" y="195" class="arena-text">+x</text><text x="24" y="155" class="arena-text">+y</text>
+<g id="ballA"><circle r="17" fill="#31618d" stroke="#90ccff" stroke-width="2"/><text fill="#e8f8ff" dy="5" text-anchor="middle">A</text></g>
+<g id="ballB"><circle r="17" fill="#755431" stroke="#ffdb8b" stroke-width="2"/><text fill="#fff0cf" dy="5" text-anchor="middle">B</text></g>
+<line id="velA" stroke="#90ccff" stroke-width="3" marker-end="url(#markA)"/><line id="velB" stroke="#ffdb8b" stroke-width="3" marker-end="url(#markB)"/>
+</svg>
+<div class="playbar"><button id="playColl" type="button" class="primary">Run collision</button><button id="inspectColl" type="button" class="quiet">Show after</button><span id="phaseColl">Before impact</span></div>
+<div class="read-grid">
+<div><span>Total momentum</span><div id="mom" class="momentum-lines"><strong id="momX"></strong><strong id="momY"></strong></div><small>before → after · kg m s⁻¹</small></div>
+<div><span>Total kinetic energy</span><strong id="energy"></strong><small>before → after · joules</small></div>
+</div>
+<div class="speeds"><span id="speedsLabel">Relative approach → separation speed</span><strong id="speeds"></strong></div>
+<p id="collExplain"></p>
+<details class="hint"><summary>Read signed velocity components</summary><p class="components"><span><b>Body A</b><br><span id="vAX"></span><span id="vAY"></span></span><span><b>Body B</b><br><span id="vBX"></span><span id="vBY"></span></span></p><p>Positive is right or up; negative is left or down. Velocity is in m s⁻¹. The dotted horizontal line is the line of impact, not both paths.</p></details>
+</div>
+<p class="footer">Two-body model, negligible external impulse. In the coplanar rebound model the contact impulse is only along the line of impact.</p>
+</section>
+<section id="home" hidden>
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Collision Lab</h1></div></header>
+<div class="menu">
+<button id="toBench" class="mode" type="button"><span><strong>Collision simulator</strong><small>Run 1D or glancing collisions and compare the results.</small></span><b aria-hidden="true">›</b></button>
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode primary full" data-topic="0"><span><strong>1D momentum</strong><small>Keep the signs and account for the combined mass</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Elastic or inelastic?</strong><small>Compare relative speeds and kinetic energy</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Coplanar collisions</strong><small>Resolve momentum into x and y components</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>Follow the method before you try it.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Collision Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Collision Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Worked examples</h2>
+<details class="ref" open><summary>1D · Keep the signs</summary><p>Take right as positive. A 2 kg cart with velocity +3 m s⁻¹ and a 1 kg cart with −2 m s⁻¹ have total momentum +4 kg m s⁻¹. During a collision without a net external impulse, they must have the same total momentum afterwards.</p></details>
+<details class="ref"><summary>Elastic · Compare relative speeds</summary><p>For two carts moving right at +5 and +2 m s⁻¹, with the faster cart behind, the approach speed is 3 m s⁻¹. If the collision is elastic, the speed at which they separate afterwards is also 3 m s⁻¹, even if both carts still move right. Total kinetic energy is conserved as well.</p></details>
+<details class="ref"><summary>Inelastic · Sticking is a special case</summary><p>When bodies stick, they share a final velocity. Therefore their relative separation speed is zero. Inelastic collisions can also rebound; their separation speed is below their approach speed and some kinetic energy is transferred to other forms.</p></details>
+<details class="ref"><summary>Coplanar · Resolve x and y separately</summary><p>Write one conservation equation for x, one for y. In the simulator’s smooth glancing model, the contact impulse changes only the velocity along the line of impact. Relative approach and separation in that direction match for an elastic collision. Tangential velocities are unchanged in this model. Sticking is a different case; matching only the normal components is not enough to stick.</p></details></section>
+<section class="card"><h2>Teacher checklist</h2><p>All tasks use a two-body system with negligible external impulse unless stated otherwise. Original practice covers signed momentum, common velocity, approach and separation, energy accounting, and x/y component equations for elastic and inelastic collisions.</p><p><a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=18">9702 2025–27 §3</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=18">9702 2028–30 §3</a></p></section>
+</section>
+</main><script>const M=(q,o,a,w,h,f='')=>({q,o,a,w,h,f,t:'pick'});
+const N=(q,a,label,w,h,f='')=>({q,a,label,w,h,f,t:'number'});
+const data=[
+{name:'1D momentum',tag:'Signed velocity and momentum',q:[
+N('Right is positive. A 3 kg object travels left at 2 m s⁻¹. Find its signed momentum.',-6,'kg m s⁻¹','p = 3 × (−2) = −6 kg m s⁻¹. Mass is positive; direction is in v.','Use a negative velocity for leftward motion.'),
+N('A 2 kg cart travels right at 5 m s⁻¹; a 1 kg cart travels left at 3 m s⁻¹. Find their total momentum, taking right as positive.',7,'kg m s⁻¹','p = 2 × 5 + 1 × (−3) = 7 kg m s⁻¹.','Add signed momenta, not their magnitudes.'),
+N('A system has total momentum +7 kg m s⁻¹. After impact cart A has momentum +9 kg m s⁻¹. Find cart B’s signed momentum.',-2,'kg m s⁻¹','pB = 7 − 9 = −2 kg m s⁻¹. The sign means B moves left.','The separate momenta can change; their sum is fixed.'),
+N('A 2 kg trolley moves right at 3 m s⁻¹ into a stationary 1 kg trolley. They stick. Find their common velocity, right positive.',2,'m s⁻¹','p = 6 kg m s⁻¹. The combined mass is 3 kg, giving v = 6/3 = 2 m s⁻¹.','When they stick, use the total mass.'),
+N('A 1 kg cart moves right at 6 m s⁻¹ and sticks to a 3 kg cart moving left at 2 m s⁻¹. Find the common velocity.',0,'m s⁻¹','Total momentum is 6 − 6 = 0. The joined pair is stationary.','Equal and opposite momenta cancel.'),
+N('Cart A has mass 2 kg and moves at +4 m s⁻¹. Cart B has mass 1 kg and velocity −2 m s⁻¹. After collision A moves at +1 m s⁻¹. Find B’s final velocity.',4,'m s⁻¹','p before = 8 − 2 = 6. After: 2 × 1 + 1 × vB = 6, so vB = +4 m s⁻¹.','Write the same total momentum on both sides.'),
+M('Which condition allows the total momentum of two colliding carts to be conserved during the collision?',['Their speeds do not change','The net external impulse on the pair is negligible','Their kinetic energies are equal'],1,'The cart–cart impulses are equal and opposite and cancel for the pair. A net external impulse would change total momentum.','Think of the pair as a system, not the carts separately.')
+]},
+{name:'Elastic or inelastic?',tag:'Approach, separation and energy',q:[
+N('Cart A is behind cart B; both move right, at 7 m s⁻¹ and 2 m s⁻¹ respectively. Find their relative speed of approach.',5,'m s⁻¹','The gap closes at 7 − 2 = 5 m s⁻¹. Add speed magnitudes only for motion in opposite directions.','Subtract their signed velocities.'),
+N('Two carts approach each other at signed velocities +4 and −3 m s⁻¹. Find their relative speed of approach.',7,'m s⁻¹','The gap closes at 4 − (−3) = 7 m s⁻¹.','Keep the signs when finding the velocity difference.'),
+N('After a collision, left cart A moves at −2 m s⁻¹ and right cart B moves at +3 m s⁻¹. Find their relative speed of separation.',5,'m s⁻¹','The gap opens at 3 − (−2) = 5 m s⁻¹.','Use the speed at which their distance increases.'),
+M('The relative approach speed is 8 m s⁻¹; the relative separation speed is 6 m s⁻¹. In a one-dimensional passive collision, what type is this?',['Elastic','Inelastic but not sticking','Inelastic with sticking'],1,'Separation is slower than approach, so the collision is inelastic. A non-zero separation speed means they did not stick.','Compare the two speeds, not each cart separately.'),
+N('A 2 kg cart at +3 m s⁻¹ strikes a stationary 1 kg cart elastically. Afterwards the 2 kg cart moves at +1 m s⁻¹. Find the smaller cart’s final velocity.',4,'m s⁻¹','Approach speed is 3. An elastic collision has separation speed 3, so vB − 1 = 3 and vB = +4. This also gives total p = 6.','Equal approach and separation speeds are not equal final cart speeds.'),
+N('A 2 kg cart at 3 m s⁻¹ sticks to a stationary 1 kg cart. Their joint speed is 2 m s⁻¹. Calculate the kinetic energy lost.',3,'J','Initial KE is ½ × 2 × 3² = 9 J; final KE is ½ × 3 × 2² = 6 J. The loss is 3 J.','Use the combined mass for the final KE.'),
+N('Two 1 kg carts move at +4 and 0 m s⁻¹. They collide inelastically, and A leaves at +1 m s⁻¹. Find the total kinetic energy lost.',3,'J','Momentum gives B’s final speed 3. Initial KE is 8 J, final KE is ½(1² + 3²) = 5 J; loss is 3 J.','Find B’s velocity from momentum before calculating energy.'),
+M('What happened to the kinetic energy lost in a typical inelastic collision?',['Momentum absorbed it','It was transferred to other forms such as heating, deformation, or sound','All forms of energy ceased to be conserved'],1,'Total energy is conserved. The energy that is no longer kinetic appears in other forms or is transferred to the surroundings.','Do not confuse conservation of energy with conservation of kinetic energy.')
+]},
+{name:'Coplanar collisions',tag:'Vector components and glancing contact',q:[
+N('A 2 kg puck moves at 3 m s⁻¹ to the right and 4 m s⁻¹ downwards. Take upwards as positive. Find its vertical momentum.',-8,'kg m s⁻¹','The vertical component of velocity is −4 m s⁻¹. Vertical momentum = 2 × (−4) = −8 kg m s⁻¹.','Use only the vertical velocity, with its sign.'),
+N('Puck A has mass 2 kg and moves at 4 m s⁻¹ right and 1 m s⁻¹ up. Puck B has mass 1 kg and moves at 2 m s⁻¹ left and 4 m s⁻¹ up. Find the magnitude of their total momentum.',8.49,'kg m s⁻¹, to 3 significant figures','Total horizontal momentum is 6 kg m s⁻¹ right; total vertical momentum is 6 kg m s⁻¹ up. The magnitude is √(6² + 6²) = 8.49 kg m s⁻¹.','Add horizontal momenta and vertical momenta separately first.'),
+N('A 1 kg puck moves at 3 m s⁻¹ right and 2 m s⁻¹ up. It sticks to an identical puck that is initially stationary. Find their joint vertical velocity. Take up as positive.',1,'m s⁻¹','Total vertical momentum is 2 kg m s⁻¹ upwards. Divide by the joint mass of 2 kg to get 1 m s⁻¹ upwards.','You need only the vertical momentum equation here.'),
+M('A 1 kg puck moves at 3 m s⁻¹ right and 2 m s⁻¹ up. It sticks to an identical stationary puck. What is their joint velocity?',['1.5 m s⁻¹ right and 1 m s⁻¹ up','3 m s⁻¹ right and 2 m s⁻¹ up','1.5 m s⁻¹ right with no upward motion'],0,'Horizontal momentum is 3 kg m s⁻¹ right and vertical momentum is 2 kg m s⁻¹ up. Divide each by the combined mass of 2 kg.','The two joined pucks share both components of velocity.'),
+N('After two 1 kg pucks collide, puck A moves straight up at 2 m s⁻¹ and puck B moves straight right at 3 m s⁻¹. Find their total kinetic energy.',6.5,'J','Add each body’s kinetic energy: ½ × 1 × 2² + ½ × 1 × 3² = 6.5 J.','Kinetic energy is a scalar. Add energies, not velocities.'),
+N('The line of impact is horizontal. Puck A approaches with a horizontal component of 3 m s⁻¹ to the right and a vertical component of 2 m s⁻¹ upwards. B is stationary. Find the relative approach speed along the line of impact.',3,'m s⁻¹','A approaches B horizontally at 3 m s⁻¹. Its upward motion is across the line of impact, not along it.','Use only motion along the horizontal line of impact.'),
+M('A smooth glancing collision produces an impulse only along the horizontal line of impact. Which velocity component is unchanged for each puck?',['Horizontal','Vertical','Neither'],1,'There is no vertical impulse, so each puck’s vertical momentum and velocity are unchanged in this model.','No impulse in a direction means no change in momentum in that direction.'),
+N('Puck A initially travels at 3 m s⁻¹ right and 2 m s⁻¹ up; B is stationary. After a glancing impact, the horizontal speeds are 1 m s⁻¹ right for A and 2 m s⁻¹ right for B. Find their relative separation speed along the horizontal line of impact.',1,'m s⁻¹','B moves 2 − 1 = 1 m s⁻¹ faster than A horizontally. Approach along the same line was 3 m s⁻¹, so the collision is inelastic.','Compare velocities along the line of impact only.'),
+M('After a glancing collision both pucks move right at 1.5 m s⁻¹ horizontally, but one also has an upward component of 2 m s⁻¹. The line of impact is horizontal. What can you conclude?',['They stick because their horizontal velocities are equal','They slide apart: there is no separation speed along the line of impact at contact, but their vertical velocities differ','Total momentum is necessarily not conserved'],1,'Sticking requires the same velocity in both directions. These pucks have different vertical velocities, so they separate.','Compare both components before claiming the pucks stick.'),
+N('A 2 kg puck moving directly right at 3 m s⁻¹ hits a stationary 1 kg puck. Afterwards the heavier puck moves at 2 m s⁻¹ right and 1 m s⁻¹ up. Taking up as positive, find the lighter puck’s vertical velocity.',-2,'m s⁻¹','Initial vertical momentum is zero. After impact 2 × 1 + 1 × vertical velocity of the lighter puck = 0, so it moves downwards at 2 m s⁻¹ (−2 m s⁻¹).','The upward and downward momenta must cancel.'),
+M('Before impact, A moves at 3 m s⁻¹ right and 2 m s⁻¹ up; B is stationary. After impact, A moves at 1 m s⁻¹ right and 2 m s⁻¹ up, and B moves straight right at 2 m s⁻¹. Each puck is 1 kg. Which statement classifies the collision correctly?',['Momentum is conserved, so it is elastic','Total kinetic energy falls from 6.5 J to 4.5 J, so it is inelastic','Neither vertical component changes, so it is elastic'],1,'Total horizontal momentum is still 3 kg m s⁻¹ right and total vertical momentum is still 2 kg m s⁻¹ up. But final kinetic energy is ½(1² + 2²) + ½ × 2² = 4.5 J. An elastic collision would conserve total kinetic energy as well.','Work out the squared speed of each puck, then add their kinetic energies.')
+]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='collision-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples','bench'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);focus(title);
+}
+function home(){
+ show('home','homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:q.a.toLocaleString('en-GB')+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions across all three sets.';
+setupPowers();home();
+
+const solveCollision=(dim,kind)=>{
+ const mA=dim===1?2:1,mB=1,uA=dim===1?[3,0]:[3,2],uB=[0,0],approach=uA[0]-uB[0];
+ const speed=kind==='elastic'?approach:kind==='soft'?1:0;
+ let vA,vB;
+ if(kind==='stick'){
+  vA=uA.map((u,i)=>(mA*u+mB*uB[i])/(mA+mB));vB=[...vA];
+ }else{
+  const impulse=(approach+speed)/(1/mA+1/mB);
+  vA=[uA[0]-impulse/mA,uA[1]];vB=[uB[0]+impulse/mB,uB[1]];
+ }
+ return {mA,mB,uA,uB,vA,vB,approach,speed};
+};
+let frame=0, runFrom=0, model, after=false;
+const r=n=>String(Number(n.toFixed(2)));
+const signed=n=>r(n).replace('-', '−');
+const component=(label,a,b)=>label+': '+signed(a)+' → '+signed(b);
+function renderArena(progress){
+ const post=progress>=0,velA=post?model.vA:model.uA,velB=post?model.vB:model.uB;
+ for(const [i,id,v] of [[0,'A',velA],[1,'B',velB]]){
+  const x=210+(i?34:0)+progress*v[0]*28,y=110-progress*v[1]*28;
+  $('ball'+id).setAttribute('transform','translate('+x+' '+y+')');
+  const arrow=$('vel'+id),speed=Math.hypot(...v);arrow.style.display=speed<1e-9?'none':'';
+  arrow.setAttribute('x1',x+(speed?v[0]*16/speed:0));arrow.setAttribute('y1',y-(speed?v[1]*16/speed:0));
+  arrow.setAttribute('x2',x+(speed?v[0]*16/speed:0)+v[0]*12);arrow.setAttribute('y2',y-(speed?v[1]*16/speed:0)-v[1]*12);
+ }
+ $('phaseColl').textContent=post?'After impact':'Before impact';
+}
+function measure(){
+ const dim=Number($('dim').value);let kind=$('kind').value;
+ $('glideOpt').hidden=dim!==2;
+ if(dim===1&&kind==='glide'){$('kind').value='elastic';kind='elastic';}
+ cancelAnimationFrame(frame);model=solveCollision(dim,kind);after=false;
+ document.getElementById('massRead').textContent='A: '+model.mA+' kg · B: '+model.mB+' kg';
+ const {mA,mB,uA,uB,vA,vB,approach,speed}=model,
+ p=(a,b)=>a.map((x,i)=>mA*x+mB*b[i]),ke=(a,b)=>(mA*(a[0]**2+a[1]**2)+mB*(b[0]**2+b[1]**2))/2;
+ const before=p(uA,uB),final=p(vA,vB);
+ $('momX').textContent=component('Horizontal',before[0],final[0]);
+ $('momY').textContent=component('Vertical',before[1],final[1]);$('momY').hidden=dim===1;
+ $('energy').textContent=r(ke(uA,uB))+' → '+r(ke(vA,vB));
+ $('speedsLabel').textContent=dim===1?'Relative approach → separation speed':'Relative approach → separation along the line of impact';
+ $('speeds').textContent=r(approach)+' → '+r(speed)+' m s⁻¹';
+ for(const [id,u,v] of [['A',uA,vA],['B',uB,vB]]){
+  $('v'+id+'X').textContent=component('Horizontal',u[0],v[0]);
+  $('v'+id+'Y').textContent=component('Vertical',u[1],v[1]);$('v'+id+'Y').hidden=dim===1;
+ }
+ const fullBefore=Math.hypot(uA[0]-uB[0],uA[1]-uB[1]),fullAfter=Math.hypot(vA[0]-vB[0],vA[1]-vB[1]);
+ let why=kind==='elastic'?'Elastic: approach and separation speeds match, and kinetic energy is conserved.'
+ :kind==='stick'?'Inelastic: they leave together with the same velocity. Relative separation speed is zero and kinetic energy decreases.'
+ :kind==='glide'?'Inelastic: normal separation speed is zero at impact, yet they slide apart because their tangential velocities differ. They do not stick.'
+ :'Inelastic: the separation speed is smaller than the approach speed and kinetic energy decreases.';
+ if(dim===2&&kind!=='stick')why+=' In this smooth glancing model, only the x-components change. Full relative speeds: '+r(fullBefore)+' → '+r(fullAfter)+' m s⁻¹.';
+ if(dim===2&&kind==='stick')why+=' Here they stick, so the common velocity is found from momentum in both directions.';
+ $('collExplain').textContent=why+' Total momentum is conserved.';renderArena(-1.30);$('inspectColl').textContent='Show after';
+}
+function showBench(){show('bench','benchTitle');measure();}
+$('kind').onchange=$('dim').onchange=measure;
+$('inspectColl').onclick=()=>{cancelAnimationFrame(frame);after=!after;renderArena(after?1.0:-1.30);$('inspectColl').textContent=after?'Show before':'Show after';};
+$('playColl').onclick=()=>{
+ cancelAnimationFrame(frame);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){after=true;renderArena(1.05);$('inspectColl').textContent='Show before';return;}
+ runFrom=performance.now();
+ function animate(t){
+  const f=Math.min((t-runFrom)/2100,1);renderArena(-1.30+f*2.35);
+  if(f<1)frame=requestAnimationFrame(animate);
+  else{after=true;$('inspectColl').textContent='Show before';}
+ }
+ frame=requestAnimationFrame(animate);
+};
+$('toBench').onclick=showBench;$('benchPractice').onclick=home;
+showBench();
+</script></body></html>

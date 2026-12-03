@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>SI Prefix Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+
+.convert{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr;gap:8px}.convert label{display:grid;gap:5px;color:var(--dim);font-size:.85rem}.convert input,.convert select{width:100%;min-height:44px;margin:0;min-width:0}.convert input{padding-inline:8px}#convertResult{display:block;margin-top:10px;color:var(--accent);overflow-wrap:anywhere;font-size:1rem;font-weight:bold}.prefix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px}.prefix-grid span{background:#102039;border:1px solid var(--line);border-radius:8px;padding:7px 8px;color:var(--soft);font-size:.88rem}.prefix-grid b{color:var(--accent)}
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">SI Prefix Lab</h1></div></header>
+<div class="hero card"><h2>Same measurement. Different number.</h2><p class="summary">Change units without changing the physics.</p><div class="equation-demo" aria-hidden="true"><span>0.45 THz</span> = <span>450 GHz</span></div></div>
+<div class="menu">
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="0"><span><strong>Read the prefix</strong><small>Decode p, μ, M and the rest.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Convert measurements</strong><small>Switch units, interpret scales and compare values.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode primary full" data-topic="2"><span><strong>Use prefixes in equations</strong><small>Work through powered units and multi-step problems.</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Converter and examples</strong><small>Try a conversion or check a method.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">SI Prefix Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">SI Prefix Lab</p><h1 id="examplesTitle">Converter and examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Try a conversion</h2><p class="intro">Try a length. A smaller unit needs a larger number for the same length.</p>
+<div class="convert"><label>Value<input id="convertValue" inputmode="decimal" value="6.5" autocomplete="off"></label><label>From<select id="convertFrom"></select></label><label>To<select id="convertTo"></select></label></div>
+<output id="convertResult" aria-live="polite"></output></section>
+<section class="card"><h2>Three ways to avoid power-of-ten errors</h2>
+<details class="ref" open><summary>Convert via the unprefixed unit</summary><p>To compare 3.2 μA with 450 nA, write both in the same unit: 3.2 μA = 3,200 nA. It is the larger current.</p></details>
+<details class="ref"><summary>Apply powers to the conversion factor</summary><p>1 cm² = (10⁻² m)² = 10⁻⁴ m². Similarly, 1 cm³ = (10⁻² m)³ = 10⁻⁶ m³.</p></details>
+<details class="ref"><summary>Find the numerator and denominator factors separately</summary><p>1 g cm⁻³ = (10⁻³ kg)/(10⁻⁶ m³) = 10³ kg m⁻³. A factor in the denominator divides the result.</p></details>
+<details class="ref"><summary>Read the unit printed on the table or axis</summary><p>A column headed I / mA gives the numerical value in milliamperes. An entry of 3.2 means 3.2 mA = 3.2 × 10⁻³ A. A column headed I / (10⁻⁴ A) with an entry of 3.2 means 3.2 × 10⁻⁴ A.</p></details></section>
+<section class="card"><h2>Prefix reference</h2><p class="intro">Capitalisation matters. Lower-case m is milli and upper-case M is mega. The kilogram is the SI base unit for mass, but smaller prefixes are applied to the gram: 1 mg = 10⁻⁶ kg.</p><div class="prefix-grid" id="prefixGrid"></div></section>
+<section class="card"><h2>Teacher coverage checklist</h2><p class="intro">Original questions based on representative Cambridge formats; not a reproduction or exhaustive index of historical question stems.</p>
+<ul class="rules"><li>Paper 1-style: prefix name, symbol or factor; equivalent units, case-sensitive symbols and ordering; powers of ten within an estimate.</li><li>Paper 2-style: convert before substituting or after calculating; area/volume and compound units; more than one prefix; scale reading in practical formulae.</li><li>Paper 3-style: read a prefixed or scaled table heading and find a gradient with sensible units.</li></ul>
+<p class="footer">References: <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=16" target="_blank" rel="noopener">9702 (2025–27), §1.2</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=16" target="_blank" rel="noopener">9702 (2028–30), §1.2</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf#page=2" target="_blank" rel="noopener">June 2023 examiner report, P1 Q2</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2024-examiner-report.pdf#page=19" target="_blank" rel="noopener">June 2024 examiner report, P23 Q1(b)</a> · <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=45" target="_blank" rel="noopener">Paper 3 lab conventions</a>.</p></section>
+</section>
+</main><script>const N=(q,a,label,w,h,f='')=>({q,a,label,w,h,f,t:'number'});
+const M=(q,o,a,w,h,f='')=>({q,o,a,w,h,f,t:'pick'});
+const data=[
+ {name:'Read the prefix',tag:'Symbols and scales',q:[
+  M('A sensor detects a current of 8 pA. What does p mean?',['10⁻⁹','10⁻¹²','10¹²'],1,'Pico (p) is 10⁻¹², so the current is 8 × 10⁻¹² A.','Pico is a thousand times smaller than nano.'),
+  M('A wave has frequency 2.4 GHz. Which expression gives the same frequency?',['2.4 × 10⁶ Hz','2.4 × 10¹² Hz','2.4 × 10⁹ Hz'],2,'Giga (G) is 10⁹. The equivalent frequency is 2.4 × 10⁹ Hz.','Giga sits between mega and tera.'),
+  M('Which pair gives the same current?',['6.0 μA and 6.0 × 10⁻³ A','6.0 μA and 6.0 × 10⁻⁶ A','6.0 μA and 6.0 × 10⁶ A'],1,'Micro (μ) is 10⁻⁶. The numerical value is smaller in amperes than in microamperes.','A microampere is one millionth of an ampere.'),
+  M('Compare one megawatt (MW) with one milliwatt (mW). Which statement is correct?',['1 MW = 10³ mW','1 MW = 10⁶ mW','1 MW = 10⁹ mW'],2,'Mega is 10⁶ and milli is 10⁻³. Their ratio is 10⁶ ÷ 10⁻³ = 10⁹.','Subtract the exponent of the target prefix from the exponent of the starting prefix.'),
+  N('A strip is 2.5 dm long. Convert its length to centimetres.',25,'cm','1 dm = 0.1 m and 1 cm = 0.01 m. So 1 dm = 10 cm and 2.5 dm = 25 cm.','Deci means a tenth; centi means a hundredth.'),
+  M('Which power is written with the correct SI prefix symbol for kilowatts?',['4.0 KW','4.0 kW','4.0 Kw'],1,'The prefix kilo is lower-case k, and W is the symbol for watt.','The unit and prefix each have their own capitalisation.'),
+  N('A light pulse oscillates at 0.45 THz. Convert this frequency to gigahertz.',450,'GHz','1 THz = 10¹² Hz, and 1 GHz = 10⁹ Hz. Thus 0.45 THz = 0.45 × 10³ GHz = 450 GHz.','Tera is three powers of ten above giga.'),
+  M('Place 680 nm, 6.8 μm and 680 pm in order from shortest to longest.',['680 nm, 680 pm, 6.8 μm','680 pm, 680 nm, 6.8 μm','6.8 μm, 680 nm, 680 pm'],1,'In metres they are 6.8 × 10⁻¹⁰, 6.8 × 10⁻⁷ and 6.8 × 10⁻⁶ respectively.','Put all three measurements in metres before comparing.')
+ ]},
+ {name:'Convert measurements',tag:'Between prefixes',q:[
+  N('Convert an oscilloscope time interval of 0.075 ms to microseconds.',75,'μs','0.075 ms = 0.075 × 10³ μs = 75 μs.','A millisecond contains 1,000 microseconds.'),
+  N('A micrometer reads 0.084 cm. Convert this length to micrometres.',840,'μm','0.084 cm = 8.4 × 10⁻⁴ m = 840 μm.','Convert via metres, or note that centi to micro is a factor of 10⁴.'),
+  N('Convert a 150 nA leakage current to picoamperes.',150000,'pA','150 nA = 150 × 10³ pA = 150,000 pA.','The picoampere is smaller, so you need more of them.'),
+  N('A potential difference is 0.0036 V. Convert it to millivolts.',3.6,'mV','1 mV = 10⁻³ V, so 0.0036 V ÷ 10⁻³ V/mV = 3.6 mV.','How many millivolts fit into a volt?'),
+  N('Convert 75 g to the SI base unit for mass.',0.075,'kg','1 g = 10⁻³ kg, so 75 g = 0.075 kg. The SI base unit of mass is the kilogram.','There are 1,000 g in 1 kg.'),
+  N('A small object has a mass of 250 mg. Convert its mass to kilograms.',0.00025,'kg','250 mg = 0.250 g = 0.000250 kg. From mg to kg, the total factor is 10⁻⁶.','The starting prefix milli applies to grams, not kilograms.'),
+  N('The wavelength of red light is 650 nm. Convert it to metres.',6.5e-7,'m','650 nm = 650 × 10⁻⁹ m = 6.5 × 10⁻⁷ m.','Replace nano with 10⁻⁹, then normalise the coefficient if using standard form.'),
+  N('A pressure gauge reads 0.085 MPa. Convert this reading to kilopascals.',85,'kPa','1 MPa = 10⁶ Pa = 10³ kPa. Thus 0.085 MPa = 85 kPa.','Mega to kilo is a factor of 1,000.'),
+  N('A specimen of wire is 0.32 m long. Convert its length to millimetres.',320,'mm','Since 1 m = 1,000 mm, 0.32 m = 320 mm.','Think of the number of millimetres in one metre.'),
+  M('Which resistance is greatest?',['0.008 MΩ','7.0 kΩ','9,000 Ω'],2,'0.008 MΩ = 8,000 Ω, 7.0 kΩ = 7,000 Ω and 9,000 Ω is greatest.','Convert all three values to the same unit.')
+ ]},
+ {name:'Use prefixes in equations',tag:'Powered and compound units',q:[
+  N('Convert a sensor area of 4.0 mm² to square metres.',4e-6,'m²','(10⁻³ m)² = 10⁻⁶ m² per mm², so 4.0 mm² = 4.0 × 10⁻⁶ m².','Square the factor as well as the unit.'),
+  N('Convert 0.45 cm³ of a sample to cubic metres.',4.5e-7,'m³','1 cm³ = (10⁻² m)³ = 10⁻⁶ m³. So 0.45 cm³ = 4.5 × 10⁻⁷ m³.','A cubic centimetre is not 10⁻² m³.'),
+  N('Convert a wire cross-sectional area of 1.5 cm² to square millimetres.',150,'mm²','1 cm = 10 mm, hence 1 cm² = 100 mm². Therefore 1.5 cm² = 150 mm².','The ratio of lengths is 10, but the ratio of areas is 10².'),
+  N('Convert a density of 1.20 g cm⁻³ to kilograms per cubic metre.',1200,'kg m⁻³','In the numerator, g contributes 10⁻³ kg; in the denominator, cm³ contributes 10⁻⁶ m³. The total factor is 10³.','Convert numerator and denominator separately, then divide the factors.'),
+  N('Convert a spring constant of 0.32 N mm⁻¹ to newtons per metre.',320,'N m⁻¹','0.32 N/mm = 0.32 N/(10⁻³ m) = 320 N m⁻¹.','Millimetres are in the denominator, so divide by 10⁻³.'),
+  N('A sample has density 8.0 mg mm⁻³. Convert it to kilograms per cubic metre.',8000,'kg m⁻³','1 mg = 10⁻⁶ kg and 1 mm³ = 10⁻⁹ m³, so the combined factor is 10³.','The gram contributes to both milli and the conversion from grams to kilograms.'),
+  N('A resistor carries 250 μA at 0.50 V. Calculate its resistance.',2,'kΩ','I = 250 × 10⁻⁶ A. R = 0.50/(250 × 10⁻⁶) Ω = 2,000 Ω = 2 kΩ.','Use R = V/I with current in amperes before converting the result.','R = V/I'),
+  N('A wave has frequency 2.0 MHz and wavelength 0.75 mm. Calculate its speed.',1500,'m s⁻¹','v = (2.0 × 10⁶ Hz)(0.75 × 10⁻³ m) = 1,500 m s⁻¹.','Convert both measurements before you multiply.','v = fλ'),
+  N('A component transfers 24 mJ of energy in 6.0 ms. Calculate its average power.',4,'W','P = (24 × 10⁻³ J)/(6.0 × 10⁻³ s) = 4.0 W. The two milli factors cancel.','Keep the two conversion factors visible until they cancel.','P = E/t'),
+  N('A particle carrying a charge of 3.0 pC moves through a potential difference of 2.0 kV. Calculate the energy transferred.',6,'nJ','E = (3.0 × 10⁻¹² C)(2.0 × 10³ V) = 6.0 × 10⁻⁹ J = 6.0 nJ.','Add the exponents of ten when multiplying the two SI values.','E = QV'),
+  N('A mass of 45 g moves at 20 cm s⁻¹. Calculate its momentum.',0.009,'kg m s⁻¹','45 g = 0.045 kg; 20 cm s⁻¹ = 0.20 m s⁻¹. Then p = 0.045 × 0.20 = 0.0090 kg m s⁻¹.','Both mass and distance in the velocity need conversion.','p = mv'),
+  N('A car moves at 0.021 km s⁻¹. Calculate the distance travelled in 450 ms. Give the unrounded value.',9.45,'m','0.021 km s⁻¹ = 21 m s⁻¹ and 450 ms = 0.450 s. Distance = 21 × 0.450 = 9.45 m.','Convert kilometres and milliseconds independently. Give the unrounded value.','distance = speed × time'),
+  N('A force of 0.80 kN acts on a piston of area 20 cm². Calculate the pressure.',400,'kPa','F = 800 N and A = 20 × 10⁻⁴ m² = 0.0020 m². Then p = 400,000 Pa = 400 kPa.','The factor for cm² is 10⁻⁴, not 10⁻².','p = F/A'),
+  N('The oscilloscope timebase is 5.0 μs per division. One full cycle spans four divisions. Calculate the frequency.',50,'kHz','The period is 20 μs = 2.0 × 10⁻⁵ s. Its reciprocal is 5.0 × 10⁴ Hz = 50 kHz.','Find the period from the full number of divisions before inverting.','f = 1/T'),
+  M('A results table has the heading I / (10⁻⁴ A). One row shows 6.2. What current does this represent?',['6.2 A','6.2 mA','620 μA'],2,'The entry means 6.2 × 10⁻⁴ A = 620 μA.','Multiply the entry by the factor written on the heading before changing prefix.'),
+  N('On a graph of V against I, the voltage rises by 1.6 V when the current rises by 8.0 mA. Calculate the resistance from the gradient.',200,'Ω','Convert the difference in current to 0.0080 A. The gradient is 1.6 ÷ 0.0080 = 200 V A⁻¹ = 200 Ω.','A gradient of V/mA is not the same numerical value as V/A.','R = ΔV/ΔI'),
+  M('A particle is roughly 10 nm wide. Treat it as a cube for this estimate. Which order of magnitude gives its volume?',['10⁻⁸ m³','10⁻¹⁸ m³','10⁻²⁴ m³'],2,'10 nm = 10⁻⁸ m. Cubing the whole length gives (10⁻⁸)³ m³ = 10⁻²⁴ m³.','Convert the whole length to metres, then cube it.'),
+  N('A copper wire has length 2.0 m, area 0.50 mm² and resistance 68 mΩ. Calculate its resistivity.',1.7e-8,'Ω m','ρ = RA/L. Convert 68 mΩ to 0.068 Ω and 0.50 mm² to 5.0 × 10⁻⁷ m². Then ρ = 1.7 × 10⁻⁸ Ω m.','The milliohm and square millimetre need different powers of ten.','R = ρL/A')
+ ]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='prefix-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);if(title)focus(title);
+}
+function home(initial){
+ show('home',initial===true?null:'homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:formatValue(q.a)+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function formatValue(x){
+ const a=Math.abs(x);
+ if(a>0&&(a<0.001||a>=1000000)){
+  const [n,e]=Number(x.toPrecision(11)).toExponential().split('e');
+  return n+' × 10'+[...String(Number(e))].map(c=>c==='-'?'⁻':sup[Number(c)]).join('');
+ }
+ return new Intl.NumberFormat('en-ZA',{maximumSignificantDigits:11}).format(x);
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions · Allow 20–25 min with working.';
+setupPowers();home(true);
+
+const prefixData=[['p','pico',-12],['n','nano',-9],['μ','micro',-6],['m','milli',-3],['c','centi',-2],['d','deci',-1],['','no prefix',0],['k','kilo',3],['M','mega',6],['G','giga',9],['T','tera',12]];
+for(const [symbol,name,power] of prefixData){
+ for(const id of ['convertFrom','convertTo'])$(id).append(new Option(symbol+'m',String(power)));
+ if(symbol){
+  const item=document.createElement('span'), b=document.createElement('b');
+  b.textContent=symbol;item.append(b,' '+name+' · 10'+[...String(power)].map(c=>c==='-'?'⁻':sup[Number(c)]).join(''));$('prefixGrid').append(item);
+ }
+}
+$('convertFrom').value='-6';$('convertTo').value='-9';
+function convert(){
+ const value=parseNumber($('convertValue').value), from=Number($('convertFrom').value), to=Number($('convertTo').value);
+ const inputUnit=prefixData.find(x=>x[2]===from)[0]+'m', outputUnit=prefixData.find(x=>x[2]===to)[0]+'m';
+ const result=value*10**(from-to);
+ $('convertResult').textContent=Number.isFinite(result)&&value>=0?formatValue(value)+' '+inputUnit+' = '+formatValue(result)+' '+outputUnit:'Enter a non-negative, finite number.';
+}
+for(const id of ['convertValue','convertFrom','convertTo'])$(id).oninput=convert;
+convert();
+</script></body></html>

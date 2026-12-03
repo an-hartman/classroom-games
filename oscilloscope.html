@@ -1,0 +1,301 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Oscilloscope Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+.cro-screen{border:1px solid #436382;background:#0a1b28;border-radius:10px;padding:4px;margin:6px 0 9px;overflow:hidden}.cro-screen svg{display:block;width:100%;height:auto;max-height:330px;margin:auto}.cro-screen .a{fill:none;stroke:#82f5d4;stroke-width:2.3;stroke-linejoin:round}.cro-screen .b{fill:none;stroke:#ffd091;stroke-width:2.3;stroke-dasharray:6 5}.cro-screen .grid{fill:none;stroke:#294762;stroke-width:1}.cro-screen .axes{fill:none;stroke:#7293af;stroke-width:1.25;stroke-dasharray:2.4 3}.bench{padding:clamp(11px,3vw,19px)}.bench p{margin:4px 0 9px;font-size:.91rem;line-height:1.4}.benchControls,.benchRead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bench label{display:block;margin-bottom:4px;font-weight:bold;font-size:.8rem}.bench select,.bench input{width:100%;min-height:44px;padding:5px 8px;border-radius:8px}.bench select{background:#132943;color:var(--ink);border:1px solid var(--line)}.bench p.benchMuted{font-size:.78rem;color:var(--dim);margin:7px 0}#benchMeasure{padding-top:12px;border-top:1px solid var(--line);margin-top:9px}.benchRead button{grid-column:1/-1}#frameFeedback,#readFeedback{font-size:.85rem;color:#b1f2ce;margin:7px 0 0}#frameFeedback:empty,#readFeedback:empty{display:none}.benchActions{display:flex;justify-content:space-between;gap:6px;margin-top:9px}.benchActions button{padding-inline:8px}.trace-instructions{color:var(--dim);font-size:.8rem;margin:0;padding:2px 3px}
+
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Oscilloscope Lab</h1></div></header>
+<div class="hero card"><h2>Can you read an unknown signal?</h2><p class="summary">Set up the oscilloscope, measure the trace, then test your method without the instrument doing the maths.</p></div>
+<div class="menu">
+<button id="openScope" class="mode primary full"><span><strong>Oscilloscope bench</strong><small>Fit the signal on the grid and measure its frequency and amplitude.</small></span><b aria-hidden="true">›</b></button>
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="0"><span><strong>Read the trace</strong><small>Count divisions and calculate.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Choose the settings</strong><small>Predict what changes when you adjust the controls.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="2"><span><strong>Apply the method</strong><small>Compare traces, interpret a delay and link to wave speed.</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>Learn how to read a trace before trying one.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Oscilloscope Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<div id="quizTrace" hidden></div><form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note">Work it out first, then enter a number. Scientific notation such as 4.5e-6 is accepted.</p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="scope" hidden>
+<header><div><p class="kicker">Oscilloscope Lab</p><h1 id="scopeTitle">Oscilloscope bench</h1></div><button class="quiet back" type="button">Menu</button></header>
+<div class="card bench">
+<p id="benchTask"><strong>1 · Fit the trace.</strong> Show one to three cycles, with both peaks and troughs visible.</p>
+<div id="benchTrace"></div>
+<div class="benchControls">
+ <div><label for="timeDiv">Time-base (ms/div)</label><select id="timeDiv"><option>0.2</option><option>0.5</option><option>1</option><option>2</option><option>5</option></select></div>
+ <div><label for="voltDiv">Vertical setting (V/div)</label><select id="voltDiv"><option>0.25</option><option selected>0.5</option><option>1</option><option>2</option><option>5</option></select></div>
+</div>
+<p class="benchMuted">10 divisions across · 6 vertically. The input signal stays the same when you change either setting.</p>
+<button id="checkFrame" type="button" class="primary wide">Check framing</button>
+<p id="frameFeedback" role="status"></p>
+<div id="benchMeasure" hidden>
+ <p><strong>2 · Measure the trace.</strong> Count divisions, then enter your readings. You can still adjust the settings.</p>
+ <form id="benchForm" class="benchRead" novalidate>
+ <div><label for="benchFreq">Frequency (Hz)</label><input id="benchFreq" type="text" inputmode="decimal" placeholder="e.g. 125" autocomplete="off"></div>
+ <div><label for="benchAmp">Amplitude (V)</label><input id="benchAmp" type="text" inputmode="decimal" placeholder="e.g. 1.5" autocomplete="off"></div>
+ <button class="primary wide" type="submit">Check readings</button>
+ </form>
+ <details class="hint"><summary>Need a hint?</summary><p>Multiply the horizontal distance for one cycle by ms/div. Convert the resulting period to seconds, then take its reciprocal. For amplitude, use centre to peak × V/div.</p></details>
+ <p id="readFeedback" role="status"></p>
+</div>
+<div class="benchActions"><button id="benchNext" class="quiet" type="button">New signal</button><button id="benchReset" class="quiet" type="button">Reset controls</button></div>
+</div></section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Oscilloscope Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Read the axes before counting</h2><p class="intro">A CRO trace plots input voltage vertically against time horizontally. The controls change the display, not the input.</p>
+<details class="ref" open><summary>Frequency · horizontal divisions</summary><p>One cycle spans four divisions at 0.50 ms/div. T = 2.0 ms = 0.0020 s. Then f = 1/T = 500 Hz. If you count across more than one cycle, divide the total time by the number of cycles first.</p></details>
+<details class="ref"><summary>Amplitude · vertical divisions</summary><p>At 0.40 V/div, a trace spanning six divisions from trough to peak has 2.4 V peak-to-peak, so amplitude is 1.2 V. Use half the full trace height or measure from the mean level to a peak.</p></details>
+<details class="ref"><summary>Choosing settings</summary><p>Increase the numerical time-base in ms/div to see more time on screen. Increase the vertical setting in V/div to make the display shorter. Cambridge often calls this control y-gain; when it gives V/div, use the numerical setting rather than assuming a larger number means a taller trace.</p></details>
+<details class="ref"><summary>Phase difference · compare like with like</summary><p>With the same period, compare successive corresponding features, such as rising centre crossings. If A reaches them 1 ms earlier than B in a period of 4 ms, A leads B by 90°. The trace in this app uses dashed B for a signal delayed relative to A.</p></details></section>
+<section class="card"><h2>Teacher coverage</h2><p class="intro">Original question variants aligned to Cambridge AS Physics 9702 §7.1: waveform terms and the use of CRO time-base and y-gain to determine frequency and amplitude.</p><ul class="rules"><li>Read a graticule, count one or multiple cycles, distinguish amplitude from peak-to-peak, and convert ms or mV.</li><li>Predict the effect of changing either setting, find a setting from a target number of divisions and select both settings to fit the full trace.</li><li>Use frequency or amplitude in a follow-on problem; read a time delay and determine phase difference for two traces.</li></ul><p class="footer">Sources: <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=20" target="_blank" rel="noopener">9702 (2025–27), §7.1</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=20" target="_blank" rel="noopener">9702 (2028–30), §7.1</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf#page=4" target="_blank" rel="noopener">June 2023 examiner report, CRO control setting</a>.</p></section></section>
+</main><script>const N=(q,a,label,w,h,f='',g=null)=>({q,a,label,w,h,f,g,t:'number'});
+const M=(q,o,a,w,h,f='',g=null)=>({q,o,a,w,h,f,g,t:'pick'});
+const data=[
+ {name:'Read the trace',tag:'Amplitude, period and frequency',q:[
+  N('Read the voltage amplitude of the signal shown.',2,'V','The peak is two vertical divisions above the centre line. 2 × 1 V = 2 V.','Count from the centre line to one peak, not from peak to trough.','Time-base 1 ms/div · Y setting 1 V/div',{p:4,a:2,t:1,y:1}),
+  N('Read the peak-to-peak voltage of the trace.',3,'V','From a trough to a peak is three vertical divisions. Multiply by 1 V/div to get 3 V.','Peak-to-peak means the full height from minimum to maximum.','Time-base 1 ms/div · Y setting 1 V/div',{p:5,a:1.5,t:1,y:1}),
+  N('Determine the period of the trace.',2,'ms','The peaks are four horizontal divisions apart. 4 × 0.5 ms = 2 ms.','Measure peak to next peak, not peak to trough.','Time-base 0.5 ms/div · Y setting 2 V/div',{p:2,a:3,t:.5,y:2}),
+  N('Calculate the frequency of the trace shown.',250,'Hz','The period is four divisions × 1 ms/div = 4 ms = 0.004 s. Then f = 1/0.004 = 250 Hz.','Convert the period to seconds before taking its reciprocal.','Time-base 1 ms/div · Y setting 1 V/div',{p:4,a:1,t:1,y:1}),
+  N('Two complete cycles span eight divisions at 0.25 ms/div. Calculate the period.',1,'ms','Eight divisions correspond to 2 ms for both cycles. Divide by two: T = 1 ms.','The period is the time for one cycle.'),
+  N('A crest is followed by a trough 2.5 divisions later. The time-base is 0.20 ms/div. Calculate the frequency.',1000,'Hz','Crest to next trough is half a cycle: 0.50 ms. The period is 1.00 ms = 0.00100 s, giving 1,000 Hz.','Double the time from crest to next trough before taking the reciprocal.'),
+  N('The trace spans 5.0 divisions vertically from trough to peak. The Y setting is 200 mV/div. Determine the amplitude.',0.5,'V','Peak-to-peak is 5.0 × 200 mV = 1,000 mV = 1.0 V. The amplitude is half that, 0.50 V.','Half the peak-to-peak voltage gives the amplitude.'),
+  M('Which pair of points is exactly one period apart on a sine-wave trace?',['A crest and the next trough','Successive zero crossings in opposite directions','Successive rising crossings of the centre line'],2,'Points one period apart must be at the same point in their cycle and moving in the same direction.','The voltage alone does not identify the phase.')
+ ]},
+ {name:'Choose the settings',tag:'Time-base and y-gain',q:[
+  M('Keep the input signal unchanged and change the time-base from 0.50 ms/div to 1.0 ms/div. What changes on screen?',['One cycle occupies twice as many divisions','One cycle occupies half as many divisions','The input frequency is halved'],1,'A division now represents twice as much time, so the same period fits in half as many divisions. The input frequency is unchanged.','The time-base is time per division, not divisions per second.'),
+  M('Keep the signal unchanged and change the vertical setting from 0.50 V/div to 1.0 V/div. What happens?',['The trace is half as tall','The trace is twice as tall','The signal voltage amplitude doubles'],0,'Each division now represents twice as many volts, so the same amplitude occupies half as many divisions.','Calculate divisions = voltage ÷ volts per division.'),
+  M('A trace is clipped at the top and bottom. Which change alone is most likely to fit it on screen?',['Set a smaller V/div value','Set a smaller ms/div value','Set a larger V/div value'],2,'A larger V/div value makes the trace shorter in divisions, so its peaks may fit on the screen.','Clipping here is vertical, not a loss of time across the screen.'),
+  M('Only half a cycle is visible across the ten horizontal divisions. Which adjustment will show more of the signal?',['Increase ms/div','Decrease ms/div','Increase V/div'],0,'Increasing ms/div makes the screen show a longer total time, so more cycles are visible.','Try to display a longer time interval without changing the signal.'),
+  N('A signal of period 4.0 ms should occupy exactly four horizontal divisions. Calculate the required time-base.',1,'ms/div','Time per division = 4.0 ms ÷ 4 = 1.0 ms/div.','Divide the known period by the desired number of divisions.'),
+  N('A 3.0 V amplitude should occupy two vertical divisions from the centre line. Calculate the required vertical setting.',1.5,'V/div','Volts per division = 3.0 V ÷ 2 = 1.5 V/div.','Count the centre-to-peak divisions, not the total extent.'),
+  M('A scope displays 10 horizontal by 6 vertical divisions. The input has T = 8 ms and amplitude 2 V. Which settings show at least one full period, with the peaks strictly inside the screen?',['0.5 ms/div and 1 V/div','1 ms/div and 0.5 V/div','1 ms/div and 1 V/div'],2,'The screen must show at least 8 ms and the amplitude must use fewer than three vertical divisions. 1 ms/div and 1 V/div give 10 ms and two divisions.','Check the total time and the centre-to-edge height separately.'),
+  N('A 500 Hz signal is displayed with a time-base of 0.25 ms/div. How many divisions should one complete cycle occupy?',8,'divisions','T = 1/500 s = 2.0 ms. Divide by 0.25 ms/div to get 8 divisions.','Convert the period to the same unit of time as the setting.')
+ ]},
+ {name:'Apply the method',tag:'Interpret and compare',q:[
+  M('Which is the correct method to find the frequency of an unknown sinusoidal signal on a CRO?',['Count vertical divisions and multiply by Y setting','Count horizontal divisions for one cycle, multiply by time-base, then take the reciprocal in seconds','Count cycles on the screen; that number is the frequency'],1,'One cycle gives the period when multiplied by the time-base. Convert this period to seconds, then f = 1/T.','A number of cycles is not a frequency unless you use the corresponding time interval.'),
+  M('The voltage axis of a CRO shows a sinusoid. A student calls the horizontal peak-to-peak spacing the wavelength. What is wrong?',['The spacing represents a time interval, not a distance','Wavelength is always read on the vertical axis','Both methods are equivalent for any CRO trace'],0,'An oscilloscope displays voltage against time. The horizontal interval for one cycle is the period, not the wavelength.','Identify the quantity measured along each axis.'),
+  N('Three complete cycles span 7.5 divisions on a trace with a 2.0 ms/div time-base. Calculate the frequency.',200,'Hz','Total time = 7.5 × 2.0 ms = 15 ms. T = 15/3 ms = 5.0 ms = 0.0050 s; f = 200 Hz.','Average by dividing the displayed interval by three before taking its reciprocal.'),
+  M('A trace has a maximum of +4.0 V and a minimum of −2.0 V. What is its amplitude?',['4.0 V','6.0 V','3.0 V'],2,'The mean level is (+4.0 − 2.0)/2 = +1.0 V. The amplitude is 3.0 V from that level, or half the 6.0 V peak-to-peak value.','With an offset, the centre of the oscillation is not necessarily zero.'),
+  N('A sinusoidal signal gives an amplitude of 2.5 divisions at 0.4 V/div. It is then displayed at 2.0 V/div. What is the new amplitude on screen?',0.5,'divisions','The signal has a fixed amplitude of 2.5 × 0.4 = 1.0 V. At 2.0 V/div it occupies 0.50 divisions.','Find the actual voltage amplitude before comparing settings.'),
+  N('A speaker signal has a 2.0-division period at 0.40 ms/div. The sound travels at 340 m/s. Calculate the wavelength.',0.272,'m','T = 0.80 ms = 8.0 × 10⁻⁴ s. Then λ = vT = 340 × 8.0 × 10⁻⁴ = 0.272 m.','The trace provides a period; combine that with the speed of sound.','Give the unrounded value.'),
+  M('Which signal leads? Both traces share the same time-base and the same period.', ['B (dashed)','A (solid)','Neither; they have the same amplitude'],1,'A reaches each corresponding crest or rising crossing earlier in time. B is delayed relative to A.','Time runs from left to right. Compare two matching features.','A: solid · B: dashed',{p:4,a:1.6,t:1,y:1,delay:1}),
+  N('Read the phase difference between A and B. The time-base is 1 ms/div.',90,'°','The time delay is 1 division while one full cycle takes 4 divisions. The phase difference is 1/4 × 360° = 90°, with B lagging A.','Use delay divided by period; both may be read in divisions.','A: solid · B: dashed',{p:4,a:1.6,t:1,y:1,delay:1})
+ ]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='cro-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples','scope'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);if(title)focus(title);
+}
+function home(initial){
+ show('home',initial===true?null:'homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('quizTrace').hidden=!q.g;if(q.g)drawTrace('quizTrace',q.g);
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=q.t!=='number';
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'){
+  $('numberLabel').textContent='Answer in '+q.label;
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:String(q.a)+' '+q.label;
+  $('result').textContent=mark.right?'Correct':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  value=parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'?raw:'',right};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions · Allow about 20 min with working.';
+setupPowers();home(true);
+
+function drawTrace(id,{p,a,t,y,delay=null}){
+ const x0=8,y0=8,d=44,w=440,h=264,cy=y0+h/2,x1=x0+w,y1=y0+h;
+ let grid='';
+ for(let i=0;i<=10;i++)grid+='M'+(x0+i*d)+' '+y0+'V'+y1;
+ for(let j=0;j<=6;j++)grid+='M'+x0+' '+(y0+j*d)+'H'+x1;
+ const trace=(lag)=>Array.from({length:841},(_,i)=>{
+  const x=i/840*w, time=x/d*t;
+  const yy=cy-(a/y*d)*Math.sin(2*Math.PI*(time-lag)/p);
+  return (i?'L':'M')+(x+x0).toFixed(2)+' '+yy.toFixed(2);
+ }).join('');
+ const screen=$(''+id);
+ screen.innerHTML='<div class="cro-screen"><svg viewBox="0 0 456 280" role="img" aria-label="Oscilloscope graticule, ten horizontal and six vertical divisions."><defs><clipPath id="'+id+'Clip"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'"/></clipPath></defs><path class="grid" d="'+grid+'" /><path class="axes" d="M'+x0+' '+cy+'H'+x1+'" /><g clip-path="url(#'+id+'Clip)"><path class="a" d="'+trace(0)+'" />'+(delay===null?'':'<path class="b" d="'+trace(delay)+'" />')+'</g></svg>'+(delay===null?'':'<p class="trace-instructions">A: solid mint · B: dashed amber</p>')+'</div>';
+}
+const benchSignals=[{p:4,a:2},{p:5,a:1.5},{p:2,a:1}];
+let benchId=0;
+const benchSettings=()=>({t:Number($('timeDiv').value),y:Number($('voltDiv').value)});
+function benchDraw(){drawTrace('benchTrace',{...benchSignals[benchId],...benchSettings()});}
+function benchRefresh(){
+ $('timeDiv').value='0.2';$('voltDiv').value='0.5';
+ $('frameFeedback').textContent='';$('readFeedback').textContent='';
+ $('benchFreq').value='';$('benchAmp').value='';$('benchMeasure').hidden=true;
+ benchDraw();
+}
+$('timeDiv').oninput=$('voltDiv').oninput=()=>{
+ $('frameFeedback').textContent='';
+ $('readFeedback').textContent='';
+ benchDraw();
+};
+$('checkFrame').onclick=()=>{
+ const {p,a}=benchSignals[benchId],{t,y}=benchSettings();
+ const cycles=10*t/p, divs=a/y;
+ let msg=[];
+ if(cycles<1)msg.push('Increase ms/div to show a longer time.');
+ else if(cycles>3)msg.push('Decrease ms/div for a more readable number of cycles.');
+ if(divs>=3)msg.push('Increase V/div so the peaks fit comfortably.');
+ if(divs<.75)msg.push('Decrease V/div to spread the trace vertically.');
+ $('frameFeedback').textContent=msg.length?msg.join(' '):'The trace fits. You can now measure the signal.';
+ if(!msg.length)$('benchMeasure').hidden=false;
+};
+$('benchForm').onsubmit=e=>{
+ e.preventDefault();
+ const {p,a}=benchSignals[benchId],{t,y}=benchSettings();
+ const f0=1000/p, f=parseNumber($('benchFreq').value), a0=parseNumber($('benchAmp').value);
+ if(!Number.isFinite(f)||!Number.isFinite(a0)){$('readFeedback').textContent='Enter both measurements as numbers without their units.';return;}
+ const freq=Math.abs(f-f0)/f0<=.015, amp=Math.abs(a0-a)<=.05;
+ $('readFeedback').textContent=freq&&amp?('Correct. T = '+p+' ms and f = '+f0+' Hz. Amplitude = '+a+' V. Try a new signal when you are ready.'):
+ [freq?'Frequency is correct.':'Check that you used one whole cycle and converted ms to s.',amp?'Amplitude is correct.':'Check the height from the centre line to a peak, not peak-to-peak.'].join(' ');
+};
+$('benchReset').onclick=benchRefresh;
+$('benchNext').onclick=()=>{benchId=(benchId+1)%benchSignals.length;benchRefresh();};
+$('openScope').onclick=()=>{show('scope','scopeTitle');benchDraw();};
+benchRefresh();
+</script></body></html>

@@ -1,0 +1,265 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Significant Figures Lab • AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#081326;--panel:#122540;--line:#395675;--ink:#f1f7ff;--dim:#bdcee3;--accent:#a8ccff;--soft:#c8d9ef;--focus:#ffe1a1;--good:#b1f2ce;--warn:#ffd2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#1a3150 0%,#0c1c32 32%,var(--bg) 70%);min-height:100dvh;color:var(--ink);font:1rem/1.47 Arial,sans-serif}main{width:min(100% - 28px,720px);margin:auto;padding:14px 0 32px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input{font:inherit;color:inherit}button,a[role="button"]{border:1px solid var(--line);border-radius:10px;background:#182e48;min-height:44px;padding:8px 12px;color:var(--ink);cursor:pointer;font-weight:bold}button:hover{background:#244369}button:disabled{opacity:.56;cursor:default}a{color:var(--accent)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.75rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.25}h3{font-size:1rem}p{margin-top:6px}small,.muted{color:var(--dim)}.kicker{color:var(--accent);font-size:.74rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;margin:0 0 5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.card{border:1px solid var(--line);background:linear-gradient(135deg,#162c47,#102039);border-radius:15px;padding:clamp(12px,3vw,18px);box-shadow:0 8px 24px #050d1940}.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:10px}.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#3473ae35,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#99cfff09 46px 47px)}.equation-demo{margin:10px 0 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:.89rem;font-weight:bold}.equation-demo span{border:1px solid #7198cc80;border-radius:7px;padding:3px 7px;background:#102844}.summary{max-width:40ch;color:var(--soft);margin-top:8px}
+.menu{display:grid;gap:7px}.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.mode strong,.mode small{display:block}.mode strong{font-size:1rem}.mode small{margin-top:2px;font-weight:normal;font-size:.79rem;line-height:1.28}.mode b{font-size:1.4rem;color:var(--accent)}.primary{background:#a8ccff;border-color:#a8ccff;color:#102039}.primary:hover{background:#d0e5ff}.mode.primary small,.mode.primary b{color:#304861}.wide{width:100%}
+.quiet{background:#0c1c30;color:var(--accent);white-space:nowrap}.formula{font-family:Arial,sans-serif;font-size:clamp(1.02rem,4.7vw,1.25rem);font-weight:bold;color:var(--accent);background:#0c1b30;padding:8px 10px;border:1px solid #2f5077;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}.tag{font-size:.76rem;font-weight:bold;color:var(--accent);margin-bottom:5px}.progress{width:100%;height:6px;border:0;border-radius:10px;background:#2e4360;display:block;margin-bottom:10px;accent-color:#84b6fa}.progress::-webkit-progress-bar{background:#2e4360;border-radius:10px}.progress::-webkit-progress-value{background:#84b6fa;border-radius:10px}.prompt{margin-bottom:6px}.options{display:grid;gap:6px;margin:9px 0}.options button{text-align:left;font-weight:normal}.options button[aria-pressed=true]{background:#254a75;border-color:#a2caff}.controls{display:grid;gap:7px;margin-top:9px}.prompt-note{font-size:.85rem;color:var(--dim);margin:6px 0}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.choices div{min-width:0}.choices label{display:block;text-align:center;font-weight:bold;color:var(--accent);font-size:.92rem;margin-bottom:3px}select{min-height:44px;width:100%;border:1px solid #55749a;background:#0d2038;color:var(--ink);border-radius:8px;font:1rem Arial,sans-serif;padding:0 2px;text-align:center}.number label{display:block;font-weight:bold}.number input{min-height:44px;padding:7px 9px;border:1px solid #5a7da4;border-radius:8px;background:#0c1d34;width:100%;margin-top:4px}.preview{font-size:.93rem;color:var(--accent);font-weight:bold;min-height:24px}.feedback{background:#142e30;border:1px solid #527e7a;border-radius:9px;padding:9px 11px;margin-top:8px}.feedback.missed{background:#372c31;border-color:#846961}.feedback h3{color:var(--good)}.feedback.missed h3{color:var(--warn)}.feedback p{font-size:.93rem}
+details.hint{margin-top:8px;color:var(--dim)}summary{cursor:pointer;min-height:44px;padding:9px 1px;font-weight:bold;line-height:1.3}details p{margin-top:0}details.ref{border-top:1px solid var(--line);margin-top:7px;padding-top:2px}details.ref p{margin:0 0 12px;color:var(--soft)}.refs section+section{margin-top:10px}.refs .intro{margin-bottom:10px;color:var(--dim)}.rules{margin:8px 0 0;padding-left:22px;color:var(--soft)}.rules li+li{margin-top:5px}.footer{color:var(--dim);font-size:.79rem;margin-top:10px}
+@media(min-width:650px){.menu{grid-template-columns:1fr 1fr}.menu .full{grid-column:1 / -1}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+</style></head><body><main>
+<section id="home">
+<header><div><p class="kicker">Cambridge AS Physics · 9702</p><h1 id="homeTitle">Significant Figures Lab</h1></div></header>
+<div class="hero card"><h2>Same value. Different precision.</h2><p class="summary">Know what to write, when to round and how to justify your digits in an AS practical.</p><div class="equation-demo">2.5 <span>2 s.f.</span> &nbsp; 2.50 <span>3 s.f.</span></div></div>
+<div class="menu">
+<button id="resume" class="mode primary full" hidden><span><strong>Resume practice</strong><small id="resumeText"></small></span><b aria-hidden="true">›</b></button>
+<button class="mode primary full" data-topic="2"><span><strong>Paper 3 practical decisions</strong><small>Record, calculate and justify your precision.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="0"><span><strong>Read and round</strong><small>Significant figures, decimal places and standard form.</small></span><b aria-hidden="true">›</b></button>
+<button class="mode" data-topic="1"><span><strong>Theory calculations</strong><small>Rounding, guard digits and final answers.</small></span><b aria-hidden="true">›</b></button>
+<button id="full" class="mode"><span><strong>Full practice</strong><small id="fullInfo"></small></span><b aria-hidden="true">›</b></button>
+<button id="refs" class="mode"><span><strong>Worked examples</strong><small>Follow the method before you try it.</small></span><b aria-hidden="true">›</b></button>
+</div><p class="footer">Practice is untimed. Progress is saved on this device where browser storage is available.</p>
+</section>
+<section id="study" hidden>
+<header><div><p class="kicker">Significant Figures Lab</p><h1 id="studyTitle">Practice</h1></div><button type="button" class="quiet back">Menu</button></header>
+<div class="card">
+<div id="question">
+<p class="tag" id="count"></p><progress class="progress" id="progress" aria-label="Practice progress"></progress>
+<h2 class="prompt" id="prompt"></h2><p id="formula" class="formula"></p>
+<form id="answer" novalidate>
+<div id="picks" class="options" role="group" aria-labelledby="prompt" hidden></div>
+<div id="units" hidden><p class="prompt-note">Set each unit’s exponent. Leave unused units at 0.</p><div class="choices" id="powers"></div><p class="preview" id="preview"></p></div>
+<div id="number" class="number" hidden><p class="prompt-note" id="entryNote"></p><label for="numberInput" id="numberLabel"></label><input id="numberInput" autocomplete="off" inputmode="text" placeholder="Enter a number"></div>
+<details class="hint" id="hint"><summary>Need a hint?</summary><p id="hintText"></p></details>
+<div class="controls"><button type="submit" id="check" class="primary wide">Check answer</button></div>
+</form>
+<div id="feedback" class="feedback" hidden><h3 id="result"></h3><p id="explanation"></p></div>
+<div class="controls"><button type="button" id="next" class="primary wide" hidden>Next question</button></div>
+</div>
+<div id="done" hidden><h2 id="doneTitle">Practice complete</h2><p id="score"></p><div class="controls"><button id="retry" type="button" class="primary wide">Retry missed questions</button><button id="doneBack" type="button" class="quiet wide">Back to menu</button></div></div>
+</div>
+</section>
+<section id="examples" class="refs" hidden>
+<header><div><p class="kicker">Significant Figures Lab</p><h1 id="examplesTitle">Worked examples</h1></div><button type="button" class="quiet back">Menu</button></header>
+<section class="card"><h2>Three decisions</h2><ol class="rules"><li>Read the required format: significant figures, decimal places or standard form.</li><li>Keep guard digits throughout a calculation. Round for the reported result.</li><li>In Paper 3, distinguish the instrument’s raw recording precision from the precision of a calculated quantity.</li></ol></section>
+<section class="card"><h2>Worked examples</h2>
+<details class="ref" open><summary>Count digits without losing the zeros</summary><p>0.006080 has 4 significant figures and 6 decimal places. In standard form it is 6.080 × 10⁻³. The two zeros after the first 6 both communicate precision.</p></details>
+<details class="ref"><summary>Paper 3 · Raw length</summary><p>For a millimetre scale, a reading at 20 mm is 2.0 cm. Use the same recording precision down the raw length column. Raw readings can have different significant-figure counts.</p></details>
+<details class="ref"><summary>Paper 3 · Calculated resistance</summary><p>For 1.2 V (2 s.f.) and 0.0782 A (3 s.f.), the calculator gives 15.345… Ω. In this case 15 Ω or 15.3 Ω is normally appropriate. To justify your precision, name the two original measured quantities and their significant figures.</p></details>
+<details class="ref"><summary>Rounding a difference</summary><p>12.45 cm − 12.36 cm = 0.09 cm. The two readings share the hundredths place. The Paper 3 n or n+1 convention for other calculations does not apply to this subtraction.</p></details>
+<details class="ref"><summary>Guard digits and previously reported answers</summary><p>Keep extra digits in calculations. Distinguish an intermediate calculation from the answer to an earlier question: Cambridge accepts rounded or unrounded values from earlier questions, but recommends not rounding intermediate values.</p></details>
+</section>
+<section class="card"><h2>Teacher coverage</h2><p>Original questions cover the recurring <em>formats</em> in representative Cambridge materials, rather than copying historical questions or claiming every paper was reviewed.</p>
+<ul class="rules"><li><b>Read and round Q1–12:</b> digit count, trailing and interior zeros, carry on rounding, decimal places versus significant figures, and precision-preserving standard form.</li><li><b>Theory Q1–12:</b> requested reporting precision, sums/differences versus products/quotients, exact counts and conversions, guard digits, and reuse of a previous answer.</li><li><b>Paper 3 Q1–15:</b> instrument-appropriate raw readings and consistent columns; calculated entries and whole columns; n or n+1 and its exclusions; a justification from named measured quantities; links to uncertainty.</li></ul>
+<p>On typed questions, the app checks the requested format as well as numerical value. The exam’s general mark-scheme guidance may accept numerically equivalent forms when no specific format is requested.</p>
+</section>
+<p class="footer">Cambridge references: <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=45">9702 syllabus 2025–27</a> · <a href="https://www.cambridgeinternational.org/Images/744626-2028-2030-syllabus.pdf#page=45">9702 syllabus 2028–30</a> · <a href="https://www.cambridgeinternational.org/Images/751274-2022-specimen-mark-scheme-paper-3.pdf#page=6">Paper 3 specimen mark scheme</a> · <a href="https://www.cambridgeinternational.org/Images/567861-june-2024-examiner-report.pdf#page=27">June 2024 examiner report</a> · <a href="https://help.cambridgeinternational.org/hc/en-gb/articles/30601106255762-Should-candidates-use-rounded-or-unrounded-answers-to-previous-questions-if-these-are-required-in-subsequent-steps">9702 rounding FAQ</a>.</p>
+</section>
+</main><script>const M=(q,o,a,w,h,f='')=>({q,o,a,w,h,f,t:'pick'});
+const N=(q,a,label,w,h,f='')=>({q,a,label,w,h,f,t:'number'});
+const R=(q,show,a,style,n,w,h,f='')=>({q,show,a,style,n,w,h,f,t:'format'});
+const data=[
+ {name:'Read and round',tag:'Digits & notation',q:[
+ N('How many significant figures are in 0.004060?',4,'significant figures','Start at 4. The digits 4, 0, 6 and the final 0 are significant.','Zeros before the first non-zero digit only place the decimal point.'),
+ N('How many significant figures are in 6.070?',4,'significant figures','The zero between 6 and 7 is significant. The final zero is deliberately recorded after the decimal point.','Count from the first non-zero digit to the last written digit.'),
+ M('Which measurement communicates the most significant figures?',['0.085 m','0.0850 m','8.5 × 10⁻² m'],1,'All are numerically equal, but 0.0850 m has 3 significant figures. The other two have 2.','The final recorded zero communicates precision.'),
+ M('The integer “2500” is written without any precision information. What can you safely say?',['It always has 2 significant figures','It always has 4 significant figures','The significance of its trailing zeros is ambiguous'],2,'Use standard form to remove the ambiguity: 2.5 × 10³ has 2 significant figures, whereas 2.500 × 10³ has 4.','A whole-number trailing zero may just be a placeholder.'),
+ R('Round 0.0060892 N to 3 significant figures.','0.00609 N',.00609,'sf',3,'The first three significant digits are 6, 0 and 8. The next is 9, so the 8 rounds up to 9.','Start counting at 6, not at the front of the number.'),
+ R('Round 9.996 V to 3 significant figures.','10.0 V',10,'sf',3,'Rounding across 9.99 gives 10.0 V. Write the final zero to show three significant figures.','Check the precision of the new number after the carry.'),
+ R('Round 0.04586 m to 3 decimal places.','0.046 m',.046,'dp',3,'The third decimal place is 5 and the next digit is 8, so 0.045 becomes 0.046. This result has 2 significant figures.','Decimal places always count from the decimal point.'),
+ R('Round 0.04586 m to 3 significant figures.','0.0459 m',.0459,'sf',3,'The significant digits start at 4. The first three are 4, 5 and 8; the next digit is 6.','Do not count the initial zero after the decimal point.'),
+ R('Write 0.0003700 A in standard form without changing its precision.','3.700 × 10⁻⁴ A',.00037,'sn',4,'The coefficient is 3.700 and the exponent is −4. The coefficient preserves all 4 significant figures.','Keep both recorded zeros in the coefficient.'),
+ R('Write 45 000 J to exactly 2 significant figures in standard form.','4.5 × 10⁴ J',45000,'sn',2,'4.5 × 10⁴ J gives two unambiguous significant figures. “45000” by itself does not communicate that precision clearly.','The coefficient must be at least 1 and less than 10.'),
+ R('Round 780.405 kg to 4 significant figures.','780.4 kg',780.4,'sf',4,'The first four significant digits are 7, 8, 0 and 4. The next digit is 0, so the 4 stays.','An interior zero counts.'),
+ N('How many decimal places are recorded in 0.00500?',5,'decimal places','There are five written digits after the decimal point, although only three are significant.','Count all the places after the point, including leading zeros.')
+ ]},
+ {name:'Calculate without premature rounding',tag:'Theory calculations',q:[
+ R('Calculate the work done and report it to 2 significant figures.','96 J',96,'sf',2,'W = Fs = 12 × 8.04 = 96.48 J, which rounds to 96 J. The prompt specifies 2 significant figures.','Keep 96.48 until the final reporting step.','Force = 12 N; distance along the force = 8.04 m.'),
+ R('Find the mean speed. Give the answer to 3 significant figures.','2.50 m s⁻¹',2.5,'sf',3,'v = 12.5 ÷ 5.00 = 2.5 m s⁻¹ numerically. Write 2.50 m s⁻¹ to display 3 significant figures.','The trailing zero is part of the requested precision.','Distance = 12.5 m; time = 5.00 s.'),
+ R('Determine the change in length. Match the shared decimal place of the two measurements.','0.09 cm',.09,'dp',2,'12.45 − 12.36 = 0.09 cm. Both measurements were recorded to the nearest 0.01 cm. The small difference has one significant figure.','Subtract the readings before thinking about their reporting place.','Original length = 12.36 cm; stretched length = 12.45 cm.'),
+ R('Determine the total length. Report to the least precise decimal place.','13.1 m',13.1,'dp',1,'12.7 + 0.36 = 13.06 m. The 12.7 m reading goes only to the nearest tenth, so report 13.1 m.','This is a sum: compare decimal places rather than significant figure counts.','Lengths are 12.7 m and 0.36 m.'),
+ R('Calculate the area of a circular plate to 3 significant figures.','87.9 cm²',87.9,'sf',3,'Use r = 5.29 cm, then π × (5.29)² ≈ 87.915 cm². Round only at the end.','Do not round the radius to 5.3 cm before squaring.','Diameter = 10.58 cm; area = πr².'),
+ M('Which is the best approach to using ρ = m/(πr²L)?',['Round r, π and r² to 2 s.f. before continuing','Keep calculator precision during the calculation; round the final result','Report every calculator digit in the final result'],1,'Early rounding can change the final digits. Keeping guard digits does not mean reporting all of them.','Distinguish calculation precision from reported precision.'),
+ M('You need an answer you already reported in a previous part. Which is Cambridge’s guidance?',['Only its rounded value is acceptable','Only its unrounded value is acceptable','Either is accepted; avoid rounding intermediate steps within your current working'],2,'The Cambridge 9702 FAQ accepts both rounded and unrounded answers from a previous question, but advises against rounding intermediate values within working.','A previously reported answer is not the same as an intermediate step.'),
+ R('Calculate the total mass of 12 identical items to 3 significant figures.','45.6 g',45.6,'sf',3,'12 × 3.80 = 45.60 g, reported as 45.6 g. The number 12 is an exact count and does not limit the significant figures.','A count is not an instrument reading.','Mass of each item = 3.80 g.'),
+ R('Calculate the distance in metres to the same significant figures as the measurement.','0.0250 m',.025,'sf',3,'Divide 2.50 cm by 100. The exact unit conversion does not change the three recorded significant figures.','Keep the final zero after converting.','Measured distance = 2.50 cm.'),
+ M('A problem gives 0.060 m and 2.7 s and asks for a speed, but does not specify precision. Which is the best justified report of 0.022222… m s⁻¹?',['0.022 m s⁻¹','0.022222222 m s⁻¹','0.02 m s⁻¹'],0,'0.022 m s⁻¹ preserves two significant figures. Reporting all calculator digits overstates precision; 0.02 throws useful precision away. Always follow explicit instructions if given.','Both measurements have two significant figures.'),
+ R('Find the change in momentum to 3 significant figures.','1.53 kg m s⁻¹',1.53,'sf',3,'Subtract the velocities using the given digits: 5.71 − 4.39 = 1.32 m s⁻¹. Multiply by 1.16 to get 1.5312, then report 1.53.','Carry the velocity difference into the multiplication before rounding the final result.','m = 1.16 kg; initial v = 4.39 m s⁻¹; final v = 5.71 m s⁻¹.'),
+ R('Find the density to 3 significant figures.','2.04 × 10³ kg m⁻³',2040,'sn',3,'0.112 ÷ 0.0000550 = 2036.36… kg m⁻³. Write 2.04 × 10³ kg m⁻³ so the 3 significant figures are explicit.','The last zero of an ordinary integer could be ambiguous; use standard form.','Mass = 0.112 kg; volume = 5.50 × 10⁻⁵ m³. Use standard form.')
+ ]},
+ {name:'Paper 3 practical decisions',tag:'Recording & justification',q:[
+ R('Record the length shown by a millimetre scale in cm.','2.0 cm',2,'dp',1,'A millimetre is 0.1 cm, so 2.0 cm communicates the reading precision. Neither 2 cm nor 2.00 cm does that.','Use decimal places consistent with the instrument, even when the last digit is zero.','The reading is exactly on the 20 mm mark.'),
+ M('A metre rule is read to the nearest millimetre. Which single column of results uses that precision consistently in centimetres?',['2.0, 9.8, 13.2','2, 9.8, 13.20','2.00, 9.80, 13.20'],0,'0.1 cm equals 1 mm. All three raw readings should have one decimal place. Their significant figure counts may differ.','The rule for raw data is common recording precision, not common significant figures.'),
+ R('Record the digital ammeter reading in A, preserving the display’s precision.','0.120 A',.12,'dp',3,'The displayed value includes the final zero; keep all three decimal places in the raw data.','The last zero gives information about the instrument resolution.','Display: 0.120 A.'),
+ M('Potential difference is 1.2 V and current is 0.0782 A. Under the Paper 3 convention, which pair shows the two acceptable precisions of the calculated resistance?',['15 Ω or 15.3 Ω','15.3 Ω or 15.35 Ω','2 × 10¹ Ω or 15 Ω'],0,'The least precise input in significant figures is 1.2 V (2 s.f.). Paper 3 normally allows n or n+1 here, so 15 Ω (2 s.f.) or 15.3 Ω (3 s.f.).','The rule here is for division of measured quantities.'),
+ M('The quantity k is calculated from a measured angle θ and a measured distance L, with cos θ used in the working. Which justification fits Paper 3?',['Choose significant figures based on the original θ and L readings','Match the digits your calculator shows for cos θ','Use a fixed 3 significant figures regardless of inputs'],0,'Name the actual measured angle and distance in your justification. An intermediate calculator result, such as cos θ, is not a raw reading.','Justify by the measured quantities, not the display length.'),
+ M('A calculated column uses products of raw measurements. In one row the limiting input has 2 significant figures; in another it has 3. Must every calculated result have exactly the same number of significant figures?',['Yes; they all must have 2','No; use the relevant measured precision for each calculation','Yes; equal decimal places always solve this'],1,'Cambridge allows the number of significant figures in calculated values to vary down a column if necessary. Raw readings of the same quantity still need consistent recording precision.','Raw and calculated columns follow different conventions.'),
+ R('A calliper displays 9.40 mm. Record the raw value in centimetres, retaining its precision.','0.940 cm',.94,'dp',3,'9.40 mm ÷ 10 = 0.940 cm, so the instrument’s 0.01 mm resolution corresponds to 0.001 cm.','Convert both the value and the size of its last displayed place.'),
+ M('A student records the result of a subtraction in Paper 3. Which statement is best?',['The usual n or n+1 rule for products must be applied','The syllabus explicitly excludes sums and differences from that rule','A subtraction answer never has significant figures'],1,'The 9702 practical syllabus excludes addition and subtraction from the usual n or n+1 significant figures convention. Use the recording precision appropriate to the data and the prompt.','Do not confuse a product with a difference.'),
+ M('You are asked to justify the precision of a density calculated from mass and volume. Which sentence would be most useful if the mass has 3 s.f. and volume 2 s.f.?',['“I used 3 s.f. because that looks right.”','“I used 3 s.f. according to the raw data.”','“Mass is given to 3 s.f. and volume to 2 s.f.; 3 s.f. is one more than the least precise input.”'],2,'A useful justification identifies the measured data and their significant-figure counts. Three significant figures falls within Paper 3’s n or n+1 convention here.','Name both quantities and explain why the resulting precision is acceptable.'),
+ M('A reading is 5.262 cm with an absolute uncertainty of 0.08 cm. Which report aligns the value with the stated uncertainty?',['(5.262 ± 0.08) cm','(5.26 ± 0.08) cm','(5.3 ± 0.08) cm'],1,'An uncertainty of 0.08 cm ends at the hundredths place, so write the value to hundredths too. Quoting extra digits implies unsupported precision.','Match the last decimal place of the value to the given uncertainty.'),
+ M('You calculate resistance from 0.850 V and 0.065 A. The unrounded answer is 13.0769… Ω. Which set contains only reports normally acceptable for this calculation in Paper 3?',['13 Ω and 13.1 Ω','13.1 Ω and 13.08 Ω','13.08 Ω and 13.077 Ω'],0,'0.065 A has 2 significant figures. Paper 3’s usual convention for division permits 2 or 3 significant figures, so 13 Ω or 13.1 Ω.','Leading zeros in 0.065 do not count.'),
+ R('Complete the missing entry in the calculated column to 3 significant figures.','2.65',2.65,'sf',3,'The square root of 7 is 2.64575…; to three significant figures it is 2.65. The number of trials is an exact count, and the table instruction specifies the precision.','Take the square root first; round the result once.','Count n = 7. Calculate √n (dimensionless).'),
+ R('Calculate the mean period for the row shown. Use 3 significant figures for the derived value.','0.820 s',.82,'sf',3,'8.20 s ÷ 10 = 0.820 s. The 10 is an exact number of oscillations; do not treat it as a one-significant-figure measurement.','The measured time, not the exact count, determines the precision if no specific instruction is given.','10 oscillations took 8.20 s.'),
+ M('All three calculated values in a derived column are required to be given to 3 significant figures. Which column meets the instruction?',['0.486, 0.530, 1.20','0.486, 0.53, 1.2','0.486, 0.530, 1.200'],0,'0.486, 0.530 and 1.20 each have exactly three significant figures, even though their decimal places are not all the same.','A fixed number of significant figures does not imply a fixed number of decimals.'),
+ M('On the same digital stopwatch, four times are recorded. Which row preserves the three-place display consistently?',['0.98, 1.05, 1.3, 2.4','0.980, 1.050, 1.300, 2.400','0.980, 1.05, 1.300, 2.400'],1,'Retain every displayed place consistently. Ending zeros are meaningful when the data are recorded to that precision.','Check the decimal places of every reading, not just the first.')
+ ]}
+];
+
+'use strict';
+const $=id=>document.getElementById(id);
+const units=['kg','m','s','A','K'], names=['kilogram','metre','second','ampere','kelvin'];
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const exp=n=>n===1?'':n<0?'⁻'+sup[-n]:sup[n];
+const asUnit=xs=>xs.map((n,i)=>n?units[i]+exp(n):'').filter(Boolean).join(' ')||'dimensionless';
+const weight=(xs)=>xs.filter(x=>x).length;
+const questions=data.flatMap((d,g)=>d.q.map(q=>({...q,group:g})));
+const key='sigfigs-lab-9702-v1';
+let state={last:null,runs:{}};
+try{
+ let saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.runs&&typeof saved.runs==='object')state=saved;
+}catch(_){}
+let mode=null, run=null, pick=null;
+const store=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}};
+const topicName=k=>k==='all'?'Full practice':data[Number(k)].name;
+function focus(id){const el=$(id);el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}
+function show(which,title){
+ ['home','study','examples'].forEach(id=>$(id).hidden=id!==which);
+ window.scrollTo(0,0);focus(title);
+}
+function home(){
+ show('home','homeTitle');
+ const r=state.runs[state.last];
+ $('resume').hidden=!r||r.i>=r.order.length;
+ if(r)$('resumeText').textContent=topicName(state.last)+' · '+(r.i<r.order.length?'Question '+(r.i+1)+' of '+r.order.length:'Complete');
+}
+const indices=k=>questions.map((_,i)=>i).filter(i=>k==='all'||questions[i].group===Number(k));
+const fresh=k=>({total:indices(k).length,order:indices(k),i:0,checked:false,retry:false,marked:{}});
+function start(k){
+ mode=String(k);
+ if(!state.runs[mode])state.runs[mode]=fresh(mode);
+ run=state.runs[mode];state.last=mode;pick=null;store();
+ $('studyTitle').textContent=topicName(mode);show('study','studyTitle');render();
+}
+const current=()=>questions[run.order[run.i]];
+function setupPowers(){
+ for(const [i,name] of units.entries()){
+  const d=document.createElement('div'), label=document.createElement('label'), s=document.createElement('select');
+  s.id='power'+i;s.setAttribute('aria-label',names[i]+' exponent');label.htmlFor=s.id;label.textContent=name;
+  for(let n=-5;n<=5;n++){const o=new Option(n<0?'−'+(-n):String(n),String(n));s.append(o);}
+  s.value='0';s.onchange=()=>preview();d.append(label,s);$('powers').append(d);
+ }
+}
+const powers=()=>units.map((_,i)=>Number($('power'+i).value));
+function preview(){$('preview').textContent='Your unit: '+asUnit(powers());}
+function render(){
+ const isDone=run.i>=run.order.length;
+ $('question').hidden=isDone;$('done').hidden=!isDone;
+ if(isDone){
+  const right=Object.values(run.marked).filter(m=>m.right).length;
+  $('score').textContent=right+' of '+run.total+' correct so far. '+(right===run.total?'You have checked every question in this set.':'Retry just the questions you missed, or go back to the menu.');
+  $('retry').hidden=right===run.total;return;
+ }
+ const q=current(), mark=run.marked[run.order[run.i]], checked=run.checked;
+ $('count').textContent=(run.retry?'Retry · ':'')+(run.i+1)+' of '+run.order.length+' · '+data[q.group].tag;
+ $('progress').max=run.order.length;$('progress').value=run.i+(checked?1:0);
+ $('prompt').textContent=q.q;
+ $('formula').textContent=q.f||'';$('formula').hidden=!q.f;
+ $('picks').hidden=q.t!=='pick';$('units').hidden=q.t!=='unit';$('number').hidden=!['number','format'].includes(q.t);
+ $('picks').replaceChildren();
+ for(const [i,label] of (q.o||[]).entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String((checked?mark.value:pick)===i));b.disabled=checked;
+  b.onclick=()=>{pick=i;[...$('picks').children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));$('check').disabled=false;};
+  $('picks').append(b);
+ }
+ if(q.t==='unit'){
+  for(const i of units.keys()){
+   const s=$('power'+i);s.value=checked?mark.value[i]:0;s.disabled=checked;
+  }
+  preview();
+ }
+ if(q.t==='number'||q.t==='format'){
+  $('numberLabel').textContent=q.t==='format'?'Enter the number without the unit.':'Answer ('+q.label+')';
+  $('entryNote').textContent=q.t==='format'?(q.style==='sn'?'Use standard form, e.g. 4.50e-6 or 4.50 × 10^-6.':q.style==='dp'?'Use ordinary decimal notation and keep any zeros the format requires.':'Keep any zeros the precision requires. E.g. 2.50 has 3 significant figures.'):'Enter the count as a number.';
+  $('numberInput').value=checked?mark.raw:'';$('numberInput').disabled=checked;$('numberInput').setCustomValidity('');
+ }
+ $('hint').open=false;$('hint').hidden=checked;$('hintText').textContent=q.h;
+ $('check').disabled=q.t==='pick'&&pick===null;$('check').hidden=checked;
+ $('next').hidden=!checked;$('next').textContent=run.i+1===run.order.length?'See results':'Next question';
+ $('feedback').hidden=!checked;
+ if(checked){
+  const answer=q.t==='unit'?asUnit(q.e):q.t==='pick'?q.o[q.a]:q.t==='format'?q.show:String(q.a)+' '+q.label;
+  $('result').textContent=mark.right?'Correct':mark.formatError?'Value correct; check the format':'Answer: '+answer;
+  $('feedback').classList.toggle('missed',!mark.right);
+  $('explanation').textContent=(mark.formatError?'Expected: '+answer+'. ':'')+q.w;
+ }
+}
+function parseNumber(value){
+ let s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-');
+ if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ else if(/^\d+,\d+$/.test(s))s=s.replace(',','.');
+ let m=s.match(/^([+-]?(?:\d*\.\d+|\d+\.?\d*))[x×*]10\^([+-]?\d+)$/i);
+ if(m)return Number(m[1])*10**Number(m[2]);
+ return /^[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+function notation(value){
+ const s=value.trim().replace(/[\p{Z}\s]/gu,'').replace(/−/g,'-')
+ .replace(/([x×*])10([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/gi,(_,op,x)=>op+'10^'+[...x].map(c=>c==='⁻'?'-':c==='⁺'?'+':String(sup.indexOf(c))).join(''))
+ .replace(/^[+]?/,'');
+ const split=s.match(/^(-?(?:\d*\.\d+|\d+\.?\d*))(?:e([+-]?\d+)|[x×*]10\^([+-]?\d+))?$/i);
+ if(!split)return null;
+ const coef=split[1].replace('-',''), science=split[2]!==undefined||split[3]!==undefined;
+ const mantissa=Number(split[1]), exponent=Number(split[2]??split[3]??0);
+ const valueNumber=mantissa*10**exponent;
+ const fixed=coef.includes('.');
+ let significant=coef.replace('.','').replace(/^0+/,'');
+ if(!fixed&&!science)significant=significant.replace(/0+$/,'');
+ return {valueNumber, sf:significant.length, dp:fixed?coef.split('.')[1].length:0, science, normalised:science&&Math.abs(mantissa)>=1&&Math.abs(mantissa)<10};
+}
+$('answer').onsubmit=e=>{
+ e.preventDefault();if(!run||run.checked||!current())return;
+ const q=current(),raw=$('numberInput').value;let value,right,formatError=false;
+ if(q.t==='unit'){value=powers();right=q.e.every((n,i)=>value[i]===n);}
+ else if(q.t==='pick'){if(pick===null)return;value=pick;right=pick===q.a;}
+ else {
+  const detail=q.t==='format'?notation(raw):null;
+  value=q.t==='format'?(detail?.valueNumber??NaN):parseNumber(raw);
+  if(!Number.isFinite(value)){$('numberInput').setCustomValidity('Enter a number without the unit.');$('numberInput').reportValidity();return;}
+  right=Math.abs(value-q.a)<=Math.abs(q.a)*1e-9;
+  if(right&&q.t==='format'){
+   const fits=q.style==='dp'?(!detail.science&&detail.dp===q.n):q.style==='sn'?(detail.normalised&&detail.sf===q.n):detail.sf===q.n;
+   formatError=!fits;right=fits;
+  }
+ }
+ run.marked[run.order[run.i]]={value,raw:q.t==='number'||q.t==='format'?raw:'',right,formatError};run.checked=true;store();render();focus('result');
+};
+$('numberInput').oninput=()=>$('numberInput').setCustomValidity('');
+$('next').onclick=()=>{
+ if(!run.checked)return;
+ run.i++;run.checked=false;pick=null;store();render();
+ focus(run.i>=run.order.length?'doneTitle':'prompt');
+};
+$('retry').onclick=()=>{
+ const order=indices(mode).filter(i=>!run.marked[i]?.right);if(!order.length)return;
+ Object.assign(run,{order,i:0,checked:false,retry:true});pick=null;store();render();focus('prompt');
+};
+const restart=document.createElement('button');restart.type='button';restart.className='quiet wide';restart.textContent='Restart this set';
+restart.onclick=()=>{state.runs[mode]=fresh(mode);start(mode);};
+$('doneBack').after(restart);
+$('resume').onclick=()=>start(state.last);$('full').onclick=()=>start('all');
+$('refs').onclick=()=>show('examples','examplesTitle');
+$('doneBack').onclick=home;document.querySelectorAll('.back').forEach(b=>b.onclick=home);
+document.querySelectorAll('[data-topic]').forEach(el=>{
+ const i=Number(el.dataset.topic);el.onclick=()=>start(i);
+ const text=el.querySelector('small');text.textContent+=' · '+data[i].q.length+' questions';
+});
+$('fullInfo').textContent=questions.length+' questions · Allow about 20–30 min with working.';
+setupPowers();home();
+</script></body></html>
