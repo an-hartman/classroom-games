@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Atomic Assembly</title>
+    <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-0{bottom:0}.right-4{right:1rem}.top-4{top:1rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-1{margin-left:.25rem;margin-right:.25rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mr-2{margin-right:.5rem}.mt-1{margin-top:.25rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-12{height:3rem}.h-8{height:2rem}.max-h-\[95vh\]{max-height:95vh}.w-12{width:3rem}.w-8{width:2rem}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-full{max-width:100%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.resize{resize:both}.flex-col{flex-direction:column}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-4{gap:1rem}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-b{border-bottom-right-radius:.25rem;border-bottom-left-radius:.25rem}.rounded-t{border-top-left-radius:.25rem;border-top-right-radius:.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t-2{border-top-width:2px}.border-cyan-500{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81/var(--tw-border-opacity,1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55/var(--tw-border-opacity,1))}.border-green-400{--tw-border-opacity:1;border-color:rgb(74 222 128/var(--tw-border-opacity,1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-black\/95{background-color:rgba(0,0,0,.95)}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-gray-900\/60{background-color:rgba(17,24,39,.6)}.p-2{padding:.5rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.leading-none{line-height:1}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.shadow-\[0_-5px_20px_rgba\(0\2c 242\2c 255\2c 0\.1\)\]{--tw-shadow:0 -5px 20px rgba(0,242,255,.1);--tw-shadow-colored:0 -5px 20px var(--tw-shadow-color)}.shadow-\[0_-5px_20px_rgba\(0\2c 242\2c 255\2c 0\.1\)\],.shadow-\[0_0_10px_\#00ff41\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_10px_\#00ff41\]{--tw-shadow:0 0 10px #00ff41;--tw-shadow-colored:0 0 10px var(--tw-shadow-color)}.shadow-\[0_0_30px_\#00f2ff\]{--tw-shadow:0 0 30px #00f2ff;--tw-shadow-colored:0 0 30px var(--tw-shadow-color)}.shadow-\[0_0_30px_\#00f2ff\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-green-500{--tw-shadow-color:#22c55e;--tw-shadow:var(--tw-shadow-colored)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.drop-shadow-\[0_2px_2px_rgba\(0\2c 0\2c 0\2c 1\)\]{--tw-drop-shadow:drop-shadow(0 2px 2px #000)}.drop-shadow-\[0_2px_2px_rgba\(0\2c 0\2c 0\2c 1\)\],.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-cyan-500:hover{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.hover\:bg-cyan-900:hover{--tw-bg-opacity:1;background-color:rgb(22 78 99/var(--tw-bg-opacity,1))}.hover\:shadow-\[0_0_15px_\#00ff41\]:hover{--tw-shadow:0 0 15px #00ff41;--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.active\:bg-cyan-500:active{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}@media (min-width:768px){.md\:right-8{right:2rem}.md\:top-8{top:2rem}.md\:mx-4{margin-left:1rem;margin-right:1rem}.md\:mb-4{margin-bottom:1rem}.md\:h-10{height:2.5rem}.md\:h-16{height:4rem}.md\:w-10{width:2.5rem}.md\:w-16{width:4rem}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:justify-center{justify-content:center}.md\:gap-4{gap:1rem}.md\:gap-6{gap:1.5rem}.md\:p-12{padding:3rem}.md\:p-3{padding:.75rem}.md\:p-4{padding:1rem}.md\:p-8{padding:2rem}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:py-3{padding-top:.75rem;padding-bottom:.75rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-8xl{font-size:6rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+</style>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #050505; overflow: hidden;
+            font-family: ui-monospace, 'Courier New', monospace; touch-action: none; user-select: none;
+        }
+
+        #gameCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; }
+
+        .crt-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 50; pointer-events: none;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%; opacity: 0.8;
+        }
+
+        #ui-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 20; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .cyber-text { color: #ffcc00; text-shadow: 0 0 5px #ffcc00; letter-spacing: 1px; }
+
+        .neon-btn {
+            pointer-events: auto; background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ffcc00; color: #ffcc00;
+            text-shadow: 0 0 5px #ffcc00; box-shadow: 0 0 5px #ffcc00;
+            transition: all 0.2s ease; cursor: pointer; text-align: center;
+        }
+        .neon-btn:active { background: #ffcc00; color: #000; }
+        @media (hover: hover) { .neon-btn:hover { box-shadow: 0 0 15px #ffcc00; transform: scale(1.05); } }
+        
+        .modal {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center;
+            padding: 1rem; pointer-events: auto;
+        }
+
+        .step-box {
+            background: rgba(0, 255, 255, 0.05); border-left: 4px solid #00f2ff;
+            padding: 1rem; margin-bottom: 0.75rem;
+        }
+
+        .level-complete {
+            position: absolute; inset: 0; background: rgba(0,255,0,0.15); z-index: 45;
+            display: none; align-items: center; justify-content: center;
+            font-size: 3rem; color: #00ff41; text-shadow: 0 0 20px #00ff41; font-weight: bold; text-align: center;
+        }
+        @media (min-width: 768px) { .level-complete { font-size: 6rem; } }
+
+        /* Hide scrollbar for cleaner look on equations */
+        ::-webkit-scrollbar { height: 6px; }
+        ::-webkit-scrollbar-track { background: #111; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #00f2ff; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+    <div class="crt-overlay"></div>
+    <div id="level-complete" class="level-complete">SYNTHESIS COMPLETE</div>
+
+    <!-- INSTRUCTIONS MODAL -->
+    <div id="help-modal" class="modal">
+        <div class="w-full max-w-3xl border-2 border-cyan-500 p-4 md:p-8 bg-black relative overflow-y-auto max-h-[95vh] rounded-lg">
+            <h2 class="text-3xl md:text-5xl text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2 text-center">HOW TO PLAY</h2>
+            
+            <div class="step-box">
+                <h3 class="text-xl md:text-2xl text-yellow-400 mb-1">STEP 1: BALANCE</h3>
+                <p class="text-sm md:text-lg text-white">Use the <b>+/- buttons</b> at the bottom to alter molecule quantities. The Left (Reactants) must equal the Right (Products) in the simplest integer ratio.</p>
+            </div>
+            
+            <div class="step-box">
+                <h3 class="text-xl md:text-2xl text-yellow-400 mb-1">STEP 2: SYNTHESIZE</h3>
+                <p class="text-sm md:text-lg text-white">Once balanced, tap the <b>SYNTHESIZE</b> button to enter the chamber.</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="text-xl md:text-2xl text-yellow-400 mb-1">STEP 3: POP BONDS</h3>
+                <p class="text-sm md:text-lg text-white"><b>Double-tap</b> an atom to violently explode all its current bonds and free it.</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="text-xl md:text-2xl text-yellow-400 mb-1">STEP 4: ASSEMBLE</h3>
+                <p class="text-sm md:text-lg text-white"><b>Drag free atoms close together.</b> Wait for the yellow ring to fill to form a bond. Re-bond the same atoms to create double/triple bonds. Recreate the target molecules!</p>
+            </div>
+
+            <button onclick="closeHelp()" class="mt-4 neon-btn px-6 py-3 text-2xl w-full font-bold tracking-widest rounded">ACKNOWLEDGE</button>
+        </div>
+    </div>
+
+    <div id="ui-layer">
+        <!-- MAIN MENU -->
+        <div id="main-menu" class="absolute inset-0 flex flex-col items-center justify-center z-30 px-4">
+            <button onclick="openHelp()" class="absolute top-4 right-4 md:top-8 md:right-8 neon-btn w-12 h-12 md:w-16 md:h-16 rounded-full text-2xl md:text-4xl font-bold flex items-center justify-center bg-black/50 backdrop-blur z-50">?</button>
+            <div class="bg-black/80 p-6 md:p-12 rounded-2xl backdrop-blur-sm border-2 border-cyan-500 shadow-[0_0_30px_#00f2ff] flex flex-col items-center w-full max-w-2xl">
+                <h1 class="cyber-text font-bold mb-1 text-center text-5xl md:text-8xl leading-none">ATOMIC<br>ASSEMBLY</h1>
+                <p class="text-cyan-400 text-lg md:text-2xl mb-8 tracking-widest font-bold text-center">STUDY FOCUS EDITION</p>
+                <div class="flex flex-col w-full md:flex-row gap-4 justify-center">
+                    <button onclick="startMode('inorganic')" class="neon-btn w-full px-6 py-4 text-2xl md:text-3xl font-bold rounded">INORGANIC (10)</button>
+                    <button onclick="startMode('organic')" class="neon-btn w-full px-6 py-4 text-2xl md:text-3xl font-bold rounded border-green-500 text-green-500 shadow-green-500 hover:shadow-[0_0_15px_#00ff41]">ORGANIC (9)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME UI -->
+        <div id="game-ui" class="hidden flex flex-col w-full p-4 pointer-events-none">
+            <div class="flex justify-between items-start pointer-events-auto w-max">
+                <div class="bg-black/70 p-2 rounded backdrop-blur">
+                    <button onclick="abortToMenu()" class="neon-btn px-3 py-1 text-lg border-red-500 text-red-500 mb-1 w-full text-center rounded">ABORT</button>
+                    <h1 id="level-title" class="text-xl md:text-3xl text-white font-bold tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">Lvl 1/3: Name</h1>
+                    <p id="phase-title" class="text-lg md:text-xl text-cyan-400 mt-1 font-bold bg-black/80 px-2 rounded w-max">[ PHASE 1 ]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM STRIP -->
+        <div id="bottom-strip" class="hidden absolute bottom-0 w-full bg-black/95 border-t-2 border-cyan-500 p-2 md:p-4 flex flex-col items-center z-40 pointer-events-auto shadow-[0_-5px_20px_rgba(0,242,255,0.1)]">
+            <div id="equation-container" class="flex flex-nowrap items-center gap-2 md:gap-4 text-xl md:text-3xl cyber-text mb-2 md:mb-4 overflow-x-auto w-full pb-2 md:justify-center shrink-0 max-w-full"></div>
+            
+            <div id="controls-right" class="flex flex-col md:flex-row items-center gap-2 md:gap-6 w-full justify-center">
+                <div id="quota-status" class="text-xl md:text-2xl font-bold text-red-500 tracking-widest text-center">UNBALANCED</div>
+                <button id="btn-start" onclick="enterPhase2()" class="hidden neon-btn px-6 py-2 md:px-10 md:py-3 text-xl md:text-2xl font-bold rounded text-green-400 border-green-400 shadow-[0_0_10px_#00ff41] animate-pulse w-full md:w-auto">SYNTHESIZE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- AUDIO & SCI-FI BGM SYSTEM ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let audioEnabled = false;
+        let bgmPlaying = false;
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.6; // Overall volume
+        masterGain.connect(audioCtx.destination);
+
+        // BGM Sequencer Variables
+        let nextNoteTime = 0;
+        let current16thNote = 0;
+        let lookahead = 25.0; // ms
+        let scheduleAheadTime = 0.1; // s
+        let timerID;
+
+        // Spacey Delay Effect
+        const delayNode = audioCtx.createDelay();
+        delayNode.delayTime.value = 0.375; // Dotted 8th note delay for spacey feel
+        const delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.value = 0.4;
+        const delayFilter = audioCtx.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 2000;
+        
+        delayNode.connect(delayFeedback);
+        delayFeedback.connect(delayFilter);
+        delayFilter.connect(delayNode);
+        delayNode.connect(masterGain);
+
+        // MIDI to Freq
+        const m2f = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+        
+        // Minor Pentatonic / Dorian Vibe
+        const bassSeq = [
+            36,36,36,36, 36,36,36,36, 36,36,36,36, 36,36,36,36, // C2
+            31,31,31,31, 31,31,31,31, 31,31,31,31, 31,31,31,31, // G1
+            34,34,34,34, 34,34,34,34, 34,34,34,34, 34,34,34,34, // Bb1
+            36,36,36,36, 36,36,36,36, 43,43,43,43, 36,36,36,36  // C2 + G2 pop
+        ];
+
+        const arpSeq = [
+            60, -1, 63, -1, 67, -1, 72, -1, 67, -1, 63, -1, 70, -1, 67, -1, // C min arp
+            55, -1, 58, -1, 62, -1, 67, -1, 62, -1, 58, -1, 65, -1, 62, -1, // G min arp
+            58, -1, 62, -1, 65, -1, 70, -1, 65, -1, 62, -1, 67, -1, 65, -1, // Bb maj arp
+            60, -1, 67, -1, 72, -1, 67, -1, 75, -1, 72, -1, 67, -1, 63, -1  // C min high
+        ];
+
+        function playSynth(freq, type, time, dur, isArp = false) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+            
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, time);
+            
+            filter.type = 'lowpass';
+            if (isArp) {
+                filter.frequency.setValueAtTime(4000, time);
+                filter.frequency.exponentialRampToValueAtTime(500, time + dur);
+                gain.gain.setValueAtTime(0.08, time); // Quieter arp
+                gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                gain.connect(delayNode); // Send arp to delay
+            } else {
+                // Plucky bass
+                filter.frequency.setValueAtTime(1500, time);
+                filter.frequency.exponentialRampToValueAtTime(100, time + dur * 0.8);
+                gain.gain.setValueAtTime(0.15, time);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.8);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+            }
+            
+            osc.start(time);
+            osc.stop(time + dur);
+        }
+
+        function playPad(freqs, time) {
+            freqs.forEach(freq => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                
+                gain.gain.setValueAtTime(0, time);
+                gain.gain.linearRampToValueAtTime(0.03, time + 1.0); // Slow fade in
+                gain.gain.linearRampToValueAtTime(0, time + 3.0);   // Slow fade out
+                
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(time);
+                osc.stop(time + 3.5);
+            });
+        }
+
+        function scheduleNote(beatNumber, time) {
+            // Bassline (16th notes)
+            if (bassSeq[beatNumber]) {
+                playSynth(m2f(bassSeq[beatNumber]), 'sawtooth', time, 0.15, false);
+            }
+
+            // Arpeggiator
+            if (arpSeq[beatNumber] !== -1) {
+                playSynth(m2f(arpSeq[beatNumber]), 'square', time, 0.1, true);
+            }
+
+            // Atmospheric Pad on the start of each bar (every 16 beats)
+            if (beatNumber % 16 === 0) {
+                const bar = Math.floor(beatNumber / 16);
+                let chords = [
+                    [m2f(48), m2f(55), m2f(60)], // C3, G3, C4
+                    [m2f(43), m2f(50), m2f(58)], // G2, D3, Bb3
+                    [m2f(46), m2f(53), m2f(62)], // Bb2, F3, D4
+                    [m2f(48), m2f(55), m2f(63)]  // C3, G3, Eb4
+                ];
+                playPad(chords[bar], time);
+            }
+        }
+
+        function nextNote() {
+            const tempo = 105; // Perfect study tempo
+            const secondsPerBeat = 60.0 / tempo;
+            nextNoteTime += 0.25 * secondsPerBeat; // 16th note timing
+            current16thNote++;
+            if (current16thNote === 64) { // 4 bars
+                current16thNote = 0;
+            }
+        }
+
+        function scheduler() {
+            if (!bgmPlaying) return;
+            while (nextNoteTime < audioCtx.currentTime + scheduleAheadTime) {
+                scheduleNote(current16thNote, nextNoteTime);
+                nextNote();
+            }
+            timerID = setTimeout(scheduler, lookahead);
+        }
+
+        function enableAudio() {
+            if (!audioEnabled && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (!bgmPlaying && audioCtx.state === 'running') {
+                bgmPlaying = true;
+                nextNoteTime = audioCtx.currentTime + 0.1;
+                scheduler();
+            }
+            audioEnabled = true;
+        }
+
+        // SFX Synths
+        function playTone(freq, type, duration, vol=0.1, slideFreq=null) {
+            if (!audioEnabled) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            if (slideFreq) osc.frequency.exponentialRampToValueAtTime(slideFreq, audioCtx.currentTime + duration);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playPop() { playTone(600, 'square', 0.15, 0.08, 150); }
+        function playBoing() { playTone(300, 'sine', 0.3, 0.15, 700); }
+        function playWin() {
+            playTone(110, 'sine', 0.2, 0.2);     
+            setTimeout(() => playTone(138.5, 'sine', 0.2, 0.2), 100); 
+            setTimeout(() => playTone(164.8, 'sine', 0.4, 0.2), 200); 
+            setTimeout(() => playTone(220, 'sine', 0.8, 0.2), 300);   
+        }
+
+        // --- DATA & STATE ---
+        const COLORS = { 
+            H:'#00f2ff', O:'#ff003c', N:'#00ff41', C:'#ffffff', P:'#ff8800', 
+            Cl:'#aaff00', Fe:'#d4501c', S:'#e6e600', Na:'#ffcc99', Mg:'#e6e6e6', Br:'#cc3300' 
+        };
+        const ATOM_DATA = {
+            H: { valency: 1, radius: 15, color: COLORS.H },
+            O: { valency: 2, radius: 22, color: COLORS.O },
+            N: { valency: 3, radius: 20, color: COLORS.N },
+            C: { valency: 4, radius: 24, color: COLORS.C },
+            P: { valency: 5, radius: 26, color: COLORS.P },
+            Cl:{ valency: 1, radius: 25, color: COLORS.Cl },
+            Fe:{ valency: 3, radius: 28, color: COLORS.Fe },
+            S: { valency: 6, radius: 26, color: COLORS.S },
+            Na:{ valency: 1, radius: 28, color: COLORS.Na },
+            Mg:{ valency: 2, radius: 27, color: COLORS.Mg },
+            Br:{ valency: 1, radius: 27, color: COLORS.Br }
+        };
+
+        const state = {
+            phase: 0, mode: 'organic', levelIdx: 0,
+            particles: [], bonds: [], bgParticles: [], effects: [], sparks: [],
+            reactantGroups: [], tumblers: [],
+            width: window.innerWidth, height: window.innerHeight,
+            pointer: { x: 0, y: 0, down: false },
+            dragTarget: null, bondingTarget: null, bondProgress: 0, globalTime: 0
+        };
+
+        const LEVELS_INORGANIC = [
+            { name: "Hydrogen Chloride", energy: 3, reactants: [{ formula: 'H2', display: 'H₂', composition: { H: 2 } }, { formula: 'Cl2', display: 'Cl₂', composition: { Cl: 2 } }], products: [{ formula: 'HCl', display: 'HCl', composition: { H: 1, Cl: 1 } }] },
+            { name: "Ammonia Synthesis", energy: 8, reactants: [{ formula: 'N2', display: 'N₂', composition: { N: 2 } }, { formula: 'H2', display: 'H₂', composition: { H: 2 } }], products: [{ formula: 'NH3', display: 'NH₃', composition: { N: 1, H: 3 } }] },
+            { name: "Sodium in Water", energy: 10, reactants: [{ formula: 'Na', display: 'Na', composition: { Na: 1 } }, { formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }], products: [{ formula: 'NaOH', display: 'NaOH', composition: { Na: 1, O: 1, H: 1 } }, { formula: 'H2', display: 'H₂', composition: { H: 2 } }] },
+            { name: "Magnesium Combustion", energy: 12, reactants: [{ formula: 'Mg', display: 'Mg', composition: { Mg: 1 } }, { formula: 'O2', display: 'O₂', composition: { O: 2 } }], products: [{ formula: 'MgO', display: 'MgO', composition: { Mg: 1, O: 1 } }] },
+            { name: "H₂O₂ Decomposition", energy: 6, reactants: [{ formula: 'H2O2', display: 'H₂O₂', composition: { H: 2, O: 2 } }], products: [{ formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }, { formula: 'O2', display: 'O₂', composition: { O: 2 } }] },
+            { name: "Contact Process (SO₃)", energy: 7, reactants: [{ formula: 'SO2', display: 'SO₂', composition: { S: 1, O: 2 } }, { formula: 'O2', display: 'O₂', composition: { O: 2 } }], products: [{ formula: 'SO3', display: 'SO₃', composition: { S: 1, O: 3 } }] },
+            { name: "Iron Smelting", energy: 15, reactants: [{ formula: 'Fe2O3', display: 'Fe₂O₃', composition: { Fe: 2, O: 3 } }, { formula: 'CO', display: 'CO', composition: { C: 1, O: 1 } }], products: [{ formula: 'Fe', display: 'Fe', composition: { Fe: 1 } }, { formula: 'CO2', display: 'CO₂', composition: { C: 1, O: 2 } }] },
+            { name: "Iron(III) Chloride", energy: 5, reactants: [{ formula: 'Fe', display: 'Fe', composition: { Fe: 1 } }, { formula: 'Cl2', display: 'Cl₂', composition: { Cl: 2 } }], products: [{ formula: 'FeCl3', display: 'FeCl₃', composition: { Fe: 1, Cl: 3 } }] },
+            { name: "Phosphorus Trichloride", energy: 4, reactants: [{ formula: 'P4', display: 'P₄', composition: { P: 4 } }, { formula: 'Cl2', display: 'Cl₂', composition: { Cl: 2 } }], products: [{ formula: 'PCl3', display: 'PCl₃', composition: { P: 1, Cl: 3 } }] },
+            { name: "Phosphorus Pentachloride", energy: 5, reactants: [{ formula: 'PCl3', display: 'PCl₃', composition: { P: 1, Cl: 3 } }, { formula: 'Cl2', display: 'Cl₂', composition: { Cl: 2 } }], products: [{ formula: 'PCl5', display: 'PCl₅', composition: { P: 1, Cl: 5 } }] }
+        ];
+
+        const LEVELS_ORGANIC = [
+            { name: "Methane Substitution", energy: 4, reactants: [{ formula: 'CH4', display: 'CH₄', composition: { C: 1, H: 4 } }, { formula: 'Cl2', display: 'Cl₂', composition: { Cl: 2 } }], products: [{ formula: 'CH3Cl', display: 'CH₃Cl', composition: { C: 1, H: 3, Cl: 1 } }, { formula: 'HCl', display: 'HCl', composition: { H: 1, Cl: 1 } }] },
+            { name: "Ethene Hydration", energy: 6, reactants: [{ formula: 'C2H4', display: 'C₂H₄', composition: { C: 2, H: 4 } }, { formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }], products: [{ formula: 'C2H6O', display: 'C₂H₅OH', composition: { C: 2, H: 6, O: 1 } }] },
+            { name: "Ethene Bromination", energy: 3, reactants: [{ formula: 'C2H4', display: 'C₂H₄', composition: { C: 2, H: 4 } }, { formula: 'Br2', display: 'Br₂', composition: { Br: 2 } }], products: [{ formula: 'C2H4Br2', display: 'C₂H₄Br₂', composition: { C: 2, H: 4, Br: 2 } }] },
+            { name: "Methanol Synthesis", energy: 7, reactants: [{ formula: 'CO', display: 'CO', composition: { C: 1, O: 1 } }, { formula: 'H2', display: 'H₂', composition: { H: 2 } }], products: [{ formula: 'CH4O', display: 'CH₃OH', composition: { C: 1, H: 4, O: 1 } }] },
+            { name: "Acetylene Hydrogenation", energy: 5, reactants: [{ formula: 'C2H2', display: 'C₂H₂', composition: { C: 2, H: 2 } }, { formula: 'H2', display: 'H₂', composition: { H: 2 } }], products: [{ formula: 'C2H6', display: 'C₂H₆', composition: { C: 2, H: 6 } }] },
+            { name: "Esterification", energy: 6, reactants: [{ formula: 'C2H6O', display: 'C₂H₅OH', composition: { C: 2, H: 6, O: 1 } }, { formula: 'C2H4O2', display: 'CH₃COOH', composition: { C: 2, H: 4, O: 2 } }], products: [{ formula: 'C4H8O2', display: 'CH₃COOC₂H₅', composition: { C: 4, H: 8, O: 2 } }, { formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }] },
+            { name: "Methane Combustion", energy: 12, reactants: [{ formula: 'CH4', display: 'CH₄', composition: { C: 1, H: 4 } }, { formula: 'O2', display: 'O₂', composition: { O: 2 } }], products: [{ formula: 'CO2', display: 'CO₂', composition: { C: 1, O: 2 } }, { formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }] },
+            { name: "Photosynthesis", energy: 15, reactants: [{ formula: 'CO2', display: 'CO₂', composition: { C: 1, O: 2 } }, { formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }], products: [{ formula: 'C6H12O6', display: 'C₆H₁₂O₆', composition: { C: 6, H: 12, O: 6 } }, { formula: 'O2', display: 'O₂', composition: { O: 2 } }] },
+            { name: "Cellular Respiration", energy: 14, reactants: [{ formula: 'C6H12O6', display: 'C₆H₁₂O₆', composition: { C: 6, H: 12, O: 6 } }, { formula: 'O2', display: 'O₂', composition: { O: 2 } }], products: [{ formula: 'CO2', display: 'CO₂', composition: { C: 1, O: 2 } }, { formula: 'H2O', display: 'H₂O', composition: { H: 2, O: 1 } }] }
+        ];
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = state.width; canvas.height = state.height;
+
+        window.addEventListener('resize', () => {
+            state.width = window.innerWidth; state.height = window.innerHeight;
+            canvas.width = state.width; canvas.height = state.height;
+        });
+
+        function getUIHeight() {
+            if(state.phase === 0) return 0;
+            const strip = document.getElementById('bottom-strip');
+            return strip ? strip.offsetHeight + 10 : 150;
+        }
+
+        // --- MATH HELPERS ---
+        function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+        function getArrayGCD(arr) { return arr.reduce((acc, val) => gcd(acc, val)); }
+
+        // --- CLASSES ---
+        class BgParticle {
+            constructor(color) {
+                this.baseX = Math.random() * state.width; this.baseY = Math.random() * state.height;
+                this.vx = (Math.random() - 0.5) * 0.8; this.vy = (Math.random() - 0.5) * 0.8;
+                this.sineAmp = Math.random() * 50 + 20; this.sineFreq = Math.random() * 0.02 + 0.01;
+                this.circRadius = Math.random() * 40 + 10; this.circSpeed = (Math.random() - 0.5) * 0.08;
+                this.angle = Math.random() * Math.PI * 2; this.timeOffset = Math.random() * 1000;
+                this.r = Math.random() * 2 + 1.5; this.color = color;
+                this.x = this.baseX; this.y = this.baseY;
+            }
+            update(t) {
+                let speedMult = 1;
+                if (state.phase > 0) {
+                    const levels = state.mode === 'inorganic' ? LEVELS_INORGANIC : LEVELS_ORGANIC;
+                    speedMult = (levels[state.levelIdx].energy || 5) * 0.25;
+                }
+                this.baseX += this.vx * speedMult; this.baseY += this.vy * speedMult;
+                if(this.baseX < -50) this.baseX = state.width + 50;
+                if(this.baseX > state.width + 50) this.baseX = -50;
+                if(this.baseY < -50) this.baseY = state.height + 50;
+                if(this.baseY > state.height + 50) this.baseY = -50;
+                this.angle += this.circSpeed * speedMult;
+                let t_adj = (t * Math.max(1, speedMult * 0.5)) + this.timeOffset;
+                this.x = this.baseX + Math.sin(t_adj * this.sineFreq) * this.sineAmp + Math.cos(this.angle) * this.circRadius;
+                this.y = this.baseY + Math.cos(t_adj * this.sineFreq * 0.8) * this.sineAmp + Math.sin(this.angle) * this.circRadius;
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+                ctx.fillStyle = this.color; ctx.globalAlpha = 0.4; ctx.fill();
+                ctx.globalAlpha = 1.0; ctx.shadowBlur = 10; ctx.shadowColor = this.color; ctx.fill(); ctx.shadowBlur = 0;
+            }
+        }
+
+        class Spark {
+            constructor(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                this.vx = Math.cos(angle) * speed; this.vy = Math.sin(angle) * speed;
+                this.life = 1.0; this.decay = Math.random() * 0.05 + 0.02;
+                this.size = Math.random() * 3 + 1.5;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                this.vx *= 0.92; this.vy *= 0.92;
+                this.life -= this.decay;
+            }
+            draw() {
+                ctx.globalAlpha = Math.max(0, this.life); ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8; ctx.shadowColor = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill(); ctx.shadowBlur = 0; ctx.globalAlpha = 1.0;
+            }
+        }
+
+        class PopEffect {
+            constructor(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                this.radius = 10; this.alpha = 1;
+            }
+            update() { this.radius += 5; this.alpha -= 0.06; }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+                ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, this.alpha)})`; ctx.lineWidth = 3; ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, el) {
+                this.id = Math.random().toString(36).substr(2,9);
+                this.x = x; this.y = y; this.oldx = x; this.oldy = y;
+                this.element = el; this.data = ATOM_DATA[el];
+                this.radius = this.data.radius; this.valency = this.data.valency;
+                this.bonds = []; this.moleculeId = this.id;
+            }
+
+            get freeValency() {
+                const usedValency = this.bonds.reduce((sum, b) => sum + b.order, 0);
+                return this.valency - usedValency;
+            }
+
+            update() {
+                if (state.dragTarget === this) {
+                    this.oldx = this.x; this.oldy = this.y;
+                    this.x = state.pointer.x; this.y = state.pointer.y;
+                } else {
+                    let friction = state.phase === 0 ? 0.999 : 0.9;
+                    let vx = (this.x - this.oldx) * friction;
+                    let vy = (this.y - this.oldy) * friction;
+                    
+                    if (state.phase === 0) {
+                        const speed = Math.hypot(vx, vy);
+                        if (speed < 1.5) { vx += (Math.random() - 0.5) * 0.2; vy += (Math.random() - 0.5) * 0.2; }
+                    }
+
+                    this.oldx = this.x; this.oldy = this.y;
+                    this.x += vx; this.y += vy;
+                    
+                    const margin = this.radius + 15;
+                    const bottomMargin = state.phase >= 1 ? getUIHeight() + this.radius : margin;
+
+                    if (this.x < margin) { this.x = margin; this.oldx = this.x + vx * 0.9; }
+                    if (this.x > state.width - margin) { this.x = state.width - margin; this.oldx = this.x + vx * 0.9; }
+                    if (this.y < margin) { this.y = margin; this.oldy = this.y + vy * 0.9; }
+                    if (this.y > state.height - bottomMargin) { this.y = state.height - bottomMargin; this.oldy = this.y + vy * 0.9; }
+                }
+            }
+
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+                ctx.fillStyle = '#111'; ctx.fill();
+                ctx.strokeStyle = this.data.color; ctx.lineWidth = 3;
+                
+                if (state.phase === 2 && this.freeValency > 0) { ctx.shadowBlur = 12; ctx.shadowColor = this.data.color; }
+                ctx.stroke(); ctx.shadowBlur = 0;
+
+                const free = this.freeValency;
+                if (free > 0) {
+                    const orbitR = this.radius + 12;
+                    for(let i=0; i<free; i++) {
+                        const angle = (Math.PI * 2 / free) * i + state.globalTime * 0.04;
+                        ctx.shadowBlur = 5; ctx.shadowColor = this.data.color;
+                        ctx.beginPath(); ctx.arc(this.x, this.y, orbitR, angle - 0.7, angle);
+                        ctx.strokeStyle = this.data.color; ctx.lineWidth = 2; ctx.globalAlpha = 0.6; ctx.stroke();
+                        ctx.globalAlpha = 1.0; ctx.beginPath();
+                        ctx.arc(this.x + Math.cos(angle)*orbitR, this.y + Math.sin(angle)*orbitR, 2.5, 0, Math.PI*2);
+                        ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.shadowBlur = 0;
+                    }
+                }
+
+                ctx.fillStyle = '#fff'; ctx.font = '24px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(this.element, this.x, this.y + 2);
+            }
+        }
+
+        class Bond {
+            constructor(p1, p2, order=1) { 
+                this.p1 = p1; this.p2 = p2; this.order = order; 
+                this.len = p1.radius + p2.radius + 15; 
+            }
+            update() {
+                const dx = this.p2.x - this.p1.x; const dy = this.p2.y - this.p1.y;
+                const d = Math.sqrt(dx*dx + dy*dy) || 1;
+                const diff = (this.len - d) / d * 0.3;
+                if (state.dragTarget !== this.p1) { this.p1.x -= dx * diff; this.p1.y -= dy * diff; }
+                if (state.dragTarget !== this.p2) { this.p2.x += dx * diff; this.p2.y += dy * diff; }
+            }
+        }
+
+        // --- CORE LOGIC ---
+        function areBonded(p1, p2) { return p1.bonds.some(b => b.p1 === p2 || b.p2 === p2); }
+        function createSparks(x, y, color, count) { for (let i = 0; i < count; i++) state.sparks.push(new Spark(x, y, color)); }
+
+        function updateMoleculeIds() {
+            let currentMolId = 0;
+            const visited = new Set();
+            state.particles.forEach(p => {
+                if (!visited.has(p)) {
+                    currentMolId++;
+                    const stack = [p];
+                    while(stack.length > 0) {
+                        const curr = stack.pop();
+                        if(visited.has(curr)) continue;
+                        visited.add(curr);
+                        curr.moleculeId = currentMolId;
+                        curr.bonds.forEach(b => { stack.push(b.p1 === curr ? b.p2 : b.p1); });
+                    }
+                }
+            });
+        }
+
+        function resolveCollisions() {
+            for(let i=0; i<state.particles.length; i++) {
+                for(let j=i+1; j<state.particles.length; j++) {
+                    const p1 = state.particles[i]; const p2 = state.particles[j];
+                    const dx = p1.x - p2.x; const dy = p1.y - p2.y;
+                    const distSq = dx*dx + dy*dy;
+                    const dist = Math.sqrt(distSq) || 1;
+
+                    if (state.phase > 0 && p1.moleculeId === p2.moleculeId) {
+                        if (!areBonded(p1, p2)) {
+                            const optimalDist = p1.radius + p2.radius + 60; 
+                            if (dist < optimalDist) {
+                                const force = (optimalDist - dist) * 0.05; 
+                                p1.x += (dx/dist) * force; p1.y += (dy/dist) * force;
+                                p2.x -= (dx/dist) * force; p2.y -= (dy/dist) * force;
+                            }
+                        } else {
+                            const optimalDist = p1.radius + p2.radius + 15; 
+                            if (dist < optimalDist) {
+                                const force = (optimalDist - dist) * 0.08; 
+                                p1.x += (dx/dist) * force; p1.y += (dy/dist) * force;
+                                p2.x -= (dx/dist) * force; p2.y -= (dy/dist) * force;
+                            }
+                        }
+                    } else {
+                        const minDist = p1.radius + p2.radius + (state.phase === 0 ? 5 : 20);
+                        if (dist < minDist) {
+                            const force = (minDist - dist) * 0.5;
+                            p1.x += (dx/dist) * force; p1.y += (dy/dist) * force;
+                            p2.x -= (dx/dist) * force; p2.y -= (dy/dist) * force;
+                        }
+                    }
+                }
+            }
+        }
+
+        function spawnMolecule(formula, x, y) {
+            const spawnedParticles = [];
+            const add = (el, ox, oy) => {
+                const p = new Particle(x+ox, y+oy, el);
+                state.particles.push(p); spawnedParticles.push(p); return p;
+            };
+            const bond = (a, b, order) => {
+                const bn = new Bond(a,b, order); state.bonds.push(bn);
+                a.bonds.push(bn); b.bonds.push(bn);
+            };
+
+            if (formula === 'N2') bond(add('N',-20,0), add('N',20,0), 3);
+            else if (formula === 'H2') bond(add('H',-15,0), add('H',15,0), 1);
+            else if (formula === 'Cl2') bond(add('Cl',-22,0), add('Cl',22,0), 1);
+            else if (formula === 'O2') bond(add('O',-20,0), add('O',20,0), 2);
+            else if (formula === 'Br2') bond(add('Br',-22,0), add('Br',22,0), 1);
+            else if (formula === 'Fe') add('Fe',0,0);
+            else if (formula === 'Na') add('Na',0,0);
+            else if (formula === 'Mg') add('Mg',0,0);
+            else if (formula === 'CO') bond(add('C',-18,0), add('O',18,0), 3);
+            else if (formula === 'SO2') { let s=add('S',0,0); bond(s, add('O',-25,0), 2); bond(s, add('O',25,0), 2); }
+            else if (formula === 'H2O') { let o=add('O',0,0); bond(o, add('H',-25,-15), 1); bond(o, add('H',25,-15), 1); }
+            else if (formula === 'CO2') { let c=add('C',0,0); bond(c, add('O',-22,0), 2); bond(c, add('O',22,0), 2); }
+            else if (formula === 'H2O2') { let o1=add('O',-15,0), o2=add('O',15,0); bond(o1,o2,1); bond(o1, add('H',-35,-15), 1); bond(o2, add('H',35,15), 1); }
+            else if (formula === 'Fe2O3') { let fe1=add('Fe',-20,0), fe2=add('Fe',20,0), o1=add('O',0,0); bond(fe1,o1,1); bond(fe2,o1,1); bond(fe1, add('O',-40,0), 2); bond(fe2, add('O',40,0), 2); }
+            else if (formula === 'P4') { const p1=add('P',0,-25), p2=add('P',-25,20), p3=add('P',25,20), p4=add('P',0,0); bond(p1,p2,1); bond(p1,p3,1); bond(p1,p4,1); bond(p2,p3,1); bond(p2,p4,1); bond(p3,p4,1); }
+            else if (formula === 'PCl3') { let p=add('P',0,0); bond(p, add('Cl',-25,-15), 1); bond(p, add('Cl',25,-15), 1); bond(p, add('Cl',0,25), 1); }
+            else if (formula === 'C2H2') { let c1 = add('C',-18,0), c2 = add('C',18,0); bond(c1, c2, 3); bond(c1, add('H',-45,0), 1); bond(c2, add('H',45,0), 1); }
+            else if (formula === 'C2H4') { let c1 = add('C',-18,0), c2 = add('C',18,0); bond(c1, c2, 2); bond(c1, add('H',-35,-15), 1); bond(c1, add('H',-35,15), 1); bond(c2, add('H',35,-15), 1); bond(c2, add('H',35,15), 1); }
+            else if (formula === 'CH4') { let c = add('C',0,0); bond(c, add('H',-30,0), 1); bond(c, add('H',30,0), 1); bond(c, add('H',0,-30), 1); bond(c, add('H',0,30), 1); }
+            else if (formula === 'C2H6O') { let c1=add('C',-20,0), c2=add('C',10,0), o=add('O',35,0); bond(c1,c2,1); bond(c2,o,1); bond(o, add('H',55,0),1); bond(c1, add('H',-20,-25),1); bond(c1, add('H',-20,25),1); bond(c1, add('H',-45,0),1); bond(c2, add('H',10,-25),1); bond(c2, add('H',10,25),1); }
+            else if (formula === 'C2H4O2') { let c1=add('C',-20,0), c2=add('C',10,0); bond(c1,c2,1); bond(c1, add('H',-45,0),1); bond(c1, add('H',-20,-25),1); bond(c1, add('H',-20,25),1); bond(c2, add('O',10,-25),2); let o2 = add('O',35,0); bond(c2, o2, 1); bond(o2, add('H',55,0),1); }
+            else if (formula === 'C6H12O6') {
+                let cs = []; for(let i=0; i<6; i++) cs.push(add('C', -75 + i*30, 0));
+                for(let i=0; i<5; i++) bond(cs[i], cs[i+1], 1);
+                bond(cs[0], add('O', -75, -25), 2); bond(cs[0], add('H', -95, 0), 1);
+                for(let i=1; i<=4; i++) { let o = add('O', -75 + i*30, 25); bond(cs[i], o, 1); bond(o, add('H', -75 + i*30, 45), 1); bond(cs[i], add('H', -75 + i*30, -25), 1); }
+                let o6 = add('O', 75, 25); bond(cs[5], o6, 1); bond(o6, add('H', 75, 45), 1); bond(cs[5], add('H', 75, -25), 1); bond(cs[5], add('H', 95, 0), 1);
+            }
+
+            updateMoleculeIds();
+            return spawnedParticles;
+        }
+
+        function initBgParticles() {
+            state.bgParticles = [];
+            let palette = [];
+            
+            if (state.mode === 'organic') {
+                palette = ['#00f2ff', '#00bfff', '#4d4dff', '#8a2be2', '#00ffcc'];
+            } else {
+                const lv = (state.mode === 'inorganic' ? LEVELS_INORGANIC : LEVELS_ORGANIC)[state.levelIdx];
+                if (lv) {
+                    const elements = new Set();
+                    lv.reactants.forEach(r => Object.keys(r.composition).forEach(e => elements.add(e)));
+                    lv.products.forEach(p => Object.keys(p.composition).forEach(e => elements.add(e)));
+                    elements.forEach(e => palette.push(COLORS[e]));
+                }
+                if(palette.length === 0) palette = ['#ffffff'];
+            }
+
+            for(let i=0; i<30; i++) state.bgParticles.push(new BgParticle(palette[Math.floor(Math.random() * palette.length)]));
+        }
+
+        function initMainMenuParticles() {
+            state.particles = []; state.bonds = [];
+            const elements = Object.keys(ATOM_DATA);
+            for(let i=0; i<25; i++) {
+                const p = new Particle(Math.random()*state.width, Math.random()*state.height, elements[Math.floor(Math.random() * elements.length)]);
+                p.oldx -= (Math.random() - 0.5) * 8; p.oldy -= (Math.random() - 0.5) * 8;
+                state.particles.push(p);
+            }
+        }
+
+        // --- UI & PROGRESSION ---
+        function openHelp() { enableAudio(); document.getElementById('help-modal').style.display = 'flex'; }
+        function closeHelp() { enableAudio(); document.getElementById('help-modal').style.display = 'none'; }
+
+        window.abortToMenu = () => {
+            enableAudio();
+            state.phase = 0;
+            state.dragTarget = null; state.bondingTarget = null;
+            state.particles = []; state.bonds = []; state.sparks = []; state.reactantGroups = []; state.effects = [];
+            
+            document.getElementById('game-ui').classList.add('hidden');
+            document.getElementById('bottom-strip').classList.add('hidden');
+            document.getElementById('level-complete').style.display = 'none';
+            document.getElementById('main-menu').classList.remove('hidden');
+            
+            initBgParticles(); initMainMenuParticles();
+        };
+
+        function startMode(mode) {
+            enableAudio();
+            state.mode = mode;
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('game-ui').classList.remove('hidden');
+            document.getElementById('bottom-strip').classList.remove('hidden');
+            startLevel(0);
+        }
+
+        function startLevel(idx) {
+            state.levelIdx = idx; state.phase = 1;
+            state.dragTarget = null; state.particles = []; state.bonds = [];
+            state.sparks = []; state.reactantGroups = []; state.effects = [];
+
+            initBgParticles();
+            document.getElementById('level-complete').style.display = 'none';
+            document.getElementById('phase-title').innerText = '[ PHASE 1: STOICHIOMETRY ]';
+
+            const levels = state.mode === 'inorganic' ? LEVELS_INORGANIC : LEVELS_ORGANIC;
+            const lv = levels[state.levelIdx];
+            document.getElementById('level-title').innerText = `Lvl ${state.levelIdx + 1}/${levels.length}: ${lv.name}`;
+
+            state.tumblers = [
+                ...lv.reactants.map(r => ({ item: r, val: Math.floor(Math.random() * 3) + 2, isReactant: true })),
+                ...lv.products.map(p => ({ item: p, val: Math.floor(Math.random() * 3) + 2, isReactant: false }))
+            ];
+            
+            state.tumblers.forEach(t => {
+                if (t.isReactant) {
+                    for(let j=0; j<t.val; j++) {
+                        let parts = spawnMolecule(t.item.formula, 100 + Math.random()*(state.width-200), 100 + Math.random()*(state.height-300));
+                        state.reactantGroups.push({ formula: t.item.formula, particles: parts });
+                    }
+                }
+            });
+
+            renderEquation();
+        }
+
+        function renderEquation() {
+            const container = document.getElementById('equation-container');
+            container.innerHTML = '';
+            let left = {}, right = {};
+            const vals = [];
+
+            state.tumblers.forEach((t, i) => {
+                vals.push(t.val);
+                if (i > 0) container.innerHTML += `<div class="mx-1 md:mx-4 text-2xl md:text-4xl font-bold ${t.isReactant ? 'text-white' : 'text-cyan-400'}">${t.isReactant ? '+' : '→'}</div>`;
+                
+                const priElement = Object.keys(t.item.composition)[0];
+                const color = COLORS[priElement];
+
+                let controlsHtml = '';
+                if (state.phase === 1) {
+                    // Mobile Optimized vertical tumbler
+                    controlsHtml = `
+                        <div class="flex flex-col items-center mr-2 bg-black/80 rounded border border-gray-700 shadow-inner">
+                            <button onclick="adj(${i}, 1)" class="text-white hover:bg-cyan-900 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-t text-xl md:text-2xl active:bg-cyan-500 bg-gray-900">+</button>
+                            <span class="text-xl md:text-3xl font-bold w-8 md:w-10 text-center py-1 bg-black text-white">${t.val}</span>
+                            <button onclick="adj(${i}, -1)" class="text-white hover:bg-cyan-900 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-b text-xl md:text-2xl active:bg-cyan-500 bg-gray-900">-</button>
+                        </div>
+                    `;
+                } else {
+                    controlsHtml = `<div class="mr-2 ml-1 text-2xl md:text-4xl font-bold text-gray-300 text-center">${t.val}</div>`;
+                }
+
+                container.innerHTML += `
+                    <div class="flex items-center bg-gray-900/60 p-2 md:p-3 rounded-lg border-2 ${state.phase===1 ? 'border-gray-700 hover:border-cyan-500' : 'border-gray-800'} transition-colors">
+                        ${controlsHtml}
+                        <span class="text-3xl md:text-5xl" style="color:${color}; text-shadow: 0 0 10px ${color};">${t.item.display}</span>
+                    </div>
+                `;
+                const target = t.isReactant ? left : right;
+                for(let [el, count] of Object.entries(t.item.composition)) target[el] = (target[el]||0) + count*t.val;
+            });
+
+            if (state.phase === 1) {
+                const balanced = Object.keys({...left, ...right}).every(k => left[k] === right[k]);
+                const gcdVal = vals.length > 0 ? getArrayGCD(vals) : 1;
+                
+                const status = document.getElementById('quota-status');
+                const btnStart = document.getElementById('btn-start');
+
+                if (balanced) {
+                    if (gcdVal > 1) {
+                        status.innerText = 'REDUCE RATIO!';
+                        status.className = 'text-xl md:text-2xl font-bold text-yellow-400 tracking-widest animate-pulse text-center';
+                        btnStart.style.display = 'none';
+                    } else {
+                        status.innerText = 'BALANCED';
+                        status.className = 'text-xl md:text-2xl font-bold text-green-400 tracking-widest text-center';
+                        btnStart.style.display = 'block';
+                    }
+                } else {
+                    status.innerText = 'UNBALANCED';
+                    status.className = 'text-xl md:text-2xl font-bold text-red-500 tracking-widest text-center';
+                    btnStart.style.display = 'none';
+                }
+                document.getElementById('controls-right').style.display = 'flex';
+            } else {
+                document.getElementById('controls-right').style.display = 'none';
+            }
+        }
+
+        window.adj = (i, d) => {
+            enableAudio();
+            const tumbler = state.tumblers[i];
+            if (tumbler.val + d < 1) return;
+            tumbler.val += d;
+
+            if (tumbler.isReactant) {
+                if (d > 0) {
+                    let parts = spawnMolecule(tumbler.item.formula, 100 + Math.random()*(state.width-200), 100 + Math.random()*(state.height-300));
+                    state.reactantGroups.push({ formula: tumbler.item.formula, particles: parts });
+                } else if (d < 0) {
+                    const indexToRemove = state.reactantGroups.map(g => g.formula).lastIndexOf(tumbler.item.formula);
+                    if (indexToRemove !== -1) {
+                        const group = state.reactantGroups.splice(indexToRemove, 1)[0];
+                        state.particles = state.particles.filter(p => !group.particles.includes(p));
+                        state.bonds = state.bonds.filter(b => !group.particles.includes(b.p1) && !group.particles.includes(b.p2));
+                        updateMoleculeIds();
+                    }
+                }
+            }
+            renderEquation();
+        };
+
+        function enterPhase2() {
+            enableAudio();
+            state.phase = 2;
+            document.getElementById('phase-title').innerText = '[ PHASE 2: SYNTHESIS ]';
+            renderEquation();
+        }
+
+        // --- WIN CONDITION ---
+        function getFormulaString(composition) { return Object.keys(composition).sort().map(k => `${k}${composition[k]}`).join(''); }
+
+        function checkWinCondition() {
+            if(state.phase !== 2) return;
+            updateMoleculeIds();
+            const groups = {};
+            state.particles.forEach(p => {
+                if(!groups[p.moleculeId]) groups[p.moleculeId] = {};
+                groups[p.moleculeId][p.element] = (groups[p.moleculeId][p.element] || 0) + 1;
+            });
+
+            const currentMols = Object.values(groups).map(comp => getFormulaString(comp)).sort();
+            const targetMols = [];
+            state.tumblers.forEach(t => {
+                if(!t.isReactant) {
+                    for(let i=0; i<t.val; i++) targetMols.push(getFormulaString(t.item.composition));
+                }
+            });
+            targetMols.sort();
+
+            if(currentMols.length === targetMols.length && currentMols.every((val, index) => val === targetMols[index])) {
+                state.phase = 3; playWin();
+                document.getElementById('level-complete').style.display = 'flex';
+                setTimeout(() => {
+                    const levels = state.mode === 'inorganic' ? LEVELS_INORGANIC : LEVELS_ORGANIC;
+                    if (state.levelIdx + 1 >= levels.length) {
+                        alert("CAMPAIGN COMPLETE! Master Synthesizer Status Achieved.");
+                        abortToMenu();
+                    } else {
+                        document.getElementById('controls-right').style.display = 'flex';
+                        startLevel(state.levelIdx + 1);
+                    }
+                }, 3000);
+            }
+        }
+
+        // --- GAME LOOP ---
+        function loop() {
+            state.globalTime++;
+            ctx.fillStyle = '#050505'; ctx.fillRect(0,0,state.width,state.height);
+            
+            state.bgParticles.forEach(bg => { bg.update(state.globalTime); bg.draw(); });
+
+            const physicsSteps = state.phase === 0 ? 1 : 3;
+            for(let i=0; i<physicsSteps; i++) {
+                if (state.phase > 0) state.bonds.forEach(b => b.update());
+                resolveCollisions();
+                state.particles.forEach(p => p.update());
+            }
+
+            if (state.phase > 0) {
+                state.bonds.forEach(b => {
+                    const dx = b.p2.x - b.p1.x; const dy = b.p2.y - b.p1.y;
+                    const angle = Math.atan2(dy, dx);
+                    const ox = Math.sin(angle) * 7; const oy = -Math.cos(angle) * 7;
+
+                    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+                    if(state.phase === 2) { ctx.shadowBlur = 8; ctx.shadowColor = '#ffffff'; }
+
+                    if (b.order === 1) {
+                        ctx.beginPath(); ctx.moveTo(b.p1.x, b.p1.y); ctx.lineTo(b.p2.x, b.p2.y); ctx.stroke();
+                    } else if (b.order === 2) {
+                        ctx.beginPath(); ctx.moveTo(b.p1.x+ox, b.p1.y+oy); ctx.lineTo(b.p2.x+ox, b.p2.y+oy); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(b.p1.x-ox, b.p1.y-oy); ctx.lineTo(b.p2.x-ox, b.p2.y-oy); ctx.stroke();
+                    } else if (b.order >= 3) {
+                        ctx.beginPath(); ctx.moveTo(b.p1.x, b.p1.y); ctx.lineTo(b.p2.x, b.p2.y); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(b.p1.x+ox*2, b.p1.y+oy*2); ctx.lineTo(b.p2.x+ox*2, b.p2.y+oy*2); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(b.p1.x-ox*2, b.p1.y-oy*2); ctx.lineTo(b.p2.x-ox*2, b.p2.y-oy*2); ctx.stroke();
+                    }
+                    ctx.shadowBlur = 0;
+                });
+            }
+
+            let isBonding = false;
+            if (state.phase === 2 && state.dragTarget) {
+                let closest = null; let minDist = Infinity;
+                state.particles.forEach(p => {
+                    if (p !== state.dragTarget && p.freeValency > 0 && state.dragTarget.freeValency > 0) {
+                        let existingBond = state.bonds.find(b => (b.p1 === p && b.p2 === state.dragTarget) || (b.p2 === p && b.p1 === state.dragTarget));
+                        if (!existingBond || existingBond.order < 3) {
+                            let d = Math.hypot(p.x - state.dragTarget.x, p.y - state.dragTarget.y);
+                            if (d < p.radius + state.dragTarget.radius + 35 && d < minDist) {
+                                closest = p; minDist = d;
+                            }
+                        }
+                    }
+                });
+
+                if (closest) {
+                    if (state.bondingTarget !== closest) { state.bondingTarget = closest; state.bondProgress = 0; }
+                    state.bondProgress += 3; isBonding = true;
+                    
+                    ctx.beginPath(); ctx.arc(closest.x, closest.y, closest.radius + 18, 0, (state.bondProgress/100) * Math.PI * 2);
+                    ctx.strokeStyle = '#ffcc00'; ctx.lineWidth = 4; ctx.stroke();
+                    
+                    if (state.bondProgress >= 100) {
+                        let existingBond = state.bonds.find(b => (b.p1 === state.dragTarget && b.p2 === closest) || (b.p2 === state.dragTarget && b.p1 === closest));
+                        let midX = (state.dragTarget.x + closest.x) / 2; let midY = (state.dragTarget.y + closest.y) / 2;
+                        createSparks(midX, midY, '#00ff41', 15);
+
+                        if (existingBond) { existingBond.order++; } 
+                        else {
+                            const b = new Bond(state.dragTarget, closest, 1);
+                            state.bonds.push(b); state.dragTarget.bonds.push(b); closest.bonds.push(b);
+                        }
+                        updateMoleculeIds();
+                        state.dragTarget.x += (closest.x - state.dragTarget.x) * 0.2; state.dragTarget.y += (closest.y - state.dragTarget.y) * 0.2;
+                        playBoing(); state.bondProgress = 0; state.bondingTarget = null;
+                    }
+                }
+            }
+            if (!isBonding) { state.bondProgress = 0; state.bondingTarget = null; }
+
+            state.particles.forEach(p => p.draw());
+
+            state.sparks = state.sparks.filter(s => s.life > 0);
+            state.sparks.forEach(s => { s.update(); s.draw(); });
+
+            state.effects = state.effects.filter(e => e.alpha > 0);
+            state.effects.forEach(e => { e.update(); e.draw(); });
+
+            if (state.phase === 2 && state.globalTime % 30 === 0) checkWinCondition();
+            requestAnimationFrame(loop);
+        }
+
+        // --- INTERACTION ---
+        let lastTap = 0; let lastTapTarget = null;
+
+        function handleDown(x, y) {
+            enableAudio();
+            state.pointer.down = true; state.pointer.x = x; state.pointer.y = y;
+            let target = null;
+            state.particles.forEach(p => { if(Math.hypot(p.x - x, p.y - y) < p.radius*1.5) target = p; });
+            state.dragTarget = target;
+            
+            if(state.phase === 2 && target) {
+                let now = Date.now();
+                if (target === lastTapTarget && now - lastTap < 350) {
+                    if (target.bonds.length > 0) {
+                        target.bonds.forEach(b => {
+                            let other = b.p1 === target ? b.p2 : b.p1;
+                            let midX = (target.x + other.x) / 2; let midY = (target.y + other.y) / 2;
+                            createSparks(midX, midY, '#ffcc00', 12);
+                            
+                            other.bonds = other.bonds.filter(ob => ob !== b);
+                            const ang = Math.atan2(other.y - target.y, other.x - target.x);
+                            other.x += Math.cos(ang) * 15; other.y += Math.sin(ang) * 15;
+                        });
+                        
+                        state.bonds = state.bonds.filter(b => b.p1 !== target && b.p2 !== target);
+                        target.bonds = []; updateMoleculeIds(); playPop();
+                        state.effects.push(new PopEffect(target.x, target.y, '#ffffff'));
+                    }
+                    target = null;
+                }
+                lastTapTarget = target; lastTap = now;
+            }
+        }
+        function handleMove(x, y) { state.pointer.x = x; state.pointer.y = y; }
+        function handleUp() { state.pointer.down = false; state.dragTarget = null; state.bondProgress = 0; }
+
+        window.addEventListener('mousedown', e => handleDown(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => handleMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', handleUp);
+        
+        window.addEventListener('touchstart', e => {
+            if(e.target.tagName !== 'BUTTON') { // Allow buttons to be clicked
+               handleDown(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, {passive:false});
+        window.addEventListener('touchmove', e => { 
+            if(state.dragTarget) e.preventDefault(); 
+            handleMove(e.touches[0].clientX, e.touches[0].clientY); 
+        }, {passive:false});
+        window.addEventListener('touchend', handleUp);
+
+        // Initiate Audio context trigger on first interaction anywhere
+        document.body.addEventListener('click', enableAudio, { once: true });
+        document.body.addEventListener('touchstart', enableAudio, { once: true });
+
+        window.onload = () => {
+            initBgParticles();
+            initMainMenuParticles();
+            loop();
+        };
+    </script>
+</body>
+</html>
