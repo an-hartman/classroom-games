@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trolley Collisions | IGCSE Physics</title><style>
+:root{font:16px/1.45 Arial,sans-serif;color:#281f26;background:#f9f2e8;--paper:#fffaf4;--ink:#281f26;--soft:#634e55;--line:#dfd0c6;--a:#a73536;--b:#245b59;--plum:#41263b}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(15px,3vw,32px)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{color:var(--soft);text-transform:uppercase;letter-spacing:.14em;font-size:.71rem;font-weight:bold}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:.2em 0 .13em;letter-spacing:-.05em}p{margin:.4em 0}header p,.muted{color:var(--soft)}nav,.actions,.mode,.presets{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:inherit;background:#fffaf4;border:1px solid #a68f8e;border-radius:12px;min-height:44px;padding:7px 13px;cursor:pointer;font-weight:bold}button:hover{background:#f3e6de}button[aria-pressed=true],button.primary{background:var(--plum);border-color:var(--plum);color:white}button[disabled]{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #6e4aa1;outline-offset:2px}section.card,.stage{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 15px #7c50440e}.stage{margin-bottom:14px}.scenehead,.stagefooter{padding:11px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.scenehead{background:#f7e7d8;border-bottom:1px solid #e7d1c5}.stagefooter{border-top:1px solid #e7d1c5}#phase{font-weight:bold}.track{width:100%;display:block;background:#f4e0d5;aspect-ratio:840/220;min-height:139px} .legend{font-size:.82rem;color:var(--soft)}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}.card{padding:clamp(12px,2vw,20px)}h2{font-size:1.21rem;margin:0 0 .5em}h3{font-size:1rem;margin:0 0 .25em}.presets{margin:10px 0}.presets button{font-size:.84rem}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cart{border:1px solid var(--line);border-radius:13px;padding:9px;min-width:0}.cart.a{background:#f9e2da}.cart.b{background:#dff0e8}.aName{color:var(--a)}.bName{color:var(--b)}label{display:block;font-size:.86rem;color:#49363e;margin:5px 0}output{font-weight:bold;white-space:nowrap}input[type=range]{display:block;width:100%;min-height:32px;margin:0;accent-color:var(--plum)}table{border-collapse:collapse;width:100%;font-size:.91rem;line-height:1.25;margin:10px 0}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.total{font-weight:bold;background:#f4eae3}summary{padding:8px 0;cursor:pointer;font-weight:bold}#question{font-size:clamp(1rem,3.4vw,1.3rem);padding:12px 0;max-width:42rem}#quiz{max-width:700px;margin:auto}#quiz input{font:inherit;padding:10px 12px;max-width:170px;border:1px solid #a68f8e;border-radius:11px;color:var(--ink);min-height:44px}#feedback{min-height:1.6em;font-weight:bold;color:var(--plum)}#solution{padding:12px;background:#f1e9f3;border-radius:12px}footer{color:var(--soft);font-size:.8rem;margin-top:12px}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.scenehead,.stagefooter{padding:8px 10px}.controls{gap:6px}.cart{padding:7px}.legend{font-size:.78rem}}
+.signedinput{margin-top:2px;width:5.5ch;min-height:39px;text-align:center;border:1px solid #957778;border-radius:7px;background:#fffaf4;color:var(--ink);font:inherit;font-weight:bold}#sound{font-size:.8rem}.track{height:clamp(202px,30vw,292px);background:#f4e5d7}@media(max-width:570px){.stagefooter small{font-size:.7rem}.stagefooter{gap:4px}.track{height:202px}} 
+:root{background:#eef1e7;--paper:#fffcf1;--ink:#263c36;--soft:#52665a;--line:#ccd3bd;--a:#a54e35;--b:#236768;--plum:#36574c}
+header h1{letter-spacing:-.045em}
+.stage{border-color:#adbaa5;box-shadow:0 4px 0 #d4dccc}
+.scenehead{background:#fffcf1}
+.diorama{position:relative;width:100%;height:clamp(208px,30vw,320px);background:#cfe5df;isolation:isolate}
+.diorama canvas,.diorama svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.diorama svg{pointer-events:none}
+.diorama text{font-size:14px;paint-order:stroke;stroke:#edf2dc;stroke-width:3px;stroke-linejoin:round}
+.diorama #arA{fill:#97402b;stroke:#97402b}.diorama #arB{fill:#245960;stroke:#245960}
+.stagefooter small{color:#59695d}
+
+[hidden]{display:none!important}
+.prediction{margin-bottom:12px;border-top:4px solid #678c76}
+.prediction-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#challengeType{font-size:.74rem;color:#385849;background:#e6eee1;padding:3px 9px;border-radius:999px;font-weight:bold}
+#predictSetup{margin:.6rem 0 .45rem}#predictQuestion{display:block;font-weight:bold;margin:0 0 8px}
+.prediction-row{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}
+.number-box{display:flex;min-height:44px;align-items:center;border:1px solid #a5b3a1;border-radius:8px;gap:5px;background:#fffef7;padding-right:8px}
+.number-box:focus-within{outline:2px solid #567960;outline-offset:1px}
+#prediction{font:700 17px Arial;color:var(--ink);background:transparent;border:0;padding:9px;width:6.2ch;text-align:center;outline:none}
+#prediction[aria-invalid]{color:#902b29}
+#predictSign{min-height:38px;min-width:38px;padding:3px 8px;border:0;border-radius:5px;background:#ecf0e4;font-size:1.05rem}
+#predictUnits{font-size:.82rem;white-space:nowrap}
+#predictHint{display:block;margin-top:5px;color:var(--soft)}
+#predictError{display:block;color:#902b29;font-weight:bold}
+.prediction-result{margin-top:12px;border-left:4px solid #678c76}
+.prediction-result p{margin:.45rem 0 .75rem}
+.experiment-grid:has(#freeControls[hidden]){grid-template-columns:1fr}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:480px){header{margin-bottom:10px;gap:8px}header p{display:none}.prediction{padding:12px}#predictSetup{font-size:.9rem}.prediction-row .primary{flex:1}.prediction-row button{min-height:44px}}
+</style></head><body><main>
+<header><div><div class="eyebrow">IGCSE PHYSICS · MOMENTUM</div><h1>Trolley Collisions</h1><p>Can you predict what happens when the trolleys meet?</p></div><nav aria-label="Activity mode"><button id="challengeTab" aria-pressed="true">Challenge</button><button id="labTab" aria-pressed="false">Free lab</button><button id="quizTab" aria-pressed="false">Quiz</button></nav></header>
+<div id="lab">
+<section id="predictPanel" class="card prediction" aria-labelledby="predictQuestion">
+ <div class="prediction-meta"><span id="challengeNumber" class="eyebrow"></span><span id="challengeType"></span></div>
+ <p id="predictSetup"></p>
+ <form id="predictForm" novalidate>
+  <label for="prediction" id="predictQuestion"></label>
+  <div class="prediction-row">
+   <div class="number-box"><input id="prediction" type="text" inputmode="decimal" autocomplete="off" aria-describedby="predictUnits predictHint" maxlength="12" placeholder="?" /><button type="button" id="predictSign" aria-label="Change the sign of your answer">±</button><span id="predictUnits"></span></div>
+   <button class="primary" id="predictRun" type="submit">Run &amp; check</button>
+   <button id="anotherTrial" type="button" hidden>Next challenge</button>
+  </div>
+  <small id="predictHint">Use − for left. Round to 2 decimal places if needed.</small>
+  <small id="predictError" role="status"></small>
+ </form>
+</section>
+<section class="stage" aria-label="Trolley track">
+<div class="scenehead"><div id="phase" role="status">Ready to launch</div><div class="legend"><strong>Right → is positive</strong> · Left ← is negative</div></div>
+<div class="diorama">
+<canvas id="cartCanvas" aria-hidden="true"></canvas>
+<svg id="scene" viewBox="0 0 840 220" role="img" aria-label="Two trolleys on a wooden track over a river. Coral trolley A starts left of teal trolley B. Arrows show their motion." xmlns="http://www.w3.org/2000/svg">
+<g id="arA" fill="#862b38" stroke="#862b38"><line stroke-width="3"/><path/><text stroke="none" text-anchor="middle" font-size="18" font-family="Arial" font-weight="bold"/></g>
+<g id="arB" fill="#18544e" stroke="#18544e"><line stroke-width="3"/><path/><text stroke="none" text-anchor="middle" font-size="18" font-family="Arial" font-weight="bold"/></g>
+</svg></div>
+<div class="stagefooter"><div class="actions"><button id="run" class="primary">Run collision</button><button id="reset">Reset</button><button id="sound" aria-pressed="true" aria-label="Collision sound">Sound on</button></div><button id="arrowMode" aria-pressed="false">Arrows: velocity</button><small>Idealised track · negligible external force</small></div>
+</section>
+<div class="sr-only" id="resultAnnouncement" role="status"></div>
+<section id="predictionResult" class="card prediction-result" aria-labelledby="resultHeading" hidden>
+ <h2 id="resultHeading" tabindex="-1"></h2><p id="resultDetail"></p><p id="resultWorking"></p>
+ <button id="nextFromResult" class="primary" type="button">Next challenge</button>
+</section>
+<div class="grid experiment-grid"><section id="freeControls" class="card"><h2>Set the trolleys</h2><div class="mode" aria-label="Collision type"><button id="elastic" aria-pressed="true">Spring · elastic</button><button id="stick" aria-pressed="false">Magnet · stick</button></div><div class="presets" aria-label="Example setups"><button id="swap">Equal-mass bump</button><button id="head">Head-on</button><button id="chase">Chase</button></div>
+<div class="controls"><div class="cart a"><h3 class="aName">A · Coral</h3><label for="ma">Mass <output id="maOut" for="ma"></output></label><input id="ma" type="range" min="1" max="6" step="1" value="2"><label for="ua">Velocity <strong>v<sub>A</sub></strong> <output id="uaOut" for="ua"></output></label><input id="ua" type="range" min="-5" max="5" step="0.5" value="3"><input class="signedinput" id="uaEntry" type="text" inputmode="text" maxlength="4" aria-label="Signed velocity of trolley A in metres per second"> <small>m/s</small></div><div class="cart b"><h3 class="bName">B · Sage</h3><label for="mb">Mass <output id="mbOut" for="mb"></output></label><input id="mb" type="range" min="1" max="6" step="1" value="2"><label for="ub">Velocity <strong>v<sub>B</sub></strong> <output id="ubOut" for="ub"></output></label><input id="ub" type="range" min="-5" max="5" step="0.5" value="0"><input class="signedinput" id="ubEntry" type="text" inputmode="text" maxlength="4" aria-label="Signed velocity of trolley B in metres per second"> <small>m/s</small></div></div></section>
+<section id="momentumCard" class="card"><h2>Compare momentum</h2><p><strong>p = mv</strong>. Use signed velocities when you add the two momenta.</p>
+<table aria-label="Signed momentum in kilogram metres per second"><thead><tr><th>kg m/s</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th class="aName">A · p<sub>A</sub></th><td id="pa0"></td><td id="pa1"></td></tr><tr><th class="bName">B · p<sub>B</sub></th><td id="pb0"></td><td id="pb1"></td></tr><tr class="total"><th>Total</th><td id="pt0"></td><td id="pt1"></td></tr></tbody></table>
+<p id="conclusion" class="muted">Run the track to see what changes.</p><details><summary>Extension: energy and relative speed</summary><p id="extra" class="muted"></p></details></section></div></div>
+<section id="quiz" class="card" hidden><div class="eyebrow" id="progress"></div><h2>Momentum check</h2><p class="muted">Take right as positive. Neglect external forces.</p><div id="question"></div><form id="answer"><label for="entry">Your answer <span id="unit"></span></label><div class="actions"><input id="entry" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rounding"><button class="primary" id="check" type="submit">Check</button></div></form><small id="rounding">Include the sign where needed. Round to 2 decimal places if needed.</small><p id="feedback" role="status"></p><p id="solution" hidden></p><div class="actions"><button id="reveal">Show solution</button><button id="next" hidden>Next question</button></div></section>
+<footer>Cambridge IGCSE Physics (0625) · Supplement: momentum and conservation of momentum in one dimension. Not an official Cambridge resource.</footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), ids=['ma','mb','ua','ub'];
+const pretty=v=>String(Math.round(v*100)/100).replace('-','−');
+const signed=v=>v>.0049?'+'+pretty(v):pretty(v);
+const dir=v=>v>.0049?' →':v<-.0049?' ←':'';
+let mode='elastic', state='ready', raf=0, model, activeTab='';
+function solve(a,b,u,w,kind) {
+ const total=a*u+b*w, close=u>w;
+ if(!close)return{a,b,u,w,v:u,z:w,total,close,kind};
+ const shared=total/(a+b);
+ const v=kind==='stick'?shared:shared-b*(u-w)/(a+b), z=kind==='stick'?shared:shared+a*(u-w)/(a+b);
+ return {a,b,u,w,v,z,total,close,kind};
+}
+function read(){return solve(...ids.map(id=>Number($(id).value)),mode);}
+const touch=1.28;
+let place, arrowMode=false, lastScene, soundOn=true, quizSound=false, audioCtx, audioReady;
+function unlockAudio(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return;
+ try{
+  audioCtx=audioCtx||new Audio();
+  audioReady=audioCtx.state==='running'?Promise.resolve():audioCtx.resume().catch(()=>{});
+ }catch{}
+}
+function magnetClink(){
+ const at=audioCtx.currentTime+.008;
+ // Several brief, inharmonic resonances give a metallic contact rather than a beep.
+ for(const [frequency,level,decay] of [[680,.14,.058],[1340,.17,.083],[2170,.10,.067],[3280,.045,.036],[4910,.018,.024]]){
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.frequency.value=frequency;g.gain.setValueAtTime(.0001,at);
+  g.gain.linearRampToValueAtTime(level,at+.0018);
+  g.gain.exponentialRampToValueAtTime(.0001,at+decay);
+  o.connect(g);g.connect(audioCtx.destination);o.start(at);o.stop(at+decay+.005);
+ }
+}
+function tone(type){
+ const quiz=type==='ok'||type==='retry';
+ if(!soundOn||(quiz&&!quizSound)||!audioCtx)return;
+ if(audioCtx.state!=='running'){
+  audioReady?.then(()=>{if(soundOn&&(!quiz||quizSound)&&audioCtx.state==='running'&&type==='stick')magnetClink();});
+  return;
+ }
+ if(type==='stick'){magnetClink();return;}
+ const now=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ const pairs={spring:[450,120],ok:[480,760],retry:[290,180]};
+ o.type='sine';o.frequency.setValueAtTime(pairs[type][0],now);o.frequency.exponentialRampToValueAtTime(pairs[type][1],now+.16);
+ g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.045,now+.022);g.gain.exponentialRampToValueAtTime(.001,now+.23);
+ o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.24);
+}
+$('sound').onclick=()=>{
+ soundOn=!soundOn;quizSound=soundOn;
+ if(soundOn)unlockAudio();
+ $('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',soundOn);
+};
+// Set up the starting positions once, so the same fixed camera can show the full run.
+function framing(r){
+ const vmax=Math.max(1,Math.abs(r.u),Math.abs(r.w)), close=r.u-r.w;
+ const gap=r.close?touch+Math.min(1.32,close*1.30/vmax):1.8;
+ const t=r.close?(gap-touch)/close:1.05/vmax;
+ const after=r.close?Math.min(.63,.83/Math.max(1,Math.abs(r.v),Math.abs(r.z))):0;
+ const a=r.u*t,b=gap+r.w*t;
+ const lo=Math.min(0,gap,a,b,a+r.v*after,b+r.z*after),hi=Math.max(0,gap,a,b,a+r.v*after,b+r.z*after);
+ const origin=-(lo+hi)/2;
+ return {t,after,a0:origin,b0:origin+gap,cA:a+origin,cB:b+origin};
+}
+function arrow(id,x,y,v){
+ const g=$(id),l=g.querySelector('line'),p=g.querySelector('path'),q=g.querySelector('text');
+ const sign=Math.sign(v), len=(20+Math.min(Math.abs(v)/(arrowMode?5:1),8)*7)*sign, start=x+6*sign,end=x+len;
+ l.setAttribute('x1',start);l.setAttribute('x2',end);l.setAttribute('y1',y);l.setAttribute('y2',y);
+ p.setAttribute('d',sign?'M'+end+' '+y+' l'+(-10*sign)+' -5 v10 z':'');
+ q.setAttribute('x',Math.min(+g.dataset.width-68,Math.max(68,x)));q.setAttribute('y',y-8);q.textContent='';const tag=(value,sub)=>{const n=document.createElementNS('http://www.w3.org/2000/svg','tspan');n.textContent=value;if(sub){n.setAttribute('baseline-shift','sub');n.setAttribute('font-size','13');}q.append(n);};tag(arrowMode?'p':'v');tag(id.at(-1),true);tag(' '+signed(v)+(arrowMode?' kg m/s':' m/s'));
+}
+// Orthographic 3D projection with a fixed eye relative to the track.
+const landscape=$('cartCanvas'), scene=$('scene'), art=landscape.getContext('2d');
+const backdrop=document.createElement('canvas');
+let ctx=art, W=360,H=230,S=65,Y=147,dpr=1,drawnSize='';
+const p3=(x,y,z)=>[W*.5+S*(x-.34*z),Y-S*(.86*y-.43*z)];
+const P=([x,y,z])=>p3(x,y,z);
+const fill=(pts,color)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();};
+const poly=(pts,color)=>fill(pts.map(P),color);
+const line=(pts,color,w)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();};
+const ellipse=(x,y,a,b,color)=>{ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();};
+const box=(x0,x1,y0,y1,z0,z1,c)=>{
+ poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],c[2]);
+ poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],c[1]);
+ poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],c[0]);
+};
+function backdropArt(){
+ const F=(pts,col)=>fill(pts.map(([x,y])=>[x*W,y*H]),col);
+ ctx.fillStyle='#cfe5df';ctx.fillRect(0,0,W,H);
+ // A layered valley: blue ridgeline, ochre cuts, and a winding strip of water.
+ F([[0,.47],[0,.346],[.12,.29],[.23,.19],[.34,.26],[.42,.33],[.60,.24],[.68,.14],[.81,.20],[.90,.29],[1,.25],[1,.6]],'#a7c0b7');
+ F([[.12,.29],[.23,.19],[.19,.32],[.32,.40],[0,.52],[0,.346]],'#bad0c1');
+ F([[.57,.37],[.68,.14],[.73,.25],[.90,.29],[1,.25],[1,.48]],'#8eaea6');
+ F([[0,.46],[.17,.35],[.33,.36],[.43,.45],[.65,.42],[.84,.32],[1,.33],[1,.83],[0,.78]],'#a7b889');
+ F([[0,.46],[.15,.42],[.27,.42],[.36,.55],[.46,.61],[.27,.68],[0,.73]],'#87a276');
+ F([[1,.33],[.84,.32],[.77,.43],[.95,.53],[1,.50]],'#b3c694');
+ F([[1,.53],[.94,.53],[.75,.49],[.59,.48],[.42,.50],[.52,.52],[.74,.54],[.64,.60],[.34,.65],[.13,.79],[.33,.99],[.86,1],[.52,.81],[.79,.72],[.94,.63]],'#79aeb0');
+ F([[.38,.63],[.64,.60],[.74,.54],[.56,.51],[.75,.52],[.83,.54],[.71,.65],[.42,.71],[.30,.82],[.49,.99],[.32,1],[.13,.79]],'#91bdba');
+ F([[0,.75],[.13,.72],[.24,.70],[.15,.80],[.27,.92],[.39,1],[0,1]],'#b8be8f');
+ F([[0,.86],[.11,.83],[.22,.90],[.32,1],[0,1]],'#8eaa77');
+ F([[1,.59],[.93,.64],[.85,.73],[.68,.79],[.72,.87],[.90,1],[1,1]],'#a9b782');
+ F([[1,.81],[.86,.79],[.78,.88],[.90,1],[1,1]],'#8a9e70');
+ const shrubs=[[.045,.49,.078],[.104,.44,.061],[.155,.43,.045],[.91,.47,.077],[.952,.48,.094],[.88,.45,.039],[.10,.851,.108],[.041,.894,.096],[.20,.934,.047],[.917,.875,.087],[.969,.916,.11]];
+ for(const [nx,ny,h] of shrubs){const x=nx*W,y=ny*H,b=h*H;
+  ellipse(x+.32*b,y+.018*H,.54*b,.13*b,'#455c462b');
+  fill([[x-b*.05,y],[x+b*.06,y],[x+b*.06,y-b*.62],[x-b*.08,y-b*.62]],'#7e6950');
+  fill([[x-b*.47,y-b*.32],[x-b*.18,y-b*.77],[x+.07*b,y-b],[x+b*.47,y-b*.31],[x+b*.14,y-b*.22]],'#567452');
+  fill([[x-b*.47,y-b*.32],[x-b*.18,y-b*.77],[x+.07*b,y-b],[x+b*.06,y-b*.4]],'#6f8d59');
+ }
+ for(const [nx,ny,q] of [[.11,.92,6],[.14,.93,9],[.18,.86,9],[.93,.92,11],[.89,.95,7],[.81,.94,5]]){
+  const x=nx*W,y=ny*H,s=q*H/230;
+  fill([[x-s,y],[x-.47*s,y-.66*s],[x+.48*s,y-.83*s],[x+s,y]],'#aca38a');
+  fill([[x-s,y],[x+.48*s,y-.83*s],[x+.16*s,y]],'#c6bda4');
+ }
+ // Rail bed and wooden trestle are in the same 3D projection as the trolleys.
+ for(let x=-7;x<7;x+=1.27){
+  poly([[x-.05,-.92,.53],[x+.05,-.94,.53],[x+.80,-.10,.53],[x+.70,-.10,.53]],'#966d52');
+  box(x-.055,x+.055,-.98,-.13,.51,.63,['#cfad79','#b18a62','#876449']);
+ }
+ box(-10,10,-.24,-.07,-.69,.69,['#d8bc91','#b8946e','#926e53']);
+ box(-10,10,-.095,-.04,-.62,.62,['#deca9f','#c2a17a','#a37e5f']);
+ for(let x=-9;x<9;x+=.32)box(x-.035,x+.035,-.04,0,-.57,.57,['#be9c75','#a38466','#9b805f']);
+ for(const z of [-.31,.31])box(-9,9,-.025,.012,z-.04,z+.04,['#7f8e87','#526563','#747d73']);
+}
+const clay=[['#efaa61','#dc7950','#b95644'],['#9acbc3','#62a5a3','#487f81']];
+const shell=[['#ffd29a','#e09259','#c26948'],['#b5ddd4','#81bab5','#619d9e']];
+const under=['#788681','#4d6263','#384e54'];
+const steel=['#c7d7ce','#8da5a6','#617a85'];
+function tire(x,z,roll,far=false){
+ const r=.114, rr=.069,y=.125;
+ const ring=(rad,zz)=>Array.from({length:12},(_,i)=>{const a=roll+i*Math.PI/6;return [x+Math.cos(a)*rad,y+Math.sin(a)*rad,zz];});
+ const f=ring(r,z), b=ring(r,z-.07);
+ for(let i=0;i<12;i++){const j=(i+1)%12;poly([f[i],f[j],b[j],b[i]],f[i][1]+f[j][1]>.25?'#59696b':'#2f4348');}
+ poly(f,far?'#4a5c5c':'#293f46');poly(ring(rr,z+.001),far?'#707f78':'#acc0b9');
+ const hub=[x,y,z+.002];
+ for(let i=0;i<3;i++){
+  const a=roll+i*2*Math.PI/3;
+  poly([hub,[x+.062*Math.cos(a-.22),y+.062*Math.sin(a-.22),z+.001],[x+.062*Math.cos(a+.22),y+.062*Math.sin(a+.22),z+.001]],'#5b777c');
+ }
+ const [hx,hy]=P(hub);ellipse(hx,hy,Math.max(1,S*.022),Math.max(1,S*.018),'#e8e8cf');
+}
+function cart(x,m,i){
+ const roll=-x/.114,c=clay[i],cap=shell[i];
+ for(const w of [-.255,.238])tire(x+w,-.27,roll,true);
+ box(x-.403,x+.403,.153,.237,-.275,.275,under);
+ box(x-.403,x+.403,.222,.343,-.268,.268,c);
+ // Bevelled corners favour two readable colour planes over chrome highlights.
+ poly([[x-.403,.343,.268],[x+.403,.343,.268],[x+.365,.43,.213],[x-.365,.43,.213]],cap[1]);
+ poly([[x+.403,.343,-.268],[x+.403,.343,.268],[x+.365,.43,.213],[x+.365,.43,-.213]],cap[2]);
+ poly([[x-.365,.43,-.213],[x+.365,.43,-.213],[x+.365,.43,.213],[x-.365,.43,.213]],cap[0]);
+ const n=.452+(.028*m);
+ box(x-.193,x+.193,.431,n,-.177,.177,i===0?['#ffe4ab','#efbc7f','#c18152']:['#dcf0e1','#add1c7','#76aba8']);
+ for(const w of [-.255,.238])tire(x+w,.315,roll);
+ const [lx,ly]=p3(x-.012,.29,.282);
+ ctx.fillStyle='#fff8e5';ctx.font='800 '+Math.max(12,S*.195)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i===0?'A':'B',lx,ly);
+}
+function magnet(x,face,i){
+ // Flat horseshoe sitting on its end bracket. Two steel pole faces in one x plane.
+ const h=.318, top=.436, z=.132, pole=.096;
+ const c=i===0?['#e58372','#b45a51','#8d4b45']:['#83b8cf','#5591aa','#406b85'];
+ const X=d=>x+face*d;
+ const block=(a,b,y0,y1,z0,z1,col)=>box(Math.min(X(a),X(b)),Math.max(X(a),X(b)),y0,y1,z0,z1,col);
+ block(.388,.474,.272,.354,-.11,.11,steel);
+ const outline=[[.585,-z-pole/2],[.494,-z-pole/2],[.446,-.124],[.419,-.064],[.419,.064],[.446,.124],[.494,z+pole/2],[.585,z+pole/2],[.585,z-pole/2],[.505,z-pole/2],[.487,.059],[.487,-.059],[.505,-z+pole/2],[.585,-z+pole/2]];
+ for(let j=0;j<outline.length;j++){
+  const [a,b]=outline[j],[d,e]=outline[(j+1)%outline.length];
+  poly([[X(a),h,b],[X(d),h,e],[X(d),top,e],[X(a),top,b]],j===5?c[2]:c[1]);
+ }
+ poly(outline.map(([a,b])=>[X(a),top,b]),c[0]);
+ for(const z0 of [-z,z])block(.56,.64,h,top,z0-pole/2,z0+pole/2,steel);
+}
+function coil(x1,x2,compression){
+ const y=.358, start=x1+.428, end=x1+.686-.12*compression, hit=x2-.560;
+ box(x2-.56,x2-.389,.307,.410,-.083,.083,steel);
+ box(x2-.562,x2-.523,.274,.435,-.13,.13,under);
+ line([p3(start,y,0),p3(end,y,0)],'#52696c',S*.039);
+ const f=t=>[start+(end-start)*t,y+.094*Math.cos(t*Math.PI*9),.106*Math.sin(t*Math.PI*9)];
+ for(let j=0;j<64;j++){
+  const a=f(j/64),b=f((j+1)/64);
+  line([P(a),P(b)],a[1]>y?'#d8e4d9':'#789298',Math.max(1.6,S*.035));
+ }
+ box(start-.03,start+.018,.267,.449,-.113,.113,steel);
+ box(end-.011,end+.032,.271,.442,-.111,.111,steel);
+ scene.dataset.spring=(end-start).toFixed(3);scene.dataset.contactGap=(hit-end-.032).toFixed(4);
+}
+function draw(x1,x2,v,z,hit,compression=0){
+ lastScene=[x1,x2,v,z,hit,compression];
+ const w=landscape.clientWidth,h=landscape.clientHeight;
+ if(!w||!h)return;
+ if(drawnSize!==w+'×'+h){
+  drawnSize=w+'×'+h;W=w;H=h;dpr=Math.min(window.devicePixelRatio||1,2);
+  S=Math.min(W/5.35,H/3.4);Y=H*.658;
+  landscape.width=backdrop.width=Math.round(W*dpr);landscape.height=backdrop.height=Math.round(H*dpr);
+  ctx=backdrop.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);backdropArt();
+  ctx=art;art.setTransform(dpr,0,0,dpr,0,0);
+  scene.setAttribute('viewBox','0 0 '+W+' '+H);
+ }
+ art.drawImage(backdrop,0,0,W,H);
+ for(const x of [x1,x2]){const [px,py]=p3(x,.012,.17);
+  ellipse(px+.08*S,py+.035*S,.49*S,.11*S,'#37474329');}
+ cart(x1,model.a,0);cart(x2,model.b,1);
+ if(model.kind==='stick'){magnet(x1,1,0);magnet(x2,-1,1);scene.dataset.contactGap=(x2-x1-1.28).toFixed(4);}
+ else coil(x1,x2,compression);
+ scene.dataset.phase=hit?'contact':state;
+ scene.dataset.cartA=x1.toFixed(5);scene.dataset.cartB=x2.toFixed(5);
+ $('arA').dataset.width=W;$('arB').dataset.width=W;
+ arrow('arA',p3(x1,0,0)[0],Math.round(H*.215),arrowMode?model.a*v:v);
+ arrow('arB',p3(x2,0,0)[0],Math.round(H*.36),arrowMode?model.b*z:z);
+}
+
+function meter(r,show){
+ const mp=[r.a*r.u,r.b*r.w,r.total,r.a*r.v,r.b*r.z,r.a*r.v+r.b*r.z];
+ ['pa0','pb0','pt0','pa1','pb1','pt1'].forEach((id,i)=>$(id).textContent=i<3||show?signed(mp[i])+dir(mp[i]):'—');
+ const k0=(r.a*r.u**2+r.b*r.w**2)/2,k1=(r.a*r.v**2+r.b*r.z**2)/2;
+ $('conclusion').textContent=!show?'Run the track to see what changes.':!r.close?'No collision: A does not catch B. The trolleys keep their original velocities.':r.kind==='stick'?'The trolleys stick together. The total momentum is unchanged.':'The trolleys bounce apart. The total momentum is unchanged.';
+ $('extra').textContent=!show?'Run the track to compare the values.':'Total kinetic energy: '+pretty(k0)+' J before → '+pretty(k1)+' J after. '+(!r.close?'The trolleys did not meet.':r.kind==='stick'?'Some kinetic energy is transferred to other stores, for example through deformation and heating. Relative speed of approach: '+pretty(r.u-r.w)+' m/s; the trolleys do not separate.':'Kinetic energy is conserved in this ideal elastic collision. Relative speed of approach: '+pretty(r.u-r.w)+' m/s; separation: '+pretty(r.z-r.v)+' m/s.');
+}
+function ready(){
+ cancelAnimationFrame(raf);state='ready';model=read();place=framing(model);
+ for(const id of ids){let num=Number($(id).value);$(id+'Out').textContent=id[0]==='m'?num+' kg':signed(num)+' m/s';}
+ $('elastic').setAttribute('aria-pressed',mode==='elastic');$('stick').setAttribute('aria-pressed',mode==='stick');
+ $('run').disabled=false;$('run').textContent='Run collision';$('phase').textContent='Ready to launch';
+ for(const id of ['ua','ub'])$(id+'Entry').value=signed(+$(id).value).replace('−','-');meter(model,false);draw(place.a0,place.b0,model.u,model.w,false);
+}
+function finish(r){state='done';$('phase').textContent=!r.close?'No collision':r.kind==='stick'?'After · moving together or at rest':'After · spring bounce';$('run').disabled=false;$('run').textContent='Run again';meter(r,true);markPrediction();}
+function run(){
+ if(state==='running'||activeTab==='quiz'||(activeTab==='challenge'&&prediction===null))return;
+ if(soundOn)unlockAudio();
+ const r=model=read(),f=place=framing(r);
+ state='running';$('run').disabled=true;$('phase').textContent=r.close?'Approaching…':'Gap is not closing…';meter(r,false);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){if(r.close)tone(r.kind==='stick'?'stick':'spring');draw(f.cA+r.v*f.after,f.cB+r.z*f.after,r.v,r.z,false);finish(r);return;}
+ const start=performance.now(), pre=r.close?1250:1450, pause=r.close?(r.kind==='elastic'?440:240):0, tail=r.close?950:0;
+ let last=$('phase').textContent, sounded=false;
+ function cue(s){if(s!==last){$('phase').textContent=s;last=s;}}
+ function tick(now){
+   const ms=now-start;
+   if(r.close&&ms>=pre&&!sounded){tone(r.kind==='stick'?'stick':'spring');sounded=true;}
+   if(ms<pre){const t=f.t*ms/pre;draw(f.a0+r.u*t,f.b0+r.w*t,r.u,r.w,false);}
+   else if(ms<pre+pause){cue(r.kind==='stick'?'Contact · magnets lock':'Contact · spring compresses');const shared=r.total/(r.a+r.b);
+    const compression=r.kind==='elastic'?Math.sin(Math.PI*(ms-pre)/pause):0;
+    const d=.12*compression;
+    const relative=r.kind==='elastic'?Math.cos(Math.PI*(ms-pre)/pause)*(r.u-r.w):0;
+    draw(f.cA+d*r.b/(r.a+r.b),f.cB-d*r.a/(r.a+r.b),shared+r.b*relative/(r.a+r.b),shared-r.a*relative/(r.a+r.b),true,compression);}
+   else{const t=r.close?Math.min(1,(ms-pre-pause)/tail)*f.after:0;cue(r.close?(r.kind==='stick'?'Stuck together':'Separating…'):'No collision');draw(f.cA+r.v*t,f.cB+r.z*t,r.v,r.z,false);}
+   if(ms<pre+pause+tail)raf=requestAnimationFrame(tick);else finish(r);
+ }
+ raf=requestAnimationFrame(tick);
+}
+function preset(values){ids.forEach((id,i)=>$(id).value=values[i]);ready();}
+ids.forEach(id=>$(id).oninput=ready);
+for(const id of ['ua','ub']){
+ const el=$(id+'Entry');
+ el.onchange=()=>{const raw=el.value.trim().replace('−','-'),v=Number(raw);if(raw&&Number.isFinite(v))$(id).value=Math.max(-5,Math.min(5,Math.round(v*2)/2));ready();};
+ el.onkeydown=e=>{if(e.key==='Enter'){el.blur();e.preventDefault();}};
+}
+$('arrowMode').onclick=()=>{arrowMode=!arrowMode;$('arrowMode').setAttribute('aria-pressed',arrowMode);$('arrowMode').textContent='Arrows: '+(arrowMode?'momentum':'velocity');draw(...lastScene);};
+new ResizeObserver(()=>{if(lastScene&&state!=='running')draw(...lastScene);}).observe(landscape);
+$('elastic').onclick=()=>{mode='elastic';ready();};$('stick').onclick=()=>{mode='stick';ready();};
+$('run').onclick=run;$('reset').onclick=()=>{mode='elastic';preset([2,2,3,0]);};
+$('swap').onclick=()=>{mode='elastic';preset([2,2,3,0]);};
+$('head').onclick=()=>preset([2,3,4,-2]);$('chase').onclick=()=>preset([3,2,4,1]);
+const rand=(n,m)=>n+Math.floor(Math.random()*(m-n+1));
+const template=[
+ ()=>{const a=rand(2,6),u=-rand(1,5);return [`A trolley of mass ${a} kg moves left at ${-u} m/s. Calculate its momentum.`,a*u,'kg m/s',`p = mv = ${a} × (${pretty(u)}) = ${signed(a*u)} kg m/s.`];},
+ ()=>{const a=rand(2,6),b=rand(1,5),u=rand(2,5),w=-rand(1,5),p=a*u+b*w;return [`Trolley A (${a} kg) moves right at ${u} m/s. Trolley B (${b} kg) moves left at ${-w} m/s. Calculate their total momentum before they meet.`,p,'kg m/s',`p<sub>A</sub> + p<sub>B</sub> = ${a} × ${u} + ${b} × (${pretty(w)}) = ${signed(p)} kg m/s.`];},
+ ()=>{const a=rand(1,5),b=rand(2,6),u=rand(2,5),w=-rand(1,5),p=a*u+b*w,z=p/(a+b);return [`Trolley A (${a} kg) moves right at ${u} m/s. Trolley B (${b} kg) moves left at ${-w} m/s. They collide and stick. Calculate their common velocity.`,z,'m/s',`Total momentum = ${a} × ${u} + ${b} × (${pretty(w)}) = ${signed(p)} kg m/s. Divide by the combined mass, ${a+b} kg: v = ${signed(z)} m/s.`];},
+ ()=>{const a=rand(2,6),b=rand(1,5),u=rand(2,5),w=-rand(1,5),r=solve(a,b,u,w,'elastic'),v=r.v,z=r.z;if(v>=0||Math.round(v*100)/100!==v)return template[3]();return [`A ${a} kg trolley moving right at ${u} m/s collides with a ${b} kg trolley moving left at ${-w} m/s. After the collision, A moves with velocity ${signed(v)} m/s. Calculate B’s velocity after the collision.`,z,'m/s',`Total momentum stays ${signed(a*u+b*w)} kg m/s. After impact p<sub>A</sub> = ${a} × (${pretty(v)}) = ${signed(a*v)} kg m/s. Then v<sub>B</sub> = (${signed(a*u+b*w)} − (${pretty(a*v)})) ÷ ${b} = ${signed(z)} m/s.`];},
+ ()=>{const a=rand(1,6),u=rand(1,5),w=rand(1,5),q=a*(u+w);return [`A ${a} kg trolley moves left at ${u} m/s just before a collision and right at ${w} m/s just after. Calculate its change in momentum (after minus before).`,q,'kg m/s',`p<sub>after</sub> − p<sub>before</sub> = ${a} × ${w} − ${a} × (${pretty(-u)}) = ${signed(q)} kg m/s.`];},
+ ()=>{const u=rand(2,5),w=-rand(1,5),a=rand(1,6);const same=Math.random()<.5, p=(u+w)/2;return [`Two trolleys with equal masses (${a} kg each) approach: A moves right at ${u} m/s and B left at ${-w} m/s. After they collide, A has velocity ${signed(same?p:w)} m/s and B has velocity ${signed(same?p:u)} m/s. Calculate their relative speed of separation (extension).`,same?0:u-w,'m/s',same?`Both have the same final velocity. Their relative speed is 0 m/s. They move together or both stop.`:`The gap grows as B moves right and A moves left. Relative speed = v<sub>B</sub> − v<sub>A</sub> = ${u} − (${pretty(w)}) = ${u-w} m/s.`];}
+];
+let order=[], qIndex=0, question, resolved=false;
+function reshuffle(){order=template.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=rand(0,i);[order[i],order[j]]=[order[j],order[i]];}qIndex=0;}
+function newQuestion(){
+ if(!order.length||qIndex===order.length)reshuffle();
+ question=template[order[qIndex]]();resolved=false;
+ $('progress').textContent='Question '+(qIndex+1)+' / '+order.length;
+ $('question').textContent=question[0];$('unit').textContent='('+question[2]+')';
+ $('entry').value='';$('entry').disabled=false;$('check').disabled=false;
+ $('feedback').textContent='';$('solution').hidden=true;$('solution').textContent='';
+ $('next').hidden=true;$('next').textContent=qIndex===order.length-1?'Start another round':'Next question';$('reveal').hidden=false;
+}
+function explain(correct){
+ resolved=true;$('solution').innerHTML=question[3];$('solution').hidden=false;
+ $('entry').disabled=true;$('check').disabled=true;$('next').hidden=false;$('reveal').hidden=true;
+}
+$('answer').onsubmit=event=>{
+ event.preventDefault();if(resolved)return;
+ const text=$('entry').value.trim().replace('−','-').replace(',','.'), guess=Number(text);
+ if(!text||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)||!Number.isFinite(guess)){$('feedback').textContent='Enter a number, with a minus sign if needed.';return;}
+ if(Math.abs(guess-question[1])<=.005001){$('feedback').textContent='Correct.';tone('ok');explain(true);$('next').focus();}
+ else{$('feedback').textContent='Not quite. Check the signs and try again.';tone('retry');$('entry').select();}
+};
+$('reveal').onclick=()=>{explain(false);$('feedback').textContent='Solution revealed.';$('next').focus();};
+$('next').onclick=()=>{qIndex++;newQuestion();$('entry').focus();};
+const formatList=['bounceA','bounceB','stick','bounceP','stickP'];
+const pools=Object.fromEntries(formatList.map(key=>[key,[]]));
+for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let u=-5;u<=5;u++)for(let w=-5;w<u;w++){
+ const e=solve(a,b,u,w,'elastic'), s=solve(a,b,u,w,'stick');
+ const exact=x=>Math.abs(x*100-Math.round(x*100))<1e-8;
+ if(exact(e.v)&&exact(e.z)){pools.bounceA.push(e);pools.bounceB.push(e);}
+ if(exact(s.v))pools.stick.push(s);
+ pools.bounceP.push(e);pools.stickP.push(s);
+}
+const shuffled=list=>{const q=list.slice();
+ for(let i=q.length-1;i>0;i--){const j=rand(0,i);[q[i],q[j]]=[q[j],q[i]];}return q;
+};
+let formatQueue=[], previousFormat, trial=null, trialNumber=0, prediction=null;
+const available={}, priorSetup={};
+function randomTrial(){
+ if(!formatQueue.length){
+  formatQueue=shuffled(formatList);
+  if(formatQueue[0]===previousFormat)[formatQueue[0],formatQueue[1]]=[formatQueue[1],formatQueue[0]];
+ }
+ const key=previousFormat=formatQueue.shift(), pool=pools[key];
+ if(!available[key]?.length)available[key]=shuffled(pool);
+ const bag=available[key];
+ if(bag.at(-1)===priorSetup[key]&&bag.length>1)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
+ const q=priorSetup[key]=bag.pop();
+ const quantity=key==='bounceA'?'the velocity of trolley A after the collision':key==='bounceB'?'the velocity of trolley B after the collision':key==='stick'?'the common velocity after the collision':'the total momentum after the collision';
+ const answer=key==='bounceA'||key==='stick'?q.v:key==='bounceB'?q.z:q.total;
+ const unit=key.endsWith('P')?'kg m/s':'m/s';
+ const given=key==='bounceA'?' After the collision, B has a velocity of '+signed(q.z)+' m/s.':key==='bounceB'?' After the collision, A has a velocity of '+signed(q.v)+' m/s.':'';
+ const start=(letter,mass,speed)=>letter+' ('+mass+' kg) '+(speed===0?'is stationary':'has a velocity of '+signed(speed)+' m/s');
+ const setup=start('A',q.a,q.u)+'. '+start('B',q.b,q.w)+'. They collide and '+(q.kind==='stick'?'stick.':'bounce apart.')+given;
+ const sum=q.a+' × ('+signed(q.u)+') + '+q.b+' × ('+signed(q.w)+') = '+signed(q.total)+' kg m/s.';
+ let working='Total momentum before = '+sum+' Total momentum after is the same.';
+ if(key==='stick')working+=' Divide by the combined mass: '+signed(q.total)+' ÷ '+(q.a+q.b)+' = '+signed(answer)+' m/s.';
+ if(key==='bounceA'||key==='bounceB'){
+  const known=key==='bounceA'?q.b*q.z:q.a*q.v, letter=key==='bounceA'?'B':'A', mass=key==='bounceA'?q.a:q.b;
+  working+=' Subtract trolley '+letter+'’s momentum ('+signed(known)+' kg m/s), then divide by '+mass+' kg: ['+signed(q.total)+' − ('+signed(known)+')] ÷ '+mass+' = '+signed(answer)+' m/s.';
+ }
+ return {key,q,quantity,answer,unit,setup,working};
+}
+function nextChallenge(focus=false){
+ trial=randomTrial();trialNumber++;prediction=null;
+ const q=trial.q;
+ mode=q.kind;
+ $('challengeNumber').textContent='Challenge '+trialNumber;
+ $('challengeType').textContent=q.kind==='stick'?'Inelastic · magnets':'Elastic · spring';
+ $('predictSetup').textContent=trial.setup;
+ $('predictQuestion').textContent='Calculate '+trial.quantity+'.';
+ $('predictUnits').textContent=trial.unit;$('predictError').textContent='';
+ $('prediction').value='';$('prediction').disabled=false;$('prediction').removeAttribute('aria-invalid');
+ $('predictSign').disabled=false;$('predictRun').disabled=false;$('predictRun').hidden=false;
+ $('predictRun').textContent='Run & check';$('anotherTrial').hidden=true;
+ $('predictionResult').hidden=true;$('momentumCard').hidden=true;
+ resetArrowMode();
+ preset([q.a,q.b,q.u,q.w]);
+ // Focus the challenge text, not the keyboard, when moving on.
+ if(focus){$('predictPanel').setAttribute('tabindex','-1');$('predictPanel').focus();}
+}
+function resetArrowMode(){
+ arrowMode=false;$('arrowMode').setAttribute('aria-pressed','false');$('arrowMode').textContent='Arrows: velocity';
+}
+function markPrediction(){
+ if(activeTab!=='challenge'||prediction===null)return;
+ const ok=Math.abs(prediction-trial.answer)<=.005001;
+ $('resultHeading').textContent=ok?'Correct: '+signed(trial.answer)+' '+trial.unit:'The result is '+signed(trial.answer)+' '+trial.unit;
+ $('resultDetail').textContent='You predicted '+signed(prediction)+' '+trial.unit+'.';
+ $('resultWorking').textContent=trial.working;
+ $('predictionResult').hidden=false;$('momentumCard').hidden=false;
+ $('predictRun').hidden=true;$('anotherTrial').hidden=false;
+ // Don't jump the viewport past the end of the animation; results sit under the track.
+ $('resultAnnouncement').textContent=$('resultHeading').textContent+'. Worked solution below the track.';
+ requestAnimationFrame(()=>{
+  const h=$('resultHeading');
+  if(activeTab==='challenge'&&!$('predictionResult').hidden&&h.getBoundingClientRect().bottom>window.innerHeight-28){
+   h.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+ });
+}
+$('predictForm').onsubmit=event=>{
+ event.preventDefault();
+ if(activeTab!=='challenge'||state==='running'||prediction!==null)return;
+ const field=$('prediction'), raw=field.value.trim().replace('−','-').replace(',','.'), guess=Number(raw);
+ if(!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)||!Number.isFinite(guess)){
+  $('predictError').textContent='Enter a number before running the collision.';
+  field.setAttribute('aria-invalid','true');field.focus();return;
+ }
+ prediction=guess;$('predictError').textContent='';$('resultAnnouncement').textContent='';
+ $('predictSign').disabled=true;$('predictRun').disabled=true;$('predictRun').textContent='Running…';
+ field.blur();field.disabled=true;
+ run();
+};
+$('prediction').oninput=()=>{$('prediction').removeAttribute('aria-invalid');$('predictError').textContent='';};
+$('predictSign').onclick=()=>{
+ const field=$('prediction');
+ const raw=field.value.trim();field.value=/^[-−]/.test(raw)?raw.slice(1):'−'+raw.replace(/^\+/,'');
+ field.focus();
+};
+$('anotherTrial').onclick=$('nextFromResult').onclick=()=>nextChallenge(true);
+let freeSettings={v:[2,2,3,0],mode:'elastic'};
+function activate(tab){
+ if(tab===activeTab)return;
+ if(activeTab==='free')freeSettings={v:ids.map(id=>Number($(id).value)),mode};
+ cancelAnimationFrame(raf);state='ready';
+ activeTab=tab;
+ const isQuiz=tab==='quiz', isChallenge=tab==='challenge';
+ const toggles={challenge:'challengeTab',free:'labTab',quiz:'quizTab'};
+ Object.keys(toggles).forEach(key=>$(toggles[key]).setAttribute('aria-pressed',String(tab===key)));
+ $('lab').hidden=isQuiz;$('quiz').hidden=!isQuiz;
+ $('predictPanel').hidden=!isChallenge;
+ $('freeControls').hidden=isChallenge;$('run').hidden=isChallenge;$('reset').hidden=isChallenge;
+ $('momentumCard').hidden=isChallenge;$('predictionResult').hidden=true;
+ $('resultAnnouncement').textContent='';
+ if(isQuiz){if(!question)newQuestion();return;}
+ if(isChallenge){nextChallenge();return;}
+ mode=freeSettings.mode;resetArrowMode();preset(freeSettings.v);
+}
+$('challengeTab').onclick=()=>activate('challenge');
+$('labTab').onclick=()=>activate('free');$('quizTab').onclick=()=>activate('quiz');
+activate('challenge');
+
+</script></body></html>
