@@ -20,12 +20,13 @@
 .component-values span,.component-values output{display:block}.component-values span{font-size:.77rem;color:var(--muted)}.component-values output{font-size:1.16rem;font-weight:700;color:#a8e9c0;margin-top:4px;overflow-wrap:anywhere}
 .component-values>div:nth-child(2) output{color:#a9ccff}
 @media(max-width:540px){.vectorplot{max-height:195px}.axis-input{padding:5px}.axis-input .unit{font-size:.74rem}.intro{font-size:.86rem}.labelrow{margin-top:10px}.explore-top h2{font-size:1.04rem}.choice .strong-x{display:block}}
+.wide-answers .choice{font-size:.85rem}.wide-answers .choice div strong{display:inline}
 </style></head>
 <body><main class="wrap">
-<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Vector Components Drill</h1><p class="intro">Resolve a vector into signed x and y components.</p></div><span class="badge" aria-hidden="true">VECTORS</span></header>
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Vector Components Drill</h1><p class="intro">Resolve a vector into signed components, or rebuild it from them.</p></div><span class="badge" aria-hidden="true">VECTORS</span></header>
 <nav class="activities" aria-label="Activity"><button class="button" id="showPractice" type="button" aria-pressed="true">Practice</button><button class="button" id="showExplore" type="button" aria-pressed="false">Explore a vector</button></nav><section class="panel" id="practice" aria-label="Vector components practice">
 <div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
-<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="mixed">Mixed round</option><option value="x">From x-axis</option><option value="y">From y-axis</option><option value="pair">Both components</option></select></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="mixed">Mixed round</option><option value="x">From x-axis</option><option value="y">From y-axis</option><option value="pair">Both components</option><option value="reverse">From components</option></select></div></div>
 <div id="questionView">
 <div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
 <h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
@@ -76,7 +77,7 @@ const xy=a=>a.map(x=>x.toFixed(2)).join(' ');
 const path=(d,extra='')=>'<path d="'+d+'" '+extra+' fill="none"/>';
 const arrow=(d,id,color,thick)=>path(d,'style="stroke:'+color+';stroke-width:'+thick+'" marker-end="url(#'+id+')"');
 const tx=(x,y,s,c='#dce7f0')=>'<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" text-anchor="middle" style="fill:'+c+'">'+s+'</text>';
-function sketch(d,ref,show,angle,units='units',name='Vector'){
+function sketch(d,ref,show,angle,units='units',name='Vector',drawResultant=true){
  const [x,y]=p(d,83),cx=180,cy=115;
  const prefix=(name==='Question diagram'?'dr-':'xp-');
  const end=[x,y],tip='M180 115 L'+xy(end);
@@ -91,7 +92,7 @@ function sketch(d,ref,show,angle,units='units',name='Vector'){
   if(Math.abs(x-cx)>1e-6){body+=path('M'+xy(end)+' V115','class="projection"')+arrow('M180 115H'+x,prefix+'x',colors.x,2.6);}
   if(Math.abs(y-cy)>1e-6){body+=path('M'+xy(end)+' H180','class="projection"')+arrow('M180 115V'+y,prefix+'y',colors.y,2.6);}
  }
- body+=arrow(tip,prefix+'v',colors.v,3.5);
+ if(drawResultant)body+=arrow(tip,prefix+'v',colors.v,3.5);
  if(Number.isFinite(ref)&&angle>0&&angle<=359.99){
   const delta=ref===0&&angle>90?angle:((d-ref+540)%360+360)%360-180;
   const a=p(ref,31),z=p(ref+delta,31),l=p(ref+delta/2,52);
@@ -99,12 +100,27 @@ function sketch(d,ref,show,angle,units='units',name='Vector'){
   body+=tx(l[0],l[1]+4,angleFmt(angle),colors.v);
  }
  body+='<circle cx="180" cy="115" r="3" fill="#d4e5ec"/>';
- if(!Number.isFinite(ref))body+='<circle class="rotation-handle" cx="'+x+'" cy="'+y+'" r="5.4" fill="'+colors.v+'" stroke="#192b41" stroke-width="1.5"/>';
+ if(name!=='Question diagram'&&!Number.isFinite(ref)&&drawResultant)body+='<circle class="rotation-handle" cx="'+x+'" cy="'+y+'" r="5.4" fill="'+colors.v+'" stroke="#192b41" stroke-width="1.5"/>';
  return '<svg class="schematic vectorplot" role="img" aria-label="'+name+'. Positive x points right and positive y points up. The vector points '+(x<179.999?'left':x>180.001?'right':'vertically')+(Math.abs(y-cy)<.0001?'':y<cy?' and up':' and down')+'.'+'" viewBox="0 0 360 234" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+body+'</svg>';
 }
 const ctxs=[{noun:'force',symbol:'F',unit:'N'},{noun:'velocity',symbol:'v',unit:'m/s'},{noun:'displacement',symbol:'s',unit:'m'}];
-const topics={x:'Angle from x',y:'Angle from y',pair:'Both components',axis:'Axis-aligned vector',ccw:'Anticlockwise from +x'};
+const topics={x:'Angle from x',y:'Angle from y',pair:'Both components',axis:'Axis-aligned vector',reverse:'From components',ccw:'Anticlockwise from +x'};
+function makeReverse(row){
+ const Q=qInfo[row.quad||rn(1,4)],ctx=row.ctx||choose(ctxs),k=rn(1,5);
+ const [a,b]=choose([[3,4],[4,3],[5,12],[12,5],[8,15],[15,8],[7,24],[24,7],[5,9],[9,5]]);
+ const pair=[Q.x*a*k,Q.y*b*k],key='reverse|'+pair.join('|')+'|'+ctx.unit;
+ const m=Math.hypot(...pair),d=angle360(Math.atan2(pair[1],pair[0])*180/Math.PI),alpha=Math.atan2(Math.abs(pair[1]),Math.abs(pair[0]))*180/Math.PI;
+ const dWork=Q.x>0?(Q.y>0?fmt(alpha)+'°':'360° − '+fmt(alpha)+'°'):(Q.y>0?'180° − '+fmt(alpha)+'°':'180° + '+fmt(alpha)+'°');
+ const answer=[m,d],options=[answer];
+ const raw=[[Math.abs(pair[0])+Math.abs(pair[1]),d],[m,alpha],[m,angle360(d+180)],[m,angle360(360-d)],[m,angle360(d+90)],[m*m,d]];
+ const tag=p=>p.map(n=>fmt(n)).join('/');
+ for(const v of raw)if(!options.some(o=>tag(o)===tag(v))){options.push(v);if(options.length===4)break;}
+ const prompt='A '+ctx.noun+' has <b>x = '+fmt(pair[0])+' '+ctx.unit+'</b> and <b>y = '+fmt(pair[1])+' '+ctx.unit+'</b>. Calculate its magnitude and its direction, measured <b>anticlockwise from +x</b> (0° to less than 360°).';
+ const why='Magnitude = √[('+fmt(pair[0])+')² + ('+fmt(pair[1])+')²] = <b>'+fmt(m)+' '+ctx.unit+'</b>. The acute reference angle is tan⁻¹(|y|/|x|) = '+fmt(alpha)+'°. The signs place the vector in quadrant '+(Q.x>0?(Q.y>0?'I':'IV'):(Q.y>0?'II':'III'))+', so direction = '+dWork+' = <b>'+fmt(d)+'°</b>.';
+ return {type:'reverse',prompt,why,ctx,mag:m,pair,d,ref:null,shown:0,ask:'both',answer,options:shuffle(options),key};
+}
 function generate(row){
+ if(row.type==='reverse')return makeReverse(row);
  const n=row.quad||rn(1,4),Q=qInfo[n],type=row.type;
  const refAxis=type==='pair'?(row.refAxis||choose(['x','y'])):type;
  const alpha=choose([12,18,20,25,28,30,32,35,38,42,48,50,55,60,62,65,70,72,78]);
@@ -156,7 +172,7 @@ function drawRound(mode){
  if(mode==='mixed'){
   const qs=shuffle([1,2,3,4]);
   const base=qs.map((quad,i)=>({quad,type:i<2?'x':'y'}));
-  return shuffle([...base,{type:'pair',quad:qs[0]},{type:'pair',quad:qs[3]},{type:'ccw',quad:choose([2,3,4])},{type:'axis'}]);
+  return shuffle([...base,{type:'pair',quad:qs[0]},{type:'reverse',quad:qs[3]},{type:'ccw',quad:choose([2,3,4])},{type:'axis'}]);
  }
  const q=shuffle([1,2,3,4]);
  return q.concat(shuffle(q)).map(quad=>({type:mode,quad}));
@@ -177,10 +193,10 @@ function render(){
  answered=false;
  for(let tries=0;tries<35;tries++){q=generate(row);if(q.key!==row.key)break;}
  row.key=q.key;row.edge=q.edge;row.mag=q.mag;row.ctx=q.ctx;row.ask=q.ask;row.refAxis=q.refAxis;
- el('topic').textContent=topics[q.type];el('skill').textContent=q.ask==='both'?'Both signed components':q.ask.toUpperCase()+' component';
- el('prompt').innerHTML=q.prompt;el('drawing').innerHTML=sketch(q.d,q.ref,true,q.shown,q.ctx.unit,'Question diagram');
+ el('topic').textContent=topics[q.type];el('skill').textContent=q.type==='reverse'?'Magnitude and direction':q.ask==='both'?'Both signed components':q.ask.toUpperCase()+' component';
+ el('prompt').innerHTML=q.prompt;el('drawing').innerHTML=sketch(q.d,q.ref,true,q.shown,q.ctx.unit,'Question diagram',q.type!=='reverse');
  const retry=phase==='number';
- el('numberForm').hidden=!retry;el('choices').hidden=retry;el('choices').replaceChildren();
+ el('numberForm').hidden=!retry;el('choices').hidden=retry;el('choices').classList.toggle('wide-answers',q.type==='reverse');el('choices').replaceChildren();
  for(const [i,v] of (retry?[]:q.options).entries()){
   const button=document.createElement('button');button.className='choice';button.type='button';
   button.setAttribute('aria-pressed','false');button.dataset.answer=JSON.stringify(v);
@@ -189,12 +205,16 @@ function render(){
  }
  for(const axis of ['x','y']){
   const field=el('entry'+axis);field.disabled=false;field.value='';field.removeAttribute('aria-invalid');
-  el('sign'+axis).disabled=false;el('input'+axis).hidden=q.ask!==axis&&q.ask!=='both';el('unit'+axis).textContent=q.ctx.unit;
+  el('sign'+axis).disabled=false;el('sign'+axis).hidden=q.type==='reverse';
+  el('input'+axis).hidden=q.ask!==axis&&q.ask!=='both';
+  el('input'+axis).querySelector('label').textContent=q.type==='reverse'?(axis==='x'?'Magnitude':'Direction'):axis+' component';
+  el('unit'+axis).textContent=q.type==='reverse'&&axis==='y'?'°':q.ctx.unit;
  }
  el('check').disabled=false;el('formError').textContent='';el('feedback').hidden=true;el('next').hidden=true;paintProgress();
 }
 function labelValue(v,breakPair=false){
  if(v.length===1)return fmt(v[0])+' '+q.ctx.unit;
+ if(q.type==='reverse')return '<strong>Magnitude</strong> '+fmt(v[0])+' '+q.ctx.unit+(breakPair?'<br>':'; ')+'<strong>Direction</strong> '+fmt(v[1])+'°';
  const axis=(i)=>'<strong>'+('xy'[i])+' =</strong> '+fmt(v[i])+' '+q.ctx.unit;
  return axis(0)+(breakPair?'<br>':'; ')+axis(1);
 }
@@ -240,7 +260,7 @@ el('numberForm').onsubmit=e=>{
  const axes=q.ask==='both'?['x','y']:[q.ask],values=[];
  for(const axis of axes){
   const field=el('entry'+axis),v=number(field.value);
-  if(v===null){field.setAttribute('aria-invalid','true');field.focus();el('formError').textContent='Enter a number for the '+axis+' component (no units).';return;}
+  if(v===null){field.setAttribute('aria-invalid','true');field.focus();el('formError').textContent='Enter a number for '+(q.type==='reverse'?(axis==='x'?'magnitude':'direction'):'the '+axis+' component')+' (no units).';return;}
   values.push(v);
  }
  mark(values);
@@ -259,7 +279,7 @@ function updateExplorer(){
  }
  const a=angle360(d),xy=components(m,a);
  el('rotation').value=a;
- el('explorePlot').innerHTML=m===0?sketch(a,null,false,0,unit,'Zero vector').replace(/<path d="M180 115 L[^"]+"[^>]+\/>/,'').replace(/<circle class="rotation-handle"[^>]+\/>/,''):sketch(a,null,el('projections').checked,0,unit,'Explorer');
+ el('explorePlot').innerHTML=m===0?sketch(a,null,false,0,unit,'Zero vector',false):sketch(a,null,el('projections').checked,0,unit,'Explorer');
  el('exploreX').textContent=fmt(xy[0],5)+' '+unit;el('exploreY').textContent=fmt(xy[1],5)+' '+unit;
  el('exploreHint').textContent=m===0?'Zero magnitude gives zero in both directions.':'Direction: '+angleFmt(a)+' anticlockwise from +x.';
  el('rotation').setAttribute('aria-valuetext',angleFmt(a)+' anticlockwise from positive x');
@@ -280,5 +300,4 @@ function drag(e){
 plot.onpointerdown=e=>{if(!plot.querySelector('svg'))return;dragging=e.pointerId;plot.setPointerCapture(e.pointerId);drag(e);};
 plot.onpointermove=drag;plot.onpointerup=plot.onpointercancel=plot.onlostpointercapture=()=>{dragging=null;};
 makeNew();updateExplorer();
-
 </script></body></html>
