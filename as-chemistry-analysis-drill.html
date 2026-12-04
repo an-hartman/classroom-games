@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181426"><title>Analysis &amp; Practical Skills Drill</title>
+<style>
+:root{color-scheme:dark;--bg:#181426;--panel:#252036;--ink:#f8f5fd;--muted:#c1b8d0;--line:#5a506b;--accent:#e5d3ff;--good:#b4e9cb;--warn:#ffd4ad;font:16px/1.5 Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 5% 0,#392c50 0%,transparent 54%),var(--bg)}[hidden]{display:none!important}.wrap{max-width:768px;margin:auto;padding:clamp(13px,3.8vw,30px)}.eyebrow{color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}h1{margin:3px 0 6px;font-size:clamp(1.85rem,6vw,3rem);letter-spacing:-.045em;line-height:1.05}p{margin:.5em 0 1em}header p,.muted{color:var(--muted)}.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(130deg,#312843ed,#211c30ed 75%);padding:clamp(13px,3.5vw,24px);box-shadow:0 11px 27px #0e0b1970}.settings{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}.settings label{display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:4px}select,.button,.option{color:var(--ink);background:#2e283e;border:1px solid #635875;border-radius:9px;min-height:44px;font:inherit}select{max-width:100%;padding:6px 9px}.button,.option{padding:10px 13px;cursor:pointer}.button:hover,.option:hover:not(:disabled){border-color:var(--accent)}:focus-visible{outline:3px solid #f0dfff;outline-offset:2px}.primary{background:var(--accent);color:#281636;border-color:var(--accent);font-weight:700}.button:disabled{opacity:.55;cursor:default}.progress{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 10px;color:var(--muted);font-size:.86rem}.progress-line{height:5px;border-radius:9px;background:#50455e;flex:1;max-width:385px;overflow:hidden}.progress-line i{display:block;background:var(--accent);height:100%;border-radius:9px}.question h2,.summary h2{font-size:clamp(1.06rem,2.7vw,1.4rem);line-height:1.45;margin:8px 0 13px;font-weight:600;white-space:pre-line}.tag{font-size:.75rem;font-weight:700;color:var(--accent);border:1px solid #ad90cd6b;background:#ad90cd1b;border-radius:99px;padding:3px 9px;display:inline-block}.lo{color:var(--muted);font-size:.75rem;margin-left:7px}.choices{display:grid;gap:7px}.choices.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.option{display:flex;align-items:center;gap:8px;text-align:left;white-space:pre-line;line-height:1.35;overflow-wrap:anywhere;min-width:0}.option small{min-width:23px;min-height:23px;background:#51445f;color:#f4e7ff;border-radius:4px;text-align:center;line-height:23px;font-weight:700}.option:disabled{cursor:default}.option.correct{border-color:#9ed5b8;background:#203a38}.option.wrong{border-color:#e8ad85;background:#463132}.option[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.feedback{padding:11px 13px;background:#231e34;border-left:3px solid var(--good);border-radius:8px;margin-top:13px;white-space:pre-line}.feedback.wrong{border-left-color:var(--warn)}.feedback p{margin:4px 0 0;font-size:.93rem}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;justify-content:flex-end}.actions .primary{min-width:123px}.study-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.flash{font:inherit;color:var(--ink);background:none;border:0;padding:1px;border-radius:13px;text-align:left;width:100%;min-height:190px;display:grid;perspective:1000px;cursor:pointer;margin-top:9px}.face{grid-area:1/1;padding:clamp(14px,4vw,25px);display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;border:1px solid #756797;border-radius:12px;background:linear-gradient(139deg,#352d48,#28213a);transform:rotateY(0);transition:transform .38s ease;backface-visibility:hidden;overflow-wrap:anywhere}.back{transform:rotateY(180deg);background:linear-gradient(140deg,#302a42,#1d3a35);border-color:#77ac8b}.flash.open .front{transform:rotateY(-180deg)}.flash.open .back{transform:rotateY(0)}.card-text{white-space:pre-line;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.5}.flipnote{font-size:.76rem;color:var(--muted)}.flash.open .back .eyebrow{color:var(--good)}.summary p{color:var(--muted)}.review-list{margin:6px 0 10px;padding-left:24px}.review-list li{margin:4px 0}.objectives{margin-top:15px;font-size:.84rem;color:var(--muted)}summary{cursor:pointer;color:var(--ink);padding:4px 0}.coverage{padding-left:24px}.coverage li{margin:.35em 0}.coverage strong{color:var(--accent)}footer{color:var(--muted);font-size:.76rem;margin:17px 0 0}footer a{color:var(--accent)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.coverage-actions{display:flex;flex-wrap:wrap;gap:6px}.coverage-actions .button{min-height:37px;padding:5px 8px;font-size:.78rem}
+@media(max-width:390px){.choices.compact .option{padding:8px 6px;gap:5px}.choices.compact .option small{min-width:18px}.progress{font-size:.8rem}.settings{gap:7px}}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}
+
+.tally{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:.78rem;color:var(--muted)}
+.tally strong{padding:2px 7px;border-radius:7px;border:1px solid currentColor;font-size:.74rem;line-height:1.4}
+.tally-right{color:var(--good);background:#b4e9cb0e}.tally-wrong{color:var(--warn);background:#ffd4ad0e}
+#tallyLeft{margin-left:auto}
+.answer-review{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.answer-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.answer-header h3{font-size:1rem;margin:0}.answer-header select{font-size:.82rem}
+.answer-list{list-style:none;padding:0;margin:9px 0 0;display:grid;gap:7px}
+.answer-list li{min-width:0;border:1px solid var(--line);border-radius:8px;background:#211b30;padding:7px 10px;overflow-wrap:anywhere}
+.answer-list details summary{display:flex;align-items:flex-start;gap:7px;font-size:.92rem}
+.answer-list details summary::before{content:'›';font-size:1.05rem;color:var(--accent);line-height:1.2}
+.answer-list details[open] summary::before{transform:rotate(90deg)}
+.answer-list p{margin:5px 0;font-size:.84rem;white-space:pre-line}
+.answer-status{padding:1px 5px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;font-size:.7rem;color:var(--good)}
+.answer-status.wrong{color:var(--warn)}
+.answer-head-text{white-space:pre-line;line-height:1.4}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="intro"></p></header>
+<section class="panel" aria-label="Study session">
+<nav class="settings" aria-label="Round settings">
+<label>Topic<select id="topic"></select></label>
+<label>Items per round<select id="size"><option value="8">8</option><option value="16">16</option><option value="all">All</option></select></label>
+</nav>
+<div class="progress"><span id="progress"></span><div class="progress-line" aria-hidden="true"><i id="fill"></i></div><span id="bankCount"></span></div>
+<div class="tally" id="tally" aria-label="This round's tally" hidden><span>This round</span><strong class="tally-right" id="tallyRight">0 right</strong><strong class="tally-wrong" id="tallyWrong">0 wrong</strong><span id="tallyLeft"></span></div>
+<section class="question" id="question">
+<div><span class="tag" id="group"></span><span class="lo" id="lo"></span></div>
+<div id="drill" hidden>
+<h2 id="prompt" tabindex="-1"></h2>
+<div class="choices" id="options" aria-label="Answer options"></div>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="explain"></p></div>
+<div class="actions"><button class="button primary" id="next" type="button" hidden>Next question</button></div>
+</div>
+<div id="cards" hidden>
+<button class="flash" id="flip" type="button" aria-label="Reveal answer">
+ <span class="face front" id="front"><span class="eyebrow">Recall</span><span class="card-text" id="cue"></span><span class="flipnote">Tap to reveal</span></span>
+ <span class="face back" id="back" aria-hidden="true"><span class="eyebrow">Answer</span><span class="card-text" id="response"></span><span class="flipnote">Tap to see the prompt again</span></span>
+</button>
+<div class="study-actions"><button class="button" id="again" type="button" disabled>Again</button><button class="button primary" id="got" type="button" disabled>Got it</button></div>
+<p class="sr" id="revealStatus" role="status"></p>
+</div></section>
+<section class="summary" id="summary" hidden>
+<h2 id="summaryTitle" tabindex="-1"></h2><p id="detail"></p><ul class="review-list" id="review"></ul>
+<div class="actions"><button class="button" id="more" type="button">Next round</button><button class="button primary" id="retry" type="button">Retry missed</button></div>
+<section class="answer-review" id="answerReview" aria-labelledby="answerReviewTitle" hidden>
+ <div class="answer-header"><h3 id="answerReviewTitle">Review your answers</h3><label for="answerFilter" class="sr">Filter answers</label><select id="answerFilter"><option value="wrong">Wrong only</option><option value="all">All answers</option><option value="right">Right only</option></select></div>
+ <p class="muted" id="reviewEmpty" hidden>No answers match this filter.</p><ol id="answerList" class="answer-list"></ol>
+</section>
+</section>
+</section>
+<details class="objectives"><summary id="mapTitle">Learning objectives</summary><p id="mapNote"></p><ul id="coverage" class="coverage"></ul></details>
+<footer><p>Independent study resource for Cambridge International AS Chemistry (9701), 2025–2027. <a href="https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf" target="_blank" rel="noopener">Syllabus</a> · <a href="https://www.cambridgeinternational.org/Images/766559-2025-2027-syllabus-update.pdf" target="_blank" rel="noopener">Syllabus update</a>. Original practice and paraphrased objectives, not official questions.</p></footer>
+</main>
+<script type="application/json" id="content">{"title": "Analysis \u0026 Practical Skills Drill", "kind": "drills", "items": [{"group": "IR spectroscopy", "q": "Candidate molecules contain no nitrogen. A spectrum has a broad band around 3400 cm⁻¹ and no strong band near 1720 cm⁻¹. Which group best fits?", "options": ["Carboxylic acid only", "Alcohol O–H", "Ester C=O", "Nitrile C≡N"], "correct": 1, "why": "A broad high-wavenumber O–H band and no strong C=O absorption support a simple alcohol.", "lo": ["22.1.1"]}, {"group": "IR spectroscopy", "q": "A spectrum has strong absorption near 1715 cm⁻¹ and a very broad band spanning about 2500–3000 cm⁻¹. Which functional group is best supported?", "options": ["Carboxylic acid", "Simple alkene", "Simple ester", "Nitrile"], "correct": 0, "why": "The C=O band plus the distinctive broad acid O–H absorption supports a carboxylic acid.", "lo": ["22.1.1"]}, {"group": "IR spectroscopy", "q": "An organic compound has a pronounced absorption at 2240 cm⁻¹. Which bond from the supplied AS reference table is most consistent?", "options": ["C–O", "C–H", "O–H", "C≡N"], "correct": 3, "why": "A nitrile C≡N stretch lies near 2200–2250 cm⁻¹, unlike those other bonds.", "lo": ["22.1.1"]}, {"group": "IR spectroscopy", "q": "A spectrum has a C=O absorption. Which additional finding best supports a simple ester rather than a carboxylic acid?", "options": ["A broad O–H band extending down to 2500 cm⁻¹", "C≡N absorption", "A strong C–O absorption and no broad O–H band", "Absence of all C–O absorption"], "correct": 2, "why": "An ester contains C–O and C=O but no O–H. The C=O evidence alone does not decide between ester and acid.", "lo": ["22.1.1"]}, {"group": "Mass spectrometry", "q": "Peaks representing two isotope ions of the same charge have relative intensities 20 and 60. What fraction of those ions gives the larger peak?", "options": ["60%", "75%", "67%", "25%"], "correct": 1, "why": "Normalise by the total: 60 ÷ (20 + 60) = 0.75.", "lo": ["22.2.1"]}, {"group": "Mass spectrometry", "q": "An element has isotope masses 63 and 65 in a 3:1 abundance ratio. Calculate Aᵣ.", "options": ["63.5", "64.0", "64.5", "63.0"], "correct": 0, "why": "(3 × 63 + 1 × 65) ÷ 4 = 63.5.", "lo": ["22.2.2"]}, {"group": "Mass spectrometry", "q": "An element consists of isotopes of masses 10 and 11. Its Aᵣ is 10.8. Deduce the percentage abundance of the heavier isotope.", "options": ["20%", "8%", "50%", "80%"], "correct": 3, "why": "If the heavier fraction is x, then Aᵣ = 10(1 − x) + 11x = 10 + x. Thus x = 0.80.", "lo": ["22.2.2"]}, {"group": "Mass spectrometry", "q": "A spectrum has an intense fragment peak at m/z 43 and an identified molecular-ion peak M⁺ at m/z 72. Deduce Mᵣ.", "options": ["43", "29", "72", "115"], "correct": 2, "why": "The identified M⁺ is the intact singly charged molecule, so its m/z gives Mᵣ. The fragment need not be less intense.", "lo": ["22.2.3"]}, {"group": "Mass spectrometry", "q": "A singly charged ion has m/z 15. Which of these assignments fits the nominal mass?", "options": ["CH₄⁺", "CH₃⁺", "C₂H₃⁺", "OH⁺"], "correct": 1, "why": "C + 3H has nominal mass 12 + 3 = 15; charge +1 makes m/z 15.", "lo": ["22.2.4"]}, {"group": "Mass spectrometry", "q": "A molecular ion has m/z 74 and a fragment ion has m/z 45. What nominal mass was lost?", "options": ["29", "45", "74", "119"], "correct": 0, "why": "Both ions are singly charged, so the neutral loss has nominal mass 74 − 45 = 29.", "lo": ["22.2.4"]}, {"group": "Mass spectrometry", "q": "The molecular-ion peak has intensity 80 and [M + 1]⁺ has intensity 4.4 on the same scale. Estimate the number of carbon atoms.", "options": ["4", "6", "8", "5"], "correct": 3, "why": "100 × 4.4 ÷ (1.1 × 80) = 5. The M⁺ intensity must be included even though it is not 100.", "lo": ["22.2.5"]}, {"group": "Mass spectrometry", "q": "A compound has eight carbon atoms and an M⁺ intensity of 50. Estimate the [M + 1]⁺ intensity on the same scale, considering the ¹³C contribution.", "options": ["8.8", "0.44", "4.4", "11.0"], "correct": 2, "why": "The M + 1 peak is about 8 × 1.1% of M⁺, or 0.088 × 50 = 4.4.", "lo": ["22.2.5"]}, {"group": "Mass spectrometry", "q": "A molecular-ion pair two units apart has relative intensities 96 and 32. Which assignment best fits?", "options": ["One bromine atom", "One chlorine atom", "One fluorine atom", "Only the ¹³C peak"], "correct": 1, "why": "A 3:1 M:M + 2 pattern fits the approximate natural abundance ratio of ³⁵Cl to ³⁷Cl.", "lo": ["22.2.6"]}, {"group": "Mass spectrometry", "q": "An organic molecule with a single halogen atom gives an M⁺ and M + 2 peak of nearly equal intensity. Which halogen is most consistent?", "options": ["Bromine", "Chlorine", "Fluorine", "Iodine"], "correct": 0, "why": "The common bromine isotopes differ by two mass units and have roughly equal natural abundances.", "lo": ["22.2.6"]}, {"group": "Paper 3 measurement", "q": "A burette meniscus is halfway between the 17.2 and 17.3 cm³ graduations. Which is the appropriate recorded reading?", "options": ["17.3 cm³", "17.2 cm³", "17.250 cm³", "17.25 cm³"], "correct": 3, "why": "The midpoint is 17.25 cm³. Recording to the nearest 0.05 cm³ retains the relevant precision.", "lo": ["P3-collection"]}, {"group": "Paper 3 measurement", "q": "The liquid thread is halfway between 22 and 23 °C on a thermometer graduated every 1 °C. What reading should be recorded?", "options": ["22 °C", "23 °C", "22.5 °C", "22.500 °C"], "correct": 2, "why": "For these 1 °C graduations, record to the nearest 0.5 °C.", "lo": ["P3-collection"]}, {"group": "Paper 3 measurement", "q": "Three accurate titres are 21.10, 21.15 and 21.40 cm³. Using the 0.10 cm³ concordance rule, what mean should be used to 2 d.p.?", "options": ["21.22 cm³", "21.13 cm³", "21.25 cm³", "21.40 cm³"], "correct": 1, "why": "Only 21.10 and 21.15 cm³ are concordant. Their mean is 21.125 cm³, which rounds to 21.13 cm³.", "lo": ["P3-quality", "P3-interpret"]}, {"group": "Paper 3 measurement", "q": "An initial burette reading is 2.15 cm³ and the final reading is 26.50 cm³. Calculate the titre.", "options": ["24.35 cm³", "28.65 cm³", "26.50 cm³", "24.3 cm³"], "correct": 0, "why": "The titre is final minus initial: 26.50 − 2.15 = 24.35 cm³; preserve the two decimal places.", "lo": ["P3-quality", "P3-interpret"]}, {"group": "Paper 3 measurement", "q": "Five measured points follow a clear trend apart from one unexpected reading. Which action best checks whether it is anomalous?", "options": ["Delete it before recording it", "Change two variables and repeat", "Use only the unexpected reading", "Repeat at that setting under the same conditions"], "correct": 3, "why": "A targeted repeat checks reproducibility without changing the conditions that define the point.", "lo": ["P3-decisions"]}, {"group": "Paper 3 measurement", "q": "A practical investigation tests the effect of concentration on rate. Which comparison best isolates concentration?", "options": ["Different concentrations and different temperatures", "Different concentrations and different particle sizes", "Different concentrations at the same measured temperature", "Same concentration with different temperature"], "correct": 2, "why": "Temperature and other rate factors should be controlled to isolate the effect of concentration.", "lo": ["P3-decisions"]}, {"group": "Paper 3 presentation", "q": "Which entry is an observation rather than an inference?", "options": ["Cu²⁺ was present", "A pale blue precipitate formed", "The unknown was a copper salt", "A copper hydroxide complex must have formed"], "correct": 1, "why": "The first directly describes the appearance; the other choices assign an identity or mechanism.", "lo": ["P3-record"]}, {"group": "Paper 3 presentation", "q": "Which table heading correctly gives both the quantity and its unit?", "options": ["Temperature / °C", "°C", "Thermometer reading exact", "T / cm³"], "correct": 0, "why": "The heading identifies temperature and gives the correct unit once.", "lo": ["P3-record"]}, {"group": "Paper 3 presentation", "q": "A 25.00 cm³ sample requires 20.00 cm³ of a 0.120 mol dm⁻³ standard, reacting in a 1:1 ratio. Calculate the sample concentration.", "options": ["0.150 mol dm⁻³", "0.00240 mol dm⁻³", "96.0 mol dm⁻³", "0.0960 mol dm⁻³"], "correct": 3, "why": "Standard moles = 0.120 × 0.02000 = 0.00240 mol. The sample has the same moles in 0.02500 dm³, giving 0.0960 mol dm⁻³.", "lo": ["P3-working", "P3-interpret"]}, {"group": "Paper 3 presentation", "q": "In a paper calculation H₂A reacts with OH⁻ in a 1:2 ratio. The sample reacts with 0.00300 mol OH⁻. What amount of H₂A was in the sample?", "options": ["0.00300 mol", "0.00600 mol", "0.00150 mol", "0.00900 mol"], "correct": 2, "why": "Two moles of OH⁻ are used per mole of H₂A, so n(H₂A) = 0.00300 ÷ 2.", "lo": ["P3-working", "P3-interpret"]}, {"group": "Paper 3 presentation", "q": "An unrounded computed answer is 0.078436 mol dm⁻³. The least precise data value has three significant figures. Which is a suitable final value?", "options": ["0.078436 mol dm⁻³", "0.0784 mol dm⁻³", "0.08 mol dm⁻³", "0.078 mol dm⁻³"], "correct": 1, "why": "0.0784 has three significant figures. The guidance allows the least number or one more, unless a question states otherwise.", "lo": ["P3-working"]}, {"group": "Paper 3 presentation", "q": "The x values span 12–28. Which axis choice uses the graph well without hiding the origin when it is not needed?", "options": ["A clearly labelled 10–30 axis with readable 2-unit steps", "A 0–200 axis with 20-unit steps", "A 10–30 axis without labels or units", "An axis that runs 12, 15, 20, 21 at equal intervals"], "correct": 0, "why": "The first choice uses a linear, readable scale and much of the grid. When a truncated axis is appropriate, label it clearly.", "lo": ["P3-layout"]}, {"group": "Paper 3 presentation", "q": "What is the best way to draw a straight best-fit line through points with modest scatter?", "options": ["Join every point in sequence", "Always join the first and last point", "Always force the line through (0, 0)", "Draw a straight line balancing scatter above and below it"], "correct": 3, "why": "A best-fit line represents the trend. A zigzag or forced intercept can distort it.", "lo": ["P3-layout"]}, {"group": "Paper 3 interpretation", "q": "A best-fit line passes through (10 s, 8 cm³) and (50 s, 32 cm³). Calculate its gradient.", "options": ["1.67 s cm⁻³", "0.800 cm³ s⁻¹", "0.600 cm³ s⁻¹", "24.0 cm³ s⁻¹"], "correct": 2, "why": "Gradient = (32 − 8) ÷ (50 − 10) = 24 ÷ 40 = 0.600 cm³ s⁻¹.", "lo": ["P3-interpret"]}, {"group": "Paper 3 interpretation", "q": "A solid sample has dry mass 2.80 g before heating and 2.10 g afterwards. Calculate its percentage mass loss.", "options": ["33.3%", "25.0%", "75.0%", "0.700%"], "correct": 1, "why": "Loss = 0.70 g. Divide by the original mass: 100 × 0.70/2.80 = 25.0%.", "lo": ["P3-interpret"]}, {"group": "Paper 3 interpretation", "q": "A practical records that a pale blue precipitate disappears and a dark blue solution remains in excess aqueous ammonia. Which of these ions is supported by the supplied qualitative tests?", "options": ["Cu²⁺", "Al³⁺", "Fe³⁺", "Ca²⁺"], "correct": 0, "why": "The pale blue precipitate and dark blue solution together distinguish Cu²⁺ among the choices.", "lo": ["P3-interpret", "P3-conclusions"]}, {"group": "Paper 3 interpretation", "q": "A reported silver-ion test gives a cream precipitate, with only partial dissolution in aqueous ammonia. Which halide best fits?", "options": ["Cl⁻", "I⁻", "F⁻", "Br⁻"], "correct": 3, "why": "The supplied notes associate silver bromide with a cream/off-white precipitate and partial solubility in aqueous ammonia.", "lo": ["P3-interpret", "P3-conclusions"]}, {"group": "Paper 3 interpretation", "q": "A reported gas test gives a white precipitate with limewater. Which gas best fits the observation?", "options": ["O₂", "H₂", "CO₂", "NH₃"], "correct": 2, "why": "CO₂ produces a white calcium carbonate precipitate with limewater. Record the observed precipitate separately from the inference.", "lo": ["P3-interpret", "P3-conclusions"]}, {"group": "Paper 3 interpretation", "q": "At 20, 30 and 40 °C, times for a specified endpoint are 40, 31 and 24 s. Which conclusion is supported?", "options": ["Doubling temperature halves time at all temperatures", "The endpoint is reached sooner at higher temperature over this range", "The reaction takes longer at higher temperature", "The reaction is first order in temperature"], "correct": 1, "why": "The data support a shorter time at higher temperature over the range tested, not a specific extrapolated law.", "lo": ["P3-conclusions"]}, {"group": "Paper 3 evaluation", "q": "Each separate burette reading has maximum uncertainty ±0.05 cm³. Calculate the maximum percentage uncertainty in a titre of 20.00 cm³.", "options": ["0.50%", "0.25%", "2.00%", "5.00%"], "correct": 0, "why": "A titre is a difference between two readings, so its maximum absolute uncertainty is ±0.10 cm³. 100 × 0.10 ÷ 20.00 = 0.50%.", "lo": ["P3-evaluate"]}, {"group": "Paper 3 evaluation", "q": "Two temperature readings are each uncertain by ±0.5 °C. Calculate the maximum percentage uncertainty for a rise of 12.5 °C.", "options": ["4.0%", "0.8%", "25.0%", "8.0%"], "correct": 3, "why": "Allow ±1.0 °C in the difference, then compute 100 × 1.0 ÷ 12.5 = 8.0%.", "lo": ["P3-evaluate"]}, {"group": "Paper 3 evaluation", "q": "A balance reads 0.08 g with an empty pan. Which statement best describes this effect if the offset stays fixed?", "options": ["It is random scatter", "It is a result of using too many significant figures", "It is a systematic zero error", "Averaging removes it without correction"], "correct": 2, "why": "A fixed zero error adds the same offset to each raw reading and biases them systematically.", "lo": ["P3-evaluate"]}, {"group": "Paper 3 evaluation", "q": "Energy is lost to surroundings in an exothermic calorimetry experiment. What effect does this usually have on the calculated enthalpy change?", "options": ["The value is more negative than the true value", "The value is less negative than the true value", "The sign must become positive", "The value is exactly unchanged"], "correct": 1, "why": "Heat loss lowers the measured rise, so the calculated magnitude of heat released is too small and ΔH is less negative.", "lo": ["P3-evaluate"]}, {"group": "Paper 3 evaluation", "q": "A gas-volume measurement loses gas through a leak. Which improvement targets that error?", "options": ["Use an airtight setup and verify the seals", "Round volumes to fewer significant figures", "Use a wider stopwatch scale", "Repeat with the same leak"], "correct": 0, "why": "Escaping gas reduces measured volume. Improving the seal addresses the cause; averaging the same leak does not.", "lo": ["P3-evaluate"]}, {"group": "Paper 3 evaluation", "q": "The measured mass change is a 0.05 g difference between two readings, each uncertain by ±0.005 g. Which change reduces the percentage uncertainty if the absolute uncertainty stays fixed?", "options": ["Collect a smaller mass change", "Use fewer decimal places", "Increase the balance zero offset", "Collect a larger measurable mass change"], "correct": 3, "why": "With a similar absolute uncertainty, a larger measured change gives a smaller uncertainty as a percentage of that change.", "lo": ["P3-evaluate"]}, {"group": "Paper 3 interpretation", "q": "In a simple calorimetry calculation, 80.0 g of solution with specific heat capacity 4.18 J g⁻¹ K⁻¹ warms by 5.00 °C. Calculate the energy gained by the solution.", "options": ["167 kJ", "0.0957 kJ", "1.67 kJ", "16.7 kJ"], "correct": 2, "why": "q = mcΔT = 80.0 × 4.18 × 5.00 = 1672 J = 1.67 kJ to three significant figures.", "lo": ["P3-interpret", "P3-working"]}], "objectives": [{"id": "22.1.1", "group": "IR spectroscopy", "label": "Identify functional groups from an IR spectrum"}, {"id": "22.2.1", "group": "Mass spectrometry", "label": "Interpret isotope peaks and their relative abundances"}, {"id": "22.2.2", "group": "Mass spectrometry", "label": "Calculate relative atomic mass from isotope abundances"}, {"id": "22.2.3", "group": "Mass spectrometry", "label": "Find relative molecular mass from the molecular ion"}, {"id": "22.2.4", "group": "Mass spectrometry", "label": "Identify a plausible simple fragment from its mass-to-charge ratio"}, {"id": "22.2.5", "group": "Mass spectrometry", "label": "Estimate the carbon-atom count from the molecular-ion and M + 1 peaks"}, {"id": "22.2.6", "group": "Mass spectrometry", "label": "Recognise chlorine and bromine from M and M + 2 patterns"}, {"id": "P3-collection", "group": "Paper 3 measurement", "label": "Successful collection of data and observations"}, {"id": "P3-quality", "group": "Paper 3 measurement", "label": "Quality of measurements or observations"}, {"id": "P3-decisions", "group": "Paper 3 measurement", "label": "Decisions relating to measurements or observations"}, {"id": "P3-record", "group": "Paper 3 presentation", "label": "Recording data and observations"}, {"id": "P3-working", "group": "Paper 3 presentation", "label": "Display of calculation and reasoning"}, {"id": "P3-layout", "group": "Paper 3 presentation", "label": "Data layout"}, {"id": "P3-interpret", "group": "Paper 3 interpretation", "label": "Interpretation of data or observations"}, {"id": "P3-conclusions", "group": "Paper 3 interpretation", "label": "Drawing conclusions"}, {"id": "P3-evaluate", "group": "Paper 3 evaluation", "label": "Identifying sources of error and suggesting improvements"}], "note": "References match the published AS syllabus numbering. One learning objective may be revisited on more than one card. The drill is a practice sample, not one question per objective. Paper 3 tags are study categories mapped to the practical guidance; physical handling and observation still require laboratory practice."}</script><script>'use strict';
+const D=JSON.parse(document.getElementById('content').textContent);
+const get=id=>document.getElementById(id);
+const put=(id,text)=>{get(id).textContent=text;};
+const isCard=D.kind==='cards', data=D.items;
+const choiceLetters='ABCD';
+const shuffle=a=>{const s=a.slice();for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]];}return s;};
+const node=(name,text)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;return e;};
+const addOption=(value,text)=>{const o=node('option',text);o.value=value;get('topic').append(o);};
+let rounds=new Map(),batch=[],index=0,right=0,missed=[],history=[],retrying=false,blocked=false,flipped=false;
+const available=()=>get('topic').value==='*'?data:data.filter(x=>x.group===get('topic').value);
+put('eyebrow','Cambridge AS Chemistry · 9701');put('title',D.title);
+put('intro',isCard?'Recall the answer, flip to check, then retry only the cards you need.':'One question at a time, with worked feedback. Retry what you missed or continue to fresh questions.');
+get('drill').hidden=isCard;get('cards').hidden=!isCard;get('tally').hidden=isCard;
+addOption('*','All topics');
+for(const group of new Set(data.map(x=>x.group)))addOption(group,group);
+put('mapTitle',(isCard?'Learning-objective map':'Drill coverage')+' · '+D.objectives.length+' references');
+put('mapNote',D.note);
+const covered=new Map();
+for(const item of data)for(const lo of item.lo)covered.set(lo,(covered.get(lo)||0)+1);
+for(const o of D.objectives){
+ const count=covered.get(o.id)||0, li=node('li'), id=node('strong',o.id+' ');
+ const countText=count?(count+(isCard?' card':' question')+(count>1?'s':'')):(isCard?'Not drilled as a flashcard':'See flashcard map for this objective');
+ li.append(id,document.createTextNode(o.label+' · '+countText+(o.note?' · '+o.note:'')));
+ get('coverage').append(li);
+}
+function startNext(){
+ const key=get('topic').value,list=available(),lim=get('size').value==='all'?list.length:+get('size').value;
+ let pool=rounds.get(key);
+ if(!pool?.length)pool=shuffle(list);
+ if(get('size').value==='all')pool=shuffle(list);
+ batch=pool.splice(0,lim);rounds.set(key,pool);
+ launch(false);
+}
+function launch(retry){
+ retrying=retry;index=0;right=0;missed=[];history=[];paintTally();get('summary').hidden=true;get('question').hidden=false;render();
+}
+function render(){
+ blocked=false;flipped=false;const item=batch[index];
+ put('progress',(retrying?'Retry ':'')+(index+1)+' / '+batch.length);
+ get('fill').style.width=(100*(index+1)/batch.length)+'%';
+ put('bankCount',available().length+(isCard?' cards':' questions'));
+ put('group',item.group);put('lo',item.lo.join(' · '));
+ if(isCard){
+  put('cue',item.q);put('response',item.a);put('revealStatus','');paintFlip();
+ }else{
+  put('prompt',item.q);get('options').replaceChildren();
+  get('options').classList.toggle('compact',item.options.every(v=>v.length<=23&&!v.includes('\n')));
+  shuffle(item.options.map((text,i)=>({text,i}))).forEach((op,j)=>{
+   let b=node('button');b.type='button';b.className='option';b.dataset.index=op.i;
+   b.setAttribute('aria-pressed','false');let k=node('small',choiceLetters[j]);k.setAttribute('aria-hidden','true');b.append(k,node('span',op.text));
+   b.onclick=()=>mark(op.i,b);get('options').append(b);
+  });
+  get('feedback').hidden=true;get('next').hidden=true;
+ }
+}
+function paintFlip(){
+ get('flip').classList.toggle('open',flipped);
+ get('front').setAttribute('aria-hidden',String(flipped));get('back').setAttribute('aria-hidden',String(!flipped));
+ get('flip').setAttribute('aria-label',flipped?'Show prompt: '+batch[index].q:'Reveal answer: '+batch[index].q);
+ get('again').disabled=get('got').disabled=!flipped;
+}
+get('flip').onclick=()=>{flipped=!flipped;paintFlip();put('revealStatus',flipped?batch[index].a:batch[index].q);};
+function mark(i,b){
+ if(blocked)return;
+ blocked=true;const item=batch[index],ok=i===item.correct;
+ if(ok)right++;else missed.push(item);
+ history.push({item,chosen:i,ok,position:index+1});paintTally();
+ for(const op of get('options').children){
+  op.disabled=true;
+  if(+op.dataset.index===item.correct)op.classList.add('correct');
+  if(op===b){op.setAttribute('aria-pressed','true');op.classList.toggle('wrong',!ok);}
+ }
+ put('verdict',(ok?'Correct: ':'Answer: ')+item.options[item.correct]);put('explain',item.why);
+ get('feedback').classList.toggle('wrong',!ok);get('feedback').hidden=false;
+ put('next',index===batch.length-1?'Round summary':'Next question');get('next').hidden=false;
+ requestAnimationFrame(()=>{if(!get('next').hidden&&get('next').getBoundingClientRect().bottom>innerHeight-8)get('next').scrollIntoView({block:'nearest'});});
+}
+function advance(focus=true){
+ if(index+1>=batch.length){finish();return;}index++;render();
+ if(focus)(isCard?get('flip'):get('prompt')).focus();
+}
+function gradeCard(ok){
+ if(!flipped)return;
+ if(ok)right++;else missed.push(batch[index]);advance();
+}
+get('again').onclick=()=>gradeCard(false);get('got').onclick=()=>gradeCard(true);
+get('next').onclick=()=>{if(blocked)advance();};
+function finish(){
+ get('question').hidden=true;get('summary').hidden=false;
+ put('summaryTitle',right+' / '+batch.length+(isCard?' got it':' correct'));
+ put('detail',missed.length?(isCard?'The next retry round will contain only the cards you marked Again.':'Retry just the missed questions. Answer positions will be shuffled.'):'You cleared this round.');
+ const groups={};for(const x of missed)groups[x.group]=(groups[x.group]||0)+1;
+ get('review').replaceChildren(...Object.entries(groups).map(([g,n])=>node('li',g+': '+n+' to revisit')));
+ get('answerReview').hidden=isCard;
+ if(!isCard){get('answerFilter').value=missed.length?'wrong':'all';paintReview();}
+ get('retry').hidden=!missed.length;put('retry',isCard?'Review Again cards':'Retry missed questions');
+ put('more',rounds.get(get('topic').value)?.length?'Next unseen round':'Start a fresh round');
+ get('summaryTitle').focus();
+}
+function paintTally(){
+ if(isCard)return;
+ put('tallyRight',right+' right');put('tallyWrong',missed.length+' wrong');
+ put('tallyLeft',(batch.length-history.length)+' left');
+}
+function paintReview(){
+ const filter=get('answerFilter').value;
+ const shown=history.filter(r=>filter==='all'||(filter==='right'?r.ok:!r.ok));
+ get('reviewEmpty').hidden=shown.length>0;
+ get('answerList').replaceChildren(...shown.map(r=>{
+  const li=node('li'), details=node('details'), sum=node('summary');
+  const status=node('strong',r.ok?'Right':'Wrong');status.className='answer-status'+(r.ok?'':' wrong');
+  const prompt=node('span','Q'+r.position+' · '+r.item.q);prompt.className='answer-head-text';
+  sum.append(status,prompt);details.append(sum);
+  const line=(label,value)=>{const p=node('p');p.append(node('strong',label+' '),document.createTextNode(value));return p;};
+  details.append(line('You chose:',r.item.options[r.chosen]),line('Correct answer:',r.item.options[r.item.correct]),line('Working:',r.item.why));
+  li.append(details);return li;
+ }));
+}
+get('answerFilter').onchange=paintReview;
+get('retry').onclick=()=>{if(missed.length){batch=shuffle(missed);launch(true);(isCard?get('flip'):get('prompt')).focus();}};
+get('more').onclick=()=>{startNext();(isCard?get('flip'):get('prompt')).focus();};
+for(const id of ['topic','size'])get(id).onchange=()=>startNext();
+startNext();
+</script>
+</body></html>
