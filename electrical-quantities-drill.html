@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Electrical Quantities Drill · AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#101725;--panel:#162234;--paper:#1a293c;--ink:#f3f7f5;--muted:#b4c4d2;--line:#405470;--mint:#a8e9c0;--mint-dark:#122b24;--lavender:#c9cafa;--warm:#ffcd9c;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 0,#263956 0%,transparent 56%),var(--bg);color:var(--ink)}[hidden]{display:none!important}.wrap{max-width:860px;margin:auto;padding:clamp(12px,4vw,32px)}.header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}.brand small{color:var(--mint)}.eyebrow{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(1.85rem,5.5vw,3rem);margin:4px 0 5px;letter-spacing:-.047em;line-height:1.02}p{line-height:1.5}.intro{margin:0;color:var(--muted);font-size:.92rem}.badge{flex-shrink:0;font-size:.7rem;letter-spacing:.12em;border:1px solid #567789;border-radius:999px;padding:8px;color:var(--mint);font-weight:700}.panel{border:1px solid #4b627e;border-radius:17px;background:linear-gradient(138deg,#22334aeb,#172437f4 55%);box-shadow:0 14px 32px #07101e5f;padding:clamp(14px,3vw,25px)}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.toprow label{font-size:.79rem;color:var(--muted)}select{background:var(--panel);padding:8px 11px;border:1px solid #607792;border-radius:8px;color:var(--ink);font-size:.86rem;font-family:inherit;min-height:42px;max-width:100%}.progressline{display:flex;flex:1;gap:10px;align-items:center;color:var(--muted);font-size:.82rem}.segments{display:flex;gap:4px;flex:1;max-width:300px}.seg{height:5px;background:#46566d;border-radius:6px;flex:1}.seg.current{background:var(--lavender)}.seg.ok{background:var(--mint)}.seg.miss{background:var(--warm)}.labelrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 8px}.topic{background:#a8e9c017;border:1px solid #68978566;color:var(--mint);padding:4px 8px;border-radius:999px;font-weight:700;font-size:.73rem}.skill{font-size:.78rem;color:var(--muted)}h2{font-size:clamp(1.08rem,2.5vw,1.37rem);line-height:1.47;margin:0 0 14px;font-weight:500}h2 b{font-weight:700}.schematic{display:block;width:min(100%,430px);max-height:170px;background:#091725a6;border-radius:12px;margin:0 auto 15px;overflow:visible}.schematic>path,.schematic>line{stroke:#adbdce;stroke-width:2.7;stroke-linecap:round}.schematic line.flow{stroke:var(--mint)}.schematic rect{fill:#21384a;stroke:#adbdce;stroke-width:2}.schematic text{fill:#eef6f4;font:600 14px Arial,sans-serif}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice,.button,.form-input,.sign{font:inherit;min-height:46px;color:var(--ink);border:1px solid #506985;border-radius:9px;padding:9px 12px;background:var(--paper)}.choice,.button,.sign,summary,select{cursor:pointer}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:51px}.choice span{display:grid;place-items:center;background:#334960;border-radius:5px;min-width:24px;min-height:24px;color:#e6edf5;font-size:.73rem;font-weight:700}.choice:hover:not(:disabled),.button:hover,.sign:hover{border-color:#b4d7d2}.choice.good{border-color:#8bcea7;background:#1a3833}.choice.bad{border-color:#e5a37b;background:#3b2f36}.choice:disabled{cursor:default;opacity:1}.choice:disabled:not(.good,.bad){color:#aabbcd}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.button{font-weight:700;white-space:normal}.primary{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}.retrybox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-input{width:7ch;min-width:76px;text-align:center;font-size:1.03rem}.sign{min-width:43px;padding:6px}.unit{font-size:.85rem;color:var(--muted);white-space:nowrap}.hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}#formError{color:var(--warm);margin:6px 0 0}.feedback{margin-top:14px;border-radius:9px;padding:11px 13px;border-left:3px solid var(--mint);background:#122532}.feedback.miss{border-left-color:var(--warm)}.feedback strong{color:var(--mint)}.feedback.miss strong{color:var(--warm)}.feedback p{margin:5px 0 0;font-size:.91rem}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}.summary h2{font-weight:700;margin-bottom:6px;font-size:1.44rem}.summary p{color:var(--muted)}.summary ul{line-height:1.65;color:var(--ink)}footer{margin-top:17px;color:var(--muted);font-size:.76rem;line-height:1.6}footer a{color:var(--mint)}footer p{margin-top:5px}.footer-help p{font-size:.88rem}.hidden-visually{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:470px){.badge{display:none}.header{margin-bottom:12px}.wrap{padding:12px}.toprow{gap:5px}.toprow label{line-height:1.2}.labelrow{margin-top:12px}h2{margin-bottom:11px}.choice{padding:7px 7px;gap:6px;font-size:.93rem}.choice span{min-width:20px;min-height:22px}.retrybox .primary{flex:1}.schematic{max-height:140px}}
+@media(max-width:345px){.topic{font-size:.67rem}.skill{font-size:.71rem}.choice{font-size:.86rem}.choice span{min-width:17px}.actions .primary{width:100%}}
+</style></head>
+<body><main class="wrap">
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Electrical Quantities Drill</h1><p class="intro">Eight quick questions. Retry the ones you miss with new numbers.</p></div><span class="badge" aria-hidden="true">D.C.</span></header>
+<section class="panel" aria-label="Electricity practice">
+<div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="all">Mixed round</option><option value="charge">Charge</option><option value="current">Current & drift</option><option value="resistance">Resistivity</option><option value="kirchhoff">Kirchhoff</option></select></div></div>
+<div id="questionView">
+<div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
+<h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
+<div class="choices" id="choices" aria-label="Answer choices"></div>
+<form id="numberForm" hidden novalidate><div class="retrybox">
+<label class="hidden-visually" for="numeric">Enter your numerical answer</label><input class="form-input" id="numeric" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="unit rounding" placeholder="?"><button type="button" class="sign" id="sign" aria-label="Toggle the minus sign">±</button><span class="unit" id="unit"></span><button id="mark" class="button primary" type="submit">Check</button>
+</div><p class="hint" id="rounding">Enter the number only. Give 3 significant figures if needed.</p><p id="formError" role="status"></p></form>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="working"></p></div>
+<div class="actions"><button class="button primary" id="next" hidden type="button">Next question</button></div>
+</div>
+<section class="summary" id="summary" hidden><h2 id="summaryHeading" tabindex="-1"></h2><p id="summaryDetail"></p><ul id="misses"></ul><div class="actions"><button class="button" id="restart" type="button">New round</button><button class="button primary" id="retry" type="button">Retry missed questions</button></div></section>
+</section>
+<footer><details class="footer-help"><summary>Data and unit reminders</summary><p>e = 1.60 × 10<sup>−19</sup> C. 1 mm² = 10<sup>−6</sup> m². 1 mm/s = 10<sup>−3</sup> m/s. 1 mΩ = 10<sup>−3</sup> Ω. Conventional current through a metal is opposite to the direction of electron drift.</p></details><p>Original practice questions for selected objectives in <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=23" target="_blank" rel="noopener">Cambridge AS Physics (9702), §§9–10</a>. Not an official Cambridge resource.</p></footer>
+</main><script>
+'use strict';
+const rn=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+const eq=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(a),Math.abs(b));
+const choose=a=>a[rn(0,a.length-1)];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rn(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const nice=n=>String(+n.toPrecision(6)).replace(/^-/,'−');
+const fmt=(n,u)=>nice(n)+(u?' '+u:'');
+const sprite=(body,description,h=154)=>'<svg class="schematic" role="img" aria-label="'+description+'" viewBox="0 0 360 '+h+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#a8e9c0"/></marker></defs>'+body+'</svg>';
+const lin=(x,y,p,q,arrow=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+p+'" y2="'+q+'" '+(arrow?'class="flow" marker-end="url(#arrow)"':'')+'/>';
+const lb=(x,y,text)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+text+'</text>';
+const wire=d=>'<path d="'+d+'" fill="none"/>';
+const resistor=(x,y,w=52)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="22" rx="2"/>';
+function constriction(a,b){
+ const inset=30/Math.sqrt(a);
+ return sprite(wire('M20 53H150L190 '+(83-inset)+'H340M20 113H150L190 '+(83+inset)+'H340')+
+ lb(88,38,'Region A')+lb(268,34,'Region B')+lin(64,83,124,83,true)+lin(232,83,292,83,true)+lb(92,139,'Area '+b+' parts')+lb(270,139,'Area 1 part'),
+ 'Side view of the same conductor, widening to the left. Area A is '+b+' times area B. Conventional current flows right.');
+}
+function junc(values,reverse){
+ return sprite(wire('M39 77H175L280 25M175 77L280 130M39 132L175 77')+'<circle cx="175" cy="77" r="5" fill="#e2f1ed"/>'+
+ lin(68,77,136,77,true)+lin(59,124,130,95,true)+lin(213,58,255,37,true)+(reverse?lin(254,117,215,97,true):lin(215,97,254,117,true))+
+ lb(84,55,fmt(values[0],'A'))+lb(81,145,fmt(values[1],'A'))+lb(270,17,fmt(values[2],'A'))+lb(284,117,'I'+(reverse?' (in)':' (out)')),
+ fmt(values[0],'A')+' and '+fmt(values[1],'A')+' enter from the left. '+fmt(values[2],'A')+' leaves at the upper right. I is defined '+(reverse?'into':'out of')+' the junction on the lower right.');
+}
+function series(v,d,both){
+ const branch=both?wire('M49 98v39h262v-39M311 75V39')+lin(302,78,320,78)+lin(298,89,324,89)+lb(278,76,'−')+lb(278,95,'+')+lb(286,114,d+' V'):
+ wire('M49 98v39h262V39');
+ return sprite(wire('M49 73V39h64m52 0h62m52 0h32')+branch+
+ lin(36,77,62,77)+lin(40,88,58,88)+lb(80,77,'+')+lb(80,94,'−')+lb(66,111,v+' V')+
+ resistor(113,28)+resistor(227,28)+lb(139,20,both?'R₁':'V₁ = '+d+' V')+lb(252,20,both?'R₂':'V₂ = ?')+lin(178,66,214,66,true)+lb(197,86,'I'),
+ both?'Single clockwise loop. Left cell positive at top; right cell positive at bottom. They aid one another.':'A cell and two resistors in a single loop. The cell’s positive terminal is at the top. Conventional current points right along the resistors.',156);
+}
+function cells(e1,e2,r){
+ return sprite(wire('M53 70V39h104m52 0h98v31m0 23v36H53V93')+resistor(157,28)+lb(183,20,r+' Ω')+
+ lin(40,73,66,73)+lin(44,86,62,86)+lin(294,73,320,73)+lin(298,86,316,86)+lb(79,74,'+')+lb(281,74,'+')+lb(78,89,'−')+lb(281,89,'−')+
+ lb(85,110,e1+' V')+lb(274,110,e2+' V')+lin(137,63,224,63,true)+lb(182,83,'I'),
+ 'Single loop with a '+fmt(e1,'V')+' cell at left, a '+fmt(e2,'V')+' cell at right and one '+fmt(r,'Ω')+' resistor. Both cells are positive at the top. Clockwise is positive.',146);
+}
+function parallel(a,b){
+ return sprite(wire('M72 47h82m52 0h83M72 106h82m52 0h83M72 47v59M289 47v59M26 75h46M289 75h45')+
+ resistor(154,36)+resistor(154,95)+lb(180,27,a+' Ω')+lb(180,143,b+' Ω')+
+ '<circle cx="72" cy="75" r="4" fill="#e2f1ed"/><circle cx="289" cy="75" r="4" fill="#e2f1ed"/>',
+ 'Two resistors connected in parallel between the same two junctions.',156);
+}
+function q(prompt,answer,unit,wrong,why,key,diag=''){
+ return {prompt,answer,unit,wrong,why,key,diag};
+}
+const banks={
+ charge:[
+ ['Charge gained or lost',()=>{const n=rn(2,12),s=choose([-1,1]),v=1.6*n*s;return q('An initially neutral droplet '+(s<0?'gains':'loses')+' <b>'+n+' electrons</b>. Calculate its final charge in units of 10<sup>−19</sup> C.',v,'× 10⁻¹⁹ C',[-v,n*s,v*10],(s<0?'Adding negative electrons makes the charge negative.':'Removing negative electrons makes the charge positive.')+' Q = '+(s<0?'−':'+')+n+' × 1.60 × 10<sup>−19</sup> C = <b>'+fmt(v,'× 10⁻¹⁹ C')+'</b>.','gain'+n+','+s);}],
+ ['Charge is quantised',()=>{const n=rn(3,16),s=choose([-1,1]),v=1.6*n*s;return q('An isolated metal sphere is charged only by adding or removing whole electrons. Which charge is possible?',v,'× 10⁻¹⁹ C',[v+.4,v-.8,v+1.2],'Divide by e: '+nice(v)+' ÷ 1.60 = '+nice(s*n)+'. The result must be a signed integer. Fractional electron transfers are not possible here.','quant'+n+','+s,'');}],
+ ['Number of electrons',()=>{const n=rn(3,17),s=choose([-1,1]);return q('A neutral droplet becomes charged to <b>'+fmt(s*n*1.6,'× 10⁻¹⁹ C')+'</b>. Calculate the number of electrons transferred.',n,'electrons',[-n,n*1.6,n*10],'Use the magnitude: N = |Q|/e = '+nice(n*1.6)+' ÷ 1.60 = <b>'+n+'</b>. The sign tells you whether electrons were added or removed, not the count.','count'+n+','+s);}]
+ ],
+ current:[
+ ['Charge and time',()=>{const i=rn(2,24)*.25,t=rn(2,15),v=i*t;return q('A steady current of <b>'+fmt(i,'mA')+'</b> flows for <b>'+fmt(t,'s')+'</b>. Calculate the charge that passes a point in the wire.',v,'mC',[i/t,v/1000,v*1000],'Q = It. One mA for one second transfers one mC. So '+nice(i)+' × '+t+' = <b>'+fmt(v,'mC')+'</b>.','qt'+i+','+t);}],
+ ['Steady current',()=>{const i=rn(2,20)*.5,t=rn(2,12),v=i*t;return q('A charge of <b>'+fmt(v,'mC')+'</b> passes a point in <b>'+fmt(t,'s')+'</b>. Calculate the mean current.',i,'mA',[v*t,-i,i/1000],'I = Q/t = '+nice(v)+' ÷ '+t+' = <b>'+fmt(i,'mA')+'</b>. A milliampere is one millicoulomb per second.','it'+i+','+t);}],
+ ['Drift current',()=>{const n=rn(2,9),a=choose([.25,.5,.75,1.25,1.5,2]),v=choose([.1,.2,.25,.4,.5,.75]),ans=n*a*v*1.6;return q('A wire has carrier density <b>'+n+' × 10<sup>28</sup> m<sup>−3</sup></b>, cross-sectional area <b>'+fmt(a,'mm²')+'</b> and electron drift speed <b>'+fmt(v,'mm/s')+'</b>. Calculate the current.',ans,'A',[ans*1000,ans/1000,n*a*v],'Convert mm² to m² (× 10<sup>−6</sup>) and mm/s to m/s (× 10<sup>−3</sup>). Substituting into I = nAv<sub>d</sub>e gives <b>'+fmt(ans,'A')+'</b>.','drift'+n+','+a+','+v);}],
+ ['Drift speed in a narrow wire',()=>{const k=choose([2,3,4,5]),v=rn(1,9)*.1,ans=k*k*v;return q('A steady current passes through both regions of a wire made of one material. Region B has <b>1/'+k+'</b> of region A’s diameter. In A, the drift speed is <b>'+fmt(v,'mm/s')+'</b>. Calculate the drift speed in B.',ans,'mm/s',[k*v,v/k,v/(k*k)],'The area scales with diameter squared, so A<sub>B</sub> = A<sub>A</sub>/'+k*k+'. In a single wire the current and carrier density are unchanged, so v<sub>d</sub> is '+k*k+' times larger in B: <b>'+fmt(ans,'mm/s')+'</b>.','narrow'+k+','+v,constriction(k*k,k*k));}],
+ ['Calculate drift speed',()=>{const n=rn(3,9),a=choose([.5,1,1.5,2]),v=choose([.15,.3,.4,.6,.8]),i=n*a*v*1.6;return q('A wire carries <b>'+fmt(i,'A')+'</b>. Its cross-sectional area is <b>'+fmt(a,'mm²')+'</b> and its electron number density is <b>'+n+' × 10<sup>28</sup> m<sup>−3</sup></b>. Calculate the drift speed in mm/s.',v,'mm/s',[v*1000,v/1000,v*1.6],'Rearrange I = nAv<sub>d</sub>e. Use A = '+nice(a)+' × 10<sup>−6</sup> m² to get v<sub>d</sub> in m/s, then multiply by 1000 to give <b>'+fmt(v,'mm/s')+'</b>.','vd'+n+','+a+','+v);}]
+ ],
+ resistance:[
+ ['Resistance of a wire',()=>{const rho=rn(2,8),L=rn(3,10),a=choose([.25,.5,1,1.25,2,2.5]),v=10*rho*L/a;return q('A wire has resistivity <b>'+rho+' × 10<sup>−8</sup> Ω m</b>, length <b>'+fmt(L,'m')+'</b> and cross-sectional area <b>'+fmt(a,'mm²')+'</b>. Calculate its resistance in mΩ.',v,'mΩ',[v/1000,v/10,v/(L*L)],'Use R = ρL/A with area '+nice(a)+' × 10<sup>−6</sup> m². The result '+fmt(v/1000,'Ω')+' is <b>'+fmt(v,'mΩ')+'</b>.','wire'+rho+','+L+','+a);}],
+ ['Find resistivity',()=>{const rho=rn(2,9),L=choose([2,3,4,6,8]),a=choose([.25,.5,1,2]),R=10*rho*L/a;return q('A wire of length <b>'+fmt(L,'m')+'</b> and area <b>'+fmt(a,'mm²')+'</b> has resistance <b>'+fmt(R,'mΩ')+'</b>. Calculate its resistivity in units of 10<sup>−8</sup> Ω m.',rho,'× 10⁻⁸ Ω m',[rho*10,rho*1000,rho*L*L],'Rearrange to ρ = RA/L. Convert mΩ to Ω (× 10<sup>−3</sup>) and mm² to m² (× 10<sup>−6</sup>) before substituting. That gives <b>'+fmt(rho,'× 10⁻⁸ Ω m')+'</b>.','rho'+rho+','+L+','+a);}],
+ ['Diameter and resistance',()=>{const k=rn(2,5),v=rn(2,9)*.25,R=k*k*v;return q('A wire has resistance <b>'+fmt(R,'Ω')+'</b>. A second wire of the same material and temperature has the same length but <b>'+k+' times the diameter</b>. Calculate its resistance.',v,'Ω',[R/k,R*k,R],'Area is proportional to diameter squared, so the area is '+k*k+' times greater. Since R = ρL/A, R is divided by '+k*k+': <b>'+fmt(v,'Ω')+'</b>.','diam'+k+','+v);}],
+ ['Length and area together',()=>{const m=rn(2,6),a=choose([2,4,5,8]),k=rn(2,8),v=k*m;return q('A wire has resistance <b>'+fmt(k*a,'Ω')+'</b>. Another wire of the same material, at the same temperature, is <b>'+m+' times as long</b> and has <b>'+a+' times the cross-sectional area</b>. Calculate its resistance.',v,'Ω',[k*a*m,k/a,k*m*a*a],'Length multiplies resistance by '+m+'; area divides it by '+a+'. Apply both to get <b>'+fmt(v,'Ω')+'</b>.','length'+m+','+a+','+k);}]
+ ],
+ kirchhoff:[
+ ['First law: junction current',()=>{const a=rn(6,16)*.25,b=rn(3,8)*.25,c=rn(2,9)*.25,v=a+b-c;return q('At the junction, <b>'+fmt(a,'A')+'</b> and <b>'+fmt(b,'A')+'</b> enter. <b>'+fmt(c,'A')+'</b> leaves along one branch. Calculate the current <i>I</i> leaving along the other branch.',v,'A',[a+b,a+b+c,-v],'Charge does not build up at a steady junction. I<sub>in</sub> = I<sub>out</sub>, so I = '+nice(a)+' + '+nice(b)+' − '+nice(c)+' = <b>'+fmt(v,'A')+'</b>.','junc'+a+','+b+','+c,junc([a,b,c],false));}],
+ ['First law: assumed direction',()=>{const a=rn(3,12)*.25,b=rn(3,12)*.25,g=rn(2,11)*.25,c=a+b+g;return q('The diagram defines <i>I</i> as positive <b>into</b> the junction. Calculate the signed current <i>I</i>.',g,'A',[-g,c,a+b],'The arrow for I defines the sign. The currents directed in must add to the current out: '+nice(a)+' + '+nice(b)+' + I = '+nice(c)+', so <b>I = '+fmt(g,'A')+'</b>.','jin'+a+','+b+','+g,junc([a,b,c],true));}],
+ ['First law: negative current',()=>{const a=rn(3,11)*.25,b=rn(3,11)*.25,g=rn(1,10)*.25,c=a+b+g;return q('The arrow defines <i>I</i> as positive <b>out of</b> the junction. Calculate the signed current <i>I</i>.',-g,'A',[g,c,a+b],'Use the assumed arrow: '+nice(a)+' + '+nice(b)+' = '+nice(c)+' + I. That gives <b>I = '+fmt(-g,'A')+'</b>. The minus sign means the current actually enters the junction.','jneg'+a+','+b+','+g,junc([a,b,c],false));}],
+ ['Second law: missing p.d.',()=>{const e=rn(7,18),d=rn(2,e-2),v=e-d;return q('An ideal '+fmt(e,'V')+' cell drives current through two resistors in series. The p.d. across the first is <b>'+fmt(d,'V')+'</b>. Calculate the p.d. across the second.',v,'V',[e+d,-v,d/e],'Clockwise: +'+e+' − '+d+' − V₂ = 0. The energy gained per coulomb in the source equals the energy lost per coulomb in the resistors, so <b>V₂ = '+fmt(v,'V')+'</b>.','loop'+e+','+d,series(e,d,false));}],
+ ['Second law: opposing cells',()=>{let e1=rn(3,12),e2=rn(3,12);if(e1===e2)e2=e1+2;const r=choose([2,4,5,8]),v=(e1-e2)/r;return q('Both cells are ideal. Clockwise is positive as shown. Calculate the <b>signed</b> current through the resistor.',v,'A',[(e1+e2)/r,-v,(e1-e2)*r],'Go clockwise: rise across the left cell, drop across the right cell, then use a drop IR in the assumed current direction. '+e1+' − '+e2+' − I×'+r+' = 0, so <b>I = '+fmt(v,'A')+'</b>.'+(v<0?' The current is anticlockwise.':''),'opp'+e1+','+e2+','+r,cells(e1,e2,r));}],
+ ['Second law: cell polarity',()=>{const e=rn(2,15),pos=choose([true,false]),v=pos?e:-e,delta=pos?'negative to positive':'positive to negative';return q('An ideal cell has e.m.f. <b>'+fmt(e,'V')+'</b>. You cross it from its <b>'+delta+'</b> terminal. What signed potential change should go in the loop equation?',v,'V',[-v,0,2*v],'Crossing − to + is a gain; crossing + to − is a drop. Here the traversal is '+delta+', so the term is <b>'+fmt(v,'V')+'</b>. Reversing the traversal reverses its sign.','polarity'+e+','+pos);}],
+ ['First law: charge balance',()=>{const t=rn(2,9),a=rn(3,8),b=rn(1,4),c=rn(1,4),v=(a+b-c)*t;return q('Two currents of <b>'+fmt(a,'A')+'</b> and <b>'+fmt(b,'A')+'</b> enter a steady junction. One outgoing branch carries <b>'+fmt(c,'A')+'</b>. How much charge leaves through the other branch in '+fmt(t,'s')+'?',v,'C',[(a+b+c)*t,(a+b)*t,(a+b-c)/t],'Charge is conserved. The current in the second outgoing branch is '+a+' + '+b+' − '+c+' = '+fmt(a+b-c,'A')+'. Then Q = It = <b>'+fmt(v,'C')+'</b>.','jq'+a+','+b+','+c+','+t);}]
+ ]
+};
+
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const topics={charge:'Quantisation of charge',current:'Current & drift speed',resistance:'Resistance & resistivity',kirchhoff:'Kirchhoff’s laws'};
+const letters='ABCD';
+let rows=[],idx=0,question=null,phase='mcq',missed=[],flags=[],right=0,answered=false;
+function chooseRows(topic){
+ if(topic!=='all'){
+  let ret=[],p=null;
+  while(ret.length<8){
+   const ids=shuffle(banks[topic].map((_,i)=>i));
+   if(ids[0]===p)[ids[0],ids[1]]=[ids[1],ids[0]];
+   ret.push(...ids);p=ids.at(-1);
+  }
+  return ret.slice(0,8).map(i=>({topic,i,key:null}));
+ }
+ const ids=Object.fromEntries(Object.keys(banks).map(t=>[t,shuffle(banks[t].map((_,i)=>i))]));
+ const i0=choose([0,1]),i1=choose([2,3,4]),k0=choose([0,1,2,6]),k1=choose([3,4,5]);
+ const ret=[['charge',ids.charge[0]],['current',i0],['current',i1],['resistance',ids.resistance[0]],['kirchhoff',k0],['kirchhoff',k1]];
+ const extras=shuffle(Object.keys(banks).flatMap(t=>ids[t].map(i=>[t,i])).filter(([t,i])=>!ret.some(([p,j])=>t===p&&i===j)));
+ return shuffle(ret.concat(extras.slice(0,2))).map(([topic,i])=>({topic,i,key:null}));
+}
+function newRound(){
+ rows=chooseRows(el('mode').value);reset('mcq');
+}
+function reset(type){
+ phase=type;idx=0;missed=[];flags=[];right=0;el('summary').hidden=true;el('questionView').hidden=false;show();
+}
+function makeOptions(q){
+ const v=q.answer, options=[v], list=[...q.wrong,v===0?.5:v*2,v===0?-.5:-v,v+Math.max(1,Math.abs(v)*.25),v+Math.max(2,Math.abs(v)*.5),v-2,v+5];
+ for(const n of list){
+  if(Number.isFinite(n)&&!options.some(m=>eq(n,m)||nice(n)===nice(m))){options.push(n);if(options.length===4)break;}
+ }
+ if(options.length!==4)throw Error('Question must have four unique choices');
+ return shuffle(options);
+}
+function numberLabel(q,n){
+ return q.unit.startsWith('×')&&eq(n,0)?'0 C':fmt(n,q.unit);
+}
+function nextVersion(row){
+ const generator=banks[row.topic][row.i][1];let q;
+ for(let attempt=0;attempt<40;attempt++) {q=generator();if(q.key!==row.key)return q;}
+ return q;
+}
+function progress(){
+ el('progress').textContent=phase==='mcq'?(idx+1)+' / '+rows.length:'Retry '+(idx+1)+' / '+rows.length;
+ el('segments').innerHTML=rows.map((_,i)=>'<span class="seg '+(flags[i]||(i===idx?'current':''))+'"></span>').join('');
+}
+function show(){
+ answered=false;const row=rows[idx];
+ question=nextVersion(row);
+ // Keep the last generated setup on the row so every retake swaps its values.
+ row.key=question.key;
+ el('topic').textContent=topics[row.topic];el('skill').textContent=banks[row.topic][row.i][0];
+ const retry=phase==='number';
+ const quant=retry&&row.topic==='charge'&&row.i===1;
+ el('prompt').innerHTML=quant?'An isolated sphere has charge <b>'+fmt(question.answer,'× 10⁻¹⁹ C')+'</b>. Calculate the number of electrons transferred.':question.prompt;
+ if(quant){const n=Math.round(Math.abs(question.answer)/1.6);question={...question,answer:n,unit:'electrons',why:'Divide the magnitude of the charge by e: '+nice(Math.abs(question.answer))+' ÷ 1.60 = <b>'+n+' electrons</b>. The sign of the charge does not change the count.'};}
+ el('drawing').innerHTML=question.diag;
+ el('choices').replaceChildren();
+ if(!retry)makeOptions(question).forEach((n,i)=>{
+  const b=document.createElement('button');b.className='choice';b.type='button';b.setAttribute('aria-pressed','false');
+  const k=document.createElement('span');k.textContent=letters[i];k.setAttribute('aria-hidden','true');b.append(k,document.createTextNode(numberLabel(question,n)));
+  b.dataset.value=n;b.onclick=()=>check(n,b);el('choices').append(b);
+ });
+ el('choices').hidden=retry;el('numberForm').hidden=!retry;
+ el('numeric').disabled=false;el('mark').disabled=false;el('sign').disabled=false;el('numeric').value='';el('unit').textContent=question.unit;el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');
+ el('feedback').hidden=true;el('next').hidden=true;
+ progress();
+}
+function accurate(val,a){
+ if(!a)return Math.abs(val)<.000001;
+ const delta=.500001*Math.pow(10,Math.floor(Math.log10(Math.abs(a)))-2);
+ return Math.abs(val-a)<=delta;
+}
+function check(n,button){
+ if(answered)return;
+ const ok=phase==='mcq'?eq(n,question.answer):accurate(n,question.answer);
+ answered=true;flags[idx]=ok?'ok':'miss';if(ok)right++;else missed.push({...rows[idx]});
+ for(const b of el('choices').children){b.disabled=true;
+  if(eq(+b.dataset.value,question.answer))b.classList.add('good');
+  if(b===button){b.setAttribute('aria-pressed','true');if(!ok)b.classList.add('bad');}
+ }
+ el('mark').disabled=true;el('numeric').disabled=true;el('sign').disabled=true;
+ el('verdict').textContent=(ok?'Correct: ':'Answer: ')+numberLabel(question,question.answer);
+ el('working').innerHTML=question.why;
+ el('feedback').classList.toggle('miss',!ok);el('feedback').hidden=false;
+ el('next').textContent=idx===rows.length-1?'Round summary':'Next question';el('next').hidden=false;
+ progress();
+ requestAnimationFrame(()=>{const next=el('next');if(!next.hidden&&next.getBoundingClientRect().bottom>innerHeight-8)next.scrollIntoView({block:'nearest'});});
+}
+function finish(){
+ el('questionView').hidden=true;el('summary').hidden=false;
+ el('summaryHeading').textContent=right+' / '+rows.length+' correct';
+ el('summaryDetail').textContent=missed.length?(phase==='mcq'?'Try the missed concepts again without answer choices. The numbers will change.':'Want another pass? Only the concepts missed in this retry will return.'):'You cleared this round. Start another for a fresh mix.';
+ el('misses').replaceChildren(...Array.from(new Set(missed.map(m=>banks[m.topic][m.i][0])),text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+ el('retry').hidden=missed.length===0;el('summaryHeading').focus();
+}
+el('next').onclick=()=>{if(!answered)return;if(idx===rows.length-1)finish();else{idx++;show();el('prompt').focus();}};
+el('retry').onclick=()=>{if(missed.length){rows=missed.map(x=>({...x}));reset('number');el('prompt').focus();}};
+el('restart').onclick=()=>{newRound();el('prompt').focus();};
+el('mode').onchange=()=>{newRound();el('prompt').focus();};
+el('sign').onclick=()=>{const n=el('numeric');n.value=/^[−-]/.test(n.value)?n.value.slice(1):'−'+n.value.replace(/^\+/,'');n.focus();};
+el('numeric').oninput=()=>{el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');};
+el('numberForm').onsubmit=e=>{
+ e.preventDefault();if(answered||phase!=='number')return;
+ const raw=el('numeric').value.trim().replace('−','-').replace(',','.');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)||!Number.isFinite(Number(raw))){
+  el('numeric').setAttribute('aria-invalid','true');el('formError').textContent='Enter a number (no units).';el('numeric').focus();return;
+ }
+ check(Number(raw));
+};
+newRound();
+
+</script></body></html>

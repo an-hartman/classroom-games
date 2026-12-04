@@ -1,0 +1,284 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Vector Components Drill · AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#101725;--panel:#162234;--paper:#1a293c;--ink:#f3f7f5;--muted:#b4c4d2;--line:#405470;--mint:#a8e9c0;--mint-dark:#122b24;--lavender:#f1c9da;--warm:#ffcf9c;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 0,#443047 0%,transparent 56%),var(--bg);color:var(--ink)}[hidden]{display:none!important}.wrap{max-width:860px;margin:auto;padding:clamp(12px,4vw,32px)}.header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}.brand small{color:var(--mint)}.eyebrow{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(1.85rem,5.5vw,3rem);margin:4px 0 5px;letter-spacing:-.047em;line-height:1.02}p{line-height:1.5}.intro{margin:0;color:var(--muted);font-size:.92rem}.badge{flex-shrink:0;font-size:.7rem;letter-spacing:.12em;border:1px solid #567789;border-radius:999px;padding:8px;color:var(--mint);font-weight:700}.panel{border:1px solid #4b627e;border-radius:17px;background:linear-gradient(138deg,#22334aeb,#172437f4 55%);box-shadow:0 14px 32px #07101e5f;padding:clamp(14px,3vw,25px)}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.toprow label{font-size:.79rem;color:var(--muted)}select{background:var(--panel);padding:8px 11px;border:1px solid #607792;border-radius:8px;color:var(--ink);font-size:.86rem;font-family:inherit;min-height:42px;max-width:100%}.progressline{display:flex;flex:1;gap:10px;align-items:center;color:var(--muted);font-size:.82rem}.segments{display:flex;gap:4px;flex:1;max-width:300px}.seg{height:5px;background:#46566d;border-radius:6px;flex:1}.seg.current{background:var(--lavender)}.seg.ok{background:var(--mint)}.seg.miss{background:var(--warm)}.labelrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 8px}.topic{background:#a8e9c017;border:1px solid #68978566;color:var(--mint);padding:4px 8px;border-radius:999px;font-weight:700;font-size:.73rem}.skill{font-size:.78rem;color:var(--muted)}h2{font-size:clamp(1.08rem,2.5vw,1.37rem);line-height:1.47;margin:0 0 14px;font-weight:500}h2 b{font-weight:700}.schematic{display:block;width:min(100%,430px);max-height:170px;background:#091725a6;border-radius:12px;margin:0 auto 15px;overflow:visible}.schematic>path,.schematic>line{stroke:#adbdce;stroke-width:2.7;stroke-linecap:round}.schematic line.flow{stroke:var(--mint)}.schematic rect{fill:#21384a;stroke:#adbdce;stroke-width:2}.schematic text{fill:#eef6f4;font:600 14px Arial,sans-serif}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice,.button,.form-input,.sign{font:inherit;min-height:46px;color:var(--ink);border:1px solid #506985;border-radius:9px;padding:9px 12px;background:var(--paper)}.choice,.button,.sign,summary,select{cursor:pointer}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:51px}.choice span{display:grid;place-items:center;background:#334960;border-radius:5px;min-width:24px;min-height:24px;color:#e6edf5;font-size:.73rem;font-weight:700}.choice:hover:not(:disabled),.button:hover,.sign:hover{border-color:#b4d7d2}.choice.good{border-color:#8bcea7;background:#1a3833}.choice.bad{border-color:#e5a37b;background:#3b2f36}.choice:disabled{cursor:default;opacity:1}.choice:disabled:not(.good,.bad){color:#aabbcd}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.button{font-weight:700;white-space:normal}.primary{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}.retrybox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-input{width:7ch;min-width:76px;text-align:center;font-size:1.03rem}.sign{min-width:43px;padding:6px}.unit{font-size:.85rem;color:var(--muted);white-space:nowrap}.hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}#formError{color:var(--warm);margin:6px 0 0}.feedback{margin-top:14px;border-radius:9px;padding:11px 13px;border-left:3px solid var(--mint);background:#122532}.feedback.miss{border-left-color:var(--warm)}.feedback strong{color:var(--mint)}.feedback.miss strong{color:var(--warm)}.feedback p{margin:5px 0 0;font-size:.91rem}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}.summary h2{font-weight:700;margin-bottom:6px;font-size:1.44rem}.summary p{color:var(--muted)}.summary ul{line-height:1.65;color:var(--ink)}footer{margin-top:17px;color:var(--muted);font-size:.76rem;line-height:1.6}footer a{color:var(--mint)}footer p{margin-top:5px}.footer-help p{font-size:.88rem}.hidden-visually{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:470px){.badge{display:none}.header{margin-bottom:12px}.wrap{padding:12px}.toprow{gap:5px}.toprow label{line-height:1.2}.labelrow{margin-top:12px}h2{margin-bottom:11px}.choice{padding:7px 7px;gap:6px;font-size:.93rem}.choice span{min-width:20px;min-height:22px}.retrybox .primary{flex:1}.schematic{max-height:140px}}
+@media(max-width:345px){.topic{font-size:.67rem}.skill{font-size:.71rem}.choice{font-size:.86rem}.choice span{min-width:17px}.actions .primary{width:100%}}
+.activities{display:flex;gap:7px;margin:0 0 13px}.activities .button[aria-pressed=true]{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}
+.vectorplot{max-height:235px;margin:0 auto 13px;overflow:hidden}.vectorplot .gridline{stroke:#546a7d;stroke-width:.7;opacity:.35}
+.vectorplot .projection{stroke:#a0b4c7;stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+.vectorplot .arc{stroke:#ffd399;stroke-width:1.8;opacity:.85}.vectorplot text{font-size:14px;paint-order:stroke;stroke:#0c1929;stroke-width:3.8;stroke-linejoin:round}
+.choice div{line-height:1.55;min-width:0}.choice div strong{color:#d7eadf}
+.retrybox{align-items:end}.axis-input{display:grid;gap:5px;justify-items:start;border:1px solid #526985;border-radius:8px;padding:7px;background:#14253a}
+.axis-input label{font-weight:700;font-size:.79rem}.axis-input>div{display:flex;gap:4px;align-items:center}.axis-input .form-input{width:7ch;min-width:0;padding:7px}
+.explore-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.explore-top .eyebrow{color:var(--mint)}.explore-top h2{font-weight:700;margin:4px 0 9px}.toggle{font-size:.8rem;display:flex;align-items:center;gap:4px}.toggle input{accent-color:#92c5ac}
+.ex-fieldset{display:flex;flex-wrap:wrap;gap:8px}.ex-fieldset label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.ex-fieldset input{width:8ch;text-align:left;min-height:42px;min-width:0;padding:7px 8px}
+.draggable{touch-action:none;cursor:grab;margin:10px 0 0}.draggable:active{cursor:grabbing}.draggable .vectorplot{margin-bottom:8px}
+.explore-range{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.84rem}
+.explore-range input{width:min(300px,78%);accent-color:#a8e9c0;min-height:32px}.snaps{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}.snaps button{min-height:42px}
+.component-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.component-values>div{border:1px solid #526985;border-radius:8px;padding:8px 10px;background:#14253a}
+.component-values span,.component-values output{display:block}.component-values span{font-size:.77rem;color:var(--muted)}.component-values output{font-size:1.16rem;font-weight:700;color:#a8e9c0;margin-top:4px;overflow-wrap:anywhere}
+.component-values>div:nth-child(2) output{color:#a9ccff}
+@media(max-width:540px){.vectorplot{max-height:195px}.axis-input{padding:5px}.axis-input .unit{font-size:.74rem}.intro{font-size:.86rem}.labelrow{margin-top:10px}.explore-top h2{font-size:1.04rem}.choice .strong-x{display:block}}
+</style></head>
+<body><main class="wrap">
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Vector Components Drill</h1><p class="intro">Resolve a vector into signed x and y components.</p></div><span class="badge" aria-hidden="true">VECTORS</span></header>
+<nav class="activities" aria-label="Activity"><button class="button" id="showPractice" type="button" aria-pressed="true">Practice</button><button class="button" id="showExplore" type="button" aria-pressed="false">Explore a vector</button></nav><section class="panel" id="practice" aria-label="Vector components practice">
+<div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="mixed">Mixed round</option><option value="x">From x-axis</option><option value="y">From y-axis</option><option value="pair">Both components</option></select></div></div>
+<div id="questionView">
+<div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
+<h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
+<div class="choices" id="choices" aria-label="Answer choices"></div>
+<form id="numberForm" hidden novalidate><div class="retrybox">
+<div id="inputx" class="axis-input"><label for="entryx">x component</label><div><input class="form-input" id="entryx" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="rounding" placeholder="?"><button type="button" class="sign" id="signx" aria-label="Toggle the minus sign for x">±</button><span class="unit" id="unitx"></span></div></div><div id="inputy" class="axis-input"><label for="entryy">y component</label><div><input class="form-input" id="entryy" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="rounding" placeholder="?"><button type="button" class="sign" id="signy" aria-label="Toggle the minus sign for y">±</button><span class="unit" id="unity"></span></div></div><button id="check" class="button primary" type="submit">Check</button></div><p class="hint" id="rounding">Enter the number only. Give 3 significant figures if needed.</p><p id="formError" role="status"></p></form>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="working"></p></div>
+<div class="actions"><button class="button primary" id="next" hidden type="button">Next question</button></div>
+</div>
+<section class="summary" id="summary" hidden><h2 id="summaryHeading" tabindex="-1"></h2><p id="summaryDetail"></p><ul id="misses"></ul><div class="actions"><button class="button" id="restart" type="button">New round</button><button class="button primary" id="retry" type="button">Retry missed questions</button></div></section>
+</section>
+<section class="panel explore" id="explore" hidden aria-label="Vector explorer">
+<div class="explore-top"><div><span class="eyebrow">Explore</span><h2>Set any direction in the plane</h2></div><label class="toggle"><input id="projections" type="checkbox" checked> Show projections</label></div>
+<div class="ex-fieldset">
+<label>Magnitude <input class="form-input" id="mag" value="10" inputmode="decimal" maxlength="14" autocomplete="off"></label>
+<label>Angle (°) <input class="form-input" id="degrees" value="35" inputmode="decimal" maxlength="15" autocomplete="off"></label>
+<label>Units <select id="exploreUnit"><option value="units">Units</option><option value="N">N</option><option value="m">m</option><option value="m/s">m/s</option><option value="m/s²">m/s²</option></select></label>
+</div>
+<p class="hint">Angle is measured anticlockwise from +x. Drag the arrow or use the slider to rotate it.</p>
+<div id="explorePlot" class="draggable" aria-label="Drag to rotate the vector"></div>
+<label class="explore-range" for="rotation">Rotate <input type="range" id="rotation" min="0" max="359.9" value="35" step=".1"></label>
+<div class="snaps" aria-label="Axis shortcuts"><button type="button" class="button" data-angle="0">0°</button><button type="button" class="button" data-angle="90">90°</button><button type="button" class="button" data-angle="180">180°</button><button type="button" class="button" data-angle="270">270°</button></div>
+<div class="component-values"><div><span>x-component</span><output id="exploreX"></output></div><div><span>y-component</span><output id="exploreY"></output></div></div>
+<p class="hint" id="exploreHint" role="status"></p></section>
+<footer><details class="footer-help"><summary>Reference angles and signs</summary><p>From an axis, the adjacent component uses cos θ and the opposite component uses sin θ. Set signs from the diagram: right is +x, up is +y. For θ measured anticlockwise from +x, use x = magnitude × cos θ and y = magnitude × sin θ directly. Use degree mode.</p></details><p>Original practice questions for selected objectives in <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=16" target="_blank" rel="noopener">Cambridge AS Physics (9702), §1.4</a>. Not an official Cambridge resource.</p></footer>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const choose=a=>a[rn(0,a.length-1)];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rn(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const angle360=d=>((d%360)+360)%360;
+const rad=d=>angle360(d)*Math.PI/180;
+const tidy=n=>Math.abs(n)<1e-14?0:n;
+const components=(m,d)=>[tidy(Math.cos(rad(d)))*m,tidy(Math.sin(rad(d)))*m];
+const fmt=(n,sf=3)=>String(+n.toPrecision(sf)).replace('-','−');
+const angleFmt=n=>fmt(n,6)+'°';
+const qInfo=[
+ null,
+ {x:1,y:1,rx:0,ry:90,drx:1,dry:-1,standard:[0,90]},
+ {x:-1,y:1,rx:180,ry:90,drx:-1,dry:1,standard:[90,180]},
+ {x:-1,y:-1,rx:180,ry:270,drx:1,dry:-1,standard:[180,270]},
+ {x:1,y:-1,rx:0,ry:270,drx:-1,dry:1,standard:[270,360]}
+];
+const colors={x:'#a8e9c0',y:'#a9ccff',v:'#ffd399'};
+const p=(d,r)=>[180+r*Math.cos(rad(d)),115-r*Math.sin(rad(d))];
+const xy=a=>a.map(x=>x.toFixed(2)).join(' ');
+const path=(d,extra='')=>'<path d="'+d+'" '+extra+' fill="none"/>';
+const arrow=(d,id,color,thick)=>path(d,'style="stroke:'+color+';stroke-width:'+thick+'" marker-end="url(#'+id+')"');
+const tx=(x,y,s,c='#dce7f0')=>'<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" text-anchor="middle" style="fill:'+c+'">'+s+'</text>';
+function sketch(d,ref,show,angle,units='units',name='Vector'){
+ const [x,y]=p(d,83),cx=180,cy=115;
+ const prefix=(name==='Question diagram'?'dr-':'xp-');
+ const end=[x,y],tip='M180 115 L'+xy(end);
+ const idSet=[['v',colors.v],['x',colors.x],['y',colors.y],['a','#8da2b8']];
+ const defs=idSet.map(([id,col])=>'<marker id="'+prefix+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="'+col+'"/></marker>').join('');
+ let body='';
+ for(const dx of [-120,-90,-60,-30,30,60,90,120])body+=path('M'+(cx+dx)+' 18V212','class="gridline"');
+ for(const dy of [-90,-60,-30,30,60,90])body+=path('M42 '+(cy+dy)+'H318','class="gridline"');
+ body+=arrow('M41 115H318',prefix+'a','#8da2b8',1.7)+arrow('M180 212V19',prefix+'a','#8da2b8',1.7);
+ body+=tx(330,120,'+x')+tx(180,13,'+y')+tx(30,120,'−x')+tx(180,228,'−y');
+ if(show){
+  if(Math.abs(x-cx)>1e-6){body+=path('M'+xy(end)+' V115','class="projection"')+arrow('M180 115H'+x,prefix+'x',colors.x,2.6);}
+  if(Math.abs(y-cy)>1e-6){body+=path('M'+xy(end)+' H180','class="projection"')+arrow('M180 115V'+y,prefix+'y',colors.y,2.6);}
+ }
+ body+=arrow(tip,prefix+'v',colors.v,3.5);
+ if(Number.isFinite(ref)&&angle>0&&angle<=359.99){
+  const delta=ref===0&&angle>90?angle:((d-ref+540)%360+360)%360-180;
+  const a=p(ref,31),z=p(ref+delta,31),l=p(ref+delta/2,52);
+  body+=path('M'+xy(a)+' A31 31 0 '+(Math.abs(delta)>180?1:0)+' '+(delta>0?0:1)+' '+xy(z),'class="arc"');
+  body+=tx(l[0],l[1]+4,angleFmt(angle),colors.v);
+ }
+ body+='<circle cx="180" cy="115" r="3" fill="#d4e5ec"/>';
+ if(!Number.isFinite(ref))body+='<circle class="rotation-handle" cx="'+x+'" cy="'+y+'" r="5.4" fill="'+colors.v+'" stroke="#192b41" stroke-width="1.5"/>';
+ return '<svg class="schematic vectorplot" role="img" aria-label="'+name+'. Positive x points right and positive y points up. The vector points '+(x<179.999?'left':x>180.001?'right':'vertically')+(Math.abs(y-cy)<.0001?'':y<cy?' and up':' and down')+'.'+'" viewBox="0 0 360 234" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+body+'</svg>';
+}
+const ctxs=[{noun:'force',symbol:'F',unit:'N'},{noun:'velocity',symbol:'v',unit:'m/s'},{noun:'displacement',symbol:'s',unit:'m'}];
+const topics={x:'Angle from x',y:'Angle from y',pair:'Both components',axis:'Axis-aligned vector',ccw:'Anticlockwise from +x'};
+function generate(row){
+ const n=row.quad||rn(1,4),Q=qInfo[n],type=row.type;
+ const refAxis=type==='pair'?(row.refAxis||choose(['x','y'])):type;
+ const alpha=choose([12,18,20,25,28,30,32,35,38,42,48,50,55,60,62,65,70,72,78]);
+ let mag;do{mag=rn(6,45)*choose([.5,1,2]);}while(mag===row.mag);
+ const ctx=row.ctx||choose(ctxs);
+ let d,ref,shown=alpha,desc,edge;
+ if(type==='axis'){
+  d=choose([0,90,180,270].filter(z=>z!==row.edge));edge=d;shown=0;ref=null;
+  desc='points along the '+['positive x-axis','positive y-axis','negative x-axis','negative y-axis'][d/90];
+ }else if(type==='ccw'){
+  shown=Q.standard[0]+alpha;
+  d=shown;ref=0;
+  desc='is directed <b>'+angleFmt(shown)+'</b> anticlockwise from the positive x-axis';
+ }else if(refAxis==='x'){
+  ref=Q.rx;d=angle360(Q.rx+Q.drx*alpha);
+  desc='points <b>'+angleFmt(alpha)+'</b> '+(Q.y>0?'above':'below')+' the '+(Q.x>0?'positive':'negative')+' x-axis';
+ }else{
+  ref=Q.ry;d=angle360(Q.ry+Q.dry*alpha);
+  desc='points <b>'+angleFmt(alpha)+'</b> to the '+(Q.x>0?'right':'left')+' of the '+(Q.y>0?'positive':'negative')+' y-axis';
+ }
+ const pair=components(mag,d),ask=type==='pair'||type==='axis'?'both':(row.ask||choose(['x','y']));
+ const answer=ask==='both'?pair:[pair[ask==='x'?0:1]];
+ const prompt='A '+ctx.noun+' of magnitude <b>'+fmt(mag)+' '+ctx.unit+'</b> '+desc+'. '+(ask==='both'?'Calculate both signed components.':'Calculate the <b>signed '+ask+'-component</b>.');
+ function work(i){
+  const name=ctx.symbol+'<sub>'+('xy'[i])+'</sub>';
+  if(type==='axis')return name+' = <b>'+fmt(pair[i])+' '+ctx.unit+'</b>';
+  if(type==='ccw'){const f=i===0?'cos':'sin';return name+' = '+fmt(mag)+' '+f+' '+angleFmt(shown)+' = <b>'+fmt(pair[i])+' '+ctx.unit+'</b>';}
+  const same=('xy'[i]===refAxis),trig=same?'cos':'sin';
+  return name+' = '+(pair[i]<0?'−':'')+fmt(mag)+' '+trig+' '+angleFmt(alpha)+' = <b>'+fmt(pair[i])+' '+ctx.unit+'</b>';
+ }
+ let why=type==='axis'?'A vector along an axis has no component perpendicular to that axis.':
+    type==='ccw'?'Using an angle anticlockwise from +x, cos gives the signed x component and sin gives the signed y component.':
+    'The component along the reference axis uses cos (adjacent). The perpendicular component uses sin (opposite). Apply the signs from the arrow’s direction.';
+ why+=' '+(ask==='both'?work(0)+'; '+work(1):work(ask==='x'?0:1))+'.';
+ const [x,y]=pair;
+ const raw=ask==='both'?[
+  [Math.abs(x),Math.abs(y)],[-x,y],[x,-y],[y,x],
+  [Math.sign(x)*Math.abs(y),Math.sign(y)*Math.abs(x)],[-x,-y],[mag,mag],[0,0],[-mag,mag]
+ ]:(()=>{
+  const k=ask==='x'?0:1,s=answer[0],other=pair[1-k];
+  return [[-s],[Math.sign(s)*Math.abs(other)],[other],[mag],[0],[s/2],[s*2],[mag/2],[-mag/2]];
+ })();
+ const label=a=>a.map(n=>fmt(n)).join('/');
+ const options=[answer];
+ for(const v of raw)if(!options.some(o=>label(o)===label(v))){options.push(v);if(options.length===4)break;}
+ return {prompt,why,type,ctx,mag,refAxis,d,ref,shown,ask,pair,answer,options:shuffle(options),edge,key:[type,refAxis,n,mag,d,ask,ctx.unit].join('|')};
+}
+function drawRound(mode){
+ if(mode==='mixed'){
+  const qs=shuffle([1,2,3,4]);
+  const base=qs.map((quad,i)=>({quad,type:i<2?'x':'y'}));
+  return shuffle([...base,{type:'pair',quad:qs[0]},{type:'pair',quad:qs[3]},{type:'ccw',quad:choose([2,3,4])},{type:'axis'}]);
+ }
+ const q=shuffle([1,2,3,4]);
+ return q.concat(shuffle(q)).map(quad=>({type:mode,quad}));
+}
+let rows=[],missed=[],flags=[],index=0,phase='mcq',q=null,answered=false,right=0;
+function makeNew(){
+ rows=drawRound(el('mode').value);reset('mcq');
+}
+function reset(p){
+ phase=p;missed=[];flags=[];index=0;right=0;el('summary').hidden=true;el('questionView').hidden=false;render();
+}
+function paintProgress(){
+ el('progress').textContent=(phase==='number'?'Retry ':'')+(index+1)+' / '+rows.length;
+ el('segments').innerHTML=rows.map((_,i)=>'<span class="seg '+(flags[i]||(i===index?'current':''))+'"></span>').join('');
+}
+function render(){
+ const row=rows[index];
+ answered=false;
+ for(let tries=0;tries<35;tries++){q=generate(row);if(q.key!==row.key)break;}
+ row.key=q.key;row.edge=q.edge;row.mag=q.mag;row.ctx=q.ctx;row.ask=q.ask;row.refAxis=q.refAxis;
+ el('topic').textContent=topics[q.type];el('skill').textContent=q.ask==='both'?'Both signed components':q.ask.toUpperCase()+' component';
+ el('prompt').innerHTML=q.prompt;el('drawing').innerHTML=sketch(q.d,q.ref,true,q.shown,q.ctx.unit,'Question diagram');
+ const retry=phase==='number';
+ el('numberForm').hidden=!retry;el('choices').hidden=retry;el('choices').replaceChildren();
+ for(const [i,v] of (retry?[]:q.options).entries()){
+  const button=document.createElement('button');button.className='choice';button.type='button';
+  button.setAttribute('aria-pressed','false');button.dataset.answer=JSON.stringify(v);
+  button.innerHTML='<span aria-hidden="true">'+'ABCD'[i]+'</span><div>'+labelValue(v,true)+'</div>';
+  button.onclick=()=>mark(v,button);el('choices').append(button);
+ }
+ for(const axis of ['x','y']){
+  const field=el('entry'+axis);field.disabled=false;field.value='';field.removeAttribute('aria-invalid');
+  el('sign'+axis).disabled=false;el('input'+axis).hidden=q.ask!==axis&&q.ask!=='both';el('unit'+axis).textContent=q.ctx.unit;
+ }
+ el('check').disabled=false;el('formError').textContent='';el('feedback').hidden=true;el('next').hidden=true;paintProgress();
+}
+function labelValue(v,breakPair=false){
+ if(v.length===1)return fmt(v[0])+' '+q.ctx.unit;
+ const axis=(i)=>'<strong>'+('xy'[i])+' =</strong> '+fmt(v[i])+' '+q.ctx.unit;
+ return axis(0)+(breakPair?'<br>':'; ')+axis(1);
+}
+function close(v,n){
+ if(n===0)return Math.abs(v)<1e-9;
+ return Math.abs(v-n)<=.500001*10**(Math.floor(Math.log10(Math.abs(n)))-2);
+}
+function mark(value,button){
+ if(answered)return;
+ const ok=phase==='mcq'?JSON.stringify(value)===JSON.stringify(q.answer):q.answer.every((x,i)=>close(value[i],x));
+ answered=true;flags[index]=ok?'ok':'miss';if(ok)right++;else missed.push({...rows[index]});
+ for(const b of el('choices').children){
+  b.disabled=true;if(b.dataset.answer===JSON.stringify(q.answer))b.classList.add('good');
+  if(b===button){b.setAttribute('aria-pressed','true');if(!ok)b.classList.add('bad');}
+ }
+ for(const k of ['entryx','entryy','signx','signy','check'])el(k).disabled=true;
+ el('feedback').classList.toggle('miss',!ok);el('verdict').innerHTML=(ok?'Correct: ':'Answer: ')+labelValue(q.answer);
+ el('working').innerHTML=q.why;el('feedback').hidden=false;el('next').hidden=false;
+ el('next').textContent=index===rows.length-1?'Round summary':'Next question';paintProgress();
+ requestAnimationFrame(()=>{const n=el('next');if(!n.hidden&&n.getBoundingClientRect().bottom>innerHeight-8)n.scrollIntoView({block:'nearest'});});
+}
+function finish(){
+ el('questionView').hidden=true;el('summary').hidden=false;
+ el('summaryHeading').textContent=right+' / '+rows.length+' correct';
+ el('summaryDetail').textContent=missed.length?'Retry only what you missed. The new questions use different values and no answer choices.':'You cleared this round. Start another or explore a vector of your choice.';
+ el('misses').replaceChildren(...[...new Set(missed.map(r=>topics[r.type]))].map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));
+ el('retry').hidden=!missed.length;el('summaryHeading').focus();
+}
+el('next').onclick=()=>{if(!answered)return;if(index===rows.length-1)finish();else{index++;render();el('prompt').focus();}};
+el('retry').onclick=()=>{if(missed.length){rows=missed.map(r=>({...r}));reset('number');el('prompt').focus();}};
+el('restart').onclick=()=>{makeNew();el('prompt').focus();};
+el('mode').onchange=()=>{makeNew();el('prompt').focus();};
+function number(raw){
+ raw=raw.trim().replace(/−/g,'-').replace(',','.');
+ return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)&&Number.isFinite(+raw)?+raw:null;
+}
+for(const ax of ['x','y']){
+ el('sign'+ax).onclick=()=>{const e=el('entry'+ax);e.value=/^[−-]/.test(e.value)?e.value.slice(1):'−'+e.value.replace(/^\+/,'');e.focus();};
+ el('entry'+ax).oninput=()=>{el('entry'+ax).removeAttribute('aria-invalid');el('formError').textContent='';};
+}
+el('numberForm').onsubmit=e=>{
+ e.preventDefault();if(phase!=='number'||answered)return;
+ const axes=q.ask==='both'?['x','y']:[q.ask],values=[];
+ for(const axis of axes){
+  const field=el('entry'+axis),v=number(field.value);
+  if(v===null){field.setAttribute('aria-invalid','true');field.focus();el('formError').textContent='Enter a number for the '+axis+' component (no units).';return;}
+  values.push(v);
+ }
+ mark(values);
+};
+function view(explore){
+ el('explore').hidden=!explore;el('practice').hidden=explore;
+ el('showExplore').setAttribute('aria-pressed',String(explore));el('showPractice').setAttribute('aria-pressed',String(!explore));
+ if(explore)updateExplorer();
+}
+el('showExplore').onclick=()=>view(true);el('showPractice').onclick=()=>view(false);
+function updateExplorer(){
+ const m=number(el('mag').value),d=number(el('degrees').value),unit=el('exploreUnit').value;
+ if(m===null||m<0||m>1e9||d===null||Math.abs(d)>1e12){
+  el('exploreX').textContent=el('exploreY').textContent='—';
+  el('exploreHint').textContent='Enter a magnitude from 0 to 10⁹ and a finite angle in degrees.';el('explorePlot').replaceChildren();return;
+ }
+ const a=angle360(d),xy=components(m,a);
+ el('rotation').value=a;
+ el('explorePlot').innerHTML=m===0?sketch(a,null,false,0,unit,'Zero vector').replace(/<path d="M180 115 L[^"]+"[^>]+\/>/,'').replace(/<circle class="rotation-handle"[^>]+\/>/,''):sketch(a,null,el('projections').checked,0,unit,'Explorer');
+ el('exploreX').textContent=fmt(xy[0],5)+' '+unit;el('exploreY').textContent=fmt(xy[1],5)+' '+unit;
+ el('exploreHint').textContent=m===0?'Zero magnitude gives zero in both directions.':'Direction: '+angleFmt(a)+' anticlockwise from +x.';
+ el('rotation').setAttribute('aria-valuetext',angleFmt(a)+' anticlockwise from positive x');
+}
+for(const id of ['mag','degrees','exploreUnit','projections'])el(id).addEventListener('input',updateExplorer);
+el('rotation').oninput=()=>{el('degrees').value=el('rotation').value;updateExplorer();};
+for(const b of document.querySelectorAll('[data-angle]'))b.onclick=()=>{el('degrees').value=b.dataset.angle;updateExplorer();};
+let dragging=null;
+const plot=el('explorePlot');
+function drag(e){
+ if(dragging!==e.pointerId)return;
+ const svg=plot.querySelector('svg'),M=svg?.getScreenCTM();if(!M)return;
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(M.inverse()),dx=p.x-180,dy=115-p.y;
+ if(Math.hypot(dx,dy)<9)return;
+ const d=angle360(Math.atan2(dy,dx)*180/Math.PI);
+ el('degrees').value=(Math.round(d*10)/10)%360;updateExplorer();
+}
+plot.onpointerdown=e=>{if(!plot.querySelector('svg'))return;dragging=e.pointerId;plot.setPointerCapture(e.pointerId);drag(e);};
+plot.onpointermove=drag;plot.onpointerup=plot.onpointercancel=plot.onlostpointercapture=()=>{dragging=null;};
+makeNew();updateExplorer();
+
+</script></body></html>

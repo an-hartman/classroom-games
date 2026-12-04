@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Work, Energy &amp; Power Drill · AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#101725;--panel:#162234;--paper:#1a293c;--ink:#f3f7f5;--muted:#b4c4d2;--line:#405470;--mint:#a8e9c0;--mint-dark:#122b24;--lavender:#f1c9da;--warm:#ffcf9c;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 0,#443047 0%,transparent 56%),var(--bg);color:var(--ink)}[hidden]{display:none!important}.wrap{max-width:860px;margin:auto;padding:clamp(12px,4vw,32px)}.header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}.brand small{color:var(--mint)}.eyebrow{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(1.85rem,5.5vw,3rem);margin:4px 0 5px;letter-spacing:-.047em;line-height:1.02}p{line-height:1.5}.intro{margin:0;color:var(--muted);font-size:.92rem}.badge{flex-shrink:0;font-size:.7rem;letter-spacing:.12em;border:1px solid #567789;border-radius:999px;padding:8px;color:var(--mint);font-weight:700}.panel{border:1px solid #4b627e;border-radius:17px;background:linear-gradient(138deg,#22334aeb,#172437f4 55%);box-shadow:0 14px 32px #07101e5f;padding:clamp(14px,3vw,25px)}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.toprow label{font-size:.79rem;color:var(--muted)}select{background:var(--panel);padding:8px 11px;border:1px solid #607792;border-radius:8px;color:var(--ink);font-size:.86rem;font-family:inherit;min-height:42px;max-width:100%}.progressline{display:flex;flex:1;gap:10px;align-items:center;color:var(--muted);font-size:.82rem}.segments{display:flex;gap:4px;flex:1;max-width:300px}.seg{height:5px;background:#46566d;border-radius:6px;flex:1}.seg.current{background:var(--lavender)}.seg.ok{background:var(--mint)}.seg.miss{background:var(--warm)}.labelrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 8px}.topic{background:#a8e9c017;border:1px solid #68978566;color:var(--mint);padding:4px 8px;border-radius:999px;font-weight:700;font-size:.73rem}.skill{font-size:.78rem;color:var(--muted)}h2{font-size:clamp(1.08rem,2.5vw,1.37rem);line-height:1.47;margin:0 0 14px;font-weight:500}h2 b{font-weight:700}.schematic{display:block;width:min(100%,430px);max-height:170px;background:#091725a6;border-radius:12px;margin:0 auto 15px;overflow:visible}.schematic>path,.schematic>line{stroke:#adbdce;stroke-width:2.7;stroke-linecap:round}.schematic line.flow{stroke:var(--mint)}.schematic rect{fill:#21384a;stroke:#adbdce;stroke-width:2}.schematic text{fill:#eef6f4;font:600 14px Arial,sans-serif}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice,.button,.form-input,.sign{font:inherit;min-height:46px;color:var(--ink);border:1px solid #506985;border-radius:9px;padding:9px 12px;background:var(--paper)}.choice,.button,.sign,summary,select{cursor:pointer}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:51px}.choice span{display:grid;place-items:center;background:#334960;border-radius:5px;min-width:24px;min-height:24px;color:#e6edf5;font-size:.73rem;font-weight:700}.choice:hover:not(:disabled),.button:hover,.sign:hover{border-color:#b4d7d2}.choice.good{border-color:#8bcea7;background:#1a3833}.choice.bad{border-color:#e5a37b;background:#3b2f36}.choice:disabled{cursor:default;opacity:1}.choice:disabled:not(.good,.bad){color:#aabbcd}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.button{font-weight:700;white-space:normal}.primary{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}.retrybox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-input{width:7ch;min-width:76px;text-align:center;font-size:1.03rem}.sign{min-width:43px;padding:6px}.unit{font-size:.85rem;color:var(--muted);white-space:nowrap}.hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}#formError{color:var(--warm);margin:6px 0 0}.feedback{margin-top:14px;border-radius:9px;padding:11px 13px;border-left:3px solid var(--mint);background:#122532}.feedback.miss{border-left-color:var(--warm)}.feedback strong{color:var(--mint)}.feedback.miss strong{color:var(--warm)}.feedback p{margin:5px 0 0;font-size:.91rem}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}.summary h2{font-weight:700;margin-bottom:6px;font-size:1.44rem}.summary p{color:var(--muted)}.summary ul{line-height:1.65;color:var(--ink)}footer{margin-top:17px;color:var(--muted);font-size:.76rem;line-height:1.6}footer a{color:var(--mint)}footer p{margin-top:5px}.footer-help p{font-size:.88rem}.hidden-visually{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:470px){.badge{display:none}.header{margin-bottom:12px}.wrap{padding:12px}.toprow{gap:5px}.toprow label{line-height:1.2}.labelrow{margin-top:12px}h2{margin-bottom:11px}.choice{padding:7px 7px;gap:6px;font-size:.93rem}.choice span{min-width:20px;min-height:22px}.retrybox .primary{flex:1}.schematic{max-height:140px}}
+@media(max-width:345px){.topic{font-size:.67rem}.skill{font-size:.71rem}.choice{font-size:.86rem}.choice span{min-width:17px}.actions .primary{width:100%}}
+</style></head>
+<body><main class="wrap">
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Work, Energy &amp; Power Drill</h1><p class="intro">Eight quick questions. Retry the ones you miss with new numbers.</p></div><span class="badge" aria-hidden="true">W · E · P</span></header>
+<section class="panel" aria-label="Work, energy, power and efficiency practice">
+<div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="all">Mixed round</option><option value="work">Work</option><option value="energy">Energy</option><option value="power">Power</option><option value="efficiency">Efficiency</option></select></div></div>
+<div id="questionView">
+<div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
+<h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
+<div class="choices" id="choices" aria-label="Answer choices"></div>
+<form id="numberForm" hidden novalidate><div class="retrybox">
+<label class="hidden-visually" for="numeric">Enter your numerical answer</label><input class="form-input" id="numeric" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="unit rounding" placeholder="?"><button type="button" class="sign" id="sign" aria-label="Toggle the minus sign">±</button><span class="unit" id="unit"></span><button id="mark" class="button primary" type="submit">Check</button>
+</div><p class="hint" id="rounding">Enter the number only. Give 3 significant figures if needed.</p><p id="formError" role="status"></p></form>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="working"></p></div>
+<div class="actions"><button class="button primary" id="next" hidden type="button">Next question</button></div>
+</div>
+<section class="summary" id="summary" hidden><h2 id="summaryHeading" tabindex="-1"></h2><p id="summaryDetail"></p><ul id="misses"></ul><div class="actions"><button class="button" id="restart" type="button">New round</button><button class="button primary" id="retry" type="button">Retry missed questions</button></div></section>
+</section>
+<footer><details class="footer-help"><summary>Data and unit reminders</summary><p><i>g</i> = 9.81 m/s². 1 kJ = 1000 J. 1 kW = 1000 W. 1 minute = 60 s. 1 W = 1 J/s. Use degrees for the angles in these questions.</p></details><p>Original practice questions for selected objectives in <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=19" target="_blank" rel="noopener">Cambridge AS Physics (9702), §§5.1–5.2</a>. Not an official Cambridge resource.</p></footer>
+</main><script>
+'use strict';
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const choose=a=>a[rn(0,a.length-1)];
+const eq=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(a),Math.abs(b));
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rn(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const nice=n=>String(+n.toPrecision(6)).replace(/^-/,'−');
+const fmt=(n,u)=>nice(n)+(u?' '+u:'');
+const g=9.81;
+const q=(prompt,answer,unit,wrong,why,key,diag='')=>({prompt,answer,unit,wrong,why,key,diag});
+const gravity=' Take <i>g</i> = 9.81 m/s².';
+const b=(n,u)=>'<b>'+fmt(n,u)+'</b>';
+const cos=a=>Math.cos(a*Math.PI/180),sin=a=>Math.sin(a*Math.PI/180);
+const svg=(body,description,h=138)=>'<svg class="schematic" role="img" aria-label="'+description+'" viewBox="0 0 360 '+h+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a8e9c0"/></marker></defs>'+body+'</svg>';
+const p=d=>'<path d="'+d+'" fill="none"/>';
+const line=(x,y,X,Y,flow=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" '+(flow?'class="flow" marker-end="url(#arrow)"':'')+'/>';
+const t=(x,y,txt)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+txt+'</text>';
+const box=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3"/>';
+function pullSketch(F,d,a){
+ const x=109,y=70,X=x+90*cos(a),Y=y-90*sin(a),rad=40;
+ return svg(p('M22 91H338')+box(53,59,56,32)+line(x,y,x+63,y)+line(x,y,X,Y,true)+
+  p('M'+(x+rad)+' '+y+' A40 40 0 0 0 '+(x+rad*cos(a))+' '+(y-rad*sin(a)))+t(x+66,55,a+'°')+
+  t(X+41,Math.max(15,Y+1),F+' N')+line(112,108,271,108,true)+t(186,129,d+' m along the floor'),
+  'A box moves right along a horizontal floor. Its displacement is '+d+' metres; a '+F+' newton pull makes '+a+' degrees with the horizontal.',142);
+}
+function heightSketch(h,L){
+ return svg(p('M35 113H311V30Z')+box(254,29,31,21)+p('M214 102l85-26')+
+ t(236,68,L+' m along slope')+t(333,76,h+' m')+t(116,131,'start level'),
+ 'Slope with path length '+L+' metres and vertical change '+h+' metres. The figure is not to scale.',146);
+}
+const banks={
+ work:[
+ ['Work at an angle',()=>{const F=rn(3,12)*10,d=rn(3,10),a=choose([30,45,60]),w=F*d*cos(a);return q('A box moves '+b(d,'m')+' along a level floor. A constant pull of '+b(F,'N')+' acts at '+b(a,'°')+' to the direction of motion. Calculate the work done <b>by this pull</b>.',w,'J',[F*d,F*d*sin(a),F*d/cos(a),-w],'Only the component along the motion does work. W = Fs cos θ = '+F+' × '+d+' × cos '+a+'° = <b>'+fmt(w,'J')+'</b>.','angle'+F+','+d+','+a,pullSketch(F,d,a));}],
+ ['Negative work',()=>{const F=rn(3,18)*5,d=rn(3,10),w=-F*d;return q('A crate slides '+b(d,'m')+' to the right. A friction force of '+b(F,'N')+' acts throughout. Calculate the <b>signed work done by friction</b>.',w,'J',[-w,0,-F/d],'Friction acts opposite to the displacement. cos 180° = −1, so W = −Fs = <b>'+fmt(w,'J')+'</b>.','friction'+F+','+d);}],
+ ['Net work on a crate',()=>{const F=rn(7,15)*10,f=rn(1,6)*10,d=rn(3,10),w=(F-f)*d;return q('A '+b(F,'N')+' horizontal force pulls a crate '+b(d,'m')+' across a floor. Friction is '+b(f,'N')+'. Calculate the <b>net work</b> done on the crate.',w,'J',[F*d,f*d,(F+f)*d],'Find the resultant force along the motion, then multiply by distance. W<sub>net</sub> = ('+F+' − '+f+') × '+d+' = <b>'+fmt(w,'J')+'</b>.','net'+F+','+f+','+d);}],
+ ['No work by weight',()=>{const m=rn(2,18),s=rn(3,10);return q('A person carries a '+b(m,'kg')+' load '+b(s,'m')+' horizontally at constant height. Calculate the work done <b>by gravity on the load</b>.',0,'J',[m*g*s,-m*g*s,m*g],'Weight is perpendicular to the horizontal displacement. The component of the weight along the displacement is zero, so gravity does <b>no work</b>.','perp'+m+','+s);}],
+ ['Find the pulling force',()=>{const F=rn(3,12)*10,s=rn(3,9),angle=choose([30,60]),w=F*s*cos(angle),given=+w.toFixed(2),v=given/(s*cos(angle));return q('A cable does '+b(given,'J')+' of work while moving an object '+b(s,'m')+' along the floor. The cable makes an angle of '+b(angle,'°')+' with the floor. Calculate its tension.',v,'N',[given/s,given*cos(angle)/s,given*s],'Rearrange W = Fs cos θ: F = W/(s cos θ) = '+nice(given)+' ÷ ('+s+' × cos '+angle+'°) = <b>'+fmt(v,'N')+'</b>.','force'+F+','+s+','+angle);}]
+ ],
+ energy:[
+ ['Vertical height, not path length',()=>{const m=rn(5,20),h=rn(2,8),L=h+rn(3,9),v=m*g*h;return q('A '+b(m,'kg')+' crate moves '+b(L,'m')+' up a ramp and rises by '+b(h,'m')+' vertically. Calculate the increase in gravitational potential energy.'+gravity,v,'J',[m*g*L,m*g*(L-h),m*h],'Use vertical rise, not the distance along the ramp. ΔE<sub>p</sub> = mgΔh = '+m+' × 9.81 × '+h+' = <b>'+fmt(v,'J')+'</b>.','height'+m+','+h+','+L,heightSketch(h,L));}],
+ ['Kinetic energy changes with speed squared',()=>{const m=rn(2,9),u=rn(2,6),k=rn(2,4),a=.5*m*u*u,v=a*k*k;return q('A moving trolley initially has kinetic energy '+b(a,'J')+'. It speeds up to '+k+' times its original speed. Its mass is unchanged. Calculate the new kinetic energy.',v,'J',[a*k,a+k,a/k],'At fixed mass, E<sub>k</sub> is proportional to v². Multiply the original energy by '+k+'², not '+k+': <b>'+fmt(v,'J')+'</b>.','squared'+m+','+u+','+k);}],
+ ['Change in kinetic energy',()=>{const m=rn(3,11),u=rn(3,8),v=u+rn(2,7),a=.5*m*(v*v-u*u);return q('A '+b(m,'kg')+' trolley accelerates from '+b(u,'m/s')+' to '+b(v,'m/s')+'. Calculate the increase in kinetic energy.',a,'J',[.5*m*(v-u)**2,.5*m*v*v,m*(v*v-u*u)],'Subtract the two energies; do not square the change in speed. ΔE<sub>k</sub> = ½m(v² − u²) = <b>'+fmt(a,'J')+'</b>.','dek'+m+','+u+','+v);}],
+ ['Use conservation of energy',()=>{const h=rn(4,18),v=Math.sqrt(2*g*h);return q('An object falls '+b(h,'m')+' from rest. Ignore air resistance. Calculate its speed just before reaching the end of the fall.'+gravity,v,'m/s',[2*g*h,Math.sqrt(g*h),g*h],'The decrease in gravitational energy equals the gain in kinetic energy. mgh = ½mv², so mass cancels and v = √(2gh) = <b>'+fmt(v,'m/s')+'</b>.','fall'+h);}],
+ ['Energy dissipated',()=>{const h=rn(5,12),m=rn(2,13),v=rn(3,8),loss=m*g*h-.5*m*v*v;return q('A '+b(m,'kg')+' object starts from rest and descends '+b(h,'m')+' vertically. Its final speed is '+b(v,'m/s')+'. Calculate the energy dissipated by resistive forces.'+gravity,loss,'J',[m*g*h,.5*m*v*v,m*g*h+.5*m*v*v],'The initial loss of gravitational energy is shared between kinetic energy and dissipation. E<sub>diss</sub> = mgh − ½mv² = <b>'+fmt(loss,'J')+'</b>.','lost'+m+','+h+','+v);}]
+ ],
+ power:[
+ ['Power is a rate',()=>{const e=rn(5,16)*.5,t=rn(2,12),v=1000*e/t;return q('A motor transfers '+b(e,'kJ')+' in '+b(t,'s')+'. Calculate its average power in watts.',v,'W',[e/t,1000*e*t,1000*t/e],'Convert kJ to J. P = ΔE/Δt = '+nice(1000*e)+' ÷ '+t+' = <b>'+fmt(v,'W')+'</b>.','rate'+e+','+t);}],
+ ['Mechanical power at constant speed',()=>{const F=rn(7,20)*50,v=rn(4,15)*.5,power=F*v;return q('A vehicle travels at '+b(v,'m/s')+' on a level road at constant speed. Total resistive force is '+b(F,'N')+'. Calculate the power delivered by the driving force.',power,'W',[0,F/v,power*2],'At constant speed the resultant force is zero, but the driving force is not zero. It balances resistance. P = Fv = '+F+' × '+nice(v)+' = <b>'+fmt(power,'W')+'</b>.','fv'+F+','+v);}],
+ ['Power when lifting',()=>{const m=rn(2,15)*5,h=rn(3,12),s=rn(2,10),v=m*g*h/s;return q('A hoist raises a '+b(m,'kg')+' load by '+b(h,'m')+' at constant speed in '+b(s,'s')+'. Calculate the useful power delivered to the load.'+gravity,v,'W',[m*g*h,m*h/s,m*g*s/h],'Useful energy is the gain in gravitational potential energy. P = mgh/t = <b>'+fmt(v,'W')+'</b>.','lift'+m+','+h+','+s);}],
+ ['Find a force from power',()=>{const P=rn(4,15)*.5,v=rn(4,16),F=1000*P/v;return q('A motor delivers '+b(P,'kW')+' through a cable that moves in the direction of tension at '+b(v,'m/s')+'. Calculate the cable tension.',F,'N',[1000*P*v,P/v,1000*v/P],'P = Fv when force and motion are parallel. Convert kW to W and divide by speed: <b>'+fmt(F,'N')+'</b>.','trav'+P+','+v);}],
+ ['Energy transferred over time',()=>{const p=rn(3,12)*100,t=rn(2,9),v=p*t*60/1000;return q('A motor transfers energy at a constant rate of '+b(p,'W')+' for '+b(t,'minutes')+'. Calculate the energy transferred in kJ.',v,'kJ',[p*t/1000,p*t*60,p*60/(t*1000)],'Energy = power × time. Convert minutes to seconds, multiply, then divide by 1000: <b>'+fmt(v,'kJ')+'</b>.','pt'+p+','+t);}]
+ ],
+ efficiency:[
+ ['Useful output over total input',()=>{const total=rn(6,12)*1000,eff=rn(3,8)*10,use=total*eff/100;return q('A machine takes in '+b(total/1000,'kJ')+' of energy and transfers '+b(use/1000,'kJ')+' usefully. Calculate its efficiency as a percentage.',eff,'%',[100-eff,10000/eff,eff/100],'Efficiency (%) = useful output ÷ total input × 100 = '+nice(use/1000)+' ÷ '+nice(total/1000)+' × 100 = <b>'+fmt(eff,'%')+'</b>.','eff'+total+','+eff);}],
+ ['Wasted power is not useful output',()=>{const f=rn(2,8)*10,tot=rn(4,12)*100,lost=f*tot/100,v=100-f;return q('A motor takes in '+b(tot,'W')+' and dissipates '+b(lost,'W')+' as thermal energy. Calculate the efficiency as a percentage.',v,'%',[f,v/100,10000/v],'Useful output = input − wasted. Divide '+nice(tot-lost)+' by '+tot+' and multiply by 100: <b>'+fmt(v,'%')+'</b>.','waste'+f+','+tot);}],
+ ['Find the required input',()=>{const f=choose([25,40,50,60,75,80]),tot=rn(4,12)*100,out=f*tot/100;return q('A pump delivers '+b(out,'W')+' of useful output power at '+b(f,'%')+' efficiency. Calculate the input power.',tot,'W',[out*f/100,out,tot-out],'Efficiency is useful output divided by input. Input = '+nice(out)+' ÷ '+nice(f/100)+' = <b>'+fmt(tot,'W')+'</b>. The input must be larger than the useful output.','ein'+f+','+tot);}],
+ ['Efficiency while lifting',()=>{const m=rn(2,12)*10,h=rn(3,8),time=rn(4,10),i=Math.ceil(m*g*h/time/100)*100+200,out=m*g*h/time,ans=100*out/i;return q('A hoist taking in '+b(i,'W')+' lifts a '+b(m,'kg')+' load '+b(h,'m')+' vertically in '+b(time,'s')+' at constant speed. Calculate the efficiency as a percentage.'+gravity,ans,'%',[100-ans,ans/100,100* i/out],'Useful output power = mgh/t = '+fmt(out,'W')+'. Divide by the input power and multiply by 100 to obtain <b>'+fmt(ans,'%')+'</b>.','efflift'+m+','+h+','+time);}]
+ ]
+};
+
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const topics={work:'Work',energy:'Energy',power:'Power',efficiency:'Efficiency'};
+const letters='ABCD';
+let rows=[],idx=0,question=null,phase='mcq',missed=[],flags=[],right=0,answered=false;
+function chooseRows(topic){
+ if(topic!=='all'){
+  let ret=[],p=null;
+  while(ret.length<8){
+   const ids=shuffle(banks[topic].map((_,i)=>i));
+   if(ids[0]===p)[ids[0],ids[1]]=[ids[1],ids[0]];
+   ret.push(...ids);p=ids.at(-1);
+  }
+  return ret.slice(0,8).map(i=>({topic,i,key:null}));
+ }
+ const ret=Object.keys(banks).flatMap(topic=>shuffle(banks[topic].map((_,i)=>i)).slice(0,2).map(i=>({topic,i,key:null})));
+ return shuffle(ret);
+}
+function newRound(){
+ rows=chooseRows(el('mode').value);reset('mcq');
+}
+function reset(type){
+ phase=type;idx=0;missed=[];flags=[];right=0;el('summary').hidden=true;el('questionView').hidden=false;show();
+}
+function makeOptions(q){
+ const v=q.answer, options=[v], list=[...q.wrong,v===0?.5:v*2,v===0?-.5:-v,v+Math.max(1,Math.abs(v)*.25),v+Math.max(2,Math.abs(v)*.5),v-2,v+5];
+ for(const n of list){
+  if(Number.isFinite(n)&&!options.some(m=>eq(n,m)||numberLabel(q,n)===numberLabel(q,m))){options.push(n);if(options.length===4)break;}
+ }
+ if(options.length!==4)throw Error('Question must have four unique choices');
+ return shuffle(options);
+}
+function numberLabel(q,n){return fmt(+n.toPrecision(3),q.unit);}
+function nextVersion(row){
+ const generator=banks[row.topic][row.i][1];let q;
+ for(let attempt=0;attempt<40;attempt++) {q=generator();if(q.key!==row.key)return q;}
+ return q;
+}
+function progress(){
+ el('progress').textContent=phase==='mcq'?(idx+1)+' / '+rows.length:'Retry '+(idx+1)+' / '+rows.length;
+ el('segments').innerHTML=rows.map((_,i)=>'<span class="seg '+(flags[i]||(i===idx?'current':''))+'"></span>').join('');
+}
+function show(){
+ answered=false;const row=rows[idx];
+ question=nextVersion(row);
+ // Keep the last generated setup on the row so every retake swaps its values.
+ row.key=question.key;
+ el('topic').textContent=topics[row.topic];el('skill').textContent=banks[row.topic][row.i][0];
+ const retry=phase==='number';
+ el('prompt').innerHTML=question.prompt;
+ el('drawing').innerHTML=question.diag;
+ el('choices').replaceChildren();
+ if(!retry)makeOptions(question).forEach((n,i)=>{
+  const b=document.createElement('button');b.className='choice';b.type='button';b.setAttribute('aria-pressed','false');
+  const k=document.createElement('span');k.textContent=letters[i];k.setAttribute('aria-hidden','true');b.append(k,document.createTextNode(numberLabel(question,n)));
+  b.dataset.value=n;b.onclick=()=>check(n,b);el('choices').append(b);
+ });
+ el('choices').hidden=retry;el('numberForm').hidden=!retry;
+ el('numeric').disabled=false;el('mark').disabled=false;el('sign').disabled=false;el('numeric').value='';el('unit').textContent=question.unit;el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');
+ el('feedback').hidden=true;el('next').hidden=true;
+ progress();
+}
+function accurate(val,a){
+ if(!a)return Math.abs(val)<.000001;
+ const delta=.500001*Math.pow(10,Math.floor(Math.log10(Math.abs(a)))-2);
+ return Math.abs(val-a)<=delta;
+}
+function check(n,button){
+ if(answered)return;
+ const ok=phase==='mcq'?eq(n,question.answer):accurate(n,question.answer);
+ answered=true;flags[idx]=ok?'ok':'miss';if(ok)right++;else missed.push({...rows[idx]});
+ for(const b of el('choices').children){b.disabled=true;
+  if(eq(+b.dataset.value,question.answer))b.classList.add('good');
+  if(b===button){b.setAttribute('aria-pressed','true');if(!ok)b.classList.add('bad');}
+ }
+ el('mark').disabled=true;el('numeric').disabled=true;el('sign').disabled=true;
+ el('verdict').textContent=(ok?'Correct: ':'Answer: ')+numberLabel(question,question.answer);
+ el('working').innerHTML=question.why;
+ el('feedback').classList.toggle('miss',!ok);el('feedback').hidden=false;
+ el('next').textContent=idx===rows.length-1?'Round summary':'Next question';el('next').hidden=false;
+ progress();
+ requestAnimationFrame(()=>{const next=el('next');if(!next.hidden&&next.getBoundingClientRect().bottom>innerHeight-8)next.scrollIntoView({block:'nearest'});});
+}
+function finish(){
+ el('questionView').hidden=true;el('summary').hidden=false;
+ el('summaryHeading').textContent=right+' / '+rows.length+' correct';
+ el('summaryDetail').textContent=missed.length?(phase==='mcq'?'Try the missed concepts again without answer choices. The numbers will change.':'Want another pass? Only the concepts missed in this retry will return.'):'You cleared this round. Start another for a fresh mix.';
+ el('misses').replaceChildren(...Array.from(new Set(missed.map(m=>banks[m.topic][m.i][0])),text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+ el('retry').hidden=missed.length===0;el('summaryHeading').focus();
+}
+el('next').onclick=()=>{if(!answered)return;if(idx===rows.length-1)finish();else{idx++;show();el('prompt').focus();}};
+el('retry').onclick=()=>{if(missed.length){rows=missed.map(x=>({...x}));reset('number');el('prompt').focus();}};
+el('restart').onclick=()=>{newRound();el('prompt').focus();};
+el('mode').onchange=()=>{newRound();el('prompt').focus();};
+el('sign').onclick=()=>{const n=el('numeric');n.value=/^[−-]/.test(n.value)?n.value.slice(1):'−'+n.value.replace(/^\+/,'');n.focus();};
+el('numeric').oninput=()=>{el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');};
+el('numberForm').onsubmit=e=>{
+ e.preventDefault();if(answered||phase!=='number')return;
+ const raw=el('numeric').value.trim().replace('−','-').replace(',','.');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)||!Number.isFinite(Number(raw))){
+  el('numeric').setAttribute('aria-invalid','true');el('formError').textContent='Enter a number (no units).';el('numeric').focus();return;
+ }
+ check(Number(raw));
+};
+newRound();
+
+</script></body></html>

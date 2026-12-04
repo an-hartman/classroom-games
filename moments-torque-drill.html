@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Moments &amp; Torque Drill · AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#101725;--panel:#162234;--paper:#1a293c;--ink:#f3f7f5;--muted:#b4c4d2;--line:#405470;--mint:#a8e9c0;--mint-dark:#122b24;--lavender:#c6e8fb;--warm:#ffcf9c;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 0,#283e48 0%,transparent 56%),var(--bg);color:var(--ink)}[hidden]{display:none!important}.wrap{max-width:860px;margin:auto;padding:clamp(12px,4vw,32px)}.header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}.brand small{color:var(--mint)}.eyebrow{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(1.85rem,5.5vw,3rem);margin:4px 0 5px;letter-spacing:-.047em;line-height:1.02}p{line-height:1.5}.intro{margin:0;color:var(--muted);font-size:.92rem}.badge{flex-shrink:0;font-size:.7rem;letter-spacing:.12em;border:1px solid #567789;border-radius:999px;padding:8px;color:var(--mint);font-weight:700}.panel{border:1px solid #4b627e;border-radius:17px;background:linear-gradient(138deg,#22334aeb,#172437f4 55%);box-shadow:0 14px 32px #07101e5f;padding:clamp(14px,3vw,25px)}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.toprow label{font-size:.79rem;color:var(--muted)}select{background:var(--panel);padding:8px 11px;border:1px solid #607792;border-radius:8px;color:var(--ink);font-size:.86rem;font-family:inherit;min-height:42px;max-width:100%}.progressline{display:flex;flex:1;gap:10px;align-items:center;color:var(--muted);font-size:.82rem}.segments{display:flex;gap:4px;flex:1;max-width:300px}.seg{height:5px;background:#46566d;border-radius:6px;flex:1}.seg.current{background:var(--lavender)}.seg.ok{background:var(--mint)}.seg.miss{background:var(--warm)}.labelrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 8px}.topic{background:#a8e9c017;border:1px solid #68978566;color:var(--mint);padding:4px 8px;border-radius:999px;font-weight:700;font-size:.73rem}.skill{font-size:.78rem;color:var(--muted)}h2{font-size:clamp(1.08rem,2.5vw,1.37rem);line-height:1.47;margin:0 0 14px;font-weight:500}h2 b{font-weight:700}.schematic{display:block;width:min(100%,430px);max-height:170px;background:#091725a6;border-radius:12px;margin:0 auto 15px;overflow:visible}.schematic>path,.schematic>line{stroke:#adbdce;stroke-width:2.7;stroke-linecap:round}.schematic line.flow{stroke:var(--mint)}.schematic rect{fill:#21384a;stroke:#adbdce;stroke-width:2}.schematic text{fill:#eef6f4;font:600 14px Arial,sans-serif}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice,.button,.form-input,.sign{font:inherit;min-height:46px;color:var(--ink);border:1px solid #506985;border-radius:9px;padding:9px 12px;background:var(--paper)}.choice,.button,.sign,summary,select{cursor:pointer}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:51px}.choice span{display:grid;place-items:center;background:#334960;border-radius:5px;min-width:24px;min-height:24px;color:#e6edf5;font-size:.73rem;font-weight:700}.choice:hover:not(:disabled),.button:hover,.sign:hover{border-color:#b4d7d2}.choice.good{border-color:#8bcea7;background:#1a3833}.choice.bad{border-color:#e5a37b;background:#3b2f36}.choice:disabled{cursor:default;opacity:1}.choice:disabled:not(.good,.bad){color:#aabbcd}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.button{font-weight:700;white-space:normal}.primary{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}.retrybox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-input{width:7ch;min-width:76px;text-align:center;font-size:1.03rem}.sign{min-width:43px;padding:6px}.unit{font-size:.85rem;color:var(--muted);white-space:nowrap}.hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}#formError{color:var(--warm);margin:6px 0 0}.feedback{margin-top:14px;border-radius:9px;padding:11px 13px;border-left:3px solid var(--mint);background:#122532}.feedback.miss{border-left-color:var(--warm)}.feedback strong{color:var(--mint)}.feedback.miss strong{color:var(--warm)}.feedback p{margin:5px 0 0;font-size:.91rem}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}.summary h2{font-weight:700;margin-bottom:6px;font-size:1.44rem}.summary p{color:var(--muted)}.summary ul{line-height:1.65;color:var(--ink)}footer{margin-top:17px;color:var(--muted);font-size:.76rem;line-height:1.6}footer a{color:var(--mint)}footer p{margin-top:5px}.footer-help p{font-size:.88rem}.hidden-visually{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:470px){.badge{display:none}.header{margin-bottom:12px}.wrap{padding:12px}.toprow{gap:5px}.toprow label{line-height:1.2}.labelrow{margin-top:12px}h2{margin-bottom:11px}.choice{padding:7px 7px;gap:6px;font-size:.93rem}.choice span{min-width:20px;min-height:22px}.retrybox .primary{flex:1}.schematic{max-height:140px}}
+@media(max-width:345px){.topic{font-size:.67rem}.skill{font-size:.71rem}.choice{font-size:.86rem}.choice span{min-width:17px}.actions .primary{width:100%}}
+</style></head>
+<body><main class="wrap">
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Moments &amp; Torque Drill</h1><p class="intro">Eight quick questions. Retry the ones you miss with new numbers.</p></div><span class="badge" aria-hidden="true">TURNING EFFECTS</span></header>
+<section class="panel" aria-label="Moments, equilibrium and torque practice">
+<div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="all">Mixed round</option><option value="moments">Single forces</option><option value="net">Net moments</option><option value="equilibrium">Equilibrium</option><option value="couples">Couples</option></select></div></div>
+<div id="questionView">
+<div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
+<h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
+<div class="choices" id="choices" aria-label="Answer choices"></div>
+<form id="numberForm" hidden novalidate><div class="retrybox">
+<label class="hidden-visually" for="numeric">Enter your numerical answer</label><input class="form-input" id="numeric" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="unit rounding" placeholder="?"><button type="button" class="sign" id="sign" aria-label="Toggle the minus sign">±</button><span class="unit" id="unit"></span><button id="mark" class="button primary" type="submit">Check</button>
+</div><p class="hint" id="rounding">Enter the number only. Give 3 significant figures if needed.</p><p id="formError" role="status"></p></form>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="working"></p></div>
+<div class="actions"><button class="button primary" id="next" hidden type="button">Next question</button></div>
+</div>
+<section class="summary" id="summary" hidden><h2 id="summaryHeading" tabindex="-1"></h2><p id="summaryDetail"></p><ul id="misses"></ul><div class="actions"><button class="button" id="restart" type="button">New round</button><button class="button primary" id="retry" type="button">Retry missed questions</button></div></section>
+</section>
+<footer><details class="footer-help"><summary>Data and unit reminders</summary><p>A moment and a torque are measured in N m. Convert cm to m before multiplying (1 cm = 0.01 m). For a signed question, read the stated positive rotation direction. Diagrams are not to scale.</p></details><p>Original practice questions for selected objectives in <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=18" target="_blank" rel="noopener">Cambridge AS Physics (9702), §§4.1–4.2</a>. Not an official Cambridge resource.</p></footer>
+</main><script>
+'use strict';
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const choose=a=>a[rn(0,a.length-1)];
+const eq=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(a),Math.abs(b));
+const nice=n=>String(+n.toPrecision(6)).replace(/^-/,'−');
+const fmt=(n,u)=>nice(n)+(u?' '+u:'');
+const bold=(n,u)=>'<b>'+fmt(n,u)+'</b>';
+const sin=a=>Math.sin(a*Math.PI/180);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rn(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const q=(prompt,answer,unit,wrong,why,key,diag)=>({prompt,answer,unit,wrong,why,key,diag});
+const svg=(body,description)=>'<svg class="schematic" role="img" aria-label="'+description+'" viewBox="0 0 360 148" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a8e9c0"/></marker></defs>'+body+'</svg>';
+const line=(x,y,X,Y,flow=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" '+(flow?'class="flow" marker-end="url(#arrow)"':'')+'/>';
+const path=d=>'<path d="'+d+'" fill="none"/>';
+const lb=(x,y,s)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+s+'</text>';
+const bar=(x0,x1,y=72)=>'<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="9" rx="2"/>';
+const support=(x,y=81)=>path('M'+x+' '+y+'l-10 18h20Z');
+const length=(a,b,y,txt)=>line(a,y,b,y)+line(a,y-4,a,y+4)+line(b,y-4,b,y+4)+lb((a+b)/2,y+17,txt);
+const down=(x,n)=>line(x,29,x,68,true)+lb(x,20,n);
+const up=(x,n)=>line(x,119,x,85,true)+lb(x,137,n);
+function lever(label,d,theta=90,through=false){
+ const x=253,y=72,start=83,angle=theta*Math.PI/180;
+ const eX=x+39*Math.cos(angle),eY=y-39*Math.sin(angle);
+ return svg(bar(70,292)+support(start)+lb(start,117,'Pivot')+line(x,y,through?196:eX,through?y:eY,true)+lb(through?206:eX,through?55:eY-11,label)+
+   (theta<90&&!through?path('M273 72 A20 20 0 0 0 '+(253+20*Math.cos(angle))+' '+(72-20*Math.sin(angle)))+lb(283,61,theta+'°'):'')+
+   length(start,x,124,d+' m'), 'Horizontal lever with pivot on the left. Force '+label+' acts '+d+' metres from the pivot'+(through?', with its line of action along the lever.':', making an angle of '+theta+' degrees above the lever.'));
+}
+function seesaw(labLeft,labRight,d1,d2){
+ return svg(bar(28,332)+support(180)+lb(180,118,'Pivot')+(labLeft?down(61,labLeft)+length(61,180,124,d1+' m'):'')+down(299,labRight)+length(180,299,124,d2+' m'),'Seesaw with a central pivot. '+(labLeft?'Left force '+labLeft+' at '+d1+' metres. ':'')+'Right force '+labRight+' at '+d2+' metres. Not to scale.');
+}
+function bridge(L,a,W,P){
+ const x=39+280*a/L;
+ return svg(bar(27,333)+support(39)+support(319)+down(x,P+' N')+(W?line(179,82,179,106,true)+lb(179,124,'Weight '+W+' N'):'')+
+ lb(39,115,'A')+lb(319,115,'B')+length(39,319,127,L+' m'),
+ 'Beam supported at both ends, at A on the left and B on the right. Beam length '+L+' metres. '+P+' newtons down at '+a+' metres from A.'+(W?' Beam weight '+W+' newtons acts at its centre.':' Beam weight negligible.'));
+}
+function couple(F,d,flip=false){
+ return svg(bar(65,295)+line(81,flip?81:72,81,flip?123:30,true)+line(280,flip?72:81,280,flip?30:123,true)+
+ lb(81,flip?141:22,F+' N')+lb(280,flip?22:141,F+' N')+length(81,280,105,d+' m'),
+ 'Two equal opposite parallel forces, each '+F+' newtons, separated by '+d+' metres. The left force points '+(flip?'down':'up')+'; the right force points '+(flip?'up':'down')+'.');
+}
+function coupleHorizontal(F,d){
+ return svg(line(73,38,286,38)+line(73,110,286,110)+line(135,38,219,38,true)+line(220,110,136,110,true)+
+   lb(171,26,F+' N')+lb(182,135,F+' N')+line(92,38,92,110)+line(86,38,98,38)+line(86,110,98,110)+lb(66,79,d+' m'),
+ 'One '+F+' newton horizontal force points right on an upper line, the other points left on a lower line. Perpendicular separation '+d+' metres.');
+}
+const Nm='N m';
+const banks={
+ moments:[
+ ['Perpendicular distance',()=>{const F=rn(3,12)*5,d=rn(2,9)*.1,M=F*d;return q('A force of '+bold(F,'N')+' acts at right angles to a spanner, '+bold(d,'m')+' from the pivot. Calculate the <b>magnitude</b> of its moment.',M,Nm,[F/d,F+d,M*2],'Moment = force × perpendicular distance to the line of action. '+F+' × '+nice(d)+' = '+bold(M,Nm)+'.','moment'+F+','+d,lever(F+' N',nice(d)));}],
+ ['Oblique force',()=>{const F=rn(4,14)*5,d=rn(4,10)*.1,a=choose([30,45,60]),M=F*d*sin(a);return q('The force '+bold(F,'N')+' acts at '+bold(a,'°')+' to a lever, '+bold(d,'m')+' from the pivot. Calculate the <b>magnitude</b> of its moment.',M,Nm,[F*d,F*d*sin(90-a),F*d/sin(a)],'The perpendicular force component is F sin θ. Moment = Fd sin θ = '+F+' × '+nice(d)+' × sin '+a+'° = '+bold(M,Nm)+'.','oblique'+F+','+d+','+a,lever(F+' N',nice(d),a));}],
+ ['Force through a pivot',()=>{const F=rn(3,15)*5,d=rn(2,10)*.1;return q('A force of '+bold(F,'N')+' acts '+bold(d,'m')+' from the pivot, but its <b>line of action passes through the pivot</b>. Calculate its moment.',0,Nm,[F*d,-F*d,F/d],'The perpendicular distance from the pivot to the line of action is zero, even though the force is applied elsewhere. The moment is <b>0 N m</b>.','through'+F+','+d,lever(F+' N',nice(d),0,true));}],
+ ['Lever arm from a moment',()=>{const F=rn(3,12)*10,c=rn(8,40),d=c/100,M=F*d;return q('A '+bold(F,'N')+' force acts at right angles to a lever. Its moment is '+bold(M,Nm)+'. Calculate its perpendicular distance from the pivot in cm.',c,'cm',[d,M*F,100*F/M],'Divide the moment by the force: '+nice(M)+' ÷ '+F+' = '+fmt(d,'m')+'. Multiply by 100 to get '+bold(c,'cm')+'.','dist'+F+','+c,lever(F+' N','?'));}]
+ ],
+ net:[
+ ['Signed moment on the right',()=>{const F=rn(4,15)*10,d=rn(2,9)*.1,M=F*d;return q('A '+bold(F,'N')+' downward force acts '+bold(d,'m')+' to the <b>right</b> of a pivot. Take anticlockwise as positive. Calculate the signed moment.',-M,Nm,[M,0,-F/d],'A downward force on the right makes the beam turn clockwise, so its moment is −Fd = '+bold(-M,Nm)+'.','sign'+F+','+d,seesaw('',''+F+' N','—',nice(d)));}],
+ ['Resultant moment',()=>{const F=rn(3,8)*10,G=rn(3,8)*10,a=rn(2,6)*.2,b=rn(2,6)*.2,L=F*a,R=G*b,s=L-R;return q('Downward forces of '+bold(F,'N')+' and '+bold(G,'N')+' act '+bold(a,'m')+' left and '+bold(b,'m')+' right of the pivot, respectively. Take anticlockwise as positive. Calculate the <b>resultant moment</b>.',s,Nm,[-s,L+R,R],'Downward on the left is anticlockwise; downward on the right is clockwise. Net moment = '+nice(L)+' − '+nice(R)+' = '+bold(s,Nm)+'.','net'+F+','+G+','+a+','+b,seesaw(F+' N',G+' N',nice(a),nice(b)));}],
+ ['Moment against an upward force',()=>{const F=rn(4,12)*10,d=rn(2,8)*.25,M=F*d;return q('An upward force of '+bold(F,'N')+' acts '+bold(d,'m')+' to the <b>right</b> of a pivot. Take anticlockwise as positive. Calculate its signed moment.',M,Nm,[-M,0,F/d],'An upward force on the right turns the beam anticlockwise, so the signed moment is +Fd = '+bold(M,Nm)+'.','up'+F+','+d,lever(F+' N',nice(d)));}],
+ ['Balance an unbalanced beam',()=>{const F=rn(3,9)*10,G=rn(2,6)*10,b=rn(2,7)*.2,a=b*G/F;return q('A known downward force '+bold(G,'N')+' acts '+bold(b,'m')+' to the right of the pivot. A downward force of '+bold(F,'N')+' acts to the left. At what distance from the pivot must the left force act to balance the beam?',a,'m',[G*F*b,F*b/G,b+G/F],'With zero resultant moment, F<sub>left</sub>d = F<sub>right</sub>d<sub>right</sub>. Divide '+nice(G*b)+' N m by '+F+' N to get '+bold(a,'m')+'.','move'+F+','+G+','+b,seesaw(F+' N',G+' N','?',nice(b)));}]
+ ],
+ equilibrium:[
+ ['Missing balancing force',()=>{const G=rn(2,9)*10,a=rn(2,6)*.2,b=rn(3,8)*.2,F=G*b/a;return q('A light beam is balanced. A '+bold(G,'N')+' downward force acts '+bold(b,'m')+' to the right of the pivot. Calculate the downward force required '+bold(a,'m')+' to the left.',F,'N',[G*a/b,G*b,G+b/a],'In equilibrium the clockwise and anticlockwise moments are equal. F × '+nice(a)+' = '+G+' × '+nice(b)+', giving '+bold(F,'N')+'.','balanced'+G+','+a+','+b,seesaw('? N',G+' N',nice(a),nice(b)));}],
+ ['Reaction at a pivot',()=>{const F=rn(2,9)*10,G=rn(2,9)*10,b=rn(2,6)*.25,a=b*G/F;return q('A light beam is in equilibrium. Its only downward forces are '+bold(F,'N')+' and '+bold(G,'N')+'. Calculate the upward reaction at the pivot.',F+G,'N',[Math.abs(F-G),F,G],'Translational equilibrium requires zero resultant vertical force. The reaction is the sum of both downward forces: '+bold(F+G,'N')+'.','reaction'+F+','+G+','+b,seesaw(F+' N',G+' N',nice(a),nice(b)));}],
+ ['Reaction and beam weight',()=>{const L=choose([4,6,8]),a=choose(Array.from({length:L-1},(_,i)=>i+1).filter(x=>x!==L/2)),W=rn(2,7)*20,P=rn(4,11)*10,RA=(P*(L-a)+W*L/2)/L,RB=W+P-RA;
+ const left=choose([true,false]),R=left?RA:RB;return q('A uniform beam of length '+bold(L,'m')+' and weight '+bold(W,'N')+' is supported at its ends, A and B. A '+bold(P,'N')+' load acts '+bold(a,'m')+' from A. Calculate the upward reaction at <b>'+(left?'A':'B')+'</b>.',R,'N',[left?RB:RA,(P*(left?L-a:a))/L,P+W],'Take moments about '+(left?'B':'A')+'. Include the beam’s weight acting halfway along it. RL = '+P+' × '+(left?L-a:a)+' + '+W+' × '+(L/2)+', giving '+bold(R,'N')+'.','loaded'+L+','+a+','+W+','+P+','+left,bridge(L,a,W,P));}],
+ ['Reactions on a light beam',()=>{const L=choose([4,6,8]),a=rn(1,L-1),P=rn(4,11)*10,v=P*a/L;return q('A light horizontal beam of length '+bold(L,'m')+' has supports at A (left) and B (right). A downward load of '+bold(P,'N')+' acts '+bold(a,'m')+' from A. Calculate the reaction at B.',v,'N',[P-v,P,P*a],'Take moments about A, so the reaction at A contributes nothing. R<sub>B</sub> × '+L+' = '+P+' × '+a+', giving '+bold(v,'N')+'.','light'+L+','+a+','+P,bridge(L,a,0,P));}]
+ ],
+ couples:[
+ ['Torque of a couple',()=>{const F=rn(2,12)*10,d=rn(2,9)*.1,M=F*d;return q('Two equal and opposite parallel forces, each '+bold(F,'N')+', act with a perpendicular separation of '+bold(d,'m')+'. Calculate the <b>magnitude</b> of the torque of the couple.',M,Nm,[2*M,M/2,0],'Torque of a couple is one force × perpendicular separation between the lines of action. '+F+' × '+nice(d)+' = '+bold(M,Nm)+'. The forces cancel translationally, not rotationally.','couple'+F+','+d,couple(F,nice(d)));}],
+ ['Signed torque of a couple',()=>{const F=rn(2,12)*10,d=rn(2,9)*.1,anti=choose([true,false]),M=F*d*(anti?1:-1);return q('Two forces each of '+bold(F,'N')+' act as shown. Their lines of action are '+bold(d,'m')+' apart. Take anticlockwise as positive. Calculate the <b>signed torque</b> of the couple.',M,Nm,[-M,2*M,0],'The two arrows produce '+(anti?'anticlockwise':'clockwise')+' rotation. Multiply one force by the separation and apply the sign to give '+bold(M,Nm)+'.','csign'+F+','+d+','+anti,couple(F,nice(d),anti));}],
+ ['Find each force in a couple',()=>{const F=rn(4,13)*5,L=rn(3,10)*.1,M=F*L;return q('A couple produces torque of magnitude '+bold(M,Nm)+'. The perpendicular distance between the two lines of action is '+bold(L,'m')+'. Calculate the magnitude of <b>each</b> force.',F,'N',[F/2,F*2,M*L],'For a couple, τ = Fd, with F the magnitude of just one force. Divide the torque by the separation to get '+bold(F,'N')+'.','cf'+F+','+L,coupleHorizontal('?',nice(L)));}],
+ ['Resultant force of a couple',()=>{const F=rn(3,15)*10,d=rn(1,9)*.1;return q('Two equal and opposite parallel forces of '+bold(F,'N')+' act on a wheel, '+bold(d,'m')+' apart. Calculate the magnitude of their <b>resultant force</b>.',0,'N',[F,2*F,F*d],'The forces cancel because they are equal and opposite. The resultant force is <b>0 N</b>, even though the couple still has a non-zero torque.','cnet'+F+','+d,coupleHorizontal(F,nice(d)));}]
+ ]
+};
+
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const topics={moments:'Moment of a force',net:'Signed & resultant moments',equilibrium:'Equilibrium',couples:'Torque of a couple'};
+const letters='ABCD';
+let rows=[],idx=0,question=null,phase='mcq',missed=[],flags=[],right=0,answered=false;
+function chooseRows(topic){
+ if(topic!=='all'){
+  let ret=[],p=null;
+  while(ret.length<8){
+   const ids=shuffle(banks[topic].map((_,i)=>i));
+   if(ids[0]===p)[ids[0],ids[1]]=[ids[1],ids[0]];
+   ret.push(...ids);p=ids.at(-1);
+  }
+  return ret.slice(0,8).map(i=>({topic,i,key:null}));
+ }
+ const ret=Object.keys(banks).flatMap(topic=>shuffle(banks[topic].map((_,i)=>i)).slice(0,2).map(i=>({topic,i,key:null})));
+ return shuffle(ret);
+}
+function newRound(){
+ rows=chooseRows(el('mode').value);reset('mcq');
+}
+function reset(type){
+ phase=type;idx=0;missed=[];flags=[];right=0;el('summary').hidden=true;el('questionView').hidden=false;show();
+}
+function makeOptions(q){
+ const v=q.answer, options=[v], list=[...q.wrong,v===0?.5:v*2,v===0?-.5:-v,v+Math.max(1,Math.abs(v)*.25),v+Math.max(2,Math.abs(v)*.5),v-2,v+5];
+ for(const n of list){
+  if(Number.isFinite(n)&&!options.some(m=>eq(n,m)||numberLabel(q,n)===numberLabel(q,m))){options.push(n);if(options.length===4)break;}
+ }
+ if(options.length!==4)throw Error('Question must have four unique choices');
+ return shuffle(options);
+}
+function numberLabel(q,n){return fmt(+n.toPrecision(3),q.unit);}
+function nextVersion(row){
+ const generator=banks[row.topic][row.i][1];let q;
+ for(let attempt=0;attempt<40;attempt++) {q=generator();if(q.key!==row.key)return q;}
+ return q;
+}
+function progress(){
+ el('progress').textContent=phase==='mcq'?(idx+1)+' / '+rows.length:'Retry '+(idx+1)+' / '+rows.length;
+ el('segments').innerHTML=rows.map((_,i)=>'<span class="seg '+(flags[i]||(i===idx?'current':''))+'"></span>').join('');
+}
+function show(){
+ answered=false;const row=rows[idx];
+ question=nextVersion(row);
+ // Keep the last generated setup on the row so every retake swaps its values.
+ row.key=question.key;
+ el('topic').textContent=topics[row.topic];el('skill').textContent=banks[row.topic][row.i][0];
+ const retry=phase==='number';
+ el('prompt').innerHTML=question.prompt;
+ el('drawing').innerHTML=question.diag;
+ el('choices').replaceChildren();
+ if(!retry)makeOptions(question).forEach((n,i)=>{
+  const b=document.createElement('button');b.className='choice';b.type='button';b.setAttribute('aria-pressed','false');
+  const k=document.createElement('span');k.textContent=letters[i];k.setAttribute('aria-hidden','true');b.append(k,document.createTextNode(numberLabel(question,n)));
+  b.dataset.value=n;b.onclick=()=>check(n,b);el('choices').append(b);
+ });
+ el('choices').hidden=retry;el('numberForm').hidden=!retry;
+ el('numeric').disabled=false;el('mark').disabled=false;el('sign').disabled=false;el('numeric').value='';el('unit').textContent=question.unit;el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');
+ el('feedback').hidden=true;el('next').hidden=true;
+ progress();
+}
+function accurate(val,a){
+ if(!a)return Math.abs(val)<.000001;
+ const delta=.500001*Math.pow(10,Math.floor(Math.log10(Math.abs(a)))-2);
+ return Math.abs(val-a)<=delta;
+}
+function check(n,button){
+ if(answered)return;
+ const ok=phase==='mcq'?eq(n,question.answer):accurate(n,question.answer);
+ answered=true;flags[idx]=ok?'ok':'miss';if(ok)right++;else missed.push({...rows[idx]});
+ for(const b of el('choices').children){b.disabled=true;
+  if(eq(+b.dataset.value,question.answer))b.classList.add('good');
+  if(b===button){b.setAttribute('aria-pressed','true');if(!ok)b.classList.add('bad');}
+ }
+ el('mark').disabled=true;el('numeric').disabled=true;el('sign').disabled=true;
+ el('verdict').textContent=(ok?'Correct: ':'Answer: ')+numberLabel(question,question.answer);
+ el('working').innerHTML=question.why;
+ el('feedback').classList.toggle('miss',!ok);el('feedback').hidden=false;
+ el('next').textContent=idx===rows.length-1?'Round summary':'Next question';el('next').hidden=false;
+ progress();
+ requestAnimationFrame(()=>{const next=el('next');if(!next.hidden&&next.getBoundingClientRect().bottom>innerHeight-8)next.scrollIntoView({block:'nearest'});});
+}
+function finish(){
+ el('questionView').hidden=true;el('summary').hidden=false;
+ el('summaryHeading').textContent=right+' / '+rows.length+' correct';
+ el('summaryDetail').textContent=missed.length?(phase==='mcq'?'Try the missed concepts again without answer choices. The numbers will change.':'Want another pass? Only the concepts missed in this retry will return.'):'You cleared this round. Start another for a fresh mix.';
+ el('misses').replaceChildren(...Array.from(new Set(missed.map(m=>banks[m.topic][m.i][0])),text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+ el('retry').hidden=missed.length===0;el('summaryHeading').focus();
+}
+el('next').onclick=()=>{if(!answered)return;if(idx===rows.length-1)finish();else{idx++;show();el('prompt').focus();}};
+el('retry').onclick=()=>{if(missed.length){rows=missed.map(x=>({...x}));reset('number');el('prompt').focus();}};
+el('restart').onclick=()=>{newRound();el('prompt').focus();};
+el('mode').onchange=()=>{newRound();el('prompt').focus();};
+el('sign').onclick=()=>{const n=el('numeric');n.value=/^[−-]/.test(n.value)?n.value.slice(1):'−'+n.value.replace(/^\+/,'');n.focus();};
+el('numeric').oninput=()=>{el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');};
+el('numberForm').onsubmit=e=>{
+ e.preventDefault();if(answered||phase!=='number')return;
+ const raw=el('numeric').value.trim().replace('−','-').replace(',','.');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)||!Number.isFinite(Number(raw))){
+  el('numeric').setAttribute('aria-invalid','true');el('formError').textContent='Enter a number (no units).';el('numeric').focus();return;
+ }
+ check(Number(raw));
+};
+newRound();
+
+</script></body></html>

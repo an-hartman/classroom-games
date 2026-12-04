@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Inclined Motion Drill · AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#101725;--panel:#162234;--paper:#1a293c;--ink:#f3f7f5;--muted:#b4c4d2;--line:#405470;--mint:#a8e9c0;--mint-dark:#122b24;--lavender:#f1c9da;--warm:#ffcf9c;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 0,#233e56 0%,transparent 56%),var(--bg);color:var(--ink)}[hidden]{display:none!important}.wrap{max-width:860px;margin:auto;padding:clamp(12px,4vw,32px)}.header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}.brand small{color:var(--mint)}.eyebrow{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(1.85rem,5.5vw,3rem);margin:4px 0 5px;letter-spacing:-.047em;line-height:1.02}p{line-height:1.5}.intro{margin:0;color:var(--muted);font-size:.92rem}.badge{flex-shrink:0;font-size:.7rem;letter-spacing:.12em;border:1px solid #567789;border-radius:999px;padding:8px;color:var(--mint);font-weight:700}.panel{border:1px solid #4b627e;border-radius:17px;background:linear-gradient(138deg,#22334aeb,#172437f4 55%);box-shadow:0 14px 32px #07101e5f;padding:clamp(14px,3vw,25px)}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.toprow label{font-size:.79rem;color:var(--muted)}select{background:var(--panel);padding:8px 11px;border:1px solid #607792;border-radius:8px;color:var(--ink);font-size:.86rem;font-family:inherit;min-height:42px;max-width:100%}.progressline{display:flex;flex:1;gap:10px;align-items:center;color:var(--muted);font-size:.82rem}.segments{display:flex;gap:4px;flex:1;max-width:300px}.seg{height:5px;background:#46566d;border-radius:6px;flex:1}.seg.current{background:var(--lavender)}.seg.ok{background:var(--mint)}.seg.miss{background:var(--warm)}.labelrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 8px}.topic{background:#a8e9c017;border:1px solid #68978566;color:var(--mint);padding:4px 8px;border-radius:999px;font-weight:700;font-size:.73rem}.skill{font-size:.78rem;color:var(--muted)}h2{font-size:clamp(1.08rem,2.5vw,1.37rem);line-height:1.47;margin:0 0 14px;font-weight:500}h2 b{font-weight:700}.schematic{display:block;width:min(100%,430px);max-height:170px;background:#091725a6;border-radius:12px;margin:0 auto 15px;overflow:visible}.schematic>path,.schematic>line{stroke:#adbdce;stroke-width:2.7;stroke-linecap:round}.schematic line.flow{stroke:var(--mint)}.schematic rect{fill:#21384a;stroke:#adbdce;stroke-width:2}.schematic text{fill:#eef6f4;font:600 14px Arial,sans-serif}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice,.button,.form-input,.sign{font:inherit;min-height:46px;color:var(--ink);border:1px solid #506985;border-radius:9px;padding:9px 12px;background:var(--paper)}.choice,.button,.sign,summary,select{cursor:pointer}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:51px}.choice span{display:grid;place-items:center;background:#334960;border-radius:5px;min-width:24px;min-height:24px;color:#e6edf5;font-size:.73rem;font-weight:700}.choice:hover:not(:disabled),.button:hover,.sign:hover{border-color:#b4d7d2}.choice.good{border-color:#8bcea7;background:#1a3833}.choice.bad{border-color:#e5a37b;background:#3b2f36}.choice:disabled{cursor:default;opacity:1}.choice:disabled:not(.good,.bad){color:#aabbcd}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.button{font-weight:700;white-space:normal}.primary{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}.retrybox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-input{width:7ch;min-width:76px;text-align:center;font-size:1.03rem}.sign{min-width:43px;padding:6px}.unit{font-size:.85rem;color:var(--muted);white-space:nowrap}.hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}#formError{color:var(--warm);margin:6px 0 0}.feedback{margin-top:14px;border-radius:9px;padding:11px 13px;border-left:3px solid var(--mint);background:#122532}.feedback.miss{border-left-color:var(--warm)}.feedback strong{color:var(--mint)}.feedback.miss strong{color:var(--warm)}.feedback p{margin:5px 0 0;font-size:.91rem}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}.summary h2{font-weight:700;margin-bottom:6px;font-size:1.44rem}.summary p{color:var(--muted)}.summary ul{line-height:1.65;color:var(--ink)}footer{margin-top:17px;color:var(--muted);font-size:.76rem;line-height:1.6}footer a{color:var(--mint)}footer p{margin-top:5px}.footer-help p{font-size:.88rem}.hidden-visually{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:470px){.badge{display:none}.header{margin-bottom:12px}.wrap{padding:12px}.toprow{gap:5px}.toprow label{line-height:1.2}.labelrow{margin-top:12px}h2{margin-bottom:11px}.choice{padding:7px 7px;gap:6px;font-size:.93rem}.choice span{min-width:20px;min-height:22px}.retrybox .primary{flex:1}.schematic{max-height:140px}}
+@media(max-width:345px){.topic{font-size:.67rem}.skill{font-size:.71rem}.choice{font-size:.86rem}.choice span{min-width:17px}.actions .primary{width:100%}}
+
+.schematic.incline-svg{max-height:206px}
+.incline-svg .ramp-body{stroke:#91abc4;stroke-width:2;fill:#293c52}
+.incline-svg .load{fill:#526a80;stroke:#e0ebef}
+.incline-svg .guide{stroke:#98acca;stroke-width:1.5;fill:none}
+.incline-svg text{font-size:16px}
+.incline-svg .vector{stroke-width:3;fill:none}
+@media(max-width:470px){.schematic.incline-svg{max-height:180px}}
+</style></head>
+<body><main class="wrap">
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Inclined Motion Drill</h1><p class="intro">Resolve forces, decide what balances, then calculate what changes.</p></div><span class="badge" aria-hidden="true">MECHANICS</span></header>
+<section class="panel" aria-label="Inclined motion practice">
+<div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="all">Mixed round</option><option value="components">Components</option><option value="balance">Equilibrium</option><option value="motion">Acceleration</option><option value="work">Work done</option></select></div></div>
+<div id="questionView">
+<div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
+<h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
+<div class="choices" id="choices" aria-label="Answer choices"></div>
+<form id="numberForm" hidden novalidate><div class="retrybox">
+<label class="hidden-visually" for="numeric">Enter your numerical answer</label><input class="form-input" id="numeric" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="unit rounding" placeholder="?"><button type="button" class="sign" id="sign" aria-label="Toggle the minus sign">±</button><span class="unit" id="unit"></span><button id="mark" class="button primary" type="submit">Check</button>
+</div><p class="hint" id="rounding">Enter the number only. Give 3 significant figures if needed.</p><p id="formError" role="status"></p></form>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="working"></p></div>
+<div class="actions"><button class="button primary" id="next" hidden type="button">Next question</button></div>
+</div>
+<section class="summary" id="summary" hidden><h2 id="summaryHeading" tabindex="-1"></h2><p id="summaryDetail"></p><ul id="misses"></ul><div class="actions"><button class="button" id="restart" type="button">New round</button><button class="button primary" id="retry" type="button">Retry missed questions</button></div></section>
+</section>
+<footer><details class="footer-help"><summary>Data and sign conventions</summary><p>Use <i>g</i> = 9.81 m/s². Read the sign convention in each question. A negative acceleration points opposite to the chosen positive direction. Friction opposes the sliding motion in these scenarios. Diagrams show directions and are not drawn to scale.</p></details><p>Original practice questions for selected objectives in <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=16" target="_blank" rel="noopener">Cambridge AS Physics (9702), selected mechanics topics</a>. Not an official Cambridge resource.</p></footer>
+</main><script>
+'use strict';
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const choose=a=>a[rn(0,a.length-1)];
+const eq=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(a),Math.abs(b));
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rn(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const nice=n=>String(+n.toPrecision(6)).replace(/^-/,'−');
+const fmt=(n,u)=>nice(n)+(u?' '+u:'');
+const g=9.81;
+const co=a=>Math.cos(a*Math.PI/180),si=a=>Math.sin(a*Math.PI/180);
+const angle=()=>choose([15,20,25,30,35,40]);
+const gravity=' Take <i>g</i> = 9.81 m/s².';
+const b=(n,u)=>'<b>'+fmt(n,u)+'</b>';
+const deg=a=>'<b>'+a+'°</b>';
+const q=(prompt,answer,unit,wrong,why,key,diag='')=>({prompt,answer,unit,wrong,why,key,diag});
+const trap=(x,y,txt,col='#e5eef2')=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" style="fill:'+col+';stroke:#101c29;stroke-width:4;paint-order:stroke;stroke-linejoin:round">'+txt+'</text>';
+function slope(theta,{up='',down='',horizontal='',fric='',extra=0,motion='',weight='mg',normal='N'}={}){
+ const u=[co(theta),-si(theta)],n=[-si(theta),-co(theta)],v=[0,1];
+ const add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k],tx=(p)=>p.map(k=>k.toFixed(1)).join(' ');
+ const contact=[181,116],mid=add(contact,n,17),base=add(contact,u,-121),top=add(contact,u,121);
+ const ar=(dir,len,label,color,shift=[0,0])=>{const e=add(mid,dir,len);return '<path class="vector" d="M'+tx(mid)+' L'+tx(e)+'" style="stroke:'+color+'" marker-end="url(#'+(color==='#afeac4'?'v1':color==='#ffd29f'?'v2':'v3')+')"/>'+trap(e[0]+shift[0],e[1]+shift[1],label,color);};
+ let body='<path class="ramp-body" d="M'+tx(base)+' L'+tx(top)+' L'+top[0].toFixed(1)+' '+base[1].toFixed(1)+' Z"/>';
+ body+='<path class="guide" d="M'+tx(base)+' h55 M'+(base[0]+30).toFixed(1)+' '+base[1].toFixed(1)+' A30 30 0 0 0 '+tx(add(base,u,30))+'"/>'+trap(base[0]+46,base[1]-8,theta+'°');
+ body+='<rect class="load" x="'+(mid[0]-21).toFixed(1)+'" y="'+(mid[1]-15).toFixed(1)+'" width="42" height="31" rx="3" transform="rotate(-'+theta+' '+tx(mid)+')"/>';
+ body+=ar(v,56,weight,'#ffd29f',[2,17])+ar(n,51,normal,'#afd3ff',[-13,0]);
+ const combined=Boolean(up&&fric&&motion==='down'&&!extra);
+ if(up){const a=theta+extra;body+=ar([co(a),-si(a)],74,combined?'T + f':up,'#afeac4',[15,-10]);}
+ if(horizontal)body+=ar([1,0],90,horizontal,'#afeac4',[16,20]);
+ if(down)body+=ar([-u[0],-u[1]],65,down,'#afeac4',[-16,-9]);
+ if(fric&&!combined){const f=motion==='down'?u:[-u[0],-u[1]];body+=ar(f,57,fric,'#afeac4',motion==='down'?[16,-11]:[-16,-9]);}
+ const desc='Incline rises to the right at '+theta+' degrees. Weight acts vertically down, and normal reaction acts perpendicular to the slope.'+(up?' A force of '+up+' acts '+(extra?extra+' degrees above the plane.':'up the slope.'):'')+(horizontal?' A horizontal force of '+horizontal+' acts to the right.':'')+(fric?' Friction of '+fric+' acts '+(motion==='down'?'up':'down')+' the slope.':'')+(down?' A force of '+down+' acts down the slope.':'');
+ return '<svg role="img" aria-label="'+desc+'" class="schematic incline-svg" viewBox="0 0 360 208" xmlns="http://www.w3.org/2000/svg"><defs>'+[['v1','#afeac4'],['v2','#ffd29f'],['v3','#afd3ff']].map(([id,col])=>'<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="'+col+'"/></marker>').join('')+'</defs>'+body+'</svg>';
+}
+const banks={
+ components:[
+ ['Weight parallel to a slope',()=>{const m=rn(3,18),a=angle(),w=m*g*si(a);return q('A '+b(m,'kg')+' block is on a '+deg(a)+' incline. Calculate the component of its weight <b>down the slope</b>.'+gravity,w,'N',[m*g*co(a),m*g,-w],'Weight acts vertically. Its component along the slope is mg sin θ = '+m+' × 9.81 × sin '+a+'° = <b>'+fmt(w,'N')+'</b>.','wp'+m+','+a,slope(a));}],
+ ['Normal reaction on a smooth slope',()=>{const m=rn(3,18),a=angle(),w=m*g*co(a);return q('A '+b(m,'kg')+' block slides down a smooth '+deg(a)+' slope. It stays in contact with the slope. Calculate the normal reaction.'+gravity,w,'N',[m*g*si(a),m*g,m*g/co(a)],'There is no acceleration perpendicular to the slope, even though it accelerates down it. N = mg cos θ = <b>'+fmt(w,'N')+'</b>.','normal'+m+','+a,slope(a,{normal:'N = ?'}));}],
+ ['Cable changes the normal reaction',()=>{const m=rn(6,16),a=choose([15,20,25,30]),k=choose([15,20,25,30]),F=rn(2,5)*10,w=m*g*co(a)-F*si(k);return q('A '+b(m,'kg')+' block stays in contact with a '+deg(a)+' slope. A cable pulls up and away from the surface with tension '+b(F,'N')+' at '+deg(k)+' <b>above the slope</b>. Calculate the normal reaction.'+gravity,w,'N',[m*g*co(a),m*g*co(a)+F*si(k),m*g*co(a)-F*co(k)],'Resolve perpendicular to the slope. The cable partly supports the block, so N + T sin '+k+'° = mg cos '+a+'°. This gives <b>N = '+fmt(w,'N')+'</b>.','lift'+m+','+a+','+k+','+F,slope(a,{up:'T',extra:k,normal:'N = ?'}));}]
+ ],
+ balance:[
+ ['Smooth slope: tension at rest',()=>{const a=angle(),m=rn(5,22),F=m*g*si(a);return q('A '+b(m,'kg')+' block is held at rest on a <b>smooth</b> '+deg(a)+' incline by a cable parallel to the slope. Calculate the cable tension.'+gravity,F,'N',[m*g*co(a),m*g,0],'Acceleration is zero. Along the slope, tension balances only the downslope component of weight: T = mg sin θ = <b>'+fmt(F,'N')+'</b>.','rest'+a+','+m,slope(a,{up:'T = ?'}));}],
+ ['Constant speed upwards',()=>{const m=rn(5,16),a=angle(),f=rn(2,9)*2,F=m*g*si(a)+f;return q('A '+b(m,'kg')+' crate is pulled <b>up</b> a '+deg(a)+' slope at constant speed by a force parallel to the slope. Friction is '+b(f,'N')+'. Find the pulling force.'+gravity,F,'N',[m*g*si(a),m*g*si(a)-f,m*g*co(a)+f],'Constant speed means zero resultant force. Friction and the component of weight both act downslope. F = mg sin θ + friction = <b>'+fmt(F,'N')+'</b>.','constup'+m+','+a+','+f,slope(a,{up:'F = ?',fric:'f'}));}],
+ ['Constant speed downwards',()=>{const m=rn(5,14),a=angle(),T=rn(2,6)*2,F=m*g*si(a)-T;return q('A '+b(m,'kg')+' load moves <b>down</b> a '+deg(a)+' slope at constant speed. An upslope cable exerts '+b(T,'N')+' parallel to the slope. Calculate the frictional force.'+gravity,F,'N',[m*g*si(a),m*g*si(a)+T,-F],'Friction acts up the slope because the load moves down. The uphill forces must add to mg sin θ. Friction = mg sin θ − T = <b>'+fmt(F,'N')+'</b>.','constdown'+m+','+a+','+T,slope(a,{up:'T',fric:'f = ?',motion:'down'}));}],
+ ['Horizontal force holding a block',()=>{const m=rn(4,20),a=angle(),F=m*g*si(a)/co(a);return q('A '+b(m,'kg')+' block rests on a smooth '+deg(a)+' incline. A <b>horizontal</b> force to the right holds it still. The slope rises to the right. Calculate the horizontal force.'+gravity,F,'N',[m*g*si(a),m*g*si(a)*co(a),m*g*co(a)],'The horizontal force makes angle θ with the incline, so only F cos θ acts along it. F cos θ = mg sin θ, hence <b>F = '+fmt(F,'N')+'</b>.','horizontal'+m+','+a,slope(a,{horizontal:'F = ?'}));}]
+ ],
+ motion:[
+ ['Unbalanced smooth slope',()=>{const m=rn(2,16),a=angle(),v=-g*si(a);return q('A '+b(m,'kg')+' block is released from rest on a smooth '+deg(a)+' incline. <b>Take upslope as positive.</b> Calculate its signed acceleration.'+gravity,v,'m/s²',[-v,-g*co(a),-g],'The only force along the slope is the component of weight: −mg sin θ. Dividing by m gives <b>'+fmt(v,'m/s²')+'</b>. Negative means downslope.','free'+m+','+a,slope(a));}],
+ ['Acceleration while being pulled',()=>{const m=rn(5,15),a=angle(),f=rn(2,9)*2,h=rn(2,12),F=Math.ceil(m*g*si(a))+f+h,v=(F-f-m*g*si(a))/m;return q('A '+b(m,'kg')+' crate moves <b>up</b> a '+deg(a)+' incline. It is pulled parallel to the slope by '+b(F,'N')+' and friction is '+b(f,'N')+'. Take upslope as positive. Calculate its acceleration.'+gravity,v,'m/s²',[(F-m*g*si(a))/m,(F+f-m*g*si(a))/m,-v],'Both friction and mg sin θ act downslope. Use ΣF = ma: a = (F − f − mg sin θ)/m = <b>'+fmt(v,'m/s²')+'</b>.','pull'+m+','+a+','+f+','+h,slope(a,{up:'F',fric:'f'}));}],
+ ['Moving up but accelerating down',()=>{const m=rn(5,14),a=angle(),f=rn(2,10),v=-g*si(a)-f/m;return q('A '+b(m,'kg')+' block is sliding <b>up</b> a '+deg(a)+' incline after a brief push. The push has ended. Friction is '+b(f,'N')+'. Take upslope as positive. Calculate the acceleration <b>while it is still moving up</b>.'+gravity,v,'m/s²',[-v,-g*si(a)+f/m,-g*co(a)-f/m],'Friction acts against the motion, so both friction and mg sin θ are downslope. Divide their signed sum by m: <b>a = '+fmt(v,'m/s²')+'</b>. The block slows as it climbs.','slow'+m+','+a+','+f,slope(a,{fric:'f'}));}],
+ ['Find the pull for a target acceleration',()=>{const m=rn(4,14),a=angle(),f=rn(2,9)*2,acc=choose([.5,1,1.5,2]),F=m*acc+m*g*si(a)+f;return q('A '+b(m,'kg')+' block moves up a '+deg(a)+' incline. Friction is '+b(f,'N')+'. Calculate the upslope pulling force required for an upslope acceleration of '+b(acc,'m/s²')+'. The pull is parallel to the slope.'+gravity,F,'N',[m*acc,m*acc+m*g*si(a),m*g*si(a)+f],'The pull must balance both downslope forces and leave a resultant ma: F = ma + mg sin θ + f = <b>'+fmt(F,'N')+'</b>.','force'+m+','+a+','+f+','+acc,slope(a,{up:'F = ?',fric:'f'}));}],
+ ['Downhill acceleration with friction',()=>{const m=rn(5,16),a=angle(),f=rn(2,8),v=(m*g*si(a)-f)/m;return q('A '+b(m,'kg')+' block slides down a '+deg(a)+' slope. Friction is '+b(f,'N')+'. Take <b>downslope</b> as positive. Calculate the acceleration.'+gravity,v,'m/s²',[(m*g*si(a)+f)/m,-v,g*co(a)-f/m],'Weight’s component down the slope is positive; friction acts up the slope. a = (mg sin θ − f)/m = <b>'+fmt(v,'m/s²')+'</b>.','down'+m+','+a+','+f,slope(a,{fric:'f',motion:'down'}));}]
+ ],
+ work:[
+ ['Signed work done by gravity',()=>{const m=rn(4,14),a=angle(),d=rn(3,12),s=choose([-1,1]),v=s*m*g*d*si(a);return q('A '+b(m,'kg')+' block travels '+b(d,'m')+' <b>'+(s<0?'up':'down')+'</b> a '+deg(a)+' incline. Calculate the <b>signed work done by gravity</b>.'+gravity,v,'J',[-v,s*m*g*d,s*m*g*d*co(a)],'Use the vertical change d sin θ. Gravity '+(s<0?'opposes the climb. W is negative.':'helps the descent. W is positive.')+' Work by gravity is <b>'+fmt(v,'J')+'</b>.','wgrav'+m+','+a+','+d+','+s,slope(a));}],
+ ['Work done by the normal reaction',()=>{const m=rn(3,17),a=angle(),d=rn(2,10);return q('A '+b(m,'kg')+' block slides '+b(d,'m')+' down a '+deg(a)+' incline and stays in contact with it. Calculate the work done <b>by the normal reaction</b>.'+gravity,0,'J',[m*g*d,-m*g*d,m*g*d*co(a)],'The normal reaction is perpendicular to the displacement. cos 90° = 0, so this force does <b>0 J</b> of work.','wN'+m+','+a+','+d,slope(a));}],
+ ['Work done by friction',()=>{const a=angle(),f=rn(3,18),d=rn(2,10),down=choose([true,false]),v=-f*d;return q('A block moves '+b(d,'m')+' <b>'+(down?'down':'up')+'</b> a '+deg(a)+' incline. Friction has magnitude '+b(f,'N')+'. Calculate the <b>signed work done by friction</b>.',v,'J',[-v,v*co(a),v*si(a)],'Whatever the direction of motion, friction opposes it here. The angle between friction and displacement is 180°. W = −fd = <b>'+fmt(v,'J')+'</b>.','wf'+f+','+d+','+a+','+down,slope(a,{fric:'f',motion:down?'down':'up'}));}],
+ ['Work by a horizontal push',()=>{const a=angle(),F=rn(7,16)*10,d=rn(3,9),v=F*d*co(a);return q('A horizontal force of '+b(F,'N')+' acts to the right on a block as it moves '+b(d,'m')+' upslope. The slope rises to the right at '+deg(a)+'. Calculate the work done <b>by the horizontal force</b>.',v,'J',[F*d,F*d*si(a),F*d/co(a)],'Displacement is along the incline and the force is horizontal, so the angle between them is θ. W = Fd cos θ = <b>'+fmt(v,'J')+'</b>.','wh'+a+','+F+','+d,slope(a,{horizontal:'F'}));}],
+ ['Resultant work on an incline',()=>{const m=rn(4,15),a=angle(),d=rn(3,9),f=rn(2,8)*2,F=Math.ceil(m*g*si(a))+f+rn(8,24),v=(F-f-m*g*si(a))*d;return q('A '+b(m,'kg')+' crate moves '+b(d,'m')+' up a '+deg(a)+' incline. A parallel pull of '+b(F,'N')+' acts upslope and friction has magnitude '+b(f,'N')+'. Calculate the <b>net work</b> on the crate.'+gravity,v,'J',[F*d,(F-f)*d,-v],'Add the work of all forces. Normal reaction does no work. Along the slope, W<sub>net</sub> = (F − f − mg sin θ)d = <b>'+fmt(v,'J')+'</b>.','wnet'+m+','+a+','+d+','+f+','+F,slope(a,{up:'F',fric:'f'}));}]
+ ]
+};
+
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const topics={components:'Force components',balance:'Equilibrium',motion:'Resultant force & acceleration',work:'Work on an incline'};
+const letters='ABCD';
+let rows=[],idx=0,question=null,phase='mcq',missed=[],flags=[],right=0,answered=false;
+function chooseRows(topic){
+ if(topic!=='all'){
+  let ret=[],p=null;
+  while(ret.length<8){
+   const ids=shuffle(banks[topic].map((_,i)=>i));
+   if(ids[0]===p)[ids[0],ids[1]]=[ids[1],ids[0]];
+   ret.push(...ids);p=ids.at(-1);
+  }
+  return ret.slice(0,8).map(i=>({topic,i,key:null}));
+ }
+ const ret=Object.keys(banks).flatMap(topic=>shuffle(banks[topic].map((_,i)=>i)).slice(0,2).map(i=>({topic,i,key:null})));
+ return shuffle(ret);
+}
+function newRound(){
+ rows=chooseRows(el('mode').value);reset('mcq');
+}
+function reset(type){
+ phase=type;idx=0;missed=[];flags=[];right=0;el('summary').hidden=true;el('questionView').hidden=false;show();
+}
+function makeOptions(q){
+ const v=q.answer, options=[v], list=[...q.wrong,v===0?.5:v*2,v===0?-.5:-v,v+Math.max(1,Math.abs(v)*.25),v+Math.max(2,Math.abs(v)*.5),v-2,v+5];
+ for(const n of list){
+  if(Number.isFinite(n)&&!options.some(m=>eq(n,m)||numberLabel(q,n)===numberLabel(q,m))){options.push(n);if(options.length===4)break;}
+ }
+ if(options.length!==4)throw Error('Question must have four unique choices');
+ return shuffle(options);
+}
+function numberLabel(q,n){return fmt(+n.toPrecision(3),q.unit);}
+function nextVersion(row){
+ const generator=banks[row.topic][row.i][1];let q;
+ for(let attempt=0;attempt<40;attempt++) {q=generator();if(q.key!==row.key)return q;}
+ return q;
+}
+function progress(){
+ el('progress').textContent=phase==='mcq'?(idx+1)+' / '+rows.length:'Retry '+(idx+1)+' / '+rows.length;
+ el('segments').innerHTML=rows.map((_,i)=>'<span class="seg '+(flags[i]||(i===idx?'current':''))+'"></span>').join('');
+}
+function show(){
+ answered=false;const row=rows[idx];
+ question=nextVersion(row);
+ // Keep the last generated setup on the row so every retake swaps its values.
+ row.key=question.key;
+ el('topic').textContent=topics[row.topic];el('skill').textContent=banks[row.topic][row.i][0];
+ const retry=phase==='number';
+ el('prompt').innerHTML=question.prompt;
+ el('drawing').innerHTML=question.diag;
+ el('choices').replaceChildren();
+ if(!retry)makeOptions(question).forEach((n,i)=>{
+  const b=document.createElement('button');b.className='choice';b.type='button';b.setAttribute('aria-pressed','false');
+  const k=document.createElement('span');k.textContent=letters[i];k.setAttribute('aria-hidden','true');b.append(k,document.createTextNode(numberLabel(question,n)));
+  b.dataset.value=n;b.onclick=()=>check(n,b);el('choices').append(b);
+ });
+ el('choices').hidden=retry;el('numberForm').hidden=!retry;
+ el('numeric').disabled=false;el('mark').disabled=false;el('sign').disabled=false;el('numeric').value='';el('unit').textContent=question.unit;el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');
+ el('feedback').hidden=true;el('next').hidden=true;
+ progress();
+}
+function accurate(val,a){
+ if(!a)return Math.abs(val)<.000001;
+ const delta=.500001*Math.pow(10,Math.floor(Math.log10(Math.abs(a)))-2);
+ return Math.abs(val-a)<=delta;
+}
+function check(n,button){
+ if(answered)return;
+ const ok=phase==='mcq'?eq(n,question.answer):accurate(n,question.answer);
+ answered=true;flags[idx]=ok?'ok':'miss';if(ok)right++;else missed.push({...rows[idx]});
+ for(const b of el('choices').children){b.disabled=true;
+  if(eq(+b.dataset.value,question.answer))b.classList.add('good');
+  if(b===button){b.setAttribute('aria-pressed','true');if(!ok)b.classList.add('bad');}
+ }
+ el('mark').disabled=true;el('numeric').disabled=true;el('sign').disabled=true;
+ el('verdict').textContent=(ok?'Correct: ':'Answer: ')+numberLabel(question,question.answer);
+ el('working').innerHTML=question.why;
+ el('feedback').classList.toggle('miss',!ok);el('feedback').hidden=false;
+ el('next').textContent=idx===rows.length-1?'Round summary':'Next question';el('next').hidden=false;
+ progress();
+ requestAnimationFrame(()=>{const next=el('next');if(!next.hidden&&next.getBoundingClientRect().bottom>innerHeight-8)next.scrollIntoView({block:'nearest'});});
+}
+function finish(){
+ el('questionView').hidden=true;el('summary').hidden=false;
+ el('summaryHeading').textContent=right+' / '+rows.length+' correct';
+ el('summaryDetail').textContent=missed.length?(phase==='mcq'?'Try the missed concepts again without answer choices. The numbers will change.':'Want another pass? Only the concepts missed in this retry will return.'):'You cleared this round. Start another for a fresh mix.';
+ el('misses').replaceChildren(...Array.from(new Set(missed.map(m=>banks[m.topic][m.i][0])),text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+ el('retry').hidden=missed.length===0;el('summaryHeading').focus();
+}
+el('next').onclick=()=>{if(!answered)return;if(idx===rows.length-1)finish();else{idx++;show();el('prompt').focus();}};
+el('retry').onclick=()=>{if(missed.length){rows=missed.map(x=>({...x}));reset('number');el('prompt').focus();}};
+el('restart').onclick=()=>{newRound();el('prompt').focus();};
+el('mode').onchange=()=>{newRound();el('prompt').focus();};
+el('sign').onclick=()=>{const n=el('numeric');n.value=/^[−-]/.test(n.value)?n.value.slice(1):'−'+n.value.replace(/^\+/,'');n.focus();};
+el('numeric').oninput=()=>{el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');};
+el('numberForm').onsubmit=e=>{
+ e.preventDefault();if(answered||phase!=='number')return;
+ const raw=el('numeric').value.trim().replace('−','-').replace(',','.');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)||!Number.isFinite(Number(raw))){
+  el('numeric').setAttribute('aria-invalid','true');el('formError').textContent='Enter a number (no units).';el('numeric').focus();return;
+ }
+ check(Number(raw));
+};
+newRound();
+
+</script></body></html>

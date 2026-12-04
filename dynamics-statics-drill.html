@@ -1,0 +1,259 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Dynamics &amp; Statics Drill · AS Physics</title>
+<style>
+:root{color-scheme:dark;--bg:#101725;--panel:#162234;--paper:#1a293c;--ink:#f3f7f5;--muted:#b4c4d2;--line:#405470;--mint:#a8e9c0;--mint-dark:#122b24;--lavender:#f1c9da;--warm:#ffcf9c;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 0,#2e3c5d 0%,transparent 56%),var(--bg);color:var(--ink)}[hidden]{display:none!important}.wrap{max-width:860px;margin:auto;padding:clamp(12px,4vw,32px)}.header{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}.brand small{color:var(--mint)}.eyebrow{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(1.85rem,5.5vw,3rem);margin:4px 0 5px;letter-spacing:-.047em;line-height:1.02}p{line-height:1.5}.intro{margin:0;color:var(--muted);font-size:.92rem}.badge{flex-shrink:0;font-size:.7rem;letter-spacing:.12em;border:1px solid #567789;border-radius:999px;padding:8px;color:var(--mint);font-weight:700}.panel{border:1px solid #4b627e;border-radius:17px;background:linear-gradient(138deg,#22334aeb,#172437f4 55%);box-shadow:0 14px 32px #07101e5f;padding:clamp(14px,3vw,25px)}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.toprow label{font-size:.79rem;color:var(--muted)}select{background:var(--panel);padding:8px 11px;border:1px solid #607792;border-radius:8px;color:var(--ink);font-size:.86rem;font-family:inherit;min-height:42px;max-width:100%}.progressline{display:flex;flex:1;gap:10px;align-items:center;color:var(--muted);font-size:.82rem}.segments{display:flex;gap:4px;flex:1;max-width:300px}.seg{height:5px;background:#46566d;border-radius:6px;flex:1}.seg.current{background:var(--lavender)}.seg.ok{background:var(--mint)}.seg.miss{background:var(--warm)}.labelrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 8px}.topic{background:#a8e9c017;border:1px solid #68978566;color:var(--mint);padding:4px 8px;border-radius:999px;font-weight:700;font-size:.73rem}.skill{font-size:.78rem;color:var(--muted)}h2{font-size:clamp(1.08rem,2.5vw,1.37rem);line-height:1.47;margin:0 0 14px;font-weight:500}h2 b{font-weight:700}.schematic{display:block;width:min(100%,430px);max-height:170px;background:#091725a6;border-radius:12px;margin:0 auto 15px;overflow:visible}.schematic>path,.schematic>line{stroke:#adbdce;stroke-width:2.7;stroke-linecap:round}.schematic line.flow{stroke:var(--mint)}.schematic rect{fill:#21384a;stroke:#adbdce;stroke-width:2}.schematic text{fill:#eef6f4;font:600 14px Arial,sans-serif}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice,.button,.form-input,.sign{font:inherit;min-height:46px;color:var(--ink);border:1px solid #506985;border-radius:9px;padding:9px 12px;background:var(--paper)}.choice,.button,.sign,summary,select{cursor:pointer}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:51px}.choice span{display:grid;place-items:center;background:#334960;border-radius:5px;min-width:24px;min-height:24px;color:#e6edf5;font-size:.73rem;font-weight:700}.choice:hover:not(:disabled),.button:hover,.sign:hover{border-color:#b4d7d2}.choice.good{border-color:#8bcea7;background:#1a3833}.choice.bad{border-color:#e5a37b;background:#3b2f36}.choice:disabled{cursor:default;opacity:1}.choice:disabled:not(.good,.bad){color:#aabbcd}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}.button{font-weight:700;white-space:normal}.primary{background:var(--mint);color:var(--mint-dark);border-color:var(--mint)}:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}.retrybox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-input{width:7ch;min-width:76px;text-align:center;font-size:1.03rem}.sign{min-width:43px;padding:6px}.unit{font-size:.85rem;color:var(--muted);white-space:nowrap}.hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}#formError{color:var(--warm);margin:6px 0 0}.feedback{margin-top:14px;border-radius:9px;padding:11px 13px;border-left:3px solid var(--mint);background:#122532}.feedback.miss{border-left-color:var(--warm)}.feedback strong{color:var(--mint)}.feedback.miss strong{color:var(--warm)}.feedback p{margin:5px 0 0;font-size:.91rem}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}.summary h2{font-weight:700;margin-bottom:6px;font-size:1.44rem}.summary p{color:var(--muted)}.summary ul{line-height:1.65;color:var(--ink)}footer{margin-top:17px;color:var(--muted);font-size:.76rem;line-height:1.6}footer a{color:var(--mint)}footer p{margin-top:5px}.footer-help p{font-size:.88rem}.hidden-visually{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:470px){.badge{display:none}.header{margin-bottom:12px}.wrap{padding:12px}.toprow{gap:5px}.toprow label{line-height:1.2}.labelrow{margin-top:12px}h2{margin-bottom:11px}.choice{padding:7px 7px;gap:6px;font-size:.93rem}.choice span{min-width:20px;min-height:22px}.retrybox .primary{flex:1}.schematic{max-height:140px}}
+@media(max-width:345px){.topic{font-size:.67rem}.skill{font-size:.71rem}.choice{font-size:.86rem}.choice span{min-width:17px}.actions .primary{width:100%}}
+</style></head>
+<body><main class="wrap">
+<header class="header"><div class="brand"><small class="eyebrow">Cambridge AS Physics · 9702</small><h1>Dynamics &amp; Statics Drill</h1><p class="intro">Balanced or unbalanced? Read the forces, then find what’s missing.</p></div><span class="badge" aria-hidden="true">PAPER 1</span></header>
+<section class="panel" aria-label="Dynamics and statics practice">
+<div class="toprow"><div class="progressline"><span id="progress"></span><div class="segments" id="segments" aria-hidden="true"></div></div>
+<div><label class="hidden-visually" for="mode">Start round by topic</label><select id="mode" aria-label="Start round by topic"><option value="all">Mixed round</option><option value="static">Equilibrium</option><option value="dynamic">Newton’s laws</option><option value="systems">Connected systems</option><option value="graphs">Graphs</option><option value="impulse">Impulse</option></select></div></div>
+<div id="questionView">
+<div class="labelrow"><span id="topic" class="topic"></span><span id="skill" class="skill"></span></div>
+<h2 id="prompt" tabindex="-1"></h2><div id="drawing"></div>
+<div class="choices" id="choices" aria-label="Answer choices"></div>
+<form id="numberForm" hidden novalidate><div class="retrybox">
+<label class="hidden-visually" for="numeric">Enter your numerical answer</label><input class="form-input" id="numeric" autocomplete="off" inputmode="decimal" maxlength="15" aria-describedby="unit rounding" placeholder="?"><button type="button" class="sign" id="sign" aria-label="Toggle the minus sign">±</button><span class="unit" id="unit"></span><button id="mark" class="button primary" type="submit">Check</button>
+</div><p class="hint" id="rounding">Enter the number only. Give 3 significant figures if needed.</p><p id="formError" role="status"></p></form>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="working"></p></div>
+<div class="actions"><button class="button primary" id="next" hidden type="button">Next question</button></div>
+</div>
+<section class="summary" id="summary" hidden><h2 id="summaryHeading" tabindex="-1"></h2><p id="summaryDetail"></p><ul id="misses"></ul><div class="actions"><button class="button" id="restart" type="button">New round</button><button class="button primary" id="retry" type="button">Retry missed questions</button></div></section>
+</section>
+<footer><details class="footer-help"><summary>Data and sign conventions</summary><p><i>g</i> = 9.81 m/s². If a positive direction is stated, keep the sign in your answer. A constant velocity means zero acceleration, not zero individual forces. Diagrams are schematic. Impulse has units N s, equivalent to kg m/s. 1 ms = 0.001 s.</p></details><p>Original practice questions for selected objectives in <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=16" target="_blank" rel="noopener">Cambridge AS Physics (9702), topics 1–4</a>. Not an official Cambridge resource.</p><details><summary>Paper 1 formats used</summary><ul>
+<li><a href="https://www.cambridgeinternational.org/Images/567861-june-2024-examiner-report.pdf" target="_blank" rel="noopener">Cambridge examiner report, June 2024</a>, 9702/13 Q6: signed momentum–time gradient and an unknown applied force.</li>
+<li><a href="https://xtrapapers.co/papers/caie/as-and-a-level/physics-9702/2024-may-june/9702_s24_qp_13.pdf/raw#page=6" target="_blank" rel="noopener">June 2024 Paper 13</a>, Q11: a third equilibrium force from two oblique forces.</li>
+<li><a href="https://www.cambridgeinternational.org/Images/567861-june-2023-examiner-report.pdf" target="_blank" rel="noopener">Cambridge examiner report, June 2023</a>, 9702/12 Q8: a change of mass with initially unchanged upthrust.</li>
+<li><a href="https://dynamicpapers.com/paper/2015/09/9702_m24_qp_12/" target="_blank" rel="noopener">March 2024 Paper 12</a>, Q10: force balance at terminal speed in a liquid.</li>
+<li><a href="https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_w23_er.pdf#page=6" target="_blank" rel="noopener">Cambridge examiner report, November 2023</a>, 9702/12 Q7: unknown friction in a system with a suspended mass.</li>
+<li><a href="https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_w24_qp_11.pdf#page=5" target="_blank" rel="noopener">November 2024 Paper 11</a>, Q10–11: connected masses and acceleration; average force from momentum change.</li>
+<li><a href="https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_s24_qp_12.pdf#page=3" target="_blank" rel="noopener">June 2024 Paper 12</a>, Q3: changing drag and resultant force while an object moves upwards.</li></ul><p>The questions, diagrams and values in this drill are new, not reproduced past-paper items.</p></details></footer>
+</main><script>
+'use strict';
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const choose=a=>a[rn(0,a.length-1)];
+const eq=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(a),Math.abs(b));
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rn(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const nice=n=>String(+n.toPrecision(6)).replace(/^-/,'−');
+const fmt=(n,u)=>nice(n)+(u?' '+u:'');
+const b=(n,u)=>'<b>'+fmt(n,u)+'</b>',g=9.81,grav=' Take <i>g</i> = 9.81 m/s².';
+const cos=t=>Math.cos(t*Math.PI/180),sin=t=>Math.sin(t*Math.PI/180);
+const q=(prompt,answer,unit,wrong,why,key,diag='')=>({prompt,answer,unit,wrong,why,key,diag});
+const frame=(d,desc,h=140)=>'<svg class="schematic" role="img" aria-label="'+desc+'" viewBox="0 0 360 '+h+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a8e9c0"/></marker></defs>'+d+'</svg>';
+const line=(x,y,p,q,arrow=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+p+'" y2="'+q+'" '+(arrow?'class="flow" marker-end="url(#arrow)"':'')+'/>';
+const txt=(x,y,text)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+text+'</text>';
+const rect=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4"/>';
+const path=d=>'<path d="'+d+'" fill="none"/>';
+function twoCables(theta,W){
+ const dx=82*cos(theta),dy=82*sin(theta);
+ return frame(line(180-dx,83-dy,180,83)+line(180+dx,83-dy,180,83)+line(180,83,180,112,true)+
+ txt(180,133,W+' N')+txt(180-dx-19,81-dy,'T')+txt(180+dx+19,81-dy,'T')+
+ path('M127 83h106')+txt(134,75,theta+'°')+txt(225,75,theta+'°')+'<circle cx="180" cy="83" r="5" fill="#a8e9c0"/>',
+ 'At a knot, a downward load of '+W+' newtons is supported by two symmetric cables. Each cable makes '+theta+' degrees with the horizontal.');
+}
+function twoCarts(a,d){
+ return frame(path('M15 106H345')+rect(66,55,83,40)+rect(192,55,83,40)+line(149,75,192,75)+line(275,75,333,75,true)+
+ txt(109,80,a+' kg')+txt(232,80,d+' kg')+txt(171,57,'link')+txt(315,48,'pull'),
+ 'Two carts are linked in line on a level track. Rear cart '+a+' kg and front cart '+d+' kg. A pull acts right on the front cart.',124);
+}
+function arrowPlane(x,y){
+ return frame(line(179,75,279,75,true)+line(179,75,179,23,true)+txt(309,80,x+' N')+txt(148,27,y+' N')+
+ '<circle cx="179" cy="75" r="6" fill="#a8e9c0"/>'+txt(180,116,'Perpendicular forces in the same plane'),
+ 'Two perpendicular forces act on the same body: '+x+' newtons right and '+y+' newtons up.',133);
+}
+function velocityGraph(u,v,t){
+ return frame(line(63,112,63,23,true)+line(63,112,324,112,true)+txt(306,131,'t (s)')+txt(37,28,'v')+
+ line(63,91,261,42)+line(261,42,261,112)+txt(61,88,u+'  ')+txt(281,47,v)+txt(261,131,t)+txt(49,130,'0'),
+ 'Velocity increases uniformly from '+u+' to '+v+' metres per second in '+t+' seconds.',144);
+}
+
+const banks={
+ static:[
+ ['Resultant of coplanar forces',()=>{const [x,y,v]=choose([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=rn(2,9);return q('Two perpendicular forces of '+b(k*x,'N')+' and '+b(k*y,'N')+' act on a body. Calculate the magnitude of their resultant.',k*v,'N',[k*(x+y),k*(y-x),k*Math.sqrt(x+y)],'Perpendicular forces form a right-angled triangle. Resultant = √('+k*x+'² + '+k*y+'²) = <b>'+fmt(k*v,'N')+'</b>.','right'+x+','+k,arrowPlane(k*x,k*y));}],
+ ['Third force for equilibrium',()=>{const [x,y,v]=choose([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=rn(2,9);return q('Two forces act at right angles as shown. A third force keeps the body in equilibrium. Calculate the <b>magnitude</b> of the third force.',k*v,'N',[k*(x+y),k*(y-x),k*y],'The third force points opposite to the resultant of the other two. Its magnitude is √('+k*x+'² + '+k*y+'²) = <b>'+fmt(k*v,'N')+'</b>. The three forces make a closed triangle when drawn head to tail.','closed'+x+','+k,arrowPlane(k*x,k*y));}],
+ ['Symmetrical cable tensions',()=>{const a=choose([25,30,35,40,50,55]),W=rn(6,16)*10,v=W/(2*sin(a));return q('A knot supports a downward load of '+b(W,'N')+' by two equal cable tensions. Each cable makes '+b(a,'°')+' with the horizontal. Calculate the tension in <b>one cable</b>.',v,'N',[W/sin(a),W/2,W/(2*cos(a))],'Horizontal components cancel. The two vertical components support the load: 2T sin θ = '+W+' N. So T = <b>'+fmt(v,'N')+'</b>.','sym'+a+','+W,twoCables(a,W));}],
+ ['Friction at steady speed',()=>{const T=rn(5,20)*5,ang=choose([25,30,35,45,55,60]),v=T*cos(ang);return q('A crate travels at constant velocity on a level floor. A rope pulls it with tension '+b(T,'N')+' at '+b(ang,'°')+' above the horizontal. Calculate the magnitude of friction.',v,'N',[T,T*sin(ang),0],'The resultant horizontal force is zero, so friction balances the horizontal component of tension, T cos θ = <b>'+fmt(v,'N')+'</b>.','steady'+T+','+ang);}],
+ ['Cable at an angle against a wall',()=>{const W=rn(6,18)*5,a=choose([25,30,35,45,50,55]),horizontal=W*cos(a)/sin(a);return q('A small object rests against a <b>smooth vertical wall</b>. Its weight is '+b(W,'N')+'. A cable pulls upwards towards the wall at '+b(a,'°')+' above the horizontal. Calculate the normal reaction from the wall.',horizontal,'N',[W/sin(a),W*sin(a),W*sin(a)/cos(a)],'The wall has no vertical friction. First use T sin θ = weight; then R = T cos θ. Combining gives R = weight × cos θ / sin θ = <b>'+fmt(horizontal,'N')+'</b>.','wall'+W+','+a);}]
+ ],
+ dynamic:[
+ ['Resultant on a body moving on a level surface',()=>{const m=rn(4,15),F=rn(5,12)*5,r=rn(2,4)*5,v=(F-r)/m;return q('A '+b(m,'kg')+' object moves to the right. A constant horizontal force of '+b(F,'N')+' pushes it right, against a resistive force of '+b(r,'N')+'. Calculate its acceleration to the right.',v,'m/s²',[F/m,(F+r)/m,(F-r)*m],'Resultant force = '+F+' − '+r+' = '+(F-r)+' N. Divide by mass: a = <b>'+fmt(v,'m/s²')+'</b>.','flat'+m+','+F+','+r);}],
+ ['Decelerating while moving forwards',()=>{const m=rn(7,18),F=rn(5,10)*5,r=F+rn(1,6)*5,v=(F-r)/m;return q('A '+b(m,'kg')+' object is moving right. A driving force of '+b(F,'N')+' acts right and a braking force of '+b(r,'N')+' acts left. Take right as positive. Calculate the signed acceleration.',v,'m/s²',[-v,(F+r)/m,-F/m],'Velocity and acceleration need not have the same direction. Net force = '+F+' − '+r+' N. Dividing by mass gives <b>'+fmt(v,'m/s²')+'</b>.','brake'+m+','+F+','+r);}],
+ ['Normal force in an accelerating lift',()=>{const m=rn(4,9)*10,a=rn(2,7)*.5,up=choose([true,false]),v=m*(g+(up?a:-a));return q('A '+b(m,'kg')+' person stands on scales in a lift accelerating '+(up?'upwards':'downwards')+' at '+b(a,'m/s²')+'. Calculate the normal force on the person.'+grav,v,'N',[m*g,m*(g+(up?-a:a)),m*a],'Upwards positive: R − mg = m('+nice(up?a:-a)+'). Therefore the scale’s normal force is <b>'+fmt(v,'N')+'</b>.' ,'lift'+m+','+a+','+up);}],
+ ['Drag before terminal speed',()=>{const m=rn(3,9)*10,a=rn(1,6),v=m*(g-a);return q('A '+b(m,'kg')+' object falling vertically accelerates downwards at '+b(a,'m/s²')+'. Calculate the magnitude of the air resistance.'+grav,v,'N',[m*g,m*a,m*(g+a)],'With downwards positive, mg − D = ma. Air resistance is less than the weight while the object accelerates downwards. Thus D = <b>'+fmt(v,'N')+'</b>.','drag'+m+','+a);}],
+ ['A vertical fall at terminal speed',()=>{const m=rn(5,16)*5,v=m*g;return q('An object of mass '+b(m,'kg')+' falls at constant terminal speed. The only forces are weight and drag. Find the magnitude of the drag.'+grav,v,'N',[0,m,v*2],'Terminal speed means zero acceleration. Drag equals the weight, not zero. D = mg = <b>'+fmt(v,'N')+'</b>.','term'+m);}]
+ ],
+ systems:[
+ ['Acceleration of two linked carts',()=>{const a=rn(3,9),d=rn(2,8),F=rn(4,15)*5,v=F/(a+d);return q('Two carts are joined by a light taut string and move together on a smooth level track. A horizontal force of '+b(F,'N')+' pulls the front cart. Calculate the acceleration of the carts.',v,'m/s²',[F/a,F/d,F*(a+d)],'Treat both carts as one system. Tension is internal and cancels; the total mass is '+(a+d)+' kg. Acceleration = '+F+' ÷ '+(a+d)+' = <b>'+fmt(v,'m/s²')+'</b>.','system'+a+','+d+','+F,twoCarts(a,d));}],
+ ['Tension between linked carts',()=>{const a=rn(4,9),d=rn(2,7),F=rn(6,16)*5,v=F*a/(a+d);return q('A '+b(F,'N')+' pull acts horizontally on the front cart on a smooth track. The carts are joined by a light taut string. Calculate the tension in the string between the carts.',v,'N',[F,F*d/(a+d),F/(a+d)],'Both carts accelerate at '+F+'/('+a+' + '+d+'). Apply Newton’s second law to just the rear cart: T = '+a+' × '+F+'/('+a+' + '+d+') = <b>'+fmt(v,'N')+'</b>.','string'+a+','+d+','+F,twoCarts(a,d));}],
+ ['Tension in a tow rope with resistances',()=>{const a=rn(5,11)*100,d=rn(8,15)*100,rt=rn(2,5)*50,rc=rn(3,7)*50,acc=rn(1,4)*.5,v=a*acc+rt;return q('A car of mass '+b(d,'kg')+' tows a '+b(a,'kg')+' trailer. Both accelerate forwards at '+b(acc,'m/s²')+'. Resistances on car and trailer are '+b(rc,'N')+' and '+b(rt,'N')+', respectively. Calculate the rope tension.',v,'N',[a*acc,a*acc-rt,(a+d)*acc+rt+rc],'Isolate the trailer: tension forwards, its own resistance backwards. T − '+rt+' = '+a+' × '+nice(acc)+', so T = <b>'+fmt(v,'N')+'</b>. The car’s drag does not act on the trailer.','tow'+a+','+d+','+rt+','+rc+','+acc);}],
+ ['Normal contact force between blocks',()=>{const a=rn(2,8),d=rn(3,9),F=rn(6,18)*5,v=F*d/(a+d);return q('A '+b(a,'kg')+' block pushes a '+b(d,'kg')+' block along a smooth horizontal surface. An external force of '+b(F,'N')+' acts only on the first block. Calculate the contact force on the second block.',v,'N',[F,F*a/(a+d),F/(a+d)],'System acceleration = '+F+'/('+a+' + '+d+'). The contact force is the only horizontal force on the second block: F<sub>contact</sub> = '+d+' × a = <b>'+fmt(v,'N')+'</b>.','blocks'+a+','+d+','+F);}]
+ ],
+ graphs:[
+ ['Velocity gradient gives acceleration',()=>{const u=rn(2,8),dv=rn(3,12),v=u+dv,t=rn(3,9),m=rn(2,9),F=m*dv/t;return q('The graph shows the velocity of a '+b(m,'kg')+' object. Calculate the magnitude of the resultant force during the interval.',F,'N',[m*v/t,m*(v+u)/2,m*dv*t],'The gradient of the velocity–time graph is ('+v+' − '+u+')/'+t+'. Multiply this acceleration by mass to get <b>'+fmt(F,'N')+'</b>.','vgraph'+u+','+v+','+t+','+m,velocityGraph(u,v,t));}],
+ ['Force–time area gives change in momentum',()=>{const F=rn(4,12)*10,t=rn(2,9),v=.5*F*t;return q('A forward resultant force increases uniformly from zero to '+b(F,'N')+' over '+b(t,'s')+'. Calculate the change in momentum over this interval.',v,'N s',[F*t,F/t,.5*F/t],'Change in momentum is the area under the force–time graph. This area is a triangle: ½ × '+F+' × '+t+' = <b>'+fmt(v,'N s')+'</b>.','impulse'+F+','+t);}],
+ ['Use the change in acceleration to find mass',()=>{const m=rn(3,12),a=rn(2,5)*.5,b0=a+rn(1,5)*.5,d=m*(b0-a);return q('A body’s acceleration increases from '+b(a,'m/s²')+' to '+b(b0,'m/s²')+' when its resultant force increases by '+b(d,'N')+'. The mass stays constant. Calculate the mass.',m,'kg',[d/b0,d/a,d/(a+b0)],'Use the changes on both sides of F = ma: ΔF = mΔa. m = '+nice(d)+' ÷ ('+nice(b0)+' − '+nice(a)+') = <b>'+fmt(m,'kg')+'</b>.','delta'+m+','+a+','+b0);}],
+ ['Find the elapsed time from force and speed',()=>{const m=rn(4,12),a=rn(2,7),t=rn(3,11),u=rn(3,8),v=u+a*t;return q('A constant resultant force of '+b(m*a,'N')+' acts on a '+b(m,'kg')+' object along its motion. Its speed increases from '+b(u,'m/s')+' to '+b(v,'m/s')+'. Calculate the elapsed time.',t,'s',[v/a,(u+v)/a,(v-u)/(m*a)],'The acceleration is F/m = '+a+' m/s². Then t = (v − u)/a = <b>'+fmt(t,'s')+'</b>.','time'+m+','+a+','+t+','+u);}]
+ ]
+};
+
+// These are original scenarios. Only the assessment formats are drawn from the sources in the footer.
+function momentumGraph(p0,p1,t){
+ return frame(line(61,111,61,17,true)+line(61,111,322,111,true)+txt(23,15,'p / N s')+txt(319,131,'t / s')+
+ line(61,39,265,82)+path('M65 82H265V111')+txt(42,44,p0)+txt(42,87,p1)+txt(265,132,t)+txt(48,130,'0'),
+ 'Momentum falls uniformly from '+p0+' newton seconds at time zero to '+p1+' newton seconds at '+t+' seconds.',144);
+}
+function pulley(m,h){
+ return frame(path('M14 83H249V133')+rect(101,43,71,39)+line(172,66,247,66)+
+ '<circle cx="247" cy="78" r="12" stroke="#adbdce" stroke-width="2" fill="#172b42"/>'+line(259,78,259,112)+rect(243,112,37,34)+
+ txt(136,66,m+' kg')+txt(309,133,h+' kg'),
+ 'A '+m+' kilogram block on a horizontal surface is linked over a smooth pulley to a suspended '+h+' kilogram mass.',156);
+}
+banks.static.push(['Oblique forces in equilibrium',()=>{const A=rn(3,9)*10,B=rn(4,11)*10,a=choose([40,50,60,70,120]),res=Math.hypot(A+B*cos(a),B*sin(a));return q('Two forces of '+b(A,'N')+' and '+b(B,'N')+' act at an angle of '+b(a,'°')+' to one another. A third force keeps the body in equilibrium. Calculate its magnitude.',res,'N',[A+B,Math.hypot(A,B),Math.abs(A-B)],'Take one axis along the '+A+' N force. The other force adds '+B+' cos '+a+'° along that axis and '+B+' sin '+a+'° at right angles. The third force must be equal and opposite to the resulting vector, giving <b>'+fmt(res,'N')+'</b>.','oblique'+A+','+B+','+a);}]);
+banks.dynamic.push(
+ ['Terminal speed with two opposing forces',()=>{const m=rn(4,13),U=rn(2,9)*2,v=m*g-U;return q('A '+b(m,'kg')+' object sinks in a liquid at constant speed. The upthrust is '+b(U,'N')+'. Calculate the magnitude of the drag.'+grav,v,'N',[m*g,m*g+U,U],'At constant speed the resultant is zero. Drag and upthrust are both upwards and together balance weight: D = mg − U = <b>'+fmt(v,'N')+'</b>.','fluid'+m+','+U);}],
+ ['Buoyancy just after a change of mass',()=>{const m=rn(5,14),d=rn(1,4),v=g*d/(m-d);return q('A float and its removable load have total mass '+b(m,'kg')+' and are initially at rest. A '+b(d,'kg')+' load is lifted off without jolting the float. At that instant the float displaces the same volume of water. Calculate its initial acceleration upwards.'+grav,v,'m/s²',[g*d/m,g*d/(m+d),0],'The original upthrust was mg and does not change at that instant. Removing a mass '+d+' kg reduces weight by '+fmt(d*g,'N')+'. Divide this net upward force by the <b>remaining</b> '+(m-d)+' kg to get '+fmt(v,'m/s²')+'.','float'+m+','+d);}]
+);
+banks.systems.push(
+ ['A block and a hanging mass: find friction',()=>{const M=rn(4,10),m=rn(3,8),a=choose([.75,1,1.25,1.5]),v=m*g-(M+m)*a;return q('The hanging mass descends and both masses have acceleration '+b(a,'m/s²')+'. The string is light and the pulley is smooth. Calculate the frictional force on the block on the table.'+grav,v,'N',[m*g-m*a,m*g-M*a,(M+m)*a],'For both masses together in their directions of motion, tension cancels. The hanging weight drives and friction opposes: mg − f = (M + m)a. So f = <b>'+fmt(v,'N')+'</b>.','pulley'+M+','+m+','+a,pulley(M,m));}],
+ ['Two hanging masses and an ideal pulley',()=>{const m=rn(2,6)*5,d=m+rn(1,5)*5,a=(d-m)*g/(d+m);return q('A light string over a smooth pulley joins two hanging masses of '+b(m,'kg')+' and '+b(d,'kg')+'. They are released from rest. Calculate the initial acceleration of the heavier mass downwards.'+grav,a,'m/s²',[(d-m)*g/d,(d-m)*g/m,g],'The difference in weights drives both masses. a = (m<sub>heavy</sub> − m<sub>light</sub>)g/(m<sub>heavy</sub> + m<sub>light</sub>) = <b>'+fmt(a,'m/s²')+'</b>.','counter'+m+','+d);}]
+);
+banks.graphs.push(['Momentum graph: find the driving force',()=>{const t=rn(3,8),a=rn(2,10),p1=rn(14,30),p0=p1+a*t,D=a+rn(2,9),F=D-a;return q('The momentum graph is for an object moving right. The resistance is '+b(D,'N')+' to the left. Calculate the magnitude of the driving force to the right.',F,'N',[D+a,D,a],'The gradient of the momentum–time graph is the <b>signed</b> resultant force: ('+p1+' − '+p0+')/'+t+' = '+fmt(-a,'N')+'. Since driving force − resistance = resultant, driving force = <b>'+fmt(F,'N')+'</b>.','pgraph'+t+','+a+','+p1+','+D,momentumGraph(p0,p1,t));}]);
+
+banks.dynamic.push(['While an object is rising, drag and weight both act down',()=>{const m=rn(2,8),start=rn(5,12),later=rn(1,start-1),v=g+later/m;return q('A ball of mass '+b(m,'kg')+' is moving upwards through air. As it slows, drag decreases from '+b(start,'N')+' to '+b(later,'N')+'. At the smaller drag value, calculate the magnitude of the ball’s downward acceleration.'+grav,v,'m/s²',[g-later/m,g+start/m,later/m],'While the ball moves upwards, drag and weight both point down. Their magnitudes add, so a = g + D/m = <b>'+fmt(v,'m/s²')+'</b>. Less drag means less downward acceleration, not an upward acceleration.','rise'+m+','+start+','+later);}]);
+
+// A force–time plot uses a common linear scale for positive and negative force.
+function forceTime(points,tags,description){
+ const x0=65,x1=305,baseline=84,end=points.at(-1)[0];
+ const vmax=Math.max(...points.map(p=>Math.abs(p[1])),1);
+ const X=t=>x0+(x1-x0)*t/end,Y=v=>baseline-v*46/vmax;
+ const coordinates=points.map(([t,f])=>[X(t),Y(f)]);
+ const area='<path d="M'+x0+' '+baseline+' L'+coordinates.map(p=>p.join(' ')).join(' L')+' L'+x1+' '+baseline+' Z" style="fill:#a8e9c029;stroke:none"/>';
+ const stroke='<path d="M'+coordinates.map(p=>p.join(' ')).join(' L')+'" fill="none" style="stroke:#a8e9c0;stroke-width:3"/>';
+ const values=[...new Set(points.map(p=>p[1]).filter(n=>n!==0))];
+ const yTicks=values.map(v=>line(x0-4,Y(v),x0+3,Y(v))+txt(30,Y(v)+5,nice(v))).join('');
+ const xTicks=tags.map(t=>line(X(t),baseline-3,X(t),baseline+4)+txt(X(t),151,t)).join('');
+ return frame(area+line(x0,135,x0,24,true)+line(x0,baseline,329,baseline,true)+stroke+yTicks+xTicks+txt(47,104,'0')+
+ txt(35,16,'F / N')+txt(325,70,'t / s'),description,159);
+}
+banks.graphs=banks.graphs.filter(([label])=>label!=='Force–time area gives change in momentum');
+banks.impulse=[
+ ['Signed impulse in a rebound',()=>{const m=rn(2,10)*.1,u=rn(4,14),s=rn(2,12),sign=choose([-1,1]),i=-sign*m*(u+s);return q('A '+b(m,'kg')+' ball moves '+(sign>0?'right':'left')+' at '+b(u,'m/s')+' and rebounds in the opposite direction at '+b(s,'m/s')+'. Take right as positive. Calculate its <b>signed impulse</b>.',i,'N s',[-i,sign*m*(s-u),-sign*m*s],'Use J = Δp = m(v − u) with signed velocities: '+nice(m)+' × ['+nice(-sign*s)+' − ('+nice(sign*u)+')] = <b>'+fmt(i,'N s')+'</b>. Reversing direction changes the velocity sign.','rebound'+m+','+u+','+s+','+sign);}],
+ ['Impulse from a triangular pulse',()=>{const F=10*rn(3,14),t=rn(2,8),v=.5*F*t;return q('The graph shows the resultant force on an object. Calculate the impulse over the full pulse.',v,'N s',[F*t,F/t,F*t/4],'Impulse is the area under the force–time graph. This pulse is a triangle: ½ × '+t+' × '+F+' = <b>'+fmt(v,'N s')+'</b>.','triangle'+F+','+t,forceTime([[0,0],[t/2,F],[t,0]],[t/2,t],'Force rises linearly from zero to '+F+' N at '+t/2+' s, then falls linearly to zero at '+t+' s.'));}],
+ ['Signed positive and negative areas',()=>{const a=rn(2,5),t=rn(2,4),F=rn(3,9)*5,G=rn(2,7)*5,v=F*a-G*t;return q('The resultant force changes direction. Use the graph to calculate the <b>signed net impulse</b> from 0 to '+b(a+t,'s')+'.',v,'N s',[F*a+G*t,-v,F*a],'Area above the time axis is positive and area below it is negative: '+F+' × '+a+' − '+G+' × '+t+' = <b>'+fmt(v,'N s')+'</b>.','area'+a+','+t+','+F+','+G,forceTime([[0,F],[a,F],[a,-G],[a+t,-G]],[a,a+t],'+ '+F+' N for the first '+a+' s; then −'+G+' N for the next '+t+' s.'));}],
+ ['Average force during a short impact',()=>{const m=rn(2,9)*.1,u=rn(4,12),v=rn(2,9),ms=rn(2,9)*5,ans=-m*(u+v)*1000/ms;return q('A '+b(m,'kg')+' ball hits a wall horizontally at '+b(u,'m/s')+' to the right and rebounds at '+b(v,'m/s')+' to the left. The contact lasts '+b(ms,'ms')+'. Take right as positive. Calculate the <b>signed average horizontal force</b> on the ball.',ans,'N',[-ans,ans/1000,m*(u-v)*1000/ms],'Convert '+ms+' ms to '+nice(ms/1000)+' s. The signed momentum change is m(−'+v+' − '+u+'). Divide by the contact time to give <b>'+fmt(ans,'N')+'</b>.','avg'+m+','+u+','+v+','+ms);}],
+ ['Find the contact time',()=>{const m=rn(3,12)*.1,v=rn(2,8),F=rn(3,12)*10,ans=1000*m*v/F;return q('A moving trolley of mass '+b(m,'kg')+' hits a stop at '+b(v,'m/s')+' and comes to rest. The mean resultant force during contact has magnitude '+b(F,'N')+'. Calculate the contact time in milliseconds.',ans,'ms',[ans/1000,1000*F/(m*v),1000*v/F],'The impulse magnitude is mv = '+fmt(m*v,'N s')+'. Use Δt = |Δp|/|F<sub>avg</sub>|, then multiply the time in seconds by 1000: <b>'+fmt(ans,'ms')+'</b>.','time'+m+','+v+','+F);}],
+ ['Find final velocity from an impulse',()=>{const m=rn(3,12)*.5,u=rn(2,9),a=rn(1,5),J=-m*(u+a);return q('A '+b(m,'kg')+' trolley moves right at '+b(u,'m/s')+'. A resultant impulse of '+b(J,'N s')+' is applied. Take right as positive. Find the signed final velocity.',-a,'m/s',[a,J/m,u-J/m],'The final momentum is the original momentum plus impulse. v = u + J/m = '+u+' + ('+nice(J)+' ÷ '+nice(m)+') = <b>'+fmt(-a,'m/s')+'</b>.','end'+m+','+u+','+a);}],
+ ['Same momentum change, longer stopping time',()=>{const F=rn(4,14)*25,k=rn(2,5),ans=F/k;return q('A trolley is stopped by a rigid buffer with average resultant force of magnitude '+b(F,'N')+'. A padded buffer stops it from the same initial speed in '+k+' times as long. Find the magnitude of the new average resultant force.',ans,'N',[F*k,F,F/(k*k)],'The trolley loses the same momentum. Average force = impulse ÷ time. Multiplying the time by '+k+' divides the average force by '+k+': <b>'+fmt(ans,'N')+'</b>.','padding'+F+','+k);}],
+ ['Contact force is not the resultant force',()=>{const m=rn(2,9)*.1,u=rn(2,8),v=rn(1,6),ms=rn(7,16)*5,net=1000*m*(u+v)/ms,ans=net+m*g;return q('A '+b(m,'kg')+' ball hits the floor moving down at '+b(u,'m/s')+' and rebounds up at '+b(v,'m/s')+'. Contact lasts '+b(ms,'ms')+'. Neglect air resistance. Calculate the <b>average upward force of the floor</b> on the ball.'+grav,ans,'N',[net,net-m*g,1000*m*(v-u)/ms+m*g],'Upwards positive: Δp = m[v − (−u)]. This gives mean <em>resultant</em> force '+fmt(net,'N')+' upwards. The floor also balances the downward weight, so the contact force is Δp/Δt + mg = <b>'+fmt(ans,'N')+'</b>.','floor'+m+','+u+','+v+','+ms);}]
+];
+
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const topics={static:'Equilibrium',dynamic:'Newton’s laws',systems:'Connected systems',graphs:'Force and motion graphs',impulse:'Impulse'};
+const letters='ABCD';
+let rows=[],idx=0,question=null,phase='mcq',missed=[],flags=[],right=0,answered=false;
+function chooseRows(topic){
+ if(topic!=='all'){
+  let ret=[],p=null;
+  while(ret.length<8){
+   const ids=shuffle(banks[topic].map((_,i)=>i));
+   if(ids[0]===p)[ids[0],ids[1]]=[ids[1],ids[0]];
+   ret.push(...ids);p=ids.at(-1);
+  }
+  return ret.slice(0,8).map(i=>({topic,i,key:null}));
+ }
+ const paper={static:[banks.static.length-1],dynamic:[2,5,6,7],systems:[banks.systems.length-2,banks.systems.length-1],graphs:[banks.graphs.length-1],impulse:[0,1,2,3,4,5,6,7]};
+ const starting=Object.keys(paper).map(topic=>({topic,i:choose(paper[topic]),key:null}));
+ const rest=Object.keys(banks).flatMap(topic=>banks[topic].map((_,i)=>({topic,i,key:null}))).filter(r=>!starting.some(m=>m.topic===r.topic&&m.i===r.i));
+ return shuffle(starting.concat(shuffle(rest).slice(0,3)));
+}
+function newRound(){
+ rows=chooseRows(el('mode').value);reset('mcq');
+}
+function reset(type){
+ phase=type;idx=0;missed=[];flags=[];right=0;el('summary').hidden=true;el('questionView').hidden=false;show();
+}
+function makeOptions(q){
+ const v=q.answer, options=[v], list=[...q.wrong,v===0?.5:v*2,v===0?-.5:-v,v+Math.max(1,Math.abs(v)*.25),v+Math.max(2,Math.abs(v)*.5),v-2,v+5];
+ for(const n of list){
+  if(Number.isFinite(n)&&!options.some(m=>eq(n,m)||numberLabel(q,n)===numberLabel(q,m))){options.push(n);if(options.length===4)break;}
+ }
+ if(options.length!==4)throw Error('Question must have four unique choices');
+ return shuffle(options);
+}
+function numberLabel(q,n){return fmt(+n.toPrecision(3),q.unit);}
+function nextVersion(row){
+ const generator=banks[row.topic][row.i][1];let q;
+ for(let attempt=0;attempt<40;attempt++) {q=generator();if(q.key!==row.key)return q;}
+ return q;
+}
+function progress(){
+ el('progress').textContent=phase==='mcq'?(idx+1)+' / '+rows.length:'Retry '+(idx+1)+' / '+rows.length;
+ el('segments').innerHTML=rows.map((_,i)=>'<span class="seg '+(flags[i]||(i===idx?'current':''))+'"></span>').join('');
+}
+function show(){
+ answered=false;const row=rows[idx];
+ question=nextVersion(row);
+ // Keep the last generated setup on the row so every retake swaps its values.
+ row.key=question.key;
+ el('topic').textContent=topics[row.topic];el('skill').textContent=banks[row.topic][row.i][0];
+ const retry=phase==='number';
+ el('prompt').innerHTML=question.prompt;
+ el('drawing').innerHTML=question.diag;
+ el('choices').replaceChildren();
+ if(!retry)makeOptions(question).forEach((n,i)=>{
+  const b=document.createElement('button');b.className='choice';b.type='button';b.setAttribute('aria-pressed','false');
+  const k=document.createElement('span');k.textContent=letters[i];k.setAttribute('aria-hidden','true');b.append(k,document.createTextNode(numberLabel(question,n)));
+  b.dataset.value=n;b.onclick=()=>check(n,b);el('choices').append(b);
+ });
+ el('choices').hidden=retry;el('numberForm').hidden=!retry;
+ el('numeric').disabled=false;el('mark').disabled=false;el('sign').disabled=false;el('numeric').value='';el('unit').textContent=question.unit;el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');
+ el('feedback').hidden=true;el('next').hidden=true;
+ progress();
+}
+function accurate(val,a){
+ if(!a)return Math.abs(val)<.000001;
+ const delta=.500001*Math.pow(10,Math.floor(Math.log10(Math.abs(a)))-2);
+ return Math.abs(val-a)<=delta;
+}
+function check(n,button){
+ if(answered)return;
+ const ok=phase==='mcq'?eq(n,question.answer):accurate(n,question.answer);
+ answered=true;flags[idx]=ok?'ok':'miss';if(ok)right++;else missed.push({...rows[idx]});
+ for(const b of el('choices').children){b.disabled=true;
+  if(eq(+b.dataset.value,question.answer))b.classList.add('good');
+  if(b===button){b.setAttribute('aria-pressed','true');if(!ok)b.classList.add('bad');}
+ }
+ el('mark').disabled=true;el('numeric').disabled=true;el('sign').disabled=true;
+ el('verdict').textContent=(ok?'Correct: ':'Answer: ')+numberLabel(question,question.answer);
+ el('working').innerHTML=question.why;
+ el('feedback').classList.toggle('miss',!ok);el('feedback').hidden=false;
+ el('next').textContent=idx===rows.length-1?'Round summary':'Next question';el('next').hidden=false;
+ progress();
+ requestAnimationFrame(()=>{const next=el('next');if(!next.hidden&&next.getBoundingClientRect().bottom>innerHeight-8)next.scrollIntoView({block:'nearest'});});
+}
+function finish(){
+ el('questionView').hidden=true;el('summary').hidden=false;
+ el('summaryHeading').textContent=right+' / '+rows.length+' correct';
+ el('summaryDetail').textContent=missed.length?(phase==='mcq'?'Try the missed concepts again without answer choices. The numbers will change.':'Want another pass? Only the concepts missed in this retry will return.'):'You cleared this round. Start another for a fresh mix.';
+ el('misses').replaceChildren(...Array.from(new Set(missed.map(m=>banks[m.topic][m.i][0])),text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+ el('retry').hidden=missed.length===0;el('summaryHeading').focus();
+}
+el('next').onclick=()=>{if(!answered)return;if(idx===rows.length-1)finish();else{idx++;show();el('prompt').focus();}};
+el('retry').onclick=()=>{if(missed.length){rows=missed.map(x=>({...x}));reset('number');el('prompt').focus();}};
+el('restart').onclick=()=>{newRound();el('prompt').focus();};
+el('mode').onchange=()=>{newRound();el('prompt').focus();};
+el('sign').onclick=()=>{const n=el('numeric');n.value=/^[−-]/.test(n.value)?n.value.slice(1):'−'+n.value.replace(/^\+/,'');n.focus();};
+el('numeric').oninput=()=>{el('formError').textContent='';el('numeric').removeAttribute('aria-invalid');};
+el('numberForm').onsubmit=e=>{
+ e.preventDefault();if(answered||phase!=='number')return;
+ const raw=el('numeric').value.trim().replace('−','-').replace(',','.');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)||!Number.isFinite(Number(raw))){
+  el('numeric').setAttribute('aria-invalid','true');el('formError').textContent='Enter a number (no units).';el('numeric').focus();return;
+ }
+ check(Number(raw));
+};
+newRound();
+</script></body></html>
