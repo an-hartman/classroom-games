@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Genetics Crosses Lab | Classroom Games</title>
+<style>
+:root{font-family:Arial,sans-serif;color-scheme:dark;--bg:#0c1814;--panel:#152c23;--ink:#effbf4;--muted:#b8d0c4;--edge:#446a59;--mint:#9aefbe;--gold:#ffd8a0;--error:#ffc0b7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#224738,var(--bg) 650px);color:var(--ink);font-size:1rem;line-height:1.5;min-height:100vh}main{width:min(100% - 28px,780px);margin:auto;padding:14px 0 30px}header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand,.tag{font-size:.78rem;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:var(--mint)}.brand:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:8px}.panel{margin:14px 0;padding:clamp(14px,4vw,28px);border:1px solid var(--edge);border-radius:20px;background:linear-gradient(148deg,#1e372eeb,#12251eea);box-shadow:0 12px 36px #0004}.hero{position:relative;overflow:hidden}.hero h1{font-size:clamp(2.15rem,7.5vw,4.2rem);line-height:1.02;letter-spacing:-.055em;margin:8px 0 13px}.hero p{max-width:45ch}.hero svg{position:absolute;right:-10px;bottom:-28px;width:clamp(110px,30vw,235px);opacity:.22;pointer-events:none}.hero>*:not(svg){position:relative}.muted,small{color:var(--muted)}p{margin:0 0 10px}h2{font-size:1.22rem;line-height:1.3;margin:7px 0 9px}button,select{font:inherit;color:inherit}button,select{min-height:44px;border:1px solid var(--edge);background:#233e33;border-radius:10px;padding:8px 13px}button{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--mint)}:focus-visible{outline:3px solid #ddffea;outline-offset:3px}button:disabled{cursor:default;opacity:.66}.main{background:var(--mint);color:#0d2b1e;border-color:transparent;font-weight:bold}.main:disabled{background:#314b40;color:var(--muted);border:1px solid var(--edge)}.modes,.choices,.inputs{display:grid;gap:8px}.modes,.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{text-align:left;padding:12px}.mode span,.mode small{display:block}.mode small{margin-top:2px}.inputs label{display:grid;gap:4px}.actions{justify-content:flex-start;margin-top:12px}.fine{font-size:.88rem;color:var(--muted)}.punnett{border-spacing:5px;margin:6px auto 10px;table-layout:fixed;width:min(100%,510px);text-align:center}.punnett caption{text-align:left;font-size:.85rem;color:var(--muted);padding-bottom:4px}.punnett th,.punnett td{width:33.333%;padding:0;overflow-wrap:anywhere}.punnett th{font-size:.92rem;color:var(--mint);font-weight:bold}.punnett td select,.punnett td span{display:grid;place-items:center;width:100%;font-size:1rem;background:#0d2119;border:1px solid var(--edge);border-radius:9px;min-height:51px;padding:3px;text-align:center}.punnett td[data-result=correct] select{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}.punnett td[data-result=incorrect] select{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}details summary{cursor:pointer;color:var(--mint);padding:5px 0;margin-top:7px}details p{margin:5px 0}.message{border-left:3px solid var(--mint);border-radius:7px;background:#14281f;padding:9px 12px;margin:9px 0}.message.wrong{border-color:var(--error)}.choice{text-align:left;min-height:48px}.choice[aria-pressed=true]{border:2px solid var(--mint);padding:7px 12px;background:#2d5142}.choice.correct{border-color:var(--mint);opacity:1;background:#214735}.choice.incorrect{border-color:var(--error);opacity:1;background:#4b302e}.score{font-weight:bold;color:var(--mint);font-size:2.3rem;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chips span{padding:3px 8px;border-radius:8px;border:1px solid var(--edge);font-size:.87rem}.progress{height:7px;width:100%;accent-color:var(--mint);margin:3px 0 4px}.ped{width:min(100%,430px);height:auto;display:block;margin:4px auto}.review{border-top:1px solid var(--edge);padding:6px 0}.review summary{color:var(--ink)}a{color:var(--mint)}[hidden]{display:none!important}@media(max-width:370px){.modes{grid-template-columns:1fr}.brand{letter-spacing:.05em}}
+</style></head><body><main><header><span class="brand">Classroom Games · Biology</span><button type="button" id="home" hidden>Main menu</button></header><div id="screen"></div><footer class="fine">Independent practice · Cambridge IGCSE Biology 0610</footer></main><script>
+'use strict';
+const formats={
+  mono:{title:'Simple dominance',tier:'Core',intro:'In these peas, tall stems (T) are dominant to short stems (t).',parents:[['T','T'],['T','t'],['t','t']],names:['TT','Tt','tt'],target:'Short',phen:g=>g.includes('T')?'Tall':'Short'},
+  sex:{title:'XX and XY',tier:'Core',intro:'Use the simplified XX/XY model of human sex determination. The egg supplies X; the sperm supplies X or Y.',parents:[['X','X'],['X','Y']],names:['XX','XY'],target:'XY',phen:g=>g.join('')},
+  abo:{title:'ABO blood groups',tier:'Extended',intro:'Iᴬ and Iᴮ are codominant. Each is dominant over Iᵒ. The notation i is sometimes used for Iᵒ.',parents:[['Iᴬ','Iᴬ'],['Iᴬ','Iᵒ'],['Iᴬ','Iᴮ'],['Iᴮ','Iᴮ'],['Iᴮ','Iᵒ'],['Iᵒ','Iᵒ']],names:['IᴬIᴬ','IᴬIᵒ','IᴬIᴮ','IᴮIᴮ','IᴮIᵒ','IᵒIᵒ'],target:'Group AB',phen:g=>'Group '+(g.includes('Iᴬ')?(g.includes('Iᴮ')?'AB':'A'):(g.includes('Iᴮ')?'B':'O'))},
+  linked:{title:'X-linked inheritance',tier:'Extended',intro:'In a simplified model of red-green colour blindness, Xᴺ carries the usual colour-vision allele and Xⁿ carries the recessive allele; Y has no corresponding allele.',parents:[['Xᴺ','Xᴺ'],['Xᴺ','Xⁿ'],['Xⁿ','Xⁿ']],names:['XᴺXᴺ','XᴺXⁿ','XⁿXⁿ'],father:[['Xᴺ','Y'],['Xⁿ','Y']],fatherNames:['XᴺY','XⁿY'],target:'Has red-green colour blindness',phen:g=>g.includes('Xᴺ')?'Usual colour vision':'Has red-green colour blindness'}
+};
+const priority=['T','t','X','Xᴺ','Xⁿ','Y','Iᴬ','Iᴮ','Iᵒ'];
+const combine=(a,b)=>[a,b].sort((x,y)=>priority.indexOf(x)-priority.indexOf(y));
+const display=g=>g.join('');
+const unique=list=>[...new Set(list)];
+const id=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mix=ls=>{const a=[...ls];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const allCells=(a,b)=>a.flatMap(i=>b.map(j=>combine(i,j)));
+const cross=(k,l,r)=>{const d=formats[k];return {d,a:d.parents[l],b:(d.father||d.parents)[r]};};
+const options=(list,i)=>list.map((s,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(s)+'</option>').join('');
+function square(a,b,vals,candidates,marked,solution=false){
+ const expected=allCells(a,b).map(display);
+ return '<table class="punnett"><caption>Parent 1 gametes down the left; parent 2 gametes across the top.</caption><thead><tr><th scope="col">Gametes</th>'+b.map(i=>'<th scope="col">'+esc(i)+'</th>').join('')+'</tr></thead><tbody>'+a.map((v,r)=>'<tr><th scope="row">'+esc(v)+'</th>'+b.map((w,c)=>{
+  const i=2*r+c, current=vals[i]||'', result=marked?(current===expected[i]?'correct':'incorrect'):'';
+  return '<td data-result="'+result+'">'+(solution?'<span>'+esc(expected[i])+'</span>':'<select data-cell="'+i+'" aria-label="Offspring genotype, row '+(r+1)+', column '+(c+1)+': '+esc(v)+' and '+esc(w)+'" '+(marked?'aria-invalid="'+(result==='incorrect')+'"':'')+'><option value="">?</option>'+candidates.map(g=>'<option '+(g===current?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select>')+'</td>';
+ }).join('')+'</tr>').join('')+'</tbody></table>';
+}
+const reduce=(a,b)=>b?reduce(b,a%b):a;
+function ratio(counts){const n=counts.reduce(reduce);return counts.map(x=>x/n).join(':');}
+function frequencies(cells,fn){return cells.reduce((m,g)=>{const s=fn(g);m[s]=(m[s]||0)+1;return m;},{});}
+function outcome(cells,fn){
+ const entries=Object.entries(frequencies(cells,fn));
+ return '<div class="chips">'+entries.map(([v,n])=>'<span>'+esc(v)+' · '+n*25+'%</span>').join('')+'</div>'+(entries.length===1?'':'<p class="fine">Ratio ('+entries.map(x=>esc(x[0])).join(' : ')+') = '+ratio(entries.map(x=>x[1]))+'</p>');
+}
+function pedigree(dominant=false){
+ const symbols=(x,y,isM,fill,label)=>'<'+(isM?'rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24"':'circle cx="'+x+'" cy="'+y+'" r="12"')+' fill="'+(fill?'#9aefbe':'#10231b')+'" stroke="#9aefbe" stroke-width="2"/><text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" fill="#effbf4" font-size="13">'+label+'</text>';
+ const caption=dominant?'In generation I, I-1 shows the trait and I-2 does not. Neither child shows it.':'In generation I, neither parent shows the trait. In generation II, II-1 shows it and II-2 does not.';
+ return '<figure style="margin:7px 0 10px"><svg class="ped" viewBox="0 0 340 158" role="img" aria-label="'+caption+'"><g fill="none" stroke="#b8d0c4" stroke-width="2"><path d="M112 35H228M170 35V81M126 94V81H214V94"/></g>'+symbols(100,35,true,dominant,'I-1')+symbols(240,35,false,false,'I-2')+symbols(126,106,true,!dominant,'II-1')+symbols(214,106,false,false,'II-2')+'</svg><figcaption class="fine">Filled: shows the trait. Open: does not. '+caption+'</figcaption></figure>';
+}
+const q=(tier,topic,p,correct,other,why,visual='')=>({tier,topic,p,correct,opts:mix([correct,...other]),why,visual});
+const percentage=(tier,topic,p,n,why,visual='')=>q(tier,topic,p,n+'%',mix([0,25,50,75,100].filter(i=>i!==n)).slice(0,3).map(i=>i+'%'),why,visual);
+const example=(k,l,r)=>{const {d,a,b}=cross(k,l,r);return {d,a,b,out:allCells(a,b)};};
+function bank(){
+ const qs=[];
+ const mono=[['Tt × Tt',1,1],['Tt × tt',1,2],['tt × Tt',2,1]];
+ for(const [name,l,r] of mono){
+  const {d,a,b,out}=example('mono',l,r);
+  const n=out.filter(g=>d.phen(g)==='Short').length;
+  qs.push(percentage('Core','Single-gene crosses',d.intro+' For '+name+', calculate the probability that one offspring is short.',n*25,n+' of the four Punnett squares contain tt. Only tt is short. Each offspring is a new draw.',square(a,b,[],[],false,true)));
+ }
+ qs.push(q('Core','Single-gene crosses','Which observation is an example of inheritance?','Offspring receive alleles from their parents.',['A plant grows taller after receiving more light.','A plant wilts when water is scarce.','A parent grows a new root after injury.'],'Inheritance is the passage of genetic information between generations. A change in response to the environment is not necessarily inherited.'));
+ qs.push(q('Core','Single-gene crosses','Which pair correctly identifies the genotype and phenotype of a tall Tt pea?','Genotype Tt; phenotype tall.',['Genotype tall; phenotype Tt.','Genotype tall; phenotype tall.','Genotype Tt; phenotype Tt.'],'Genotype identifies the alleles present. Phenotype describes an observable feature.'));
+ qs.push(q('Core','Single-gene crosses','Why is a Tt plant not pure-breeding for tall stems?','It can pass on T or t, so some crosses can give short offspring.',['It always passes both T and t to each offspring.','It can only pass on the dominant allele T.','It has no allele for stem height.'],'A heterozygote can supply either allele. For example, two Tt parents can produce tt offspring.'));
+ qs.push(q('Core','Single-gene crosses','Which genotype is heterozygous at the stem-height gene?','Tt',['TT','tt','The phenotype “tall”'],'T and t are different alleles of the same gene. A phenotype is an observable feature, not a genotype.'));
+ qs.push(q('Core','Single-gene crosses','Two pure-breeding tall peas with genotype TT are crossed. Which offspring genotype is possible?','TT only',['Tt only','tt only','TT and Tt'],'Each TT parent can supply only T. The offspring therefore all have TT.'));
+ qs.push(q('Core','Single-gene crosses','For Tt × Tt, what is the expected phenotypic ratio, tall : short?','3:1',['1:3','1:2:1','1:1'],'TT and the two Tt outcomes are all tall. Only tt is short.',square(['T','t'],['T','t'],[],[],false,true)));
+ qs.push(q('Core','Single-gene crosses','For Tt × tt, what is the expected phenotypic ratio, tall : short?','1:1',['3:1','1:3','2:1'],'Two outcomes are Tt and tall, and two are tt and short; 2:2 simplifies to 1:1.',square(['T','t'],['t','t'],[],[],false,true)));
+ qs.push(q('Core','Single-gene crosses','A Tt × Tt family already has three tall offspring. What is the chance that the next offspring is short?','25%',['0%','50%','100%'],'The 3:1 ratio is an expectation, not a fixed order. The chance of a short offspring is still 1 in 4.'));
+ qs.push(q('Core','Single-gene crosses','For Tt × Tt, what is the expected genotypic ratio, TT : Tt : tt?','1:2:1',['3:1','1:1:1','2:1:1'],'The four boxes are TT, Tt, Tt and tt. Unlike the phenotypic ratio, the genotypic ratio distinguishes TT from Tt.',square(['T','t'],['T','t'],[],[],false,true)));
+ qs.push(q('Core','Pedigrees','Assume this is one autosomal gene, with complete dominance, and no new mutation. Which model explains these observations?','The filled trait is recessive; both parents are heterozygous.',['The filled trait is dominant; both parents are homozygous recessive.','The filled trait is recessive; one parent is homozygous dominant.','The filled trait is recessive; both parents are homozygous recessive.'],'A recessive child must receive the recessive allele from both parents. Each parent carries it without showing the trait.',pedigree()));
+ qs.push(q('Core','Pedigrees','The filled trait is caused by a dominant allele D. Which genotype must person I-1 have, given their children?','Dd',['DD','dd','DD or dd'],'I-1 shows the trait so has D. An unaffected child is dd, so I-1 must be able to pass on d too.',pedigree(true)));
+ qs.push(q('Core','Pedigrees','The filled trait is autosomal recessive (r). Which inference about genotype can be made for person II-2?','RR or Rr; the exact genotype cannot be determined.',['rr','RR only','Rr only'],'II-2 is unaffected, ruling out rr. Either RR or Rr can be inherited from the heterozygous parents.',pedigree()));
+ qs.push(q('Core','XX and XY','In the simplified human XX/XY model, what happens at fertilisation to produce an XY combination?','An X-bearing egg is fertilised by a Y-bearing sperm.',['A Y-bearing egg is fertilised by an X-bearing sperm.','An X-bearing egg is fertilised by an X-bearing sperm.','One sperm brings both X and Y chromosomes.'],'The egg contributes X. A Y-bearing sperm supplies the Y chromosome.'));
+ qs.push(percentage('Core','XX and XY','In a simplified XX × XY cross, what is the expected chance of an XX combination per fertilisation?',50,'Two of the four equally likely boxes are XX. Half of the sperm carry X in the model.',square(['X','X'],['X','Y'],[],[],false,true)));
+ qs.push(q('Extended','Test crosses','A tall pea is TT or Tt. Which partner would you choose for a test cross?','A short pea, tt.',['A pure-breeding tall pea, TT.','A known heterozygous tall pea, Tt.','A tall pea of unknown genotype.'],'Use a homozygous recessive partner. It always supplies t, so a short offspring reveals that the unknown parent can also pass on t.'));
+ qs.push(q('Extended','Test crosses','An unknown tall pea is crossed with tt. At least one short offspring is produced. What was the unknown genotype?','Tt',['TT','tt','It could still be TT or Tt.'],'A short offspring is tt and got one t from each parent. The unknown parent was tall, so it also has T.'));
+ qs.push(q('Extended','Test crosses','An unknown tall pea is crossed with tt. All three offspring are tall. What can be concluded?','TT is consistent with the result, but Tt is still possible.',['The tall parent is definitely TT.','The tall parent is definitely Tt.','The recessive allele has been lost from both parents.'],'A Tt × tt cross can produce three tall offspring by chance. More offspring supply stronger evidence, not absolute proof from a finite all-tall result.'));
+ for(const [l,r,target] of [[1,4,'Group O'],[2,5,'Group O'],[2,2,'Group AB'],[0,3,'Group AB'],[1,4,'Group AB']]){
+  const {d,a,b,out}=example('abo',l,r),n=out.filter(g=>d.phen(g)===target).length;
+  qs.push(percentage('Extended','ABO blood groups',d.names[l]+' × '+d.names[r]+': calculate the probability of an offspring with blood '+target.toLowerCase()+'.',n*25,n+' of the four outcomes have phenotype '+target+'. Iᴬ and Iᴮ are expressed together; group O requires IᵒIᵒ.',square(a,b,[],[],false,true)));
+ }
+ qs.push(q('Extended','ABO blood groups','Why is blood group AB an example of codominance?','Both Iᴬ and Iᴮ contribute to the AB phenotype.',['Iᴬ completely masks Iᴮ.','Iᴮ completely masks Iᴬ.','Iᴬ and Iᴮ blend into an allele that makes neither antigen.'],'Both alleles are expressed: the cells have both A and B antigens. The alleles do not merge.'));
+ qs.push(q('Extended','ABO blood groups','For IᴬIᴮ × IᴬIᴮ, what is the expected phenotypic ratio in the order A : AB : B?','1:2:1',['2:1:1','3:1:0','1:1:1'],'IᴬIᴬ gives A, two IᴬIᴮ outcomes give AB, and IᴮIᴮ gives B.',square(['Iᴬ','Iᴮ'],['Iᴬ','Iᴮ'],[],[],false,true)));
+ for(const [l,r] of [[1,0],[1,1],[2,0],[0,1]]){
+  const {d,a,b,out}=example('linked',l,r),n=out.filter(g=>d.phen(g)===d.target).length;
+  qs.push(percentage('Extended','X-linked inheritance',d.names[l]+' × '+d.fatherNames[r]+': what percentage of all offspring are expected to have red-green colour blindness?',n*25,n+' of four boxes lack Xᴺ and show the condition. Count all offspring, not just the XY boxes.',square(a,b,[],[],false,true)));
+ }
+ qs.push(q('Extended','X-linked inheritance','For XᴺXⁿ × XᴺY, among XY offspring only, what proportion is expected to have red-green colour blindness?','1/2',['1/4','3/4','0'],'In the XY group the two outcomes are XᴺY and XⁿY. One of these two is affected. The answer would be 1/4 if the denominator were all offspring.',square(['Xᴺ','Xⁿ'],['Xᴺ','Y'],[],[],false,true)));
+ qs.push(q('Extended','X-linked inheritance','Why is a single recessive Xⁿ allele enough to cause the condition in an XⁿY individual in this model?','Y has no matching allele that could mask Xⁿ.',['Y contains a second Xⁿ allele.','Xⁿ becomes dominant when it is passed to an XY offspring.','An XY individual inherits both X and Y from their father.'],'The locus is on X, with no corresponding allele on Y. An XY individual has only one allele at this locus.'));
+ qs.push(q('Extended','X-linked inheritance','Which statement describes a sex-linked characteristic?','The gene responsible is on a sex chromosome.',['Only one sex can inherit any allele for the characteristic.','The characteristic is caused by having two recessive alleles on an autosome.','The characteristic changes which sex chromosome an individual inherits.'],'Genes on sex chromosomes can produce patterns that differ between sexes; a sex-linked characteristic need not be exclusive to one sex.'));
+ return qs;
+}
+const screen=id('screen'),home=id('home');
+let tier='Core', page='menu', model=null, round=null, reviewWrong=true;
+try{tier=localStorage.getItem('bioCrossTier')==='Extended'?'Extended':'Core';}catch{}
+function focus(sel){const el=screen.querySelector(sel);if(el)el.focus({preventScroll:true});}
+function goCrossTop(){window.scrollTo(0,0);}
+function layout(s,at='h1'){screen.innerHTML=s;home.hidden=page==='menu';goCrossTop();if(at)focus(at);}
+function menu(){
+ page='menu';
+ layout('<section class="panel hero"><svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#9aefbe" stroke-width="2"><rect x="18" y="20" width="122" height="122" rx="9"/><path d="M79 20v122M18 81h122"/><g fill="#9aefbe" stroke="none" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle"><text x="49" y="60">TT</text><text x="110" y="60">Tt</text><text x="49" y="122">Tt</text><text x="110" y="122">tt</text></g></svg><div class="tag">IGCSE · Inheritance</div><h1 tabindex="-1">Genetics Crosses Lab</h1><p class="muted">Build a Punnett square, use it to predict an outcome, then try an unfamiliar cross without prompts.</p><button class="main" data-do="model:mono">Build your first cross</button> <button data-do="practice">Practice · 8 questions</button></section><div class="row"><h2>Choose a model</h2><label>Level <select id="tier"><option '+(tier==='Core'?'selected':'')+'>Core</option><option '+(tier==='Extended'?'selected':'')+'>Extended</option></select></label></div><div class="modes">'+Object.entries(formats).filter(([_,d])=>tier==='Extended'||d.tier==='Core').map(([k,d])=>'<button class="mode" data-do="model:'+k+'"><span>'+esc(d.title)+'</span><small>'+esc(d.tier)+'</small></button>').join('')+'</div><section class="panel"><details><summary>Teacher view: syllabus coverage</summary><p><b>Core:</b> <a href="https://www.cambridgeinternational.org/Images/697203-2026-2028-syllabus.pdf#page=36">17.1.4</a> chromosome inheritance and <a href="https://www.cambridgeinternational.org/Images/697203-2026-2028-syllabus.pdf#page=39">17.4.1–12</a> vocabulary, pedigrees, genetic diagrams and ratios. The builder includes uniform outcomes so students can compare them with 1:1 and 3:1 crosses.</p><p><b>Extended:</b> 17.4.13–18 test crosses, codominance, ABO and X-linked red-green colour blindness. These are simplified textbook models, not clinical or diagnostic tools.</p></details></section>');
+}
+const crossPairs={mono:[[1,1],[1,2],[2,1],[0,2],[0,1],[2,2]],sex:[[0,1]],abo:[[1,4],[2,2],[1,2],[2,5],[0,3],[4,5]],linked:[[1,0],[1,1],[2,0],[0,1],[2,1]]};
+function newModel(k,another=false){
+ const p=crossPairs[k], remaining=another?p.filter(([a,b])=>a!==model.l||b!==model.r):p, [l,r]=another?mix(remaining.length?remaining:p)[0]:p[0];
+ model={k,l,r,vals:['','','',''],marked:false,sealed:false,prob:null,probCheck:false,show:false};
+ modelView(true);
+}
+function clearModel(){
+ Object.assign(model,{vals:['','','',''],marked:false,sealed:false,prob:null,probCheck:false,show:false});
+}
+function modelView(reposition=false){
+ page='model';
+ const m=model,{d,a,b}=cross(m.k,m.l,m.r),cells=allCells(a,b);
+ const possible=m.k==='linked'?(d.names.concat(d.fatherNames)):d.names;
+ const n=cells.filter(g=>d.phen(g)===d.target).length;
+ const sex=m.k==='sex', rnames=d.fatherNames||d.names, lnames=d.names;
+ const header='<div class="tag">'+d.tier+' · Guided builder</div><h1 tabindex="-1">'+esc(d.title)+'</h1><p>'+esc(d.intro)+'</p>';
+ const controls=sex?'<p class="fine">Parent genotypes: XX and XY</p>':'<div class="inputs"><label>Parent 1 genotype<select id="l">'+options(lnames,m.l)+'</select></label><label>Parent 2 genotype<select id="r">'+options(rnames,m.r)+'</select></label></div>';
+ const act='<div class="actions"><button class="main" data-do="gridcheck" '+(m.vals.includes('')||m.sealed?'disabled':'')+'>Check the square</button>'+(sex?'':'<button data-do="another">Try another cross</button>')+'</div>';
+ const gridMsg=m.marked?'<p id="gridmsg" tabindex="-1" class="message '+(m.sealed?'':'wrong')+'">'+(m.sealed?'All four genotypes are correct. Make your prediction below.':'Not quite. Each box takes one allele or chromosome from its row and one from its column. Check the highlighted boxes.')+'</p>':'';
+ const prompt='Calculate the probability for one offspring: '+d.target+'.';
+ const miss=m.probCheck&&m.prob!==n;
+ const answer=m.probCheck?'<div id="predmsg" tabindex="-1" class="message '+(miss?'wrong':'')+'"><strong>'+(miss?'Not quite.':'Correct.')+'</strong> '+n+' of four equally likely boxes match, so the probability is '+(25*n)+'%. The next offspring has the same probabilities; four offspring do not have to recreate the square.</div>':'';
+ const interpret=m.sealed?'<section class="panel"><div class="tag">Step 2</div><h2 id="predictTitle" tabindex="-1">Predict the outcome</h2><label for="prob">'+esc(prompt)+'</label><div class="actions"><select id="prob"><option value="">Choose a probability</option>'+[0,25,50,75,100].map((p,i)=>'<option value="'+i+'" '+(m.prob===i?'selected':'')+'>'+p+'%</option>').join('')+'</select><button class="main" data-do="predcheck" '+(m.prob===null?'disabled':'')+'>Check prediction</button></div>'+answer+(m.probCheck?'<details open><summary>Genotypes and phenotypes</summary><h3>Genotypes</h3>'+outcome(cells,display)+'<h3>Phenotypes</h3>'+outcome(cells,d.phen)+'</details>':'')+'</section>':'';
+ const html='<section class="panel">'+header+controls+'<div class="tag" style="margin-top:15px">Step 1</div><h2>Complete the Punnett square</h2><p class="fine">Each gamete supplies one allele or sex chromosome. Repeated headings are normal for a homozygous parent.</p>'+square(a,b,m.vals,possible,m.marked)+act+gridMsg+'<details '+(m.show?'open':'')+'><summary>See worked square</summary>'+square(a,b,[],[],false,true)+'</details></section>'+interpret;
+ if(reposition)layout(html);else{screen.innerHTML=html;home.hidden=false;}
+}
+function startPractice(retry){
+ let pool=bank().filter(q=>tier==='Extended'||q.tier==='Core');
+ let qs=retry?retry.map(x=>({...x,opts:mix(x.opts)})):[];
+ if(!retry){
+  const topics=tier==='Core'?['Single-gene crosses','Pedigrees','XX and XY']:['Single-gene crosses','Pedigrees','XX and XY','Test crosses','ABO blood groups','X-linked inheritance'];
+  qs=topics.flatMap(t=>mix(pool.filter(q=>q.topic===t)).slice(0,tier==='Core'?(t==='Single-gene crosses'?4:2):1));
+  qs=qs.concat(mix(pool.filter(x=>!qs.includes(x))).slice(0,8-qs.length));qs=mix(qs);
+ }
+ round={qs,i:0,pick:null,submitted:false,marked:[]};practice(true);
+}
+function practice(atTop=false){
+ page='practice';const r=round,q=r.qs[r.i], good=r.marked.filter(m=>m.good).length;
+ const body='<div class="row fine"><span>Question '+(r.i+1)+' of '+r.qs.length+'</span><span>'+good+' right · '+(r.marked.length-good)+' wrong</span></div><progress class="progress" max="'+r.qs.length+'" value="'+r.marked.length+'"></progress><section class="panel"><div class="tag">'+esc(q.tier)+' · '+esc(q.topic)+'</div><h1 tabindex="-1" style="font-size:1.35rem">'+esc(q.p)+'</h1>'+(q.visual.includes('class="ped"')?q.visual:'')+'<div class="choices" role="group" aria-label="Answer choices">'+q.opts.map((s,i)=>'<button type="button" data-pick="'+i+'" aria-pressed="'+(r.pick===i)+'" class="choice '+(r.submitted?(s===q.correct?'correct':i===r.pick?'incorrect':''):'')+'" '+(r.submitted?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(s)+'</button>').join('')+'</div>'+(r.submitted?'<div class="message '+(q.opts[r.pick]===q.correct?'':'wrong')+'" id="feedback" tabindex="-1"><strong>'+(q.opts[r.pick]===q.correct?'Correct.':'Not quite.')+'</strong> '+esc(q.why)+'</div>'+(q.visual&&!q.visual.includes('class="ped"')?'<details><summary>See worked square</summary>'+q.visual+'</details>':''):'')+'<div class="actions"><button class="main" data-do="'+(r.submitted?'next':'check')+'" '+(!r.submitted&&r.pick===null?'disabled':'')+'>'+(r.submitted?(r.i===r.qs.length-1?'See results':'Next question'):'Check answer')+'</button></div></section>';
+ if(atTop)layout(body);else{screen.innerHTML=body;focus('#feedback');id('feedback')?.scrollIntoView({block:'nearest'});}
+}
+function results(reposition=true){
+ page='results';const good=round.marked.filter(x=>x.good).length, wrong=round.marked.length-good;
+ const visible=reviewWrong&&wrong?round.marked.filter(x=>!x.good):round.marked;
+ const html='<section class="panel"><div class="tag">Round complete</div><h1 class="score" tabindex="-1">'+good+' / '+round.qs.length+'</h1><p>'+good+' right · '+wrong+' wrong</p><div class="actions">'+(wrong?'<button class="main" data-do="retry">Retry missed · '+wrong+'</button>':'')+'<button data-do="practice">New round</button></div><h2>Review answers</h2>'+(wrong?'<div class="actions"><button data-do="review" aria-pressed="'+reviewWrong+'">'+(reviewWrong?'Show all answers':'Show only missed answers')+'</button></div>':'')+visible.map(({q,chosen,good})=>'<details class="review"><summary>'+(good?'Correct: ':'Missed: ')+esc(q.p)+'</summary><p>Your answer: '+esc(chosen)+'</p><p>Correct answer: '+esc(q.correct)+'</p><p>'+esc(q.why)+'</p>'+q.visual+'</details>').join('')+'</section>';
+ if(reposition)layout(html);else{screen.innerHTML=html;focus('[data-do="review"]');}
+}
+home.onclick=menu;
+screen.addEventListener('change',e=>{
+ const x=e.target;
+ if(x.id==='tier'){tier=x.value;try{localStorage.setItem('bioCrossTier',tier);}catch{}menu();}
+ if(page!=='model')return;
+ if(x.id==='l'||x.id==='r'){model[x.id]=+x.value;clearModel();modelView();focus('#'+x.id);}
+ if(x.hasAttribute('data-cell')){
+  const i=+x.dataset.cell;model.vals[i]=x.value;model.sealed=false;model.prob=null;model.probCheck=false;
+  if(model.marked){model.marked=false;modelView();focus('[data-cell="'+i+'"]');}else screen.querySelector('[data-do="gridcheck"]').disabled=model.vals.includes('');
+ }
+ if(x.id==='prob'){model.prob=x.value===''?null:+x.value;if(model.probCheck){model.probCheck=false;modelView();focus('#prob');}else screen.querySelector('[data-do="predcheck"]').disabled=model.prob===null;}
+});
+screen.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const act=b.dataset.do;
+ if(b.hasAttribute('data-pick')&&page==='practice'&&!round.submitted){
+  round.pick=+b.dataset.pick;screen.querySelectorAll('[data-pick]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));screen.querySelector('[data-do="check"]').disabled=false;return;
+ }
+ if(!act)return;
+ if(act.startsWith('model:'))return newModel(act.split(':')[1]);
+ if(act==='another')return newModel(model.k,true);
+ if(act==='gridcheck'){
+  const {a,b}=cross(model.k,model.l,model.r);model.marked=true;model.sealed=allCells(a,b).every((g,i)=>display(g)===model.vals[i]);modelView();if(model.sealed){focus('#predictTitle');id('predictTitle').scrollIntoView({block:'start'});}else{const wrong=screen.querySelector('[aria-invalid=true]');if(wrong){wrong.focus({preventScroll:true});wrong.scrollIntoView({block:'nearest'});}}return;
+ }
+ if(act==='predcheck'){model.probCheck=true;modelView();focus('#predmsg');id('predmsg')?.scrollIntoView({block:'nearest'});return;}
+ if(act==='practice')return startPractice();
+ if(act==='check'&&round.pick!==null&&!round.submitted){
+  const q=round.qs[round.i],chosen=q.opts[round.pick];round.marked.push({q,chosen,good:chosen===q.correct});round.submitted=true;practice();return;
+ }
+ if(act==='next'){
+  if(round.i+1===round.qs.length){reviewWrong=true;return results();}
+  round.i++;round.submitted=false;round.pick=null;return practice(true);
+ }
+ if(act==='retry')return startPractice(round.marked.filter(m=>!m.good).map(m=>m.q));
+ if(act==='review'){reviewWrong=!reviewWrong;results(false);}
+});
+menu();
+</script></body></html>
+
