@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical evaluation | Almost Right</title>
+<meta name="description" content="Cambridge AS Physics Paper 3 Q2 revision practice on uncertainty, comparing two constants and improving experiments.">
+<style>
+:root{font:17px/1.55 Arial,sans-serif;color:#211f17;background:#f7f0d3;--paper:#f7f0d3;--card:#fdf7df;--ink:#211f17;--line:#ab9f75;--accent:#244939;--wrong:#732629;--wrong-bg:#f9dfdc;--right:#244e34;--right-bg:#e9efd7}
+*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:1.2rem clamp(14px,4vw,34px) 3rem}h1,h2,h3{line-height:1.14;margin:.2em 0 .55em}h1{font-size:clamp(1.95rem,6vw,3rem);letter-spacing:-.035em}h2{font-size:clamp(1.35rem,4vw,1.8rem)}p{margin:.5em 0 .8em}i,.var{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic}a{color:var(--accent);text-underline-offset:3px}button,input,select,textarea{font:inherit;color:inherit}button,.button{display:inline-block;min-height:46px;padding:9px 13px;border:1px solid #807451;border-radius:10px;background:var(--card);cursor:pointer;text-align:left;text-decoration:none}button:hover,.button:hover{border-color:var(--ink);background:#efe3b6}button.primary,.button.primary{background:var(--accent);border-color:var(--accent);color:#fffbe9;font-weight:bold}button:disabled{opacity:.6;cursor:default}button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #235344;border-color:#235344;background:#eaeacf}:focus-visible{outline:3px solid #1a5674;outline-offset:3px}input:not([type=range]),textarea,select{max-width:100%;padding:8px 10px;border:1px solid #877d5c;border-radius:8px;background:#fffaf0}input{min-height:44px}textarea{min-height:100px;width:100%;resize:vertical}label{display:block;font-weight:bold;margin:.45rem 0}.panel,.card{padding:clamp(13px,4vw,23px);margin:.8rem 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}.stack{display:grid;gap:.6rem}.bar,.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.65rem 0}.kicker,.eyebrow{font-size:.8rem;letter-spacing:.08em;font-weight:bold;color:#50482e;text-transform:uppercase}.sub,.quiet,.muted{color:#50482e}.quiet,.muted{font-size:.88rem}.note,.feedback{padding:10px 12px;margin:.75rem 0;border:1px solid var(--line);border-radius:9px}.note.bad,.feedback.bad{color:var(--wrong);background:var(--wrong-bg);border-color:#a74647}.note.good,.feedback.good{color:var(--right);background:var(--right-bg);border-color:#608267}.note:empty,.feedback:empty{display:none}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left}th{background:#eee3b9}svg{max-width:100%;height:auto}details{margin:.7rem 0}summary{cursor:pointer;font-weight:bold}[hidden]{display:none!important}
+
+</style>
+<style>
+main{max-width:780px}.number{width:min(12ch,100%)}.unit{font-weight:bold;margin-left:8px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.hint{margin:10px 0;padding:9px 11px;border-left:4px solid #6a7251;background:#eeead5}.tile strong,.tile small{display:block}.tile small{margin-top:2px;font-size:.85rem}.table-scroll:focus-visible{outline:2px solid #196486}table{margin:3px 0 .6em}footer{padding-top:12px;border-top:1px solid var(--line);margin-top:24px}a.button{display:inline-flex;align-items:center}fieldset{border:0;padding:0;margin:10px 0;min-width:0}legend{font-weight:bold}fieldset label{display:flex;align-items:flex-start;gap:8px;font-weight:normal;padding:3px 0}fieldset input[type=radio]{width:20px;min-height:0;height:20px;flex-shrink:0;margin-top:3px}blockquote{margin:0;padding:8px 12px;border-left:3px solid #8b805c;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:440px){th,td{padding:6px}.bar>*{flex:1 1 auto}}@media print{.top,.bar,footer{display:none}}
+</style></head>
+<body><main id="app"><p>Loading Practical evaluation…</p></main><noscript>This workshop requires JavaScript. <a href="almost-right-as-physics-revision.html">Back to Almost Right</a></noscript><script>
+(() => {
+'use strict';
+const cases = [
+ {
+  id:'pendulum',title:'Pendulum timing',subtitle:'Repeat readings and a timing judgement',
+  intro:'A student tests whether a pendulum follows <i>T</i>² = <i>kL</i>. Here <i>T</i> is the period and <i>L</i> is the distance from the pivot to the centre of the bob. The student manually times 10 complete oscillations, starting and stopping the watch when the bob passes a midpoint marker in the same direction.',
+  head:['Set','<i>L</i> / m','Time for 10 oscillations / s'],
+  rows:[['A','0.250','9.80, 10.20, 10.00'],['B','0.360','11.70, 11.90, 11.80']],
+  resolution:'Stopwatch display resolution: 0.01 s. Use the mean time for each set.',
+  criterion:5,kunit:'s² m⁻¹',kA:4,kB:3.86777777777777,unc:0.2,uunit:'s',
+  uncertainty:'Estimate the absolute uncertainty in the <strong>time for 10 oscillations</strong> in set A. For this question, take half the range of the repeats. Briefly explain why the spread matters more than the display resolution here.',
+  uwhy:'Half the range is (10.20 − 9.80) ÷ 2 = 0.20 s. Pressing start and stop as the bob crosses the marker introduces judgement and reaction variation larger than the display resolution. The uncertainty in one period would be 0.020 s; this question asks for the time for ten.',
+  khint:'Divide the mean time by 10 before squaring it.',
+  kwhy:'The mean times are 10.00 s and 11.80 s. So <i>T</i> = 1.000 s and 1.180 s. <i>k</i><sub>A</sub> = 1.000² ÷ 0.250 = 4.000 s² m⁻¹; <i>k</i><sub>B</sub> = 1.180² ÷ 0.360 = 3.868 s² m⁻¹.',
+  eval:'Describe a limitation in measuring the oscillation time and suggest one change to address it.',
+  model:'The time for ten oscillations varies because the student must judge the instant the bob crosses the marker and press the watch. Place a light gate at the midpoint and use a logger to measure between crossings in the same direction, two gate events apart. This removes manual starting and stopping.',
+  checklist:['Named the affected measurement: elapsed time for the oscillations.','Explained why variation occurs at a particular point in the method.','Gave an implementable improvement and said how it removes or reduces the problem.'],
+ },
+ {
+  id:'spring',title:'Spring extension',subtitle:'Bounded readings and a moving pointer',
+  intro:'A student tests whether <i>F</i> = <i>kx</i> for a spring. Extension <i>x</i> is loaded pointer reading minus unloaded pointer reading. The pointer is read against a scale with 1 mm divisions. The loaded pointer sways slightly above and below its settled position, making the centre harder to judge.',
+  head:['Set','Force <i>F</i> / N','Unloaded reading / mm','Loaded reading / mm'],
+  rows:[['A','1.20','100.0','124.0'],['B','2.20','100.0','138.0']],
+  resolution:'Use ±0.5 mm reading uncertainty for each position; estimate an additional ±1.0 mm bound on the loaded position due to the sway. The displayed readings are central estimates for this exercise.',
+  criterion:10,kunit:'N m⁻¹',kA:50,kB:57.8947368421,unc:2,uunit:'mm',
+  uncertainty:'Calculate the absolute uncertainty in <strong>extension</strong> using a worst-case bound. Include the scale readings and the extra uncertainty due to sway. Explain why 0.5 mm alone is too small.',
+  uwhy:'The extension is the difference of two positions. At the worst case the reading errors act in opposite directions: add 0.5 mm (unloaded), 0.5 mm (loaded) and 1.0 mm (extra sway at loaded position), giving ±2.0 mm. A one-reading resolution estimate misses both the second reading and the sway.',
+  khint:'Subtract the two positions and convert the resulting extension from mm to m before calculating <i>F</i> ÷ <i>x</i>.',
+  kwhy:'Set A extension is 24.0 mm = 0.0240 m, so <i>k</i><sub>A</sub> = 1.20 ÷ 0.0240 = 50.0 N m⁻¹. Set B extension is 38.0 mm = 0.0380 m, so <i>k</i><sub>B</sub> = 2.20 ÷ 0.0380 = 57.9 N m⁻¹.',
+  eval:'Describe a limitation in reading the loaded pointer and suggest one change that directly reduces it.',
+  model:'The loaded pointer oscillates about its equilibrium position, so an immediate reading can be above or below the settled position. Wait for the pointer to settle before reading it, using a fixed viewing position opposite the scale. This removes sway while the final reading is taken.',
+  checklist:['Named the loaded position or its effect on extension.','Described how motion makes the scale reading uncertain, rather than writing “human error”.','Suggested a workable change that reduces motion or accounts for it when obtaining the loaded position.'],
+ },
+ {
+  id:'ramp',title:'Trolley motion on a ramp',subtitle:'Video timing, frame bounds and start release',
+  intro:'A student releases a trolley from rest partway up a fixed inclined track. They test whether <i>s</i> = <i>kt</i>², where <i>s</i> is travel distance and <i>t</i> is time from release until the front of the trolley crosses a marked finish line. A camera records at 50 frames per second.',
+  head:['Set','<i>s</i> / m','Elapsed time <i>t</i> / s'],
+  rows:[['A','0.400','0.80'],['B','0.600','1.04']],
+  resolution:'The start and finish can each be picked only to within one frame. Use worst case for the elapsed-time uncertainty.',
+  criterion:8,kunit:'m s⁻²',kA:0.625,kB:0.55473372781065,unc:0.04,uunit:'s',
+  uncertainty:'Calculate the absolute uncertainty in <strong>elapsed time</strong>. Show why the frame interval alone is not the full uncertainty for this measurement.',
+  uwhy:'One frame is 1 ÷ 50 = 0.020 s. The start can be one frame late while the finish is one frame early, or the reverse. The maximum uncertainty in the time difference is ±0.040 s. This is a worst-case frame bound, not half a range of repeats.',
+  khint:'Calculate <i>s</i> ÷ <i>t</i>² for each set separately. Keep the unrounded constants for your percentage calculation.',
+  kwhy:'<i>k</i><sub>A</sub> = 0.400 ÷ 0.80² = 0.625 m s⁻². <i>k</i><sub>B</sub> = 0.600 ÷ 1.04² ≈ 0.555 m s⁻².',
+  eval:'Suggest why the beginning of motion could be hard to identify from the video, even at a known frame rate, and give a practicable change.',
+  model:'The front of the trolley moves very little immediately after release, so the first moving frame is hard to distinguish from a stationary frame. Fit an electrically triggered release with an LED in frame that switches at release. Time from the first LED frame to the finish crossing, reducing reliance on noticing the trolley’s first small movement.',
+  checklist:['Named a specific start or finish timestamp rather than the general word “video”.','Linked the uncertainty to what is hard to judge visually.','Proposed a concrete way to improve detection of that event, not just a change to a different part of the setup.'],
+ }
+];
+const app=document.getElementById('app');
+const COMP=(a,b)=>100*Math.abs(b-a)/a;
+const fmt=n=>Number(n.toPrecision(4)).toString();
+const pct=c=>COMP(c.kA,c.kB);
+const supports=c=>pct(c)<=c.criterion;
+function num(s){const t=String(s).trim().replace('−','-').replace(',','.');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)&&Number.isFinite(Number(t))?Number(t):null}
+function near(value,target){return Math.abs(value-target)<=Math.abs(target)*0.007+1e-12||[2,3].some(n=>value===Number(target.toPrecision(n)))}
+const key='almost-right-paper3-eval-v1';
+let records={}, mode=null, scenario=null;try{records=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch{}}
+function el(p,t,s,cl){const n=document.createElement(t);if(s)n.textContent=s;if(cl)n.className=cl;p.append(n);return n}
+function rich(p,t,s,cl){const n=el(p,t,null,cl);n.innerHTML=s;return n}
+function btn(p,s,f,cl){const n=el(p,'button',s,cl);n.type='button';n.addEventListener('click',f);return n}
+function a(p,s,href,cl){const n=el(p,'a',s,cl);n.href=href;return n}
+function h(p,t,s){const n=el(p,t,s);n.tabIndex=-1;return n}
+function render(focus=false){
+ app.replaceChildren(); const top=el(app,'nav',null,'top');
+ a(top,'Back to Almost Right','almost-right-as-physics-revision.html','button');
+ if(scenario)btn(top,'Workshop menu',()=>{scenario=null;mode=null;render(true)});
+ el(app,'p','Cambridge AS Physics · Paper 3 · Q2','kicker');
+ const title=h(app,'h1',scenario?scenario.title:'Practical evaluation'); if(focus)title.focus();
+ if(!scenario){home();return}
+ exercise();
+}
+function home(){
+ el(app,'p','Estimate uncertainty, compare two values of k and defend an improvement to the experiment.');
+ for(const [m,label,desc] of [['guided','Guided practice','Try each stage, then view a worked step.'],['independent','Independent practice','Commit to the whole answer before seeing any feedback.']]){
+  const p=el(app,'section',null,'panel');el(p,'h2',label);el(p,'p',desc);const list=el(p,'div',null,'stack');
+  for(const c of cases){const b=btn(list,'',()=>{scenario=c;mode=m;render(true)},'tile');el(b,'strong',c.title);const r=records[m+'-'+c.id];el(b,'small',c.subtitle+(r?.submitted?' · reviewed':r?' · continue':''))}
+ }
+ const f=el(app,'footer',null,'quiet');el(f,'p','Original questions, not an official paper. Numeric checks only. Use the checklist to judge your written response; this workshop does not grade it. Progress stays on this browser.');a(f,'Teacher audit on Paper 3','almost-right-as-physics-revision-teacher.html#paper3');
+}
+function load(){return records[mode+'-'+scenario.id]??={stage:0,fields:{},submitted:false}}
+function table(p,c){const w=el(p,'div',null,'table-scroll');w.tabIndex=0;w.setAttribute('aria-label','Experiment data table');const t=el(w,'table'),head=el(el(t,'thead'),'tr');for(const s of c.head){const e=rich(head,'th',s);e.scope='col'}const body=el(t,'tbody');for(const row of c.rows){const tr=el(body,'tr');for(const [i,s] of row.entries()){const d=el(tr,i===0?'th':'td',s);if(!i)d.scope='row'}}}
+function makeField(p,r,id,label,{unit=null,block=false}={}){
+ const l=el(p,'label',label);l.htmlFor=id;
+ const n=el(p,block?'textarea':'input',null,block?'':'number');n.id=id;n.name=id;n.value=r.fields[id]||'';
+ if(!block){n.type='text';n.inputMode='decimal';n.autocomplete='off';if(unit){const u=el(p,'span',unit,'unit');u.id=id+'-unit';n.setAttribute('aria-describedby',u.id)}}
+ n.addEventListener('input',()=>{r.fields[id]=n.value;save()});
+ return n;
+}
+function radios(p,r){
+ const f=el(p,'fieldset');el(f,'legend','Which conclusion is justified?'); 
+ const opts=[['support','The values support the relationship within the stated criterion.'],['no','The values do not support the relationship within the stated criterion.'],['prove','The comparison proves the method is accurate.']];
+ for(const [v,s] of opts){const l=el(f,'label'),n=el(l,'input');n.type='radio';n.name='conclusion';n.value=v;n.checked=r.fields.conclusion===v;n.addEventListener('change',()=>{r.fields.conclusion=v;save()});el(l,'span',s)}
+}
+function compInstruction(p,c){rich(p,'p','Calculate <strong>percentage difference relative to set A</strong>: 100 × |<i>k</i><sub>B</sub> − <i>k</i><sub>A</sub>| ÷ <i>k</i><sub>A</sub>. In this activity, the results support the relationship if the difference is <strong>no greater than '+c.criterion+'%</strong>.')}
+const stageInfo=[
+ {label:'Estimate uncertainty',numeric:['u'],written:['ureason']},
+ {label:'Calculate each constant',numeric:['a','b'],written:[]},
+ {label:'Decide what the data support',numeric:['pc'],written:['conclusion']},
+ {label:'Improve the method',numeric:[],written:['eval']}
+];
+function stagePanel(p,i,c,r){
+ const s=el(p,'section',null,'panel');el(s,'h2',(i+1)+'. '+stageInfo[i].label);
+ if(i===0){rich(s,'p',c.uncertainty);makeField(s,r,'u','Absolute uncertainty (give its magnitude)',{unit:c.uunit});makeField(s,r,'ureason','Explain your uncertainty estimate',{block:true})}
+ if(i===1){el(s,'p','Calculate both constants. Keep intermediate digits for the percentage calculation.');if(mode==='guided')rich(s,'p',c.khint,'hint');makeField(s,r,'a','Constant for set A',{unit:c.kunit});makeField(s,r,'b','Constant for set B',{unit:c.kunit})}
+ if(i===2){compInstruction(s,c);makeField(s,r,'pc','Percentage difference',{unit:'%'});radios(s,r)}
+ if(i===3){el(s,'p',c.eval);if(mode==='guided')el(s,'p','Name the measurement, the source of the problem and how your improvement addresses that problem.','hint');makeField(s,r,'eval','Your limitation and matched improvement',{block:true})}
+ return s;
+}
+function readReview(r,id){return String(r.fields[id]||'').trim()}
+function gradeNumber(p,r,id,title,target){
+ const attempt=num(readReview(r,id)), ok=attempt!==null&&near(attempt,target);
+ el(p,'p',title+': '+(attempt===null?'not entered':readReview(r,id))+' · '+(ok?'matches':'compare with')+' '+fmt(target), 'feedback '+(ok?'good':'bad'));
+}
+function reviewPanel(p,i,c,r){
+ const s=el(p,'section',null,'panel'),t=h(s,'h2','Review: '+stageInfo[i].label);
+ if(i===0){gradeNumber(s,r,'u','Absolute uncertainty ('+c.uunit+')',c.unc);rich(s,'p',c.uwhy);const v=readReview(r,'ureason');if(v){el(s,'h3','Your explanation');el(s,'blockquote',v)}el(s,'p','Self-check: Did you explain why the estimate fits this exact setup?','quiet')}
+ if(i===1){gradeNumber(s,r,'a','Set A ('+c.kunit+')',c.kA);gradeNumber(s,r,'b','Set B ('+c.kunit+')',c.kB);rich(s,'p',c.kwhy)}
+ if(i===2){gradeNumber(s,r,'pc','Percentage difference (%)',pct(c));const ok=r.fields.conclusion===(supports(c)?'support':'no');el(s,'p',ok?'Your conclusion matches the criterion.':'Check your conclusion against the criterion.','feedback '+(ok?'good':'bad'));rich(s,'p','Using unrounded <i>k</i> values gives '+fmt(pct(c))+'%, which is '+(supports(c)?'no greater than ':'greater than ')+c.criterion+'%. The results '+(supports(c)?'support':'do not support')+' this relationship within the stated criterion. This does not establish accuracy or prove the relationship.')}
+ if(i===3){const v=readReview(r,'eval');if(v){el(s,'h3','Your response');el(s,'blockquote',v)}el(s,'h3','One worked response');el(s,'p',c.model);el(s,'h3','Self-check, not a mark');const list=el(s,'ul');for(const text of c.checklist)el(list,'li',text)}
+ return t;
+}
+function validate(r,stage,problem){for(const id of stageInfo[stage].numeric){if(num(readReview(r,id))===null){problem.textContent='Enter a number for each reading in the unit shown.';document.getElementById(id)?.focus();return false}}for(const id of stageInfo[stage].written){if(!readReview(r,id)){problem.textContent=stage===2?'Choose a conclusion before continuing.':'Write a short explanation before continuing.';document.getElementById(id)?.focus();return false}}return true}
+function exercise(){
+ const c=scenario,r=load();
+ el(app,'p',mode==='guided'?'Guided practice':'Independent practice','kicker');
+ const data=el(app,'section',null,'panel');el(data,'h2','Experiment and data');rich(data,'p',c.intro);table(data,c);el(data,'p',c.resolution,'quiet');
+ if(mode==='independent'){
+  if(r.submitted){h(app,'h2','Review your attempt');for(let i=0;i<4;i++)reviewPanel(app,i,c,r);reviewActions(r);return}
+  el(app,'p','No worked answers are shown until you submit the complete attempt.','quiet');
+  const form=el(app,'form');for(let i=0;i<4;i++)stagePanel(form,i,c,r);
+  const f=el(form,'p',null,'feedback bad');f.setAttribute('role','alert');const b=el(el(form,'div',null,'bar'),'button','Submit and reveal review','primary');b.type='submit';
+  form.addEventListener('submit',e=>{e.preventDefault();for(let i=0;i<4;i++)if(!validate(r,i,f))return;r.submitted=true;save();render(true);app.querySelectorAll('h2')[1]?.focus()});return
+ }
+ if(r.stage>=4){el(app,'p','You finished all four stages.','feedback good');for(let i=0;i<4;i++)reviewPanel(app,i,c,r);reviewActions(r);return}
+ el(app,'p','Stage '+(r.stage+1)+' of 4','kicker');
+ if(r.checked){const t=reviewPanel(app,r.stage,c,r);t.focus();const bar=el(app,'div',null,'bar');btn(bar,r.stage===3?'Finish and review':'Next stage',()=>{r.stage++;r.checked=false;if(r.stage===4)r.submitted=true;save();render(true)},'primary');return}
+ const form=el(app,'form');stagePanel(form,r.stage,c,r);const f=el(form,'p',null,'feedback bad');f.setAttribute('role','alert');
+ const b=el(el(form,'div',null,'bar'),'button','Check this stage','primary');b.type='submit';form.addEventListener('submit',e=>{e.preventDefault();if(!validate(r,r.stage,f))return;r.checked=true;save();render(true)});
+}
+function reviewActions(r){
+ const bar=el(app,'div',null,'bar');btn(bar,'Choose another experiment',()=>{scenario=null;mode=null;render(true)},'primary');
+ btn(bar,'Retry this experiment',()=>{if(!window.confirm('Clear this attempt and start it again?'))return;const k=mode+'-'+scenario.id;delete records[k];save();render(true)});
+}
+render();
+})();
+
+</script>
+</body></html>

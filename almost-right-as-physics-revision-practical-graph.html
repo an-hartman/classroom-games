@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Practise laying a straight line of best fit, finding a gradient and writing an equation in experimental variables."><title>Paper 3 Q1 | Almost Right</title>
+<style>
+:root{font:17px/1.5 Arial,sans-serif;color:#211f17;background:#f7f0d3;--paper:#fdf7df;--border:#a49972;--ink:#211f17;--green:#244939;--red:#782728}*{box-sizing:border-box}body{margin:0}main{width:min(100%,790px);margin:auto;padding:20px clamp(12px,4vw,30px) 50px}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;letter-spacing:-.04em}h2{font-size:clamp(1.3rem,4vw,1.85rem);line-height:1.18}h3{line-height:1.2}i{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic}a{color:var(--green);text-underline-offset:3px}.nav,.bar,.control-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:0 0 .7rem}.nav{justify-content:space-between;margin-bottom:1rem}.menu{display:grid;gap:8px;margin:0 0 1rem}.panel{margin:12px 0;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:clamp(12px,3vw,20px)}button,input,select,textarea{font:inherit;color:inherit}button,.back{background:var(--paper);border:1px solid #867750;border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer;text-align:left}.back{display:inline-flex;align-items:center;text-decoration:none}button:hover,.back:hover{background:#efe3b7}button:disabled{opacity:.55;cursor:default}.primary{background:var(--green);color:#fffbed;font-weight:bold}.primary:hover{background:#193829}[aria-pressed=true]{font-weight:bold;background:#e4ead0;border-color:var(--green)}button small,button strong,label{display:block}label{font-weight:700}input,select,textarea{padding:8px 9px;border:1px solid #867750;border-radius:7px;background:#fffbed;min-height:44px;max-width:100%}input{width:9rem}select{width:min(100%,400px)}textarea{width:100%;min-height:95px;resize:vertical}input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #19536c;outline-offset:2px}.hint{border:1px solid #a6464a;background:#f9dfdc;color:var(--red);border-radius:8px;margin:10px 0;padding:9px 12px}.ok{border-color:#66805d;background:#e7efd7;color:var(--green)}.hint:empty{display:none}.muted{color:#504734}.kicker{text-transform:uppercase;font-size:.82rem;letter-spacing:.08em;font-weight:bold;color:#4c472f}.plot{width:100%;display:block;max-width:620px;margin:8px auto 12px;aspect-ratio:9/6;border:1px solid var(--border);border-radius:6px;background:#fff9e8;touch-action:manipulation}.plot text{font:15px Arial,sans-serif;fill:var(--ink)}.plot .symbol{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic}.plot .minor{stroke:#dfd5b9;stroke-width:1}.plot .main-grid{stroke:#c8bc9d;stroke-width:1}.plot .rule{stroke:#544726;stroke-width:1.4}.plot .fit{stroke:var(--green);stroke-width:2.6;fill:none}.plot .datum{fill:#211f17;stroke:#fff9e8;stroke-width:1}.plot .suspect{fill:#fdf7df;stroke:#a33338;stroke-width:2.4}.plot .marker{fill:#184d68;stroke:#fff9e8;stroke-width:1}.plot .example{stroke:#226389;stroke-width:2;stroke-dasharray:7 5;fill:none}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:12px 0}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}caption{font-weight:bold;text-align:left}td,th{border-bottom:1px solid #cbbc94;padding:5px 8px}summary{cursor:pointer;font-weight:bold}.foot{border-top:1px solid var(--border);padding-top:10px;margin-top:18px;font-size:.86em}.tick{white-space:nowrap}.coordinates{font-variant-numeric:tabular-nums;margin:9px 0}.compact{margin-bottom:4px}@media(max-width:490px){main{padding-left:10px;padding-right:10px}.panel{padding:11px}.nav{align-items:flex-start}.plot text{font-size:18px}.plot .tick-label{font-size:17px}} 
+/* Visual rhythm: worksheet-style fields, controls never run into their labels. */
+main{padding-top:clamp(18px,4vw,32px)}.nav{margin-bottom:1.35rem}
+.case-title{font-size:clamp(1.8rem,5.4vw,2.6rem);line-height:1.1;margin:0 0 .6rem}
+.case-intro{max-width:64ch;margin:0 0 1.18rem}
+.panel{padding:clamp(16px,3.8vw,24px)}
+.panel>h2{margin-bottom:.85rem}
+.field{display:grid;align-content:start;gap:6px;min-width:0}
+.field-label{display:block;line-height:1.28;font-size:.89rem;font-weight:700}
+.field>input,.field>select,.field>textarea{display:block;width:100%;min-width:0;max-width:none;background:#fffaf0;font-variant-numeric:tabular-nums}
+.controls .field>input{max-width:12rem}
+.reading-block{margin:0 0 1.12rem}
+.reading-title{font-size:.86rem;font-weight:700;color:#504734;margin:0 0 7px}
+.coordinate-pair{display:flex;gap:8px;flex-wrap:wrap}
+.coordinate-chip{display:flex;gap:.58rem;align-items:baseline;border:1px solid #c4b88d;background:#f5edcd;border-radius:8px;padding:7px 10px;min-width:0;font-variant-numeric:tabular-nums}
+.coordinate-chip strong{color:var(--green);font-size:.89rem}
+.coordinate-chip span{overflow-wrap:anywhere}
+.calculation-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 1.12rem}
+.calculation-reminder{margin:0 0 1rem}
+.equation-field{margin:0 0 .82rem}
+.equation-field textarea{min-height:78px}
+.calculation-actions{margin:1rem 0 0;border-top:1px solid #cec199;padding-top:.8rem;justify-content:space-between}
+.calculation-actions .primary{margin-left:auto}
+@media(max-width:560px){.calculation-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calculation-fields>.field:last-child{grid-column:1/-1}}
+@media(max-width:359px){.calculation-fields{grid-template-columns:minmax(0,1fr)}.calculation-actions .primary{margin-left:0}}
+</style>
+</head><body><main id="practice"></main><script>
+'use strict';
+(() => {
+const CASES=[
+ {title:'Spring: a false origin',sub:'Guided • force against loaded length',guided:true,
+ intro:'A student records the loaded length <i>L</i> of a spring while increasing the force <i>F</i>. The readings are all intended to be below the limit of proportionality. Plotting starts at 20 cm, not at zero.',
+ x:'L',y:'F',ux:'cm',uy:'N',xlim:[20,44],ylim:[0,7],dx:4,dy:1,
+ data:[[22,1.78],[26,2.60],[30,3.44],[34,5.28],[38,4.99],[42,5.87]],out:3,
+ units:['N cm⁻¹','N','cm N⁻¹'],meaning:'The gradient is the change in force per centimetre. The experiment would give the natural length at <i>F</i> = 0 if the straight-line relationship extended that far. The vertical intercept is an extrapolation, not a negative force actually measured.'},
+ {title:'Ramp: using a transformed axis',sub:'Guided • time squared against distance',guided:true,
+ intro:'A trolley is released from rest down a shallow ramp. The table lists the measured time squared <i>t</i>² for travelling each distance <i>s</i>. The student uses a straight line to examine how <i>t</i>² changes with <i>s</i>.',
+ x:'s',y:'t²',ux:'m',uy:'s²',xlim:[0,1.2],ylim:[0,2.2],dx:.2,dy:.4,
+ data:[[.2,.34],[.34,.55],[.52,.82],[.66,1.08],[.84,1.36],[1.05,1.67]],out:-1,
+ units:['s² m⁻¹','m s⁻²','s m⁻¹'],meaning:'Keep <i>t</i>², not <i>t</i>, on the left of the equation. A small fitted intercept can arise from scatter; do not force a line through zero just because the ideal model predicts it.'},
+ {title:'Cell: a negative gradient',sub:'Independent • terminal p.d. against current',guided:false,
+ intro:'A student measures the terminal potential difference <i>V</i> of a cell at several currents <i>I</i>. Use a straight-line model. The graph starts at 0.10 A, so the left edge does not show <i>I</i> = 0.',
+ x:'I',y:'V',ux:'A',uy:'V',xlim:[.1,.7],ylim:[.8,1.8],dx:.1,dy:.2,
+ data:[[.15,1.57],[.25,1.49],[.35,1.39],[.45,1.08],[.55,1.23],[.65,1.15]],out:3,
+ units:['V A⁻¹ (Ω)','A V⁻¹','V'],meaning:'For this experiment the gradient is negative. The magnitude of the gradient estimates the internal resistance; the intercept estimates the e.m.f. of the cell.'}
+];
+const KEY='almost-right-p3-graph-v1';
+const page=document.querySelector('#practice');
+let book={}, active=-1, step=0;
+try{book=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(book))}catch{}};
+const elem=(p,t,s,cl,html=false)=>{const e=document.createElement(t);if(s!==undefined){if(html)e.innerHTML=s;else e.textContent=s}if(cl)e.className=cl;p.append(e);return e};
+const btn=(p,s,fn,cl)=>{const e=elem(p,'button',s,cl);e.type='button';e.onclick=fn;return e};
+const link=(p,s,href,cl)=>{const a=elem(p,'a',s,cl);a.href=href;return a};
+const f=(n,d=3)=>Number(n.toPrecision(d)).toString().replace('-','−');
+const value=s=>{const t=s.trim().replace(/[−–]/g,'-').replace(',','.');return t!==''&&Number.isFinite(Number(t))?Number(t):NaN};
+const least=(pts)=>{const n=pts.length, xm=pts.reduce((s,a)=>s+a[0],0)/n, ym=pts.reduce((s,a)=>s+a[1],0)/n;const m=pts.reduce((s,a)=>s+(a[0]-xm)*(a[1]-ym),0)/pts.reduce((s,a)=>s+(a[0]-xm)**2,0);return {m,c:ym-m*xm,xm}};
+const ref=c=>least(c.data.filter((_,i)=>i!==c.out));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const local=()=>book[active]??={step:0,out:null,pins:null,points:null,m:'',c:'',unit:'',equation:''};
+const model=(c,r)=>{const m=(r.pins[1]-r.pins[0])/(c.xlim[1]-c.xlim[0]);return {m,c:r.pins[0]-m*c.xlim[0]}};
+const fitReview=(c,r)=>{const a=model(c,r), b=ref(c);const span=c.ylim[1]-c.ylim[0];return Math.abs(a.m-b.m)<Math.max(Math.abs(b.m)*.14,.015)&&Math.abs((a.m-b.m)*b.xm+a.c-b.c)<span*.045};
+const yAt=(a,x)=>a.m*x+a.c;
+const pair=(c,r)=>r.points.map(x=>[x,yAt(model(c,r),x)]);
+const spanOK=(c,r)=>Math.abs(r.points[1]-r.points[0])>(c.xlim[1]-c.xlim[0])*.5;
+const stages=['Find a possible anomaly','Place the best-fit line','Choose gradient points','Calculate and write the equation'];
+const SVG='http://www.w3.org/2000/svg', W=540,H=360,xl=62,xr=513,yt=19,yb=300;
+function svgEl(p,t,attrs={},txt){const e=document.createElementNS(SVG,t);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;p.append(e);return e}
+function graph(p,c,r,mode,figureNote){
+ const g=svgEl(p,'svg',{viewBox:'0 0 540 360',class:'plot',role:'img','aria-label':figureNote});
+ const X=x=>xl+(x-c.xlim[0])*(xr-xl)/(c.xlim[1]-c.xlim[0]); const Y=y=>yb-(y-c.ylim[0])*(yb-yt)/(c.ylim[1]-c.ylim[0]);
+ for(let i=0;;i++){const x=c.xlim[0]+i*c.dx/2;if(x>c.xlim[1]+1e-8)break;const px=X(x);svgEl(g,'line',{x1:px,x2:px,y1:yt,y2:yb,class:i%2?'minor':'main-grid'});if(!(i%2))svgEl(g,'text',{x:px,y:321,'text-anchor':'middle',class:'tick-label'},f(x));}
+ for(let i=0;;i++){const y=c.ylim[0]+i*c.dy/2;if(y>c.ylim[1]+1e-8)break;const py=Y(y);svgEl(g,'line',{x1:xl,x2:xr,y1:py,y2:py,class:i%2?'minor':'main-grid'});if(!(i%2))svgEl(g,'text',{x:xl-9,y:py+4,'text-anchor':'end',class:'tick-label'},f(y));}
+ svgEl(g,'path',{d:`M${xl} ${yt}V${yb}H${xr}`,class:'rule',fill:'none'});
+ svgEl(g,'text',{x:(xl+xr)/2,y:350,'text-anchor':'middle'},c.x+' / '+c.ux);
+ svgEl(g,'text',{x:17,y:159,transform:'rotate(-90 17 159)','text-anchor':'middle'},c.y+' / '+c.uy);
+ if(c.xlim[0]!==0)svgEl(g,'path',{d:`M${xl+12} ${yb+4}l5 -8m1 8 5 -8`,class:'rule',fill:'none'});
+ let line, sample=null, nodes=[], left,right,triangle;
+ if(mode!=='raw'){
+   line=svgEl(g,'line',{x1:xl,x2:xr,class:'fit'});left=svgEl(g,'circle',{cx:xl,r:5,class:'marker'});right=svgEl(g,'circle',{cx:xr,r:5,class:'marker'});
+   if(mode==='review'){const b=ref(c);sample=svgEl(g,'line',{x1:xl,x2:xr,y1:Y(yAt(b,c.xlim[0])),y2:Y(yAt(b,c.xlim[1])),class:'example'});}
+   if(mode==='points'||mode==='review'){triangle=svgEl(g,'path',{class:'guide',stroke:'#184d68',fill:'none','stroke-dasharray':'5 3'});nodes=[0,1].map(()=>svgEl(g,'circle',{r:6,class:'marker'}));}
+ }
+ const ds=c.data.map(([x,y])=>svgEl(g,'circle',{cx:X(x),cy:Y(y),r:4.8,class:'datum'}));
+ const draw=()=>{
+   ds.forEach((n,i)=>n.setAttribute('class',(r.out===i?'suspect':'datum')));
+   if(!line)return;
+   [line,left].forEach((n,i)=>n.setAttribute(i?'cy':'y1',Y(r.pins[0])));
+   [line,right].forEach((n,i)=>n.setAttribute(i?'cy':'y2',Y(r.pins[1])));
+   if(nodes.length){const a=pair(c,r);nodes.forEach((n,i)=>{n.setAttribute('cx',X(a[i][0]));n.setAttribute('cy',Y(a[i][1]))});triangle.setAttribute('d',`M${X(a[0][0])} ${Y(a[0][1])}H${X(a[1][0])}V${Y(a[1][1])}`);}
+ };
+ draw();
+ return {g,draw,coords:ev=>{const q=g.createSVGPoint();q.x=ev.clientX;q.y=ev.clientY;const t=q.matrixTransform(g.getScreenCTM().inverse());return {x:c.xlim[0]+(t.x-xl)*(c.xlim[1]-c.xlim[0])/(xr-xl),y:c.ylim[0]+(yb-t.y)*(c.ylim[1]-c.ylim[0])/(yb-yt)}}};
+}
+function showMessage(p,s,good=false){const n=elem(p,'p',s,'hint'+(good?' ok':''));n.setAttribute('role','status');return n}
+function printTable(p,c){
+ const details=elem(p,'details');elem(details,'summary','View measured data (also accessible as a table)');
+ const sc=elem(details,'div',undefined,'scroll'), table=elem(sc,'table');
+ const h=elem(elem(table,'thead'),'tr');
+ ['Point','<i>'+c.x+'</i> / '+c.ux,'<i>'+c.y+'</i> / '+c.uy].forEach(v=>{const n=elem(h,'th',v,undefined,true);n.scope='col'});
+ const b=elem(table,'tbody');
+ c.data.forEach(([x,y],i)=>{const t=elem(b,'tr');[String(i+1),f(x),f(y)].forEach(k=>elem(t,'td',k));});
+}
+function action(p,label,next,allowBack=true){
+ const b=elem(p,'div',undefined,'bar');
+ if(allowBack&&step>0)btn(b,'Previous step',()=>goto(step-1));
+ btn(b,label,next,'primary');return b;
+}
+function goto(k){local().step=k;step=k;save();render(true)}
+function uiInput(p,title,val,{type='text',min,max,inc}={},cb=()=>{}){
+ const label=elem(p,'label',undefined,'field');elem(label,'span',title,'field-label');const input=elem(label,'input');
+ input.type=type;input.inputMode='decimal';input.autocomplete='off';input.value=val;
+ if(min!==undefined)input.min=min;if(max!==undefined)input.max=max;if(inc!==undefined)input.step=inc;
+ input.addEventListener('input',()=>cb(input.value));
+ return input;
+}
+function axisTune(p,label,v,min,max,inc,cb){
+ const row=elem(p,'div');
+ const input=uiInput(row,label,v,{type:'number',min,max,inc},s=>{if(s!==''&&Number.isFinite(Number(s)))cb(clamp(Number(s),min,max))});
+ input.addEventListener('change',()=>{input.value=String(clamp(Number(input.value)||0,min,max))});
+ return input;
+}
+function menu(){
+ const n=elem(page,'div',undefined,'nav');link(n,'Back to Almost Right','almost-right-as-physics-revision.html','back');
+ elem(page,'p','Cambridge AS Physics 9702 · Paper 3','kicker');
+ const h=elem(page,'h1','Graphs and equations');h.tabIndex=-1;
+ elem(page,'p','Fit a line to measurements, find its gradient and turn it into a physics equation. This workshop starts with already-plotted points, so you can focus on analysing the graph.','muted');
+ const panel=elem(page,'section',undefined,'panel');elem(panel,'h2','Choose a practical');
+ const group=elem(panel,'div',undefined,'menu');
+ CASES.forEach((c,i)=>{const b=btn(group,c.title,()=>{active=i;step=local().step;render(true)});elem(b,'small',c.sub+(book[i]?.step===4?' · reviewed':book[i]?.step>0?' · resume':''),'muted');});
+ const foot=elem(page,'footer',undefined,'foot');elem(foot,'p','Original data and questions, not an official mark scheme. Progress stays in this browser.');
+ link(foot,'Examiner report audit','almost-right-as-physics-revision-teacher.html#paper3');
+ return h;
+}
+function stageAnomaly(p,c,r){
+ elem(p,'p','Choose the reading that is anomalous, or select “No clear anomaly”. A reading being above or below the likely line is not enough to make it anomalous.');
+ const g=graph(p,c,r,'raw','Scatter graph of the measured points; the same values are in the data table.');
+ printTable(p,c);
+ const label=elem(p,'label','Reading to leave out of the fit');
+ const s=elem(label,'select');
+ [{value:'',name:'Choose a reading or no anomaly'},{value:'-1',name:'No clear anomaly'},...c.data.map(([x,y],i)=>({value:String(i),name:`Point ${i+1}: ${f(x)} ${c.ux}, ${f(y)} ${c.uy}`}))].forEach(a=>{const o=elem(s,'option',a.name);o.value=a.value;});
+ s.value=r.out===null?'':String(r.out);
+ const status=elem(p,'p','','hint');status.setAttribute('role','status');
+ action(p,'Place my line',()=>{if(r.out===null){status.textContent='Select a reading or choose “No clear anomaly”.';return;}goto(1)},false);
+ s.addEventListener('change',()=>{r.out=s.value===''?null:Number(s.value);g.draw();status.textContent='';save()});
+}
+function init(c,r){
+ if(!r.pins){const mid=(c.ylim[0]+c.ylim[1])/2;r.pins=[mid,mid];}
+ if(!r.points){const [a,b]=c.xlim;r.points=[a+.15*(b-a),a+.78*(b-a)];}
+}
+function stageFit(p,c,r){
+ init(c,r);
+ elem(p,'p','Move the two handles up or down to place your line. Tap or drag in either half of the graph, or use the two number controls. Fit the overall trend rather than joining the dots.');
+ if(c.guided){const details=elem(p,'details');elem(details,'summary','What should I check?');elem(details,'p','Look for roughly balanced scatter either side. A clear anomaly can be left out; the line need not pass through the first point or the origin.');}
+ const g=graph(p,c,r,'fit','Your editable best-fit line, plotted over the experimental data.');
+ const controls=elem(p,'div',undefined,'controls');
+ const lock=(k,n)=>{r.pins[k]=n;g.draw();save()};
+ const inputs=[0,1].map(k=>axisTune(controls,(k?'Right':'Left')+' handle / '+c.uy,r.pins[k],...c.ylim,c.dy/20,n=>lock(k,n)));
+ let drag=null;
+ const dragTo=ev=>{const q=g.coords(ev);const low=c.ylim[0],inc=c.dy/20,n=clamp(Number((low+Math.round((q.y-low)/inc)*inc).toPrecision(8)),...c.ylim);lock(drag,n);inputs[drag].value=String(n);};
+ g.g.addEventListener('pointerdown',e=>{const q=g.coords(e);drag=(q.x<(c.xlim[0]+c.xlim[1])/2)?0:1;g.g.setPointerCapture(e.pointerId);dragTo(e)});
+ g.g.addEventListener('pointermove',e=>{if(drag!==null&&e.pointerType!=='touch')dragTo(e)});
+ g.g.addEventListener('pointerup',()=>{drag=null});g.g.addEventListener('pointercancel',()=>{drag=null});
+ printTable(p,c);
+ action(p,'Use this line',()=>goto(2));
+}
+function stagePoints(p,c,r){
+ init(c,r);
+ elem(p,'p','Set points A and B at two separated positions on your line. They are not required to be measured data points. Tap the graph to move A then B, or set their horizontal coordinates below.');
+ const g=graph(p,c,r,'points','Your best-fit line and two points on it, with horizontal and vertical gradient-triangle sides.');
+ const controls=elem(p,'div',undefined,'controls');
+ const coord=elem(p,'p',undefined,'coordinates');coord.setAttribute('aria-live','polite');
+ const update=()=>{g.draw();const a=pair(c,r);coord.textContent=`A (${f(a[0][0],4)} ${c.ux}, ${f(a[0][1],4)} ${c.uy}) · B (${f(a[1][0],4)} ${c.ux}, ${f(a[1][1],4)} ${c.uy})`;save();};
+ const fields=[0,1].map(k=>axisTune(controls,(k?'B':'A')+' horizontal value / '+c.ux,Number(r.points[k].toPrecision(8)),...c.xlim,c.dx/20,n=>{r.points[k]=n;update()}));
+ let next=0;
+ g.g.addEventListener('click',e=>{const q=g.coords(e),low=c.xlim[0],inc=c.dx/20,n=clamp(Number((low+Math.round((q.x-low)/inc)*inc).toPrecision(8)),...c.xlim);r.points[next]=n;fields[next].value=String(n);next=1-next;update()});
+ update();
+ const msg=showMessage(p,'');
+ action(p,'Calculate from these points',()=>{if(Math.abs(r.points[1]-r.points[0])<(c.xlim[1]-c.xlim[0])*.001){msg.textContent='A and B need different horizontal values so you can calculate a gradient.';return;}if(c.guided&&!spanOK(c,r)&&!msg.textContent){msg.textContent='These points cover at most half of the drawn line. Move them apart for a more reliable gradient, or continue with your current choice.';return;}goto(3)});
+}
+function stageCalculate(p,c,r){
+ const a=pair(c,r);
+ p.classList.add('calculation-panel');
+ const reading=elem(p,'div',undefined,'reading-block');
+ elem(reading,'p','Points on your line','reading-title');
+ const coordinates=elem(reading,'div',undefined,'coordinate-pair');
+ for(const [i,point] of a.entries()){
+  const chip=elem(coordinates,'div',undefined,'coordinate-chip');
+  elem(chip,'strong',i===0?'A':'B');
+  elem(chip,'span',`(${f(point[0],4)} ${c.ux}, ${f(point[1],4)} ${c.uy})`);
+ }
+ if(c.guided){
+  const det=elem(p,'details',undefined,'calculation-reminder');elem(det,'summary','Show a calculation reminder');
+  elem(det,'p','Gradient = vertical change ÷ horizontal change. Calculate the intercept using the gradient and the coordinates of either point. If the horizontal axis starts above zero, the left edge of the graph is not the intercept.');
+ }
+ const fields=elem(p,'div',undefined,'calculation-fields');
+ uiInput(fields,'Gradient',r.m,{},v=>{r.m=v;save()});
+ uiInput(fields,'Vertical intercept / '+c.uy,r.c,{},v=>{r.c=v;save()});
+ const u=elem(fields,'label',undefined,'field');elem(u,'span','Unit of your gradient','field-label');
+ const sel=elem(u,'select');const opts=c.units.map((x,i)=>[x,String(i)]);
+ if(active===1)opts.push(opts.shift());else if(active===2)opts.unshift(opts.pop());
+ [['Select a unit',''],...opts].forEach(([label,k])=>{const o=elem(sel,'option',label);o.value=k});sel.value=r.unit;
+ sel.addEventListener('change',()=>{r.unit=sel.value;save()});
+ const label=elem(p,'label',undefined,'field equation-field');
+ elem(label,'span','Write your equation in '+c.y+' and '+c.x+' (not just y and x).','field-label');
+ const eq=elem(label,'textarea');eq.value=r.equation;
+ eq.addEventListener('input',()=>{r.equation=eq.value;save()});
+ const msg=showMessage(p,'');
+ action(p,'Review my work',()=>{if(!Number.isFinite(value(r.m))||!Number.isFinite(value(r.c))||r.unit===''||!r.equation.trim()){msg.textContent='Enter a numerical gradient and intercept, select the gradient unit and attempt the equation.';return;}goto(4)}).classList.add('calculation-actions');
+}
+function compare(n,wanted,span){return Math.abs(n-wanted)<=Math.max(.028*Math.abs(wanted),.005*span)};
+function equation(c,m){const side=m.c>=0?' + ':' − ';return '<i>'+c.y+'</i> = ('+f(m.m)+' '+c.units[0]+') <i>'+c.x+'</i>'+side+f(Math.abs(m.c))+' '+c.uy;}
+function review(p,c,r){
+ const a=model(c,r),b=ref(c);
+ const aok=r.out===c.out;
+ showMessage(p,aok?(c.out<0?'Anomaly check: no clear anomaly.':'Anomaly check: you found the reading that breaks the pattern.'):(c.out<0?'Anomaly check: none of these readings is clearly anomalous.':'Anomaly check: recheck point '+(c.out+1)+' against the overall pattern.'),aok);
+ const fit=fitReview(c,r);
+ showMessage(p,fit?'Line check: your slope and the middle of your line are consistent with the data.':'Line check: compare your solid line with the dashed reference. Check the slope and the balance of the remaining points.',fit);
+ graph(p,c,r,'review','Solid green is your line. Dashed blue is one acceptable reference line. Blue dots A and B mark your gradient points.');
+ elem(p,'p','Solid green: your line. Dashed blue: one acceptable reference fit.','muted');
+ showMessage(p,spanOK(c,r)?'Gradient triangle: your two points span more than half of the line.':'Gradient triangle: use points more than half the length of the line apart to reduce read-off error.',spanOK(c,r));
+ const mOK=compare(value(r.m),a.m,Math.abs(b.m)), cOK=compare(value(r.c),a.c,c.ylim[1]-c.ylim[0]), uOK=r.unit==='0';
+ showMessage(p,'Gradient from your line: '+f(a.m)+' '+c.units[0]+(mOK?' · your calculation agrees.':' · check your signed rise divided by run.'),mOK);
+ showMessage(p,'Vertical intercept from your line: '+f(a.c)+' '+c.uy+(cOK?' · your calculation agrees.':' · use the intercept at zero horizontal value, even if zero is off the graph.'),cOK);
+ showMessage(p,uOK?'Gradient unit: correct.':'Gradient unit: use vertical-axis units divided by horizontal-axis units ('+c.units[0]+').',uOK);
+ const detail=elem(p,'details');elem(detail,'summary','Compare equations (self-check)');
+ elem(detail,'h3','Your equation');elem(detail,'p',r.equation);
+ elem(detail,'h3','Equation for your chosen line');elem(detail,'p',equation(c,a),undefined,true);
+ elem(detail,'h3','One equation matching the reference fit');elem(detail,'p',equation(c,b),undefined,true);
+ elem(detail,'p',c.meaning,undefined,true);
+ elem(detail,'p','Check the experimental variables, the sign and units of the gradient, and the intercept. Your written equation is not automatically marked. A different well-fitted line can give slightly different numbers.');
+ const bar=elem(p,'div',undefined,'bar');
+ btn(bar,'Back to my calculation',()=>goto(3));btn(bar,'Choose another practical',()=>{active=-1;render(true)},'primary');
+}
+function render(focus=false){
+ page.replaceChildren();
+ let h;
+ if(active<0){h=menu();}
+ else{
+  const r=local(),c=CASES[active],top=elem(page,'div',undefined,'nav');
+  btn(top,'Practical menu',()=>{active=-1;render(true)});
+  elem(top,'span',step<4?`Step ${step+1} of 4`:'Review','kicker');
+  elem(page,'p',c.sub,'kicker');
+  h=elem(page,'h1',c.title,'case-title');h.tabIndex=-1;
+  elem(page,'p',c.intro,'muted case-intro',true);
+  const p=elem(page,'section',undefined,'panel');elem(p,'h2',stages[step]||'Review your choices');
+  [stageAnomaly,stageFit,stagePoints,stageCalculate,review][step](p,c,r);
+  const foot=elem(page,'footer',undefined,'foot');
+  link(foot,'Back to Almost Right','almost-right-as-physics-revision.html');elem(foot,'span',' · Original practice, not a Cambridge mark.');
+ }
+ if(focus)h.focus();
+}
+render();
+})();
+
+</script>
+</body></html>

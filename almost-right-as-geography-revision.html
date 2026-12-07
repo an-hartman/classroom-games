@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Almost Right</title>
+<meta name="description" content="Spot, explain and repair common AS exam mistakes.">
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#24251e;background:#f6f1d7;--paper:#fffcef;--ink:#24251e;--muted:#565549;--line:#d9d2b5;--accent:#26473d;--soft:#e7eee0;--warn:#f8e3db;--error:#742c22;--radius:16px}body[data-code="9701"]{--accent:#4c3467;--soft:#eee6f4}*{box-sizing:border-box}body{margin:0;line-height:1.53}button,textarea,input{font:inherit}a{color:var(--accent);text-underline-offset:.2em}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3c67bb;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.022em}h1{font-size:clamp(2rem,6vw,3.45rem)}h2{font-size:clamp(1.35rem,4vw,1.75rem)}h3{font-size:1.16rem}.shell{width:min(100% - 40px,920px);margin-inline:auto}.mast{border-bottom:1px solid var(--line);background:#faf5df}.bar,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar{padding:14px 0}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink)}.logo{display:grid;place-items:center;background:var(--accent);color:white;width:35px;height:35px;border-radius:8px;font-size:.88rem;letter-spacing:.06em}.subject,.eyebrow,.meta{font-size:.875rem;font-weight:700}.subject,.meta{color:var(--muted)}.eyebrow{color:var(--accent);letter-spacing:.095em;text-transform:uppercase}.foot{font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding:18px 0 28px}.skip{position:absolute;left:12px;top:-60px;background:white;padding:8px;z-index:3}.skip:focus{top:8px}main{min-height:56vh}.hero{padding:42px 0 25px;display:grid;gap:10px}.lede{font-size:1.06rem;max-width:63ch;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 20px}.card,.mixed,.resume,.work,.result,.source{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.card{min-width:0;padding:19px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.card p,.mixed p{color:var(--muted)}.card .meta{margin-top:auto}.mixed,.resume{padding:17px 19px;margin:15px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.mixed h2,.resume h2{margin-bottom:4px}.btn{min-height:44px;padding:9px 15px;background:var(--accent);color:white;border:1px solid var(--accent);border-radius:9px;font-weight:700;line-height:1.3;text-align:center}.btn.secondary{background:transparent;color:var(--accent);border-color:var(--line)}.btn.tertiary{background:transparent;color:var(--ink);border-color:transparent;text-decoration:underline;text-underline-offset:.2em}.btn:disabled{opacity:.48;cursor:not-allowed}.links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.flow{width:min(100%,720px);margin:26px auto 0}.flow-top{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:0 0 6px}.flow-top .btn{padding-left:0;text-align:left;min-height:38px;text-decoration:none}.track{display:block;border:0;border-radius:20px;width:100%;height:7px;margin-bottom:15px;appearance:none;overflow:hidden;background:#e5dec2;accent-color:var(--accent)}progress::-webkit-progress-bar{background:#e5dec2}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.work,.result,.source{padding:clamp(15px,4vw,28px);overflow-wrap:anywhere}.work h1,.result h1,.source h1{font-size:clamp(1.55rem,4.8vw,2.35rem);margin:5px 0 13px}.prompt,.student,.model,.plain{white-space:pre-line}.student{margin:16px 0 18px;padding:13px 15px;background:var(--soft);border-radius:9px}.student .meta{display:block;margin-bottom:3px;color:var(--accent)}fieldset{border:0;margin:0;padding:0;min-inline-size:0}legend{font-weight:700;margin:0 0 9px;padding:0}.choice{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:11px 13px;cursor:pointer;min-height:47px}.choice:has(input:checked){background:var(--soft);border-color:var(--accent)}input[type=radio]{accent-color:var(--accent);width:17px;height:17px;margin:4px 0 0}.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}.validate{color:var(--error);font-weight:700;margin-top:8px}.feedback{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:13px 15px}.feedback.miss{background:var(--warn);color:#3a2823}.feedback .status{font-weight:800;display:block;margin-bottom:4px}.feedback.miss .status{color:var(--error)}.feedback h3{margin:10px 0 5px}.write{display:grid;gap:6px;margin-top:12px}.write textarea{display:block;width:100%;resize:vertical;min-height:76px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:9px 11px;color:var(--ink)}.write label{font-weight:700}.reference{display:block;font-size:.875rem;margin-top:10px}.datatable{max-width:100%;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:.94rem;text-align:left}th,td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1ead0}tbody tr:last-child td{border-bottom:0}.chart{margin:14px 0;color:var(--ink)}.chart svg{width:min(100%,560px);height:auto;display:block}.chart summary{margin-top:8px;font-size:.9rem}.graphkey{display:flex;gap:8px 17px;flex-wrap:wrap;font-size:.9rem}.sample{display:inline-block;width:21px;height:0;vertical-align:middle;border-top:3px solid;margin-right:5px}.statistics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.stat{border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--muted);text-align:center;font-size:.9rem}.stat strong{font-size:1.55rem;display:block;color:var(--ink)}details.review{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}.review .feedback{margin:8px 0 1px}.source ul{padding-left:1.2rem}.source li{margin:.5em 0}.stat,.btn,.choice{touch-action:manipulation}@media(max-width:700px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr;gap:7px}.card .btn{justify-self:start}.hero{padding-top:26px}}@media(max-width:410px){.shell{width:calc(100% - 24px)}.bar{gap:8px}.brand{gap:6px}.logo{width:29px;height:29px}.subject{font-size:.81rem}.flow{margin-top:16px}.card,.mixed,.resume{padding:15px}.flow-top{align-items:baseline}.choice{padding:9px}.statistics{gap:4px}.stat{padding:8px 3px}.stat strong{font-size:1.3rem}}@media(prefers-reduced-motion:no-preference){.btn:hover:not(:disabled){filter:brightness(.91)}.choice:hover{border-color:var(--accent)}}@media print{.mast,.foot,.actions,.flow-top,.track{display:none}.work,.result{border:0}}
+.work fieldset{margin-top:14px}.chart{margin-inline:0}.chart figcaption{margin-bottom:3px}.chart svg text{font-family:Arial,Helvetica,sans-serif}@media(max-width:440px){.chart svg text{font-size:17px}}
+
+</style>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to activity</a>
+<header class="mast"><div class="shell bar"><a class="brand" href="almost-right-as-geography-revision.html" id="home-link"><span class="logo" aria-hidden="true">AR</span><span>Almost Right</span></a><span id="subject-tag" class="subject"></span></div></header><nav aria-label="Back links" style="max-width:960px;margin:0 auto;padding:.45rem 1rem;font:inherit"><a href="almost-right-as-geography.html">Back to subject</a> · <a href="games.html">Classroom Games</a></nav>
+<main id="main" class="shell" aria-label="Revision activity"><p>Loading the question bank…</p><noscript><p>Enable JavaScript to start the activity.</p></noscript></main>
+<footer class="shell foot"><span>Independent revision practice. Not affiliated with Cambridge.</span><span>Progress stays in this browser.</span></footer>
+<script>
+(() => {
+  'use strict';
+  const archive = 'https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9696_';
+  const er = (series, variant, p) => ({label: 'Cambridge examiner report · ' + variant + ' · PDF p. ' + p, url: archive + series + '_er.pdf#page=' + p});
+  const s = {
+    map:er('s23','June 2023 /22',19), layer:er('s22','June 2022 /11',2),
+    axis:er('w21','Nov 2021 /23',20), percent:er('w23','Nov 2023 /21',11),
+    compare:er('w23','Nov 2023 /13',9), photo:er('w23','Nov 2023 /22',15),
+    erosion:er('s23','June 2023 /11',2), annual:er('w23','Nov 2023 /13',10),
+    rain:er('w23','Nov 2023 /11',2), basin:er('w23','Nov 2023 /12',5),
+    rock:er('s23','June 2023 /11',4), migration:er('s23','June 2023 /21',16),
+    place:er('s23','June 2023 /22',18), flood:er('s23','June 2023 /11',3),
+    urban:er('w23','Nov 2023 /23',19), judgement:er('s23','June 2023 /12',5),
+    atmosphere:{label:'Cambridge examiner report · June 2026 /11',url:'https://dynamicpapers.com/paper/2015/09/9696_s26_er/'},
+    water:{label:'2027 specimen P2 Q2 · format evidence, not candidate error data',url:'https://www.cambridgeinternational.org/Images/718373-2027-specimen-paper-2.pdf#page=4'},
+    scheme:{label:'2027 specimen P2 Q5 · format evidence, not candidate error data',url:'https://www.cambridgeinternational.org/Images/718373-2027-specimen-paper-2.pdf#page=8'}
+  };
+  const refs = {
+    lourens:{label:'City of Cape Town · Lourens River Flood Alleviation Project',url:'https://www.capetown.gov.za/media-and-news/lourens-river-flood-alleviation-project-progressing-well-ahead-of-winter-rains/'},
+    bypass:{label:'City of Cape Town · Mayor’s infrastructure report, p. 40',url:'https://www.capetown.gov.za/media/s3hh2amr/cct_mayors_infrastructure_report_2023.pdf#page=40'},
+    taps:{label:'Singapore Ministry of Sustainability and the Environment · Water',url:'https://www.mse.gov.sg/policies/water/'},
+    buses:{label:'MyCiTi · published route map',url:'https://www.myciti.org.za/en/routes-stops/route-stop-station-map/'}
+  };
+  const tbl = (headers, rows) => ({headers,rows});
+  const chart = (x, series, yLabel, yMax, headers, rows) => ({chart:{x,series,yLabel,yMax},headers,rows});
+  const cases = [];
+  const add = (id,pack,mode,paper,topic,prompt,student,choices,correct,why,repair,source=null,exhibit,reference,question='What is the best diagnosis of this answer?') =>
+    cases.push({id,pack,mode,paper,topic,prompt,student,question,choices,correct,why,repair,source,...(exhibit&&{exhibit}),...(reference&&{reference})});
+
+  add('r-map-overview','read','guided','P2','4 Population and migration',
+    'Fig. 1 is a fictional map summary at 1:50 000. Describe the distribution of the four towns in relation to the main river.',
+    'Alder, Bracken, Cedar and Drift are the four towns.',
+    ['It needs every town’s population.', 'It lists places but gives no overall distribution.', 'It should explain why the towns grew.'],1,
+    'A place-name list locates nothing relative to the river. At this scale, 1 cm represents 0.5 km.',
+    'Three of the four towns cluster within 1 km of the river; Drift is the exception, 4 km away.',s.map,
+    tbl(['Town','Map distance from river'],[['Alder','1 cm'],['Bracken','2 cm'],['Cedar','1.5 cm'],['Drift','8 cm']]));
+  add('r-map-scale','read','guided','P1','1 Hydrology, river processes and hazards',
+    'On a fictional 1:25 000 survey map, measure the straight-line distance to a flood shelter. The measured map distance is 6.4 cm.',
+    'The shelter is 16 km away.',
+    ['Correct as written.', '6.4 cm is 640 m because the scale denominator is expressed in metres.', 'The cm-to-km conversion is out by a factor of ten.'],2,
+    'Each centimetre represents 250 m. Multiplying 6.4 by 250 gives 1600 m.',
+    'The shelter is 1.6 km away in a straight line. A route along streets could be longer.',s.map);
+  add('r-radiation','read','guided','P1','2 Atmospheric processes and global climate change',
+    'Describe the spatial pattern of incoming shortwave radiation across these fictional annual mean latitude bands.',
+    'Incoming radiation declines from 260 W m⁻² at 0° to 175 W m⁻² at 65°N.',
+    ['The answer uses the outgoing longwave column.', 'It should explain the Earth’s axial tilt instead.', 'A trend cannot be described with any figures.'],0,
+    'The figures are valid values, but for the wrong series. The question asks for incoming radiation across space, not change through time.',
+    'Incoming shortwave falls polewards, from 400 W m⁻² at 0° to 195 W m⁻² at 65°N.',s.layer,
+    tbl(['Latitude','Incoming shortwave / W m⁻²','Outgoing longwave / W m⁻²'],[['0°','400','260'],['35°N','315','232'],['65°N','195','175']]));
+  add('r-dual-axis','read','guided','P2','4 Population and migration',
+    'The fictional graph has two vertical axes. Assess the student’s reading of the crossing lines.',
+    'The migrant share line overtook the total population line in 2020, proving most people were migrants.',
+    ['A crossing is meaningful because both series rise.', 'One axis is in millions and the other is in percent; the visual crossing does not compare magnitudes.', 'The only problem is that population was falling.'],1,
+    'The axes have different units. A visual crossing can move if you rescale an axis. In 2020, a 12% share is well below half.',
+    'Population grew from 5.0 to 5.8 million while the migrant share rose from 8% to 12%.',s.axis,
+    tbl(['Year','Left axis: population / millions','Right axis: migrant share / %'],[['2010','5.0','8'],['2020','5.8','12']]));
+  add('r-percent','read','guided','P2','6 Urban areas and management',
+    'Calculate the percentage change in households served by a fictional recycling scheme between Year 1 and Year 2.',
+    'The increase was 25%: 20 ÷ 80 × 100.',
+    ['Use the change as the denominator.', 'Subtract the values but keep the unit as percent.', 'Use the Year 1 value as the denominator.'],2,
+    'The student correctly found the increase (20 thousand) but compared it with the final value instead of the initial value.',
+    'Percentage increase = (80 − 60) ÷ 60 × 100 = 33.3%.',s.percent,
+    tbl(['Year','Households served / thousand'],[['1','60'],['2','80']]));
+  add('r-compare-sector','read','guided','P2','5 Water resources and management',
+    'Compare the sectoral shares of water withdrawals in fictional countries A and B.',
+    'A: 70% agriculture, 15% domestic, 15% industry. B: 35% agriculture, 15% domestic, 50% industry.',
+    ['It reproduces both lists without directly comparing matching sectors.', 'It must calculate the two countries’ absolute withdrawals.', 'It must explain why the countries use water differently.'],0,
+    'The numbers are accurate but ‘compare’ calls for explicit similarities and differences for the same categories.',
+    'Agriculture takes twice the share in A as in B (70% vs 35%); industry takes a larger share in B (50% vs 15%); the domestic shares are equal at 15%.',s.water,
+    tbl(['Sector','A / %','B / %'],[['Agriculture','70','35'],['Domestic','15','15'],['Industry','15','50']]));
+  add('r-pop-total','read','guided','P2','5 Water resources and management',
+    'Use this fictional dataset to calculate which city withdraws more domestic water per day overall.',
+    'Seaford withdraws more overall because 160 is higher than 100.',
+    ['Correct as written.', 'Multiply litres per person per day by each city’s population.', 'Divide each per-person figure by the city population.'],1,
+    'The higher value per person does not guarantee the higher total. Multiply by the population, expressed in people.',
+    'Seaford: 160 × 500 000 = 80 million L/day. Marshport: 100 × 1 200 000 = 120 million L/day. Marshport withdraws more overall.',s.water,
+    tbl(['City','Population / million','Domestic water / L per person per day'],[['Seaford','0.5','160'],['Marshport','1.2','100']]));
+  add('r-photo-inference','read','guided','P2','6 Urban areas and management',
+    'Fictional photo description: closely spaced low-rise homes line a narrow unpaved lane. Suggest one difficulty for emergency access, using the visible evidence.',
+    'The photo shows this neighbourhood has very high crime, so ambulances do not come.',
+    ['The answer should state the actual ambulance frequency.', 'The answer should explain the causes of unemployment.', 'The claim about crime and ambulance attendance is not visible or supported.'],2,
+    'The lane’s width supports an access inference. Neither crime levels nor the actual ambulance service is visible.',
+    'The narrow lane may restrict large emergency vehicles, making it harder to reach homes quickly.',s.photo);
+  add('r-annual','read','guided','P1','1 Hydrology, river processes and hazards',
+    'Fig. 1 gives mean monthly river discharge at a fictional Cape river station. Describe the seasonal pattern.',
+    'The peak rainfall is in July, followed three hours later by flood peak discharge.',
+    ['This is a seasonal discharge record, not a storm hydrograph with rainfall.', 'Lag time must be counted in days here, rather than hours.', 'July is the falling limb of the graph.'],0,
+    'Axes and timescale decide what the resource can show: mean discharge across months is neither a single storm nor a rainfall series.',
+    'Mean discharge rises from 6 m³ s⁻¹ in January to a July maximum of 30 m³ s⁻¹, then drops to 12 m³ s⁻¹ by October.',s.annual,
+    chart(['Jan','Apr','Jul','Oct'],[{name:'Mean discharge',values:[6,10,30,12]}],'Discharge / m³ s⁻¹',35,['Month','Discharge / m³ s⁻¹'],[['Jan','6'],['Apr','10'],['Jul','30'],['Oct','12']]));
+  add('r-age-compare','read','guided','P2','4 Population and migration',
+    'Compare the age structure of two fictional populations. Values are percentages of each population.',
+    'A has a larger child share than B (34% versus 19%), but B has a larger share aged 65+ (23% versus 8%).',
+    ['It must first establish which country has more children in total.', 'Correct as written.', 'It should explain policy causes before making a comparison.'],1,
+    'The response pairs the same categories and correctly treats them as population shares. It makes no unsupported claim about totals.',
+    'Keep this comparison. If asked about dependants, add up the groups outside the working-age category; don’t assume the percentage is their absolute number.',s.compare,
+    tbl(['Age','A / %','B / %'],[['0–14','34','19'],['15–64','58','58'],['65+','8','23']]));
+  add('r-exposure','read','guided','P1','1 Hydrology, river processes and hazards',
+    'A fictional hazard map shows the same flood-depth band at two sites. Explain why Site East could suffer more damage, using the table.',
+    'East is more dangerous because the map shows the water is deeper there.',
+    ['Correct: more people means higher water.', 'Housing materials prove the loss amount.', 'The mapped depth band is the same; more homes are exposed at East.'],2,
+    'The hazard category is the same at both sites. More occupied homes are exposed at East. Building materials and actual losses are not shown.',
+    'East and West are both in the 0.5–1.0 m depth band, but more occupied homes are exposed at East. Water could therefore damage more households there.',null,
+    tbl(['Site','Modelled depth','Occupied homes in band'],[['East','0.5–1.0 m','88'],['West','0.5–1.0 m','14']]));
+  add('r-rate','read','guided','P2','6 Urban areas and management',
+    'Describe the change in the percentage of residents using a fictional bus corridor from 2015 to 2025.',
+    'It increased by 12 percentage points, from 20% to 32%.',
+    ['Correct as written.', 'The answer should say 12% relative growth instead.', 'Percentage points are only used for declining rates.'],0,
+    'Subtracting two percentages gives a difference in percentage points. Relative percentage increase would instead divide 12 by the original 20.',
+    'The share increased by 12 percentage points (a 60% rise relative to the initial share).',s.percent,
+    tbl(['Year','Bus share / %'],[['2015','20'],['2020','25'],['2025','32']]));
+  add('r-fresh-grid','read','quiz','P1','1 Hydrology, river processes and hazards',
+    'Fig. 2 is a fictional 1:50 000 extract. Each adjacent grid line represents 1 km on the ground. Interpret the student’s comparison.',
+    'Shelter A is further from the river because its six-figure grid reference has larger numbers than Shelter B’s.',
+    ['The coordinates directly supply river distance.', 'Grid references locate the shelters but do not measure distance to the river.', 'Distances must always be calculated from the south-west map corner.'],1,
+    'Grid references locate two points relative to the grid. Neither coordinate directly measures a point’s distance from a separate river.',
+    'Measure each shelter’s distance to the nearest point on the river using the map scale. Then state which is farther and by how much.',s.map);
+  add('r-fresh-temperature','read','quiz','P1','2 Atmospheric processes and global climate change',
+    'A fictional weather station reports mean daytime maxima and overnight minima. Describe the weekday pattern in overnight minima.',
+    'Overnight minima drop by 4 °C from Monday to Friday.',
+    ['Correct as written.', 'It is impossible to compare temperatures measured on different days.', 'The direction and size came from reading daytime maxima instead.'],2,
+    'The minima are the second series. They rise from 8 to 12 °C rather than falling.',
+    'Overnight minimum temperatures rose by 4 °C, from 8 °C on Monday to 12 °C on Friday.',s.layer,
+    chart(['Mon','Wed','Fri'],[{name:'Daytime maxima',values:[26,24,22]},{name:'Overnight minima',values:[8,10,12]}],'Temperature / °C',30,['Day','Max / °C','Min / °C'],[['Mon','26','8'],['Wed','24','10'],['Fri','22','12']]));
+  add('r-fresh-denominator','read','quiz','P2','4 Population and migration',
+    'A fictional district has 24 000 people aged 0–14, 60 000 aged 15–64 and 12 000 aged 65+. Calculate the ratio of dependants to working-age people, per 100 working-age people.',
+    '37.5 dependants per 100 working-age people.',
+    ['The denominator should be the working-age group, not the whole population.', 'Only children count as dependants in this calculation.', 'The denominator must be the number of dependants.'],0,
+    'The student divided 36 000 dependants by the total 96 000. That gives the dependent share of the total, not the dependency ratio.',
+    '(24 000 + 12 000) ÷ 60 000 × 100 = 60 dependants per 100 working-age people.',s.percent);
+  add('r-fresh-water','read','quiz','P2','5 Water resources and management',
+    'A fictional region groups water withdrawal into agriculture and all other uses. Which group withdraws more water overall across both districts?',
+    'Agriculture withdraws the most overall because its average share across the two districts is 55%.',
+    ['Correct: sector shares can always be averaged without weights.', 'District percentages must be converted to volumes because district totals differ.', 'Only the smaller district needs to be counted.'],1,
+    'The district withdrawing 1000 ML/day contributes ten times as much water as the smaller district. Averaging shares gives the districts equal weight.',
+    'Agriculture: 80 + 300 = 380 ML/day. Other uses: 20 + 700 = 720 ML/day. Other uses account for more.',s.water,
+    tbl(['District','All sectors / ML day⁻¹','Agriculture / %','Other uses / %'],[['Upland','100','80','20'],['Coastal','1000','30','70']]));
+  add('r-fresh-residential','read','quiz','P2','6 Urban areas and management',
+    'Fictional street-photo description: single-storey detached houses have large gardens, wide verges and no visible bus stop. Suggest one visible feature consistent with low housing density.',
+    'Large gardens and detached buildings leave more land between homes, consistent with fewer homes per hectare.',
+    ['The answer should identify household incomes from the gardens.', 'It draws an unsupported conclusion about bus usage.', 'Correct as written.'],2,
+    'The inference follows from the visible layout and is appropriately qualified. A precise density would require counting and measuring.',
+    'Keep the link between larger individual plots and lower density; do not infer income or mode share without other data.',s.photo);
+  add('r-fresh-lag','read','quiz','P1','1 Hydrology, river processes and hazards',
+    'Read the fictional storm data. Give the lag time from peak rainfall to peak discharge.',
+    'Lag time is 5 hours: from rainfall starting at noon until peak discharge.',
+    ['Use the two peaks, not the start of rainfall.', 'Use the last hour with any rainfall.', 'Correct as written.'],0,
+    'The question specifies a peak-to-peak interval, so the first time must be 14:00.',
+    'Lag time = 17:00 − 14:00 = 3 hours.',s.annual,
+    tbl(['Event','Time'],[['Rain begins','12:00'],['Rainfall peaks','14:00'],['Rain ends','16:00'],['Discharge peaks','17:00']]));
+
+  add('m-fine','mechanism','guided','P1','1 Hydrology, river processes and hazards',
+    'Explain why a bed of settled clay may require faster flow to start eroding than loose medium sand.',
+    'Clay needs faster flow because its particles are larger and therefore heavier than sand.',
+    ['Correct: clay is the coarser material.', 'Clay particles are finer; cohesion can make a clay bed harder to erode.', 'Fine sediment always needs faster flow to remain in suspension.'],1,
+    'Erosion and continued transport are different thresholds. Once detached, fine particles may remain suspended at low flow velocity.',
+    'Clay particles are finer than sand, but their cohesion can require stronger flow to detach them from the bed.',s.erosion);
+  add('m-same-storm','mechanism','guided','P1','1 Hydrology, river processes and hazards',
+    'Two fictional basins get the same storm. Basin A has permeable soils; B has mostly sealed surfaces. Suggest why B peaks sooner.',
+    'B received heavier rain, so its peak came sooner.',
+    ['The rainfall pattern should be treated as different despite the question.', 'It is enough to say that B peaks sooner.', 'Rainfall is held constant; explain the different routes the water takes.'],2,
+    'The given control rules out higher rainfall. Impermeable surfaces restrict infiltration, speeding water transfer to the channel.',
+    'More of B’s rainfall flows rapidly over ground or through storm drains, so discharge reaches its peak sooner.',s.rain);
+  add('m-shape','mechanism','guided','P1','1 Hydrology, river processes and hazards',
+    'Two fictional catchments have the same area, relief and land use. C is compact and D is elongated. Explain why C may have a sharper peak.',
+    'C is larger, so there is more rain to put into the channel.',
+    ['Area is equal; compactness can make tributary flows reach the outlet closer together.', 'Compact basins always receive more intense rain.', 'An elongated basin guarantees faster flow at every point.'],0,
+    'Shape and area are distinct. Tributary water arriving around the same time can increase peak discharge at the outlet.',
+    'In the more compact basin, shorter and more similar travel times may bring tributary flows together, producing a sharper peak.',s.basin);
+  add('m-weathering','mechanism','guided','P1','3 Earth processes and mass movements',
+    'Explain why joints in a limestone outcrop can widen after repeated contact with slightly acidic rainwater.',
+    'Rain hydrolyses the feldspar in the limestone to clay, widening the joints.',
+    ['It confuses joint width with slope angle.', 'It gives hydrolysis of feldspar, not dissolution of calcium carbonate in the given rock.', 'It correctly identifies the main chemical process in limestone.'],1,
+    'Feldspar hydrolysis suits a feldspar-rich rock, not the dominant carbonate mineral in limestone.',
+    'Rainwater containing dissolved carbon dioxide forms weak carbonic acid, which dissolves calcium carbonate along joints and widens them.',s.rock);
+  add('m-movement','mechanism','guided','P1','3 Earth processes and mass movements',
+    'Explain how prolonged rain can trigger a slide in a fictional slope of loose, saturated sediment.',
+    'Rain makes the slope heavier, and slides always happen as soon as the slope becomes wet.',
+    ['Only the slope angle can affect a landslide.', 'The answer is fully correct whenever rainfall occurs.', 'Added weight may matter, but higher pore-water pressure reduces resistance and failure is conditional.'],2,
+    'Rainwater pressure in pores can reduce effective stress and frictional resistance. Added water may also add weight. Failure depends on the balance of driving and resisting forces.',
+    'Prolonged rain raises pore-water pressure, reducing frictional resistance. The slope can fail if the downslope driving force exceeds the remaining resistance.',null);
+  add('m-boundary','mechanism','guided','P1','3 Earth processes and mass movements',
+    'A fictional cross-section shows oceanic lithosphere moving towards continental lithosphere, with a trench and a volcanic arc. Explain the arc.',
+    'The plates pull apart, the continent sinks into the mantle, and lava comes up through the new gap.',
+    ['It describes divergence. At this convergent margin, oceanic lithosphere subducts and promotes melting in the mantle wedge.', 'It only needs to swap the words trench and arc.', 'The continent sinks because it is denser than the oceanic plate.'],0,
+    'The direction is convergent. As oceanic lithosphere descends, it releases fluids, promoting partial melting in the mantle above it.',
+    'Oceanic lithosphere subducts; fluids from the slab lower the melting point of mantle above it. Magma can rise through the overriding plate and build a volcanic arc.',null);
+  add('m-greenhouse','mechanism','guided','P1','2 Atmospheric processes and global climate change',
+    'Explain how higher greenhouse-gas concentrations change the atmosphere’s energy budget.',
+    'Rising temperatures will make coastal homes more vulnerable to flooding.',
+    ['The coastal example fully explains the atmospheric energy transfer.', 'It gives a consequence for people, not how atmospheric energy transfers change.', 'The main correction is that flooding is never linked to climate change.'],1,
+    'A real downstream consequence does not answer a question about the energy-budget mechanism.',
+    'Higher greenhouse-gas concentrations increase absorption and re-emission of outgoing terrestrial longwave radiation. Initially less energy escapes to space overall, causing warming until energy balance is restored at a higher temperature.',s.atmosphere);
+  add('m-rain-shadow','mechanism','guided','P1','2 Atmospheric processes and global climate change',
+    'Explain why the leeward side of a fictional mountain ridge is usually drier under persistent moist onshore winds.',
+    'On the leeward side the air sinks and cools, so it cannot form clouds.',
+    ['Cooling always lowers relative humidity.', 'The windward air cannot rise over a mountain.', 'Descending air generally compresses and warms, reducing relative humidity.'],2,
+    'Rising windward air expands and cools, encouraging condensation. Descending leeward air compresses and warms; relative humidity falls if moisture is unchanged.',
+    'Moist air rises and loses some moisture on the windward slope. It then descends and warms on the lee side, making condensation less likely.',null);
+  add('m-meander','mechanism','guided','P1','1 Hydrology, river processes and hazards',
+    'Explain why a point bar develops on the inside of a meander bend.',
+    'Flow near the inner bank is typically slower, so sediment is deposited there and builds a point bar.',
+    ['Correct as written.', 'The inside is always the fastest part of the channel.', 'The explanation should replace deposition with hydraulic action.'],0,
+    'The answer links location, lower flow velocity, and net accumulation. It avoids treating all bends and discharges as identical.',
+    'Keep the link: slower flow has less capacity to carry sediment, so net deposition can build the point bar on the inside bend.',null);
+  add('m-water-demand','mechanism','guided','P2','5 Water resources and management',
+    'Explain why agricultural water withdrawals differ between two fictional districts growing the same crops. A is hotter and drier in the growing season; B gets frequent rain. Other factors are similar.',
+    'A uses more because it is hot and dry.',
+    ['Correct as a full mechanism.', 'Add the link between less effective rainfall, greater crop water deficit and irrigation demand.', 'Replace the explanation with a comparison of national populations.'],1,
+    'A given factor is not a mechanism. The answer must connect climate to an increased need for irrigation.',
+    'Higher evaporative demand and less rain leave more of the crop’s water requirement unmet in A, so farmers tend to withdraw more irrigation water for the same cultivated area.',s.water);
+  add('m-fresh-coarse','mechanism','quiz','P1','1 Hydrology, river processes and hazards',
+    'In a fictional flume, it takes faster flow to start moving loose cobbles than medium sand. Explain why.',
+    'Cobbles are larger but they are mainly harder to move because tiny gaps make the particles cohesive.',
+    ['The explanation applies to loose cobbles and needs no change.', 'Loss of coherence is not needed in any sediment erosion explanation.', 'The correct size contrast is paired with the wrong mechanism for loose cobbles.'],2,
+    'Mass, size and bed arrangement matter for loose coarse particles. Cohesion is a stronger explanation for consolidated clay than for loose cobbles.',
+    'Cobbles are heavier and may interlock on the bed, so a stronger flow is needed to roll or lift them than to move loose sand.',s.erosion);
+  add('m-fresh-pavement','mechanism','quiz','P1','1 Hydrology, river processes and hazards',
+    'Fictional before/after study: one neighbourhood adds permeable paving and storage basins. Comparable storms are assumed. Suggest one effect on the downstream hydrograph.',
+    'Peak discharge may fall because infiltration and temporary storage reduce simultaneous runoff into the river.',
+    ['Correct as written.', 'Peak discharge must rise if surface runoff is reduced.', 'It should claim that peak discharge will fall in every storm.'],0,
+    'The mechanism predicts a possible rather than guaranteed effect, holding the storm constant. Extreme storms or full storage can overwhelm measures.',
+    'Keep this explanation; the same mechanisms may also delay the peak if water arrives more slowly.',s.rain);
+  add('m-fresh-transform','mechanism','quiz','P1','3 Earth processes and mass movements',
+    'Explain why shallow earthquakes occur along a conservative plate boundary.',
+    'The plates move past each other, subduct, and earthquakes happen as one plate sinks.',
+    ['Subduction is required at all plate boundaries.', 'Keep the side-by-side movement; replace subduction with locking, stress build-up and slip.', 'Keep subduction and replace the earthquake depth with deep focus.'],1,
+    'At a conservative boundary plates primarily slide laterally past each other. Locked sections can suddenly slip as stress accumulates.',
+    'Plates move past each other. Friction can lock parts of the fault, so stress accumulates until a sudden slip releases energy as seismic waves.',null);
+  add('m-fresh-albedo','mechanism','quiz','P1','2 Atmospheric processes and global climate change',
+    'Explain one way reduced sea-ice cover can reinforce warming.',
+    'The dark ocean reflects more shortwave radiation than the ice, so more heat stays in the climate system.',
+    ['Dark water and light ice reflect identical proportions.', 'It must explain increased volcanism instead.', 'Reverse the reflectivity: dark water absorbs more of the incoming shortwave radiation.'],2,
+    'The darker ocean has lower albedo than bright ice. Reduced reflection means more energy is absorbed, not less.',
+    'Ice loss exposes darker ocean, which absorbs more shortwave energy. That additional energy can increase warming and promote more ice loss.',null);
+
+  add('j-lourens-specific','case','guided','P1','1 Hydrology, river processes and hazards',
+    'The City of Cape Town describes work on the Lourens River Flood Alleviation Project following serious floods affecting Somerset West and Strand. Explain one limit of using this announcement to judge the project.',
+    'It must be a complete success because Cape Town has spent money on flood protection.',
+    ['The place and action are relevant, but spending is not evidence of lower risk or fewer losses.', 'The case is irrelevant because flood management cannot be assessed at a local scale.', 'A City report can never offer any useful evidence.'],0,
+    'A named intervention is a useful start. Its intended purpose and the fact of spending, however, do not show how it performed under flood conditions.',
+    'The project shows Somerset West and Strand are being targeted, but success needs evidence such as inundation or losses in comparable events before and after the works.',s.flood,undefined,refs.lourens);
+  add('j-target-not-result','case','guided','P1','1 Hydrology, river processes and hazards',
+    'The City’s infrastructure report describes a proposed Somerset West bypass designed for a modelled 1-in-100-year event. Evaluate what this design target demonstrates.',
+    'The report says a 1-in-100-year flood happened and the completed bypass stopped all damage.',
+    ['The words “1 in 100” mean no comparable event can happen for another 100 years.', 'It turns design intent into an observed result.', 'The target is evidence that no runoff reaches the river.'],1,
+    'A design target describes what the scheme is intended to cope with under specified assumptions, not an observed guarantee. A 1-in-100-year design threshold has about a 1% chance of being reached or exceeded in any given year under stationary conditions.',
+    'The design shows the modelled level of protection. Check whether construction is complete, how a real event compares with the design, and whether downstream or unprotected areas still flood.',s.judgement,undefined,refs.bypass);
+  add('j-warning','case','guided','P1','1 Hydrology, river processes and hazards',
+    'Fictional recent flood case: 75% of sampled households received a warning; some households in the deepest flood zone received it after roads were cut. Assess warning effectiveness.',
+    'The warning system covered 75%, so it was a complete success.',
+    ['Effectiveness can only be measured by the length of the forecast bulletin.', 'An exact number makes the conclusion automatically valid.', 'It uses reach but ignores lead time and who was missed.'],2,
+    'Reach and usable lead time are different criteria. Timely warnings matter particularly for exposed households whose exit routes may close.',
+    'The system reached most sampled households, but it offered limited protection where alerts arrived after exit roads were cut. Assess both coverage and whether people could actually act.',s.judgement);
+  add('j-destination','case','guided','P2','4 Population and migration',
+    'Fictional international migration case: nurses move from country A to country B, where hospitals have unfilled posts. Explain one impact on the destination.',
+    'Families in country A may receive money sent home by the nurses.',
+    ['It gives a relevant source-area effect, but the question asks about the destination.', 'It gives a destination effect because nurses work abroad.', 'It should only discuss the migrants’ personal earnings.'],0,
+    'The geographic beneficiary determines the scale: remittances received by families in country A are a source-area impact.',
+    'In destination B, newly recruited nurses may fill vacant posts and help hospitals maintain services, provided their qualifications are recognised.',s.migration);
+  const uk = {label:'UK Migration Advisory Committee · review of the Seasonal Worker visa',url:'https://www.gov.uk/government/publications/seasonal-worker-visa-review/review-of-the-seasonal-worker-visa-accessible'};
+  add('j-migration-example','case','guided','P2','4 Population and migration',
+    'Evaluate one way a named country manages temporary international labour migration. UK evidence: the Seasonal Worker route enables temporary horticultural work. The Migration Advisory Committee reviewed employers’ and workers’ experiences, including risks of poor labour practice.',
+    'The UK is a successful example because it has a migration policy.',
+    ['Add more country names, with no policy detail.', 'Identify the scheme, explain whose needs it addresses, and weigh a limitation.', 'The approval of a scheme proves that it protects workers.'],1,
+    'The answer names a country but supplies no specific strategy, criterion or evidence. Employer outcomes and worker protection are distinct.',
+    'The UK route matches employers’ seasonal horticultural labour needs by allowing temporary recruitment. That is not proof of safe and fair work: compare the posts filled with evidence on employment conditions and safeguards.',s.place,undefined,uk);
+  add('j-singapore','case','guided','P2','5 Water resources and management',
+    'Singapore’s water ministry identifies local catchments, imports, reclaimed NEWater and desalination as distinct sources. Evaluate the claim that desalination alone is the best strategy.',
+    'Desalination is free, independent of all external inputs, and it completely removes water insecurity.',
+    ['Correct: wind conditions are the only constraint.', 'Compare only the salinity of untreated seawater and rainfall.', 'Rainfall resilience is useful, but energy, cost and the benefits of diversification still matter.'],2,
+    'A source can be reliable during dry spells without being cheap or independent of power. Singapore’s water ministry identifies desalination as more energy-intensive and costly than NEWater.',
+    'Desalination adds supply that is less dependent on rainfall, but energy and cost limit reliance on it alone. Recycling and other sources spread risk; which mix works best depends on the criterion, including drought reliability and cost.',s.scheme,undefined,refs.taps);
+  add('j-cape-demand','case','guided','P2','5 Water resources and management',
+    'The City of Cape Town’s 2018 Water Outlook reports peak summer use of about 1200 ML/day in February 2015 and about 500 ML/day in February 2018. Assess the claim that price increases alone caused this decline.',
+    'The dates prove that price increases caused the entire 700 ML/day reduction.',
+    ['The decline is observed, but the comparison alone cannot isolate the effect of pricing.', 'The two reported figures show demand rose.', 'The decline proves physical water supply rose by 700 ML/day.'],0,
+    'A before-and-after comparison is valuable, but behaviour, restrictions, pressure management and other factors can also change.',
+    'Reported peak summer use fell by about 700 ML/day during the drought response. The figures demonstrate a fall, not the individual contribution of tariffs. Compare pressure zones or household responses to separate strategies.',s.judgement,undefined,
+    {label:'City of Cape Town · Water Outlook, April 2018, p. 7',url:'https://resource.capetown.gov.za/documentcentre/Documents/City%20research%20reports%20and%20review/Water_Outlook_April_2018.pdf#page=7'});
+  add('j-urban-process','case','guided','P2','6 Urban areas and management',
+    'A fictional city converts an old inner-city factory site to offices, apartments and a public square. Residents have not been shown to be moving to the suburbs. Identify the process most directly shown.',
+    'This is suburbanisation because there are new homes.',
+    ['Any construction necessarily means suburbanisation.', 'Redevelopment of the existing inner city is regeneration, not evidence of an outward shift.', 'A public square is evidence of counter-urbanisation.'],1,
+    'The location and process matter more than the presence of housing. Suburbanisation concerns growth or movement towards suburbs.',
+    'This is inner-city regeneration: a former factory site is redeveloped for housing, offices and public space. The evidence does not show movement to the suburbs.',s.urban);
+  add('j-myciti','case','guided','P2','6 Urban areas and management',
+    'MyCiTi’s route map shows links between Cape Town’s Civic Centre and parts of Khayelitsha and Mitchells Plain. Judge whether the map alone proves the scheme has reduced transport inequality.',
+    'Yes. The map shows each resident now has affordable transport to work.',
+    ['The map proves fares have fallen, but not the number of stops.', 'A route map measures the fall in car use directly.', 'It demonstrates a connection, not cost, coverage for every resident, or improved journey times.'],2,
+    'A route’s existence is a credible benefit, but equity depends on who can reach it, afford it and use it at useful times.',
+    'The corridor connects some outer neighbourhoods with the Civic Centre. Test equity by comparing travel times, fares and walking distances across neighbourhoods and income groups.',s.judgement,undefined,refs.buses);
+  add('j-cbd-fit','case','guided','P2','6 Urban areas and management',
+    'In a fictional city, map records show former warehouse plots near the station becoming apartments and cafés. Assess whether this is useful evidence for changing CBD functions.',
+    'The station area’s land use changed from storage to residential and service activity, so it is relevant evidence of functional change there, but not of the whole CBD.',
+    ['Correct as written.', 'CBD function can only be assessed through population totals.', 'One station precinct proves that manufacturing vanished citywide.'],0,
+    'The answer links a specific location and before/after evidence to a relevant process. It also respects the scale of the sample.',
+    'Keep the named location and cautious scope. For a CBD-wide judgement, compare change across several precincts or use district-wide land-use data.',s.place);
+  add('j-scheme-tradeoffs','case','guided','P2','5 Water resources and management',
+    'A fictional multipurpose river scheme supplies irrigation and improves seasonal electricity generation, but submerges farmland and blocks a fish migration route. Assess whether its benefits outweigh its disadvantages.',
+    'It creates electricity and irrigation. It also causes flooding. Overall there are more benefits than disadvantages.',
+    ['Counting bullet points is enough to weigh effects.', 'Compare benefits and costs using criteria, affected groups and timescale.', 'The final sentence must always conclude that schemes fail.'],1,
+    'A count treats every impact as equal. An assessment needs to weigh who gains, who loses, how large impacts are and whether costs can be reduced.',
+    'The case for the scheme is stronger if long-term irrigation and dependable power benefit many users. But that depends on how seriously the loss of farmland and disrupted fish migration affect livelihoods, and whether mitigation works.',s.scheme);
+  add('j-fresh-source','case','quiz','P2','4 Population and migration',
+    'In a fictional case, construction workers leave country D for a neighbouring country. Assess one potential negative impact on country D.',
+    'Employers abroad can fill shifts that previously went uncovered.',
+    ['Correct: this is a cost for country D.', 'All construction migration is forced.', 'The answer is about a potential benefit to the destination, not a cost at the source.'],2,
+    'The country named in the question is where the workers depart, not the country where the shifts are filled.',
+    'Country D could face shortages of experienced construction workers, delaying projects if departures are large relative to local labour supply.',s.migration);
+  add('j-fresh-urban','case','quiz','P2','6 Urban areas and management',
+    'A fictional city’s bus priority project reduces median journey times on its central corridor. In outer wards, walking distance to stops is unchanged. Assess success in improving accessibility.',
+    'It improved corridor travel time, but it has not yet improved stop access in outer wards, so benefits are uneven.',
+    ['Correct as written.', 'Any journey time reduction proves all wards are better served.', 'A median travel time cannot be used as evidence of transport performance.'],0,
+    'The answer distinguishes two criteria: travel time for existing passengers and spatial access for more distant populations.',
+    'Keep both criteria and the named groups. An even stronger judgement would compare changes for those who can reach the corridor and those who cannot.',s.judgement);
+  add('j-fresh-flood','case','quiz','P1','1 Hydrology, river processes and hazards',
+    'A fictional town raises a floodbank. Modelled depths decrease behind the bank for moderate floods but increase downstream. Evaluate the strategy across the wider river corridor.',
+    'The bank works because modelled depth is lower on the protected side.',
+    ['That proves the bank improves every location equally.', 'The protected reach benefits, but the wider corridor assessment must consider downstream risk and the model’s limits.', 'The evidence cannot show any possible benefit.'],1,
+    'A local success does not equal a basin-wide success. Lower modelled depth is also not proof of lower observed damage.',
+    'The bank is promising for its protected reach in moderate floods, but downstream depths increase in the model. Weigh who benefits and who gains additional exposure, then check the pattern against real events.',s.judgement);
+  add('j-fresh-water-choice','case','quiz','P2','5 Water resources and management',
+    'A fictional coastal region compares fixing leaks with adding a desalination plant. A network audit shows major losses and the regional grid has frequent outages. Assess the claim that desalination is automatically better for reliable household supply.',
+    'It is always better because it makes more water.',
+    ['Expansion of production automatically increases delivery.', 'Repairing leaks creates a new rainfall-independent source.', 'New production does not guarantee dependable delivery; network losses and power interruptions affect the comparison.'],2,
+    'Security depends on the amount actually delivered and the reliability of supply. Leak repair and desalination address different bottlenecks.',
+    'Fixing leaks may increase delivered water without adding much demand on an unreliable grid. Desalination can diversify raw supply, but its value depends on a dependable power source and a functioning network.',s.scheme);
+  add('j-fresh-population','case','quiz','P2','4 Population and migration',
+    'A fictional government’s birth-support policy begins in 2015. Fertility rises by 0.1 births per woman in the first year, then falls for five years. Evaluate the claim that its aim of sustained higher fertility was achieved.',
+    'The increase in Year 1 proves the policy reversed the long-term decline.',
+    ['One year is not sufficient evidence; the later trend conflicts with the stated objective.', 'The later fall proves the policy had no impact of any kind.', 'The Year 1 increase is irrelevant because TFR is not a useful indicator.'],0,
+    'The criterion is sustained change. A later fall suggests the target was not achieved on the stated measure, but causality needs a comparison with the likely trend without the policy.',
+    'The brief rise does not show sustained success: fertility fell for the following five years. Compare with economic conditions, policy uptake and a suitable benchmark before judging the policy’s independent effect.',s.judgement);
+
+  window.BANK = {
+    subject:'AS Geography',code:'9696',title:'Almost Right: AS Geography',
+    teacherScope:'This 9696 AS edition uses the 2027 content and question structure. Older examiner reports are cited where the underlying skill still transfers. New Water resources and management examples can draw on the 2027 specimen; specimen evidence is not candidate performance data. The app builds revision skills and is not a full syllabus test.',
+    packs:[
+      {id:'read',title:'Read it right',description:'Read the correct map, graph, photograph or table before you fix the answer. Section A practice for both papers.'},
+      {id:'mechanism',title:'Mechanisms in place',description:'Repair the missing cause-and-effect link in physical and human geography.'},
+      {id:'case',title:'Make the case',description:'Use named evidence, appropriate scale and a clear criterion to support a judgement. Scores diagnose answer choices, not Cambridge essay marks.'}
+    ],
+    cases
+  };
+})();
+
+(() => {
+  const c = window.BANK.cases.find(c => c.id === 'r-dual-axis');
+  c.exhibit.chart = {x:['2010','2020'],yLabel:'Left: population (millions)',yMax:8,yRightLabel:'Right: migrant share (%)',yRightMax:16,series:[{name:'Population',values:[5.0,5.8]},{name:'Migrant share',values:[8,12]}]};
+})();
+
+</script>
+<script>
+'use strict';
+(function (B) {
+const main=document.getElementById('main');
+if(!B){main.textContent='The question bank could not load. Try refreshing the page.';return;}
+const $=s=>main.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const by=new Map(B.cases.map(c=>[c.id,c]));
+const key='almost-right-'+B.code+'-v1';
+const REMIND={9701:'Practise calculations, practical decisions and chemical reasoning.',9696:'Practise reading resources, explaining processes and using case evidence.'};
+let data={session:null,seen:{}};
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved.seen==='object'&&saved.seen)data=saved;}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(data));}catch{}}
+function valid(s){return !!s&&Array.isArray(s.ids)&&s.ids.length>0&&s.ids.every(x=>by.has(x))&&s.answers&&s.notes&&Number.isInteger(s.i)&&s.i>=0&&s.i<s.ids.length;}
+if(!valid(data.session))data.session=null;
+document.body.dataset.code=B.code;document.title=B.title;document.getElementById('subject-tag').textContent=B.subject+' · '+B.code;
+const btn=(label,act,cls='')=>'<button type="button" class="btn '+cls+'" data-action="'+act+'">'+esc(label)+'</button>';
+const link=o=>'<a class="reference" href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer">'+esc(o.label)+'</a>';
+const right=(c,a)=>a===c.correct;
+const isSet=a=>Number.isInteger(a);
+const shuffled=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;};
+function output(html,focus=true){main.innerHTML=html;if(focus){const h=$('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);}}}
+function home(focus=true){
+const s=data.session, seen=Object.keys(data.seen).filter(x=>by.has(x)).length;
+const resume=valid(s)?'<section class="resume"><div><h2>'+ (s.done?'Review your last round':'Pick up where you left off')+'</h2><p class="meta">'+esc(s.label)+' · '+ (s.done?s.ids.length+' questions':('Question '+(s.i+1)+' of '+s.ids.length))+'</p></div>'+btn(s.done?'Review results':'Resume','resume')+'</section>':'';
+output('<section class="hero"><p class="eyebrow">Cambridge AS · '+esc(B.code)+'</p><h1>Almost Right: '+esc(B.subject.replace('AS ',''))+'</h1><p class="lede">Read a student’s answer. Decide what needs changing, if anything. Then compare your reasoning with a worked correction.</p></section>'+resume+
+'<section aria-labelledby="topics"><h2 id="topics">Guided practice</h2><p class="lede">'+REMIND[B.code]+'</p><div class="cards">'+B.packs.map(p=>{const n=B.cases.filter(c=>c.pack===p.id&&c.mode==='guided').length;return '<article class="card"><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><p class="meta">'+n+' questions · Rounds of up to 6</p>'+btn('Start practice','pack:'+p.id)+'</article>';}).join('')+'</div></section>'+
+'<section class="mixed"><div><h2>Mixed test</h2><p>Different questions. No answers or hints until the end.</p></div>'+btn('Start a mixed test','quiz','secondary')+'</section><div class="links"><p class="meta">'+seen+' of '+B.cases.length+' questions attempted</p>'+btn('Teacher notes','sources','tertiary')+'</div>',focus);
+}
+function table(o){if(!o?.headers?.length||!o?.rows?.length)return '';return '<div class="datatable" tabindex="0" role="region" aria-label="Question data"><table><thead><tr>'+o.headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+o.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function exhibit(o){
+if(!o?.chart)return table(o);
+const g=o.chart, colors=['#214d41','#793c71','#745018'], dashes=['','9 5','2 4'], x0=58,y0=184,w=g.yRightMax?377:408,h=146,max=Number(g.yMax),step=max/4;
+if(!g.x||g.x.length<2||!(max>0)||!g.series?.length)return table(o);
+const xs=g.x.map(Number), linear=g.scale==='linear'&&xs.every(Number.isFinite)&&xs.at(-1)>xs[0];
+const xp=i=>x0+w*(linear?(xs[i]-xs[0])/(xs.at(-1)-xs[0]):i/(g.x.length-1)),yp=(n,j=0)=>y0-h*n/(j===1&&g.yRightMax?g.yRightMax:max);
+const unitRight=g.yRightMax?Array.from({length:5},(_,i)=>'<text x="447" y="'+(y0-h*i/4+4)+'" font-size="13">'+esc(Number((g.yRightMax*i/4).toPrecision(4)))+'</text>').join(''):'';
+const grid=Array.from({length:5},(_,i)=>{const v=i*step;return '<line x1="'+x0+'" y1="'+yp(v)+'" x2="'+(x0+w)+'" y2="'+yp(v)+'" stroke="#ddd6b9"/><text x="48" y="'+(yp(v)+4)+'" text-anchor="end" font-size="13">'+esc(Number(v.toPrecision(4)))+'</text>';}).join('');
+const points=g.series.map((s,j)=>g.kind==='sticks'
+ ? s.values.map((n,i)=>'<line x1="'+xp(i)+'" y1="'+y0+'" x2="'+xp(i)+'" y2="'+yp(n,j)+'" stroke="'+colors[j%3]+'" stroke-width="3"/>').join('')
+ : '<polyline fill="none" stroke="'+colors[j%3]+'" stroke-width="3" stroke-dasharray="'+dashes[j%3]+'" points="'+s.values.map((n,i)=>xp(i)+','+yp(n,j)).join(' ')+'"/>'+s.values.map((n,i)=>'<circle cx="'+xp(i)+'" cy="'+yp(n,j)+'" r="3.6" fill="'+colors[j%3]+'"/>').join('')).join('');
+const lab=g.x.map((v,i)=>{const label=g.tickLabels?.[i]??v;return label===''?'':'<text x="'+xp(i)+'" y="206" font-size="13" text-anchor="middle">'+esc(label)+'</text>';}).join('');
+const ks=g.series.map((s,j)=>'<span><i class="sample" style="color:'+colors[j%3]+';border-top-style:'+(j===0?'solid':j===1?'dashed':'dotted')+'" aria-hidden="true"></i>'+esc(s.name)+'</span>').join('');
+return '<figure class="chart"><figcaption class="meta">'+esc(g.yLabel)+(g.yRightLabel?' · '+esc(g.yRightLabel):'')+'</figcaption><svg viewBox="0 0 500 215" role="img" aria-label="Question graph. Underlying data available below." fill="currentColor">'+grid+unitRight+'<path d="M58 36V184H'+(x0+w)+(g.yRightMax?'V36':'')+'" fill="none" stroke="currentColor"/>'+lab+points+'</svg>'+(g.xLabel?'<p class="meta" style="text-align:center;max-width:560px">'+esc(g.xLabel)+'</p>':'')+'<div class="graphkey">'+ks+'</div></figure>'+(o.headers?'<details><summary>View underlying data</summary>'+table(o)+'</details>':'');
+}
+function assess(c,a){return a===-1?'Skipped':right(c,a)?'Correct':'Not quite';}
+function feedback(c,a,allowWrite=false){
+const src=c.source;
+return '<section class="feedback '+(isSet(a)&&a>=0&&!right(c,a)?'miss':'')+'" aria-label="Answer feedback"><span class="status">'+assess(c,a)+'.</span><p><strong>Best answer:</strong> '+esc(c.choices[c.correct])+'</p><p class="plain">'+esc(c.why)+'</p>'+
+(allowWrite?'<div class="write"><label for="rewrite">Try your own correction (optional)</label><textarea id="rewrite" maxlength="1200" rows="2" placeholder="Write the answer you’d give in an exam.">'+esc(data.session.notes[c.id]||'')+'</textarea><p class="meta">Compare with the model below. This is not automatically marked.</p></div>':'')+
+(allowWrite?'<details class="review" style="margin-top:12px"><summary>Show worked correction</summary><p class="model">'+esc(c.repair)+'</p></details>':'<h3>Worked correction</h3><p class="model">'+esc(c.repair)+'</p>')+
+(src?link(src):'<p class="reference">Teacher-designed practice. No examiner-report claim.</p>')+(c.reference?link(c.reference):'')+'</section>';
+}
+function board(focus=true){
+const s=data.session;if(!valid(s)){home();return;}if(s.done){results();return;}
+const id=s.ids[s.i],c=by.get(id),a=s.answers[id],submitted=isSet(a),g=s.mode==='guided';
+const opts=(s.orders[id]||c.choices.map((_,i)=>i)).map(i=>'<label class="choice"><input type="radio" name="choice" value="'+i+'" '+(s.selected===i||a===i?'checked ':'')+(submitted?'disabled ':'')+'><span>'+esc(c.choices[i])+'</span></label>').join('');
+output('<div class="flow"><div class="flow-top">'+btn('Main menu','home','tertiary')+'<span class="meta">Question '+(s.i+1)+' of '+s.ids.length+'</span></div><progress class="track" aria-label="Round progress" max="'+s.ids.length+'" value="'+(s.i+(submitted?1:0))+'"></progress><article class="work"><p class="eyebrow">'+esc(s.mode==='quiz'?'Mixed test':s.label)+(g?' · '+esc(c.paper):'')+'</p><h1>'+esc(g?c.topic:'Apply what you know')+'</h1><p class="prompt">'+esc(c.prompt)+'</p>'+exhibit(c.exhibit)+(c.student?'<aside class="student"><span class="meta">Student answer</span>'+esc(c.student)+'</aside>':'')+
+'<fieldset><legend>'+esc(c.question)+'</legend>'+opts+'</fieldset>'+
+(submitted&&g?feedback(c,a,true):'')+'<p class="validate" id="validation" aria-live="polite"></p><div class="actions">'+
+(submitted?btn(s.i+1===s.ids.length?'See results':'Next question','next'):btn(g?'Check answer':(s.i+1===s.ids.length?'Submit and see results':'Submit answer'),'submit')+btn('Skip question','skip','tertiary'))+'</div></article></div>',focus);
+}
+function results(){
+const s=data.session, total=s.ids.length, ok=s.ids.filter(id=>right(by.get(id),s.answers[id])).length, skip=s.ids.filter(id=>s.answers[id]===-1).length;
+const r=s.ids.map((id,i)=>{const c=by.get(id),a=s.answers[id],n=s.notes[id];return '<details class="review"><summary>'+ (i+1)+'. '+esc(c.topic)+' · '+assess(c,a)+'</summary><p class="prompt">'+esc(c.prompt)+'</p>'+exhibit(c.exhibit)+(c.student?'<p class="student"><strong>Student answer:</strong> '+esc(c.student)+'</p>':'')+'<p><strong>Your answer:</strong> '+esc(c.choices[a]||'Skipped')+'</p>'+(n?'<p class="plain"><strong>Your correction:</strong> '+esc(n)+'</p>':'')+feedback(c,a)+'</details>';}).join('');
+output('<div class="flow"><div class="flow-top">'+btn('Main menu','home','tertiary')+'</div><section class="result"><p class="eyebrow">'+esc(s.label)+'</p><h1>Round complete</h1><p class="lede">The tally scores your choices, not any written corrections.</p><div class="statistics"><div class="stat"><strong>'+ok+'</strong>Correct</div><div class="stat"><strong>'+(total-ok-skip)+'</strong>Incorrect</div><div class="stat"><strong>'+skip+'</strong>Skipped</div></div><h2>Review each answer</h2>'+r+'<div class="actions">'+(total>ok?btn('Retry missed questions','retry'):'')+btn(s.mode==='quiz'?'Start another mixed test':'Start another practice round','again','secondary')+'</div></section></div>');
+}
+function sources(){
+const all=B.cases.map(c=>c.source).filter(Boolean);
+const unique=[...new Map(all.map(o=>[o.url,o])).values()];
+output('<div class="flow"><div class="flow-top">'+btn('Main menu','home','tertiary')+'</div><section class="source"><p class="eyebrow">'+esc(B.subject)+' · '+esc(B.code)+'</p><h1>Teacher notes</h1><p class="lede">'+esc(B.teacherScope||'These are original practice questions, not copies of past papers.')+'</p><p style="margin-top:10px">Sources identify an error pattern, not a Cambridge endorsement or a frequency estimate. Cases without report or specimen evidence are labelled as teacher-designed. Mixed-test solutions are withheld until the round ends. Extended answers are for comparison or teacher review, not automatic exam marks.</p><div class="statistics"><div class="stat"><strong>'+B.cases.length+'</strong>Total questions</div><div class="stat"><strong>'+B.cases.filter(c=>c.mode==='guided').length+'</strong>Guided</div><div class="stat"><strong>'+B.cases.filter(c=>c.mode==='quiz').length+'</strong>Test bank</div></div><h2>Evidence links</h2><ul>'+unique.map(o=>'<li>'+link(o)+'</li>').join('')+'</ul></section></div>');
+}
+function begin(mode,pack,retryIds){
+const mixed=mode==='quiz';
+const pool=B.cases.filter(c=>c.mode===(mixed?'quiz':'guided')&&(mixed||c.pack===pack));
+const unused=shuffled(pool.filter(c=>!Object.hasOwn(data.seen,c.id)));
+const leftovers=shuffled(pool.filter(c=>Object.hasOwn(data.seen,c.id)));
+let ids;
+if(retryIds)ids=retryIds;
+else if(mixed){
+const grouped=B.packs.map(p=>unused.filter(c=>c.pack===p.id)).filter(x=>x.length);
+const pick=[];while(grouped.some(x=>x.length)&&pick.length<6){for(const group of grouped){if(group.length&&pick.length<6)pick.push(group.shift());}}
+ids=shuffled([...pick,...leftovers.slice(0,6-pick.length)]).map(c=>c.id);
+}else ids=[...unused,...leftovers].slice(0,6).map(c=>c.id);
+if(!ids.length)return;
+const label=mixed?'Mixed test':B.packs.find(p=>p.id===pack).title;
+data.session={ids,label,mode,pack,orders:Object.fromEntries(ids.map(id=>[id,shuffled(by.get(id).choices.map((_,i)=>i))])),i:0,answers:{},notes:{},done:false,selected:null};
+persist();board();
+}
+function advance(){const s=data.session;if(s.i+1===s.ids.length)s.done=true;else{s.i++;s.selected=null;}persist();board();}
+function submit(skip){
+const s=data.session,c=by.get(s.ids[s.i]);
+const value=skip?-1:Number($('input[name=choice]:checked')?.value);
+if(!Number.isInteger(value)){const e=$('#validation');e.textContent='Choose an answer or skip this question.';$('input[name=choice]').focus();return;}
+if(value>=c.choices.length||isSet(s.answers[c.id]))return;
+s.answers[c.id]=value;
+if(value!==-1)data.seen[c.id]=right(c,value)?'correct':'missed';
+if(s.mode==='quiz'){advance();return;}
+persist();board(false);const f=$('.feedback');f.tabIndex=-1;f.focus();
+}
+main.addEventListener('click',e=>{
+const target=e.target.closest('[data-action]');if(!target)return;
+const act=target.dataset.action;const s=data.session;
+if(act==='home')home();else if(act==='sources')sources();else if(act==='resume')board();
+else if(act==='quiz'||act.startsWith('pack:')){
+ if(s&&!s.done&&!window.confirm('Start a new round and replace the one in progress?'))return;
+ begin(act==='quiz'?'quiz':'guided',act.slice(5));
+}else if(act==='submit'||act==='skip')submit(act==='skip');else if(act==='next')advance();
+else if(act==='again')begin(s.mode,s.pack);
+else if(act==='retry')begin(s.mode,s.pack,s.ids.filter(id=>!right(by.get(id),s.answers[id])));
+});
+main.addEventListener('input',e=>{const s=data.session;if(!s||s.done)return;if(e.target.id==='rewrite'){s.notes[s.ids[s.i]]=e.target.value;persist();}else if(e.target.name==='choice'){s.selected=Number(e.target.value);persist();const v=$('#validation');if(v)v.textContent='';}});
+document.getElementById('home-link').addEventListener('click',e=>{e.preventDefault();home();});
+home(false);
+})(window.BANK);
+
+</script>
+</body>
+</html>

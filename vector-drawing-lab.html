@@ -1,0 +1,826 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Vector Drawing Lab</title><meta name="description" content="Draw vectors to scale, use a movable protractor and check your diagram."><style>
+:root{font-family:Arial,Helvetica,sans-serif;background:#f6f0d5;color:#22241d;--paper:#fffcee;--accent:#234e41;--line:#d6cdb1;--mute:#575448;--soft:#e4eee2;--bad:#7d2e25;--coral:#a23e2a;--rounded:16px}*{box-sizing:border-box}body{margin:0;line-height:1.5}a{color:var(--accent);text-underline-offset:3px}button,input,select{font:inherit}button,select{cursor:pointer}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.14;letter-spacing:-.024em}h1{font-size:clamp(2rem,5vw,3.5rem)}h2{font-size:clamp(1.25rem,3.5vw,1.65rem)}h3{font-size:1.12rem}.shell{width:min(100% - 34px,1120px);margin-inline:auto}.mast{background:#fbf6df;border-bottom:1px solid var(--line)}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0}.bar a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:#22241d}.bar a span{font-size:.85rem;color:white;background:var(--accent);width:34px;height:34px;display:grid;place-items:center;border-radius:8px}.bar p,.eyebrow{font-size:.83rem;letter-spacing:.095em;font-weight:800;color:var(--accent)}main{min-height:65vh}footer{margin-top:38px;border-top:1px solid var(--line);padding:15px 0 28px;color:var(--mute);font-size:.875rem}.skip{position:absolute;top:-100px;left:10px;background:white;padding:8px;z-index:3}.skip:focus{top:8px}:focus-visible{outline:3px solid #416aad;outline-offset:3px}.hero{padding:38px 0 22px;display:grid;gap:11px;max-width:71ch}.lede{color:var(--mute);max-width:66ch}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile,.settings,.problem,.panel,.results{background:var(--paper);border:1px solid var(--line);border-radius:var(--rounded);padding:clamp(13px,3vw,22px)}.tile{display:grid;gap:10px;align-content:start}.row,.actions,.tool-row,.lessonbar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}.settings{margin-top:14px}.settings label{font-weight:800}.settings select{margin-left:8px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:#20231d;padding:8px}.btn{min-height:43px;padding:8px 13px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:white;font-weight:700;line-height:1.25}.btn.secondary{background:transparent;color:var(--accent);border-color:var(--line)}.btn[aria-pressed=true].secondary{background:var(--soft);border-color:var(--accent)}.btn:disabled{opacity:.47;cursor:not-allowed}.btn.text{background:transparent;color:var(--accent);border-color:transparent;text-decoration:underline;text-underline-offset:3px}.lessonbar{justify-content:space-between;margin:10px 0}.lessonbar .btn{padding-left:0}.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);align-items:start;gap:13px}.board-col{min-width:0}.problem{margin-bottom:12px}.problem h1{font-size:clamp(1.45rem,4vw,2.25rem);margin:4px 0 8px}.data{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:9px;list-style:none;padding:0}.data li{padding:3px 8px;background:var(--soft);border-radius:6px;font-weight:700;font-size:.9rem}.paper{border:1px solid #bfb99e;border-radius:13px;background:#fffdf4;overflow:hidden}.board{display:block;width:100%;height:auto;touch-action:none;user-select:none;cursor:crosshair}.board.tool-mode{cursor:grab}.board:active.tool-mode{cursor:grabbing}.board text{font-family:Arial,sans-serif;pointer-events:none}.toolbar{padding:9px 0 0}.toolbar .tool-row{margin-bottom:7px}.muted,.caption,.tag{color:var(--mute);font-size:.89rem}.caption{margin-top:6px}.status{min-height:1.5em;color:var(--accent);font-size:.9rem;margin-top:4px;font-weight:700}.rot-panel{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:8px 0;background:var(--soft)}.rot-panel[hidden]{display:none}.rotate-row{display:grid;grid-template-columns:36px minmax(65px,1fr) 36px auto;align-items:center;gap:6px}.rot-panel button{min-height:38px;min-width:35px;padding:2px 4px}.rot-panel input{accent-color:var(--accent);width:100%;min-width:0}.panel h2{margin-bottom:5px}.steps{display:grid;gap:7px;margin:10px 0}.step{min-height:48px;display:flex;gap:7px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:#22241d;padding:8px;font-weight:700}.step[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}.step em{font-size:.82rem;font-style:normal;color:var(--mute);margin-left:auto;font-weight:400}.badge{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:white;font-size:.85rem;flex:none}.answers{margin-top:12px}.results{margin-top:13px}.result-list{list-style:none;margin:7px 0 12px;padding:0;display:grid;gap:7px}.result-list li{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft)}.result-list li.retry{background:#f8e3dc;color:#56291d}.result-list strong{display:block}.result-list small{display:block;font-size:.85rem}.instructions{margin:14px 0 0;color:var(--mute)}summary{cursor:pointer;font-weight:700}.offscreen{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.active-note{border-left:3px solid #819f89;padding-left:8px;margin:8px 0;font-size:.92rem}.marker-handle{stroke:#132e26;stroke-width:1;fill:#fdffef}.tool-hit{pointer-events:all}.model-label{font-weight:700;color:#684176}.math{font-family:"Cambria Math",Cambria,serif;font-style:italic}.scale-note{font-weight:800;color:var(--accent)}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.panel{display:block}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step em{display:none}}
+@media(max-width:520px){.shell{width:calc(100% - 22px)}.bar p{display:none}.hero{padding-top:25px}.tiles{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step em{display:block}.problem{margin-bottom:8px}.toolbar .btn{min-height:44px}.lessonbar{font-size:.88rem}.problem .data li{font-size:.82rem}}
+.lessonbar select{background:var(--paper);color:#25251e;border:1px solid var(--line);border-radius:7px;min-height:41px;max-width:min(54vw,330px);padding:6px}.toolbar #ray-tool{font-size:.86rem}.board{overflow:hidden}
+#drawing-paper,.results{scroll-margin-top:12px}.guided-controls{margin-bottom:7px}.model-bar{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;border:1px solid #c5b7d2;border-radius:8px;background:#f2ebf7;padding:3px 9px;color:#593b71}.model-bar[hidden]{display:none}.tool-row .btn:focus-visible{outline-offset:2px}.status:empty{min-height:0}.rot-panel .caption{margin:5px 0 8px}
+.grid-scale{color:var(--mute);font-size:.9rem;margin:1px 0 7px}.grid-scale strong:last-child{color:var(--accent)}
+.method-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:8px 12px;font-size:.89rem}.method-row .btn{min-height:38px}.method-row p{margin:0}.stage-panel{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:10px 0}.stage-panel .paper{margin:7px 0;background:#fffdf4}.stage-panel h2{font-size:1.14rem;margin-bottom:2px}.stage-tools{margin-top:7px;gap:6px}.stage-tools .btn,.copy-tools .btn,#stage-pro-controls .btn{font-size:.84rem;padding:7px 9px;min-height:40px}.stage-panel .caption{margin-top:2px}.stage-panel #stage-pro-controls{margin-top:6px}.copy-tools{padding:7px 9px;background:#edf1e3;border:1px solid #cbd7c4;border-radius:8px;font-size:.87rem}.copy-tools[hidden],#stage-pro-controls[hidden]{display:none}.stage-jump{display:none}
+@media(max-width:820px){.stage-jump{display:inline-block;margin:0 0 7px}.stage-panel .paper{max-width:min(100%,470px)}.method-row .caption{flex:1 1 100%}}
+.panel .steps{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.panel .step{min-height:37px;padding:4px 7px;gap:4px;font-size:.86rem}.panel .step .badge{width:18px;height:18px;font-size:.72rem}.panel .step-tick{color:var(--accent);font-size:.89rem}.stage-panel{padding-top:6px;margin-top:6px}.stage-panel .paper{margin-top:5px}
+.snap-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;font-size:.89rem}.snap-row label{font-weight:750}.snap-row select{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:7px;min-height:42px;padding:5px 9px}.snap-row p{margin:0}
+.stage-tail{fill:#fffdf4;stroke:#234e41;stroke-width:1.6;cursor:grab}.stage-tip{fill:#d1e5ce;stroke:#234e41;stroke-width:1.75;cursor:grab}.stage-panel #stage-instruction{font-weight:650}
+.ruler-board{cursor:ew-resize}.ruler-ticks path{stroke:#736445;stroke-width:1}.ruler-ticks text{font-size:13px;fill:#53472f;text-anchor:middle;font-weight:700}.ruler-length{font-size:.89rem;color:var(--accent);font-weight:700;min-height:1.4em;margin-top:5px}.marker-handle{fill:#e4eee2}
+.ruler-board[aria-disabled=true]{cursor:default}
+/* The ruler and grid share the same full column width and SVG x units. */
+.board-col .stage-panel{margin:8px 0 0;padding:8px 0;border-top:0}
+.board-col .stage-panel .paper{max-width:none;margin:5px 0}
+.ruler-heading,.ruler-readout{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}
+.ruler-heading .caption,.ruler-heading h2{margin:0}
+.ruler-ticks text{font-size:19px}
+.ruler-ticks .whole-tick{stroke-width:1.6}
+.ruler-readout{gap:6px}
+.ruler-readout .ruler-length{margin:0;min-width:100px}
+.ruler-readout .btn{min-width:44px;min-height:44px;padding:4px 8px}
+.force-tile{grid-column:1/-1}.force-menu-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.force-menu-levels section{padding:9px 11px;border:1px solid var(--line);border-radius:9px}.force-menu-levels h3{margin-bottom:6px}.force-menu-levels .tag{margin-top:4px}.force-controls{margin:9px 0 0}.force-controls h2{font-size:1rem}.force-controls .steps{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.force-controls .step{min-height:44px;font-size:.86rem}.force-check{margin-top:8px}.force-review{background:var(--soft);padding:9px 11px;border-radius:8px;margin:7px 0 10px}
+@media(max-width:520px){.force-menu-levels{grid-template-columns:1fr}}
+.board-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 9px;margin:0 0 7px}
+.board-meta .grid-scale{margin:0;line-height:1.3}
+.direction-key{display:inline-flex;align-items:center;gap:8px;flex:none;padding:3px 7px;background:#e8eddb;border:1px solid #ccd5bd;border-radius:7px;color:#314f40;font-size:.84rem;line-height:1.35;font-weight:700}
+.direction-key span{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.direction-key svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.force-name{border-top:1px solid var(--line);padding-top:9px;margin-top:12px}
+.force-name-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px;max-width:32rem}
+.force-name-row input{flex:1 1 13rem;min-width:0;min-height:44px;padding:6px 9px;border:1px solid #9f9678;border-radius:7px;background:#fffdf5;color:inherit}
+.force-ident-result{border-radius:8px;background:var(--soft);padding:8px 10px;margin:9px 0}
+.force-name-status.needs-work,#force-name-status.needs-work,.force-ident-result.needs-work{color:var(--bad)}
+.force-ident-result.needs-work{background:#f8e3dc}
+.force-controls .copy-tools{margin-top:5px}.force-controls .copy-tools .btn{min-height:44px}
+/* Keep the drawing sequence in one column: choose arrow, draw, set length, check. */
+.layout{grid-template-columns:minmax(0,1fr) minmax(220px,285px);gap:16px}
+.lessonbar{justify-content:flex-start;gap:5px 12px}
+.lessonbar .tag:last-child{margin-left:auto}
+.problem .data{margin-bottom:0}
+.workspace-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:3px 0}
+.workspace-head .steps{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.workspace-head .step{font-size:.87rem;min-height:42px;padding:5px 8px}
+.workspace-head .step-tick{color:var(--accent)}
+.quick-tools{gap:4px;margin-left:auto}
+.quick-tools .btn{min-height:42px;font-size:.86rem}
+.quick-tools .btn[hidden]{display:none}
+#ruler-jump{display:none}
+.board-message{margin:4px 0 7px}
+.board-message .caption,.board-message .status{margin:0}
+.board-message .status:not(:empty){margin-top:2px}
+.workspace-actions{margin-top:9px}
+.workspace-tools{padding:11px 14px}
+.workspace-tools .active-note{margin-top:0}
+.workspace-tools .rot-panel{margin-top:0}
+.drawing-options summary{padding:7px 0}
+.drawing-options[open] summary{margin-bottom:4px}
+.board-col .copy-tools{margin-top:8px}
+.stage-panel .stage-tools .btn[hidden]{display:none}
+.board-col .stage-panel .stage-tools{margin-top:5px}
+#check-help:empty{display:none}
+@media(max-width:820px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:9px}
+ .quick-tools{margin-left:0}
+ #ruler-jump{display:inline-block}
+ .workspace-head .step,.quick-tools .btn{min-height:44px}
+ .workspace-tools{padding:8px 11px}
+ .lessonbar .tag:last-child{margin-left:0}
+}
+#board-help{scroll-margin-top:12px}
+.ruler-readout .ruler-length{min-width:0;min-inline-size:4.4rem}
+.board-col .ruler-readout .stage-tools{margin-top:0}
+.ruler-readout .btn[hidden],.copy-tools .btn[hidden]{display:none}
+
+</style></head><body>
+<a class="skip" href="#main">Skip to workspace</a><header class="mast"><div class="shell bar"><a href="vector-drawing-lab.html" aria-label="Vector Drawing Lab home"><span aria-hidden="true">VL</span>Vector Drawing Lab</a><p>PHYSICS WORKSHOP</p></div></header>
+<main class="shell" id="main"><div id="view"><p>Loading the drawing lab…</p><noscript><p>Enable JavaScript to draw on the board.</p></noscript></div></main>
+<footer class="shell"><a href="games.html#physics">Back to Classroom Games</a><br>Independent physics practice. Diagram centimetres are grid units, not physical measurements of your screen.</footer>
+<script>
+(function(){
+'use strict';
+const W=15,H=11,U=40;
+const norm=a=>((a%360)+360)%360;
+const diff=(a,b)=>Math.abs(norm(a-b+180)-180);
+const rad=a=>a*Math.PI/180;
+const point=(x,y)=>({x,y});
+const add=(a,b)=>point(a.x+b.x,a.y+b.y);
+const sub=(a,b)=>point(a.x-b.x,a.y-b.y);
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const bearing=v=>norm(Math.atan2(-v.y,v.x)*180/Math.PI);
+const vec=(m,a)=>point(m*Math.cos(rad(a)),-m*Math.sin(rad(a)));
+const single=(id,level,title,unit,scale,m,a,word)=>({id,level,title,unit,scale,kind:'single',scenario:'Represent the given '+(unit==='N'?'force':'velocity')+' as one arrow, starting at O.',given:[['A',m,word]],base:[{name:'A',m,a}]});
+const combo=(id,level,title,unit,scale,kind,scenario,a,b)=>({id,level,title,unit,scale,kind,scenario,given:[['A',a[0],a[2]],['B',b[0],b[2]]],base:[{name:'A',m:a[0],a:a[1]},{name:kind==='subtract'?'−B':'B',m:b[0],a:b[1]+(kind==='subtract'?180:0)}]});
+const resolve=(id,title,scale,m,a,word)=>({id,level:'as',title,unit:'N',scale,kind:'resolve',scenario:'The given force is drawn on the board. Draw its horizontal component from O, then its vertical component starting at the head of the horizontal arrow.',given:[['F',m,word]],source:{m,a},base:[{name:'Horizontal component',m:Math.abs(m*Math.cos(rad(a))),a:Math.cos(rad(a))>=0?0:180},{name:'Vertical component',m:Math.abs(m*Math.sin(rad(a))),a:Math.sin(rad(a))>=0?90:270}]});
+const cases=[
+single('ig01','ig','A pull to the east','N',5,20,0,'east'),
+single('ig02','ig','A velocity westwards','m/s',2,7,180,'west'),
+single('ig03','ig','A diagonal force','N',4,21,35,'35° north of east'),
+single('ig04','ig','Direction from the north line','m/s',3,12,140,'50° west of north'),
+combo('ig05','ig','Two perpendicular pulls','N',10,'sum','Two ropes pull on the same ring. Draw A, then B head-to-tail, then their resultant.',[40,0,'east'],[30,90,'north']),
+combo('ig06','ig','Trolley on a smooth floor','N',2,'sum','Two horizontal forces act on a trolley at right angles. Construct the resultant.',[6,270,'south'],[10,0,'east']),
+combo('ig07','ig','Wind and model aircraft','m/s',2,'sum','A model moves north relative to the air. The wind moves the air west relative to the ground. Draw the ground velocity.',[10,90,'north'],[6,180,'west']),
+combo('ig08','ig','Boat and current','m/s',1,'sum','A boat moves west relative to the water. The current flows south. Draw the velocity relative to the bank.',[4,180,'west'],[2.5,270,'south']),
+combo('ig09','ig','A right angle on a slant','N',5,'sum','Two ropes pull at right angles. Both are drawn relative to the page compass, not its vertical and horizontal edges.',[20,32,'32° north of east'],[15,122,'32° west of north']),
+combo('ig10','ig','Equal perpendicular forces','N',4,'sum','Two forces of the same magnitude pull on a ring. Construct their resultant.',[14,270,'south'],[14,180,'west']),
+combo('as01','as','Two oblique forces','N',10,'sum','Two coplanar forces act on a ring. Construct their resultant.',[43,32,'32° north of east'],[34,141,'39° north of west']),
+combo('as02','as','Oblique velocities','m/s',3,'sum','A small research boat moves obliquely relative to the water in an oblique current. Construct the velocity relative to the shore.',[13,62,'28° east of north'],[8,320,'40° south of east']),
+combo('as03','as','Obtuse force triangle','N',5,'sum','Two forces act at the same point with an obtuse angle between them. Construct the resultant.',[24,20,'20° north of east'],[18,151,'29° north of west']),
+combo('as04','as','Change in velocity','m/s',2,'subtract','A is the final velocity and B is the initial velocity. Construct A − B by drawing A and then the reverse of B.',[9,35,'35° north of east'],[7,115,'25° west of north']),
+combo('as05','as','Subtract two forces','N',5,'subtract','Construct the vector A − B. Reverse B without changing its magnitude, then add it head-to-tail.',[24,200,'20° south of west'],[20,300,'30° east of south']),
+combo('as06','as','Close the force triangle','N',5,'balance','Two cables exert concurrent forces on a ring. Draw A, B, then the third force that brings the ring into equilibrium.',[27,32,'32° north of east'],[21,138,'42° north of west']),
+combo('as07','as','Balancing a load at a point','N',10,'balance','Two concurrent forces act on a knot. Construct the third force needed for equilibrium.',[39,205,'25° south of west'],[47,311,'41° east of south']),
+combo('as08','as','Resultant versus balancing force','N',20,'balance','Two strings pull on a particle. Draw the force a third string would have to exert to give zero resultant.',[87,17,'17° north of east'],[68,112,'22° west of north']),
+resolve('as09','Read components from a force diagram',5,29,38,'38° north of east'),
+resolve('as10','Components in the south-west quadrant',10,49,219,'39° south of west')
+];
+const forceCase=(id,level,title,scale,forceTask,scenario,values,missing)=>({
+ id,level,title,unit:'N',scale,kind:'forces',verticalPlane:['fig01','fig02','fig04','fas01','fas02','fas06'].includes(id),forceTask,scenario,base:values.map(([name,m,a])=>({name,m,a})),missing
+});
+const forceCases=[
+ forceCase('fig01','ig','Hot-air balloon rising',200,'resultant','A hot-air balloon is rising vertically. The upthrust on the balloon is 1200 N, its weight is 800 N and the air resistance is 200 N. Draw a scale force diagram for the balloon. Determine and draw the resultant force.',[['Upthrust',1200,90],['Weight',800,270],['Air resistance',200,270]]),
+ forceCase('fig02','ig','Balloon at a steady height',200,'balance','A tethered hot-air balloon is stationary. Its weight is 800 N and the upthrust is 1200 N. The tether is vertical. Draw a scale force diagram showing the weight, upthrust and the tension needed for equilibrium.',[['Upthrust',1200,90],['Weight',800,270]],'Tension'),
+ forceCase('fig03','ig','Two tugboats',5,'resultant','Two tugboats pull on a floating platform. One pulls east with a force of 20 N and the other pulls north with a force of 15 N. Considering only the horizontal forces, draw a scale force diagram and determine and draw the resultant.',[['East tow',20,0],['North tow',15,90]]),
+ forceCase('fig04','ig','A crate moves at constant speed',10,'balance','A crate slides to the right along a horizontal floor at constant velocity. A horizontal pull of 30 N acts to the right. The weight and normal contact force are each 40 N. Draw a scale force diagram including the friction needed to maintain constant velocity.',[['Pull',30,0],['Weight',40,270],['Normal contact force',40,90]],'Friction'),
+ forceCase('fig05','ig','Cyclist on level ground',50,'resultant','A cyclist travels to the right along a level road. The forward driving force is 250 N and the total resistive force is 100 N. Draw the horizontal forces on the cyclist and bicycle to scale and draw their resultant.',[['Driving force',250,0],['Air resistance',100,180]]),
+ forceCase('fig06','ig','An extra rope on a raft',4,'balance','In plan view, two horizontal ropes pull on a small raft: 16 N west and 12 N south. A third rope holds the raft in equilibrium. Neglect other horizontal forces. Draw a scale force diagram for the three rope tensions.',[['West rope',16,180],['South rope',12,270]],'Third rope'),
+ forceCase('fas01','as','A load on an inclined cable',10,'resultant','A load has a weight of 40 N. At the instant shown, a cable pulls the load with a tension of 60 N at 35° above the horizontal to the right. Ignore air resistance. Draw both forces to scale and determine and draw the resultant.',[['Tension',60,35],['Weight',40,270]]),
+ forceCase('fas02','as','A load held by two cables',10,'balance','A stationary lamp of weight 55 N hangs from a light junction. One supporting cable exerts a tension of 40 N, directed 40° above the horizontal to the left. Draw a scale force diagram for the junction and determine the tension vector in the second cable. The lamp pulls vertically down on the junction with a force of 55 N.',[['Lamp’s pull',55,270],['Left tension',40,140]],'Right tension'),
+ forceCase('fas03','as','A rescue float in a cross-current',5,'resultant','In plan view, a rope pulls a rescue float with 25 N at 25° north of east. The current exerts a force of 18 N due south. Neglect other horizontal forces. Draw a scale force diagram and determine and draw the resultant horizontal force.',[['Rope tension',25,25],['Current force',18,270]]),
+ forceCase('fas04','as','Holding a ring in place',5,'balance','Two strings pull on a light ring on a smooth horizontal table. One tension is 22 N at 20° north of east. The other is 18 N at 35° north of west. A third string keeps the ring stationary. Draw the horizontal forces to scale, including the third tension.',[['First tension',22,20],['Second tension',18,145]],'Third tension'),
+ forceCase('fas05','as','Two angled pulls and friction',10,'resultant','Viewed from above, a crate slides east on a level floor. Two horizontal forces of 50 N at 30° north of east and 40 N at 25° south of east are applied. Friction is 30 N. Draw the three horizontal forces to scale and draw the resultant.',[['First pull',50,30],['Second pull',40,335],['Friction',30,180]]),
+ forceCase('fas06','as','Keeping a buoy at rest',10,'balance','A model buoy is stationary. The upthrust is 60 N and its weight is 35 N. A cable pulls on it with 30 N at 40° below the horizontal to the right. Assume one other force acts in the same vertical plane. Draw a scale force diagram including this force.',[['Upthrust',60,90],['Weight',35,270],['Cable tension',30,320]],'Missing force')
+];
+const tensionNames=['tension','tension force','tensile force','rope tension','cable tension','string tension','tether tension','tension in the rope','tension in the cable','tension in the string','tension in the tether','pull of the rope','pull of the cable','pull of the tether'];
+const xForce = (index, name, clue, why, aliases=[])=>({index,name,clue,why,aliases});
+const airNames=['drag','drag force','air drag','air friction','friction with the air','friction from the air','fluid friction','air resistance force','aerodynamic drag','friction','frictional force','friction force','resistance','resistive force','resistance from the air','resistance due to air','resistance force'];
+const slidingNames=['frictional force','force of friction','sliding friction','kinetic friction','kinetic friction force','friction force','surface friction','frictional resistance','friction with the floor','friction from the floor'];
+const forceNames={
+ fig01:xForce(2,'Air resistance','A hot-air balloon is rising vertically. The upthrust is 1200 N and the weight is 800 N. A third force, X, of 200 N is caused by the balloon moving through the air. Draw a scale force diagram and determine and draw the resultant.','Motion through air produces drag. It is not a second upthrust.',airNames),
+ fig02:xForce(2,'Tension','A tethered hot-air balloon is stationary. Its weight is 800 N and the upthrust is 1200 N. A single vertical tether exerts force X on the balloon. Draw all three forces to scale.','A taut tether pulls on the balloon.',tensionNames),
+ fig03:xForce(0,'Tension','Two taut ropes pull on a small floating platform. The east rope exerts a 20 N force X. The north rope pulls with 15 N. Considering only horizontal forces, draw both forces to scale and determine and draw the resultant.','A taut rope transmits a pull, called tension.',tensionNames),
+ fig04:xForce(3,'Friction','A crate slides to the right along a rough, level floor at constant velocity. A horizontal pull of 30 N acts to the right. The weight and normal contact force are each 40 N. Force X acts parallel to the floor at the contact surface. Draw all four forces to scale.','The crate slides against a rough surface, so the parallel contact force is friction.',slidingNames),
+ fig05:xForce(1,'Air resistance','A cyclist travels to the right along a level road. The forward driving force is 250 N. The air exerts a horizontal force X of 100 N as the cyclist rides through it. Ignore rolling resistance. Draw the two horizontal forces to scale and draw their resultant.','X is air resistance, also called drag. It is friction with the air, not friction with the road.',airNames),
+ fig06:xForce(2,'Tension','In plan view, two ropes pull on a small raft: 16 N west and 12 N south. A third taut rope exerts force X, keeping the raft in equilibrium. Neglect other horizontal forces. Draw all three forces to scale.','The third rope exerts its own pull on the raft.',tensionNames),
+ fas01:xForce(0,'Tension','A load has a weight of 40 N. A taut cable exerts force X of 60 N at 35° above the horizontal to the right. Ignore air resistance. Draw both forces to scale and determine and draw the resultant.','The force exerted along a taut cable is tension.',tensionNames),
+ fas02:xForce(2,'Tension','A stationary lamp hangs from a light junction and pulls vertically down on it with 55 N. The left cable pulls with 40 N at 40° above the horizontal to the left. A second taut cable exerts force X. Draw a scale force diagram for the junction.','X is the pull of the second cable on the junction.',[...tensionNames,'right tension','second cable tension']),
+ fas03:xForce(1,'Water resistance','In plan view, a rope pulls a rescue float with 25 N at 25° north of east. Water moving past the float exerts force X of 18 N due south. Neglect other horizontal forces. Draw both forces to scale and determine and draw the resultant.','The moving water exerts a drag force on the float.',['water drag','drag','drag force','water resistance force','force of the current','current force','force from the current','water current force','fluid resistance','hydrodynamic drag','water friction','fluid friction','friction with the water']),
+ fas04:xForce(2,'Tension','Two strings pull on a light ring on a smooth horizontal table. One pulls with 22 N at 20° north of east. The other pulls with 18 N at 35° north of west. A third taut string exerts force X, keeping the ring stationary. Draw all three horizontal forces to scale.','A taut string pulls along its own length.',[...tensionNames,'third tension']),
+ fas05:xForce(2,'Friction','Viewed from above, a crate slides east across a rough, level floor. Two horizontal forces act: 50 N at 30° north of east and 40 N at 25° south of east. The floor exerts a third horizontal force X of 30 N. Draw the three horizontal forces to scale and draw the resultant.','The floor exerts friction parallel to the surface, opposing the sliding motion.',slidingNames),
+ fas06:xForce(0,'Upthrust','A model buoy is stationary in still water. Its weight is 35 N. The water exerts force X of 60 N. One cable pulls with 30 N at 40° below the horizontal to the right. A second cable holds the buoy in equilibrium in the same vertical plane. Draw all four forces to scale.','Still water exerts a buoyant force on the buoy.',['buoyancy','buoyant force','force of buoyancy','upthrust force','buoyancy force','buoyant upthrust','archimedes force'])
+};
+for(const c of forceCases){
+ c.forceX=forceNames[c.id];
+ c.scenario=c.forceX.clue;
+ if(c.id==='fas06')c.missing='Second cable tension';
+}
+function forceNameOK(c,value){
+ if(!c.forceX)return false;
+ const normal=s=>String(s??'').normalize('NFKD').toLowerCase().replace(/[^a-z\s-]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim().replace(/^(force x is|x is|it is|this is|its) /,'').replace(/^(the|an|a) /,'');
+ return [c.forceX.name,...c.forceX.aliases].some(alias=>normal(alias)===normal(value));
+}
+function forceGeometry(c){
+ const start=point(0,0);
+ const vectors=c.base.map(x=>vec(x.m/c.scale,x.a));
+ const sum=vectors.reduce(add,start);
+ const answer=c.forceTask==='balance'?sub(start,sum):sum;
+ const pts=[start,...vectors,answer];
+ const mid=k=>(Math.min(...pts.map(p=>p[k]))+Math.max(...pts.map(p=>p[k])))/2;
+ const origin=point(W/2-mid('x'),H/2-mid('y'));
+ const ideal=[...vectors,answer].map((v,i)=>({name:c.base[i]?.name??c.missing??'Resultant',tail:origin,tip:add(origin,v)}));
+ return {origin,ideal,reference:null};
+}
+function forceNet(c,drawn){
+ const inputs=c.forceTask==='resultant'?drawn.slice(0,-1):drawn;
+ if(inputs.some(a=>!a))return null;
+ const net=inputs.map(a=>sub(a.tip,a.tail)).reduce(add,point(0,0));
+ return {magnitude:Math.hypot(net.x,net.y)*c.scale,angle:bearing(net)};
+}
+const parallelogramAllowed=c=>c.kind==='sum'||c.kind==='subtract';
+const translate=(a,tail)=>({...a,tail,tip:add(tail,sub(a.tip,a.tail))});
+function snapArrow(a,step,part='tip'){
+ if(!(step>0))return a;
+ const change=sub(a.tip,a.tail);
+ const length=Math.round((Math.hypot(change.x,change.y)+1e-10)/step)*step;
+ const angle=Math.round(bearing(change));
+ const d=vec(length,angle);
+ return part==='tail'?{...a,tail:sub(a.tip,d)}:{...a,tip:add(a.tail,d)};
+}
+function rotateArrow(a,deg,step=0){
+ const theta=step>0?Math.round(deg/step)*step:deg;
+ return {...a,tip:add(a.tail,vec(dist(a.tail,a.tip),theta))};
+}
+function geometry(c,method='chain'){
+ if(c.kind==='forces')return forceGeometry(c);
+ const origin=point(0,0);let tail=origin;
+ const ideal=c.base.map(v=>{const tip=add(tail,vec(v.m/c.scale,v.a));const x={name:v.name,tail,tip};tail=tip;return x});
+ if(['sum','subtract','balance'].includes(c.kind)){
+  ideal.push(c.kind==='balance'?{name:'Balancing force',tail,tip:origin}:{name:'Resultant',tail:origin,tip:tail});
+ }
+ const second=parallelogramAllowed(c)?translate(ideal[1],origin):null;
+ const all=[origin,...ideal.map(x=>x.tip),...(second?[second.tip]:[])];
+ if(second&&method==='parallelogram')ideal[1]=second;const xs=all.map(x=>x.x),ys=all.map(x=>x.y);
+ const shift=point(Math.round(W-(Math.max(...xs)+Math.min(...xs)))/2,Math.round(H-(Math.max(...ys)+Math.min(...ys)))/2);
+ const placed=ideal.map(v=>({...v,tail:add(v.tail,shift),tip:add(v.tip,shift)}));
+ return {origin:shift,ideal:placed,reference:c.source?{tail:shift,tip:add(shift,vec(c.source.m/c.scale,c.source.a))}:null};
+}
+const round=(x,n=1)=>Number(x.toFixed(n));
+function checks(c,geometry,drawn,method='chain'){
+ const par=parallelogramAllowed(c)&&method==='parallelogram';
+ return geometry.ideal.map((goal,i)=>{
+  const a=drawn[i],last=drawn[i-1];if(!a)return null;
+  const expect=sub(goal.tip,goal.tail),actual=sub(a.tip,a.tail);
+  const len=dist(a.tail,a.tip),modelLen=dist(goal.tail,goal.tip);
+  if(c.kind==='forces'){
+   const len=dist(a.tail,a.tip),modelLen=dist(goal.tail,goal.tip),final=i===geometry.ideal.length-1;
+   return {goal:goal.name,placement:dist(a.tail,geometry.origin)<=.29,scale:Math.abs(len-modelLen)<=Math.max(final?.25:.18,modelLen*(final?.06:.05)),direction:diff(bearing(actual),bearing(expect))<=(final?6:5),longer:len>modelLen,length:round(len,2),modelLength:round(modelLen,2),measured:round(len*c.scale,2),modelMagnitude:round(modelLen*c.scale,2),angle:round(bearing(actual)),modelAngle:round(bearing(expect)),placementTip:'Start the arrow at O, where the forces act.'};
+  }
+  const r=(c.kind==='sum'||c.kind==='subtract')&&i===2, e=c.kind==='balance'&&i===2, component=c.kind==='resolve';
+  const expectedTail=i===0||r||(par&&i===1)?geometry.origin:last?.tip;
+  const prerequisite=i===0||(par&&i===1)||(par&&r?Boolean(drawn[0]&&drawn[1]):!!last);
+  const corner=par&&r&&prerequisite?add(geometry.origin,add(sub(drawn[0].tip,drawn[0].tail),sub(drawn[1].tip,drawn[1].tail))):null;
+  const endGap=corner?dist(a.tip,corner):r&&last?dist(a.tip,last.tip):e?dist(a.tip,geometry.origin):null;
+  const placement=prerequisite&&!!expectedTail&&dist(expectedTail,a.tail)<=0.29&&(endGap===null||endGap<=0.33);
+  const ltol=(r||e||component)?Math.max(.30,modelLen*.075):Math.max(.23,modelLen*.05);
+  const scale=Math.abs(len-modelLen)<=ltol;
+  const direction=diff(bearing(actual),bearing(expect))<=((r||e)?6:5);
+  return {goal:goal.name,placement,scale,direction,longer:len>modelLen,length:round(len,2),modelLength:round(modelLen,2),measured:round(len*c.scale,2),modelMagnitude:round(modelLen*c.scale,2),angle:round(bearing(actual)),modelAngle:round(bearing(expect)), placementTip:par&&i===1?'Start B at O, the same tail as A.':par&&r&&prerequisite?'Draw the diagonal from O to the far corner, where the dotted copies meet.':!prerequisite?'Draw the previous arrow before checking placement.':i===0?'Start at O.':r?'The resultant runs from O to the head of the second arrow.':e?'The balancing force runs from the last head back to O.':'Start this arrow at the previous arrow’s head.'};
+ });
+}
+function copyChecks(arrows,copies){
+ return [0,1].map(i=>{const q=copies[i],other=arrows[1-i],own=arrows[i];if(!q||!other||!own)return null;
+  return {okay:dist(q.tail,other.tip)<=.29&&dist(sub(q.tip,q.tail),sub(own.tip,own.tail))<1e-7,of:i};});
+}
+const api={W,H,U,parallelogramAllowed,translate,copyChecks,snapArrow,rotateArrow,norm,diff,rad,point,add,sub,dist,bearing,vec,cases,forceCases,forceNet,forceNameOK,geometry,checks};
+if(typeof module==='object')module.exports=api;else window.VECTORS=api;
+})();
+
+</script>
+<script>
+'use strict';
+(() => {
+const {W,H,U,point,dist,sub,add,bearing,norm,rad,cases,geometry,checks,parallelogramAllowed,translate,copyChecks,rotateArrow,vec,forceCases,forceNet,forceNameOK}=window.VECTORS;
+const div=document.getElementById('view');
+const RMAX=W, RULER_WIDTH=W*U;
+const names={ig:'IGCSE Physics',as:'AS Physics'};
+const descriptions={ig:'Draw forces or velocities to scale, then add pairs at right angles.',as:'Add and subtract coplanar vectors, build force triangles and draw perpendicular components.'};
+const colors=['#175c63','#a23e2a','#553c7c','#414a22'], shades=['#16484d','#823622','#4a3569','#414a22'];
+let snapMode='free';
+let S=null, drag=null, transient=null, cursor=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>div.querySelector(s);
+const btn=(text,a,c='secondary',attr='')=>'<button type="button" class="btn '+c+'" data-action="'+a+'" '+attr+'>'+esc(text)+'</button>';
+const fmt=(x,n=1)=>Number(x.toFixed(n)).toString();
+const arrowAngle=d=>d>180?fmt(360-d)+'° below +x':fmt(d)+'° above +x';
+const angleWords=d=>{d=norm(d);if(d<.05||d>359.95)return 'east';if(Math.abs(d-90)<.05)return 'north';if(Math.abs(d-180)<.05)return 'west';if(Math.abs(d-270)<.05)return 'south';return arrowAngle(d);};
+const directionWords=(c,d)=>{
+ if(!c.verticalPlane)return angleWords(d);
+ d=norm(d);
+ if(d<.05||d>359.95)return 'to the right';
+ if(Math.abs(d-90)<.05)return 'upward';
+ if(Math.abs(d-180)<.05)return 'to the left';
+ if(Math.abs(d-270)<.05)return 'downward';
+ const acute=d<90?d:d<180?180-d:d<270?d-180:360-d;
+ return fmt(acute)+'° '+(d<180?'above':'below')+' the horizontal to the '+(d<90||d>270?'right':'left');
+};
+const isForces=c=>c.kind==='forces';
+const lastForce=(c,i)=>isForces(c)&&i===c.base.length;
+const netArrow=(c,i)=>lastForce(c,i)&&c.forceTask==='resultant';
+const forceTitle=c=>c.forceTask==='balance'?'Balance the forces':'Find the resultant';
+function forceMenu(){
+ return '<article class="tile force-tile"><p class="eyebrow">IGCSE AND AS PHYSICS</p><h2>Forces Diagram</h2><p class="lede">Start with a written exam-style problem. Name Force X, draw the forces at O, then find the resultant or add the force needed for equilibrium.</p><div class="force-menu-levels">'+Object.keys(names).map(k=>'<section aria-label="'+names[k]+'"><h3>'+names[k]+'</h3><div class="actions">'+btn('Guided','forces:'+k+':guided','primary','aria-label="'+names[k]+' forces guided"')+btn('Exam practice','forces:'+k+':exam','secondary','aria-label="'+names[k]+' forces exam practice"')+'</div><p class="tag">6 force diagrams</p></section>').join('')+'</div></article>';
+}
+function menu(){
+ S=null;drag=null;transient=null;cursor=null;
+ div.innerHTML='<section class="hero"><p class="eyebrow">SCALE DRAWING</p><h1>Draw the vector. Measure the angle.</h1><p class="lede">Use the grid as graph paper. Set arrow lengths on the ruler, then move and rotate a transparent protractor to check their directions.</p></section><div class="tiles">'+Object.keys(names).map(k=>'<article class="tile"><p class="eyebrow">'+(k==='ig'?'CAMBRIDGE 0625 · EXTENDED VECTOR ADDITION':'CAMBRIDGE 9702 · AS')+'</p><h2>'+names[k]+'</h2><p class="lede">'+descriptions[k]+'</p><div class="actions">'+btn('Guided workshop','play:'+k+':guided','primary')+btn('Exam practice','play:'+k+':exam')+'</div><p class="tag">10 diagrams</p></article>').join('')+forceMenu()+'</div><details class="instructions"><summary>Teacher notes and syllabus links</summary><p>The IGCSE right-angle resultant challenges use forces or velocities. The AS track also uses oblique addition, subtraction, components and equilibrium of concurrent forces. These are original practice tasks. The app feedback uses drawing tolerances for practice rather than official mark allocations.</p><p><a href="https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=12" target="_blank" rel="noopener noreferrer">Cambridge IGCSE Physics syllabus</a> · <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=16" target="_blank" rel="noopener noreferrer">Cambridge AS Physics syllabus</a></p></details>';
+ document.title='Vector Drawing Lab';
+}
+function open(level,mode,i,section='vectors'){
+ const pool=(section==='forces'?forceCases:cases).filter(c=>c.level===level);i=(i+pool.length)%pool.length;
+ const c=pool[i], g=geometry(c);
+ S={c,g,level,mode,i,pool,section,editLength:null,forceName:"",nameState:"",selected:0,arrows:g.ideal.map(()=>null),method:"chain",staged:g.ideal.map(()=>null),copies:[null,null],place:null,placeCursor:null,stageDrag:null,tool:false,visible:false,showModel:false,ray:false,checked:false,proto:{...g.origin,rot:0},seenGuides:false};
+ drag=null;transient=null;cursor=null;render();
+}
+const label=(c,k)=>{
+ if(isForces(c)){
+  if(c.forceX?.index===k)return S.nameState==='correct'?'Force X: '+c.forceX.name:'Force X';
+  return c.base[k]?.name??c.missing??'Resultant';
+ }
+ if(k===0)return c.kind==='resolve'?'Horizontal component':'A';
+ if(k===1)return c.kind==='resolve'?'Vertical component':c.kind==='subtract'?(S.mode==='exam'?'Second arrow':'−B'):'B';
+ return c.kind==='balance'?'Balancing force':'Resultant';
+};
+function note(c,k){
+ if(isForces(c)){
+  if(!lastForce(c,k))return 'Draw '+label(c,k).toLowerCase()+' at O. Use the scenario to decide its direction.';
+  return c.forceTask==='balance'?'Imagine the stated forces laid head-to-tail. The balancing force would close that chain. Draw it with its tail at O on this force diagram.':(forceCopiesAvailable(c)?'Use dotted copies to make a parallelogram, or imagine the forces head-to-tail. Draw the resultant at O as a dashed summary, not as an extra force.':'Imagine the stated forces laid head-to-tail. The resultant points from the start to the final tip. Draw it at O as a dashed summary, not as an extra force.');
+ }
+ if(S.method==='parallelogram')return k<2?(k===1&&c.kind==='subtract'?'Reverse B, then place its tail at O.':'Place this arrow’s tail at O. Both solid arrows share the same starting point.'):'Place a dotted copy of each vector at the other arrow’s tip. Draw from O to the far corner.';
+ if(c.kind==='resolve')return k===0?'Draw from O along the horizontal grid.':'Start at the first head and draw vertically to the endpoint of the given arrow.';
+ if(k===0)return 'Put the tail at O. Draw the length set by the scale, then set the direction.';
+ if(k===1)return c.kind==='subtract'?'Reverse B’s direction, not its magnitude. Place its tail at the head of A.':'Start at the head of A. Measure B’s direction from the page compass.';
+ return c.kind==='balance'?'Close the triangle: go from the head of B back to O.':'Draw from O to the head of the last arrow.';
+}
+const examScenarios={
+ ig05:'Two ropes pull on the same ring. Draw A and B, and determine their resultant graphically.',
+ ig09:'Two ropes pull on a ring. Draw the resultant. Use east (right) and north (up) as the angle reference directions.',
+ as04:'A is the final velocity and B is the initial velocity. Draw the construction for the change in velocity.',
+ as05:'Draw the construction for A − B.',
+ as09:'Use the given force diagram to draw its horizontal and vertical components.',
+ as10:'Use the given force diagram to draw its horizontal and vertical components.'
+};
+function methodMenu(){
+ if(!parallelogramAllowed(S.c))return '';
+ return '<div class="method-row" aria-label="Construction method"><strong>Construction method</strong><div class="tool-row">'+btn('Head-to-tail','method:chain','secondary','id="chain-method" aria-pressed="true"')+btn('Parallelogram','method:parallelogram','secondary','id="par-method" aria-pressed="false"')+'</div><p id="method-tip" class="caption"></p></div>';
+}
+const forceCopiesAvailable=c=>isForces(c)&&c.base.length===2;
+const copiesAvailable=()=>S.method==='parallelogram'||forceCopiesAvailable(S.c);
+function copyTools(){
+ return '<div class="tool-row copy-tools" id="copy-tools" role="group" aria-label="Dotted parallelogram copies" hidden><strong>Dotted copies</strong>'+btn('Copy A','copy:0','secondary','id="copy-0"')+btn('Copy B','copy:1','secondary','id="copy-1"')+btn('Clear dotted copies','copies-clear','text','id="copies-clear"')+'</div>';
+}
+function snapMenu(){
+ return '<div class="snap-row"><label for="snap-mode">Arrow snap</label><select id="snap-mode" aria-describedby="snap-help">'+
+ [['free','Off (fine adjustment)'],['grid','Whole cm + whole degrees'],['unit','Whole '+esc(S.c.unit)+' + whole degrees']].map(([v,label])=>'<option value="'+v+'" '+(snapMode===v?'selected':'')+'>'+label+'</option>').join('')+
+ '</select><p class="caption" id="snap-help"></p></div>';
+}
+function rulerStep(){return snapMode==='grid'?1:snapMode==='unit'?1/S.c.scale:.05;}
+function aim(a,p){
+ if(dist(a.tail,p)<.05)return a;
+ return rotateArrow(a,bearing(sub(p,a.tail)),snapMode==='free'?0:1);
+}
+function isOffBoard(a,w,h){
+ const inBounds=p=>p.x>=-1e-8&&p.y>=-1e-8&&p.x<=w+1e-8&&p.y<=h+1e-8;
+ return !inBounds(a.tail)||!inBounds(a.tip);
+}
+function snapHelp(){
+ $('#snap-help').textContent=snapMode==='free'?'Fine length adjustment on the ruler. Free rotation on the grid.':(snapMode==='grid'?'Ruler: whole centimetres.':'Ruler: whole '+S.c.unit+'.')+' Main grid: whole degrees.';
+}
+function rulerX(cm){return cm*U;}
+function stageMarkup(){
+ let ticks='';
+ for(let j=0;j<=RMAX*2;j++){
+  const x=rulerX(j/2),major=j%2===0;
+  ticks+='<path class="'+(major?'whole-tick':'half-tick')+'" d="M'+x+' 37v'+(major?16:9)+'"/>';
+  if(major)ticks+='<text x="'+(j===0?5:j===RMAX*2?RULER_WIDTH-5:x)+'" y="72" style="text-anchor:'+(j===0?'start':j===RMAX*2?'end':'middle')+'">'+j/2+'</text>';
+ }
+ return '<section class="stage-panel" id="ruler-panel" aria-labelledby="stage-title"><div class="ruler-heading"><h2 id="stage-title">Length ruler</h2><p class="caption" id="stage-name"></p></div><div class="paper"><svg class="board ruler-board" id="stage-board" viewBox="0 0 '+RULER_WIDTH+' 80" role="slider" tabindex="0" aria-label="Arrow length in centimetres" aria-describedby="stage-instruction" aria-valuemin="0" aria-valuemax="'+RMAX+'" aria-valuenow="0"><rect y="5" width="'+RULER_WIDTH+'" height="75" fill="#f6efcf"/><path d="M0 37H'+RULER_WIDTH+'" stroke="#736445"/><g class="ruler-ticks" aria-hidden="true">'+ticks+'</g><g id="stage-arrows" aria-hidden="true"></g></svg></div><div class="ruler-readout"><p id="ruler-length" class="ruler-length"></p>'+btn('−','ruler-nudge:-1','secondary','id="ruler-minus" aria-label="Shorten ruler length"')+btn('+','ruler-nudge:1','secondary','id="ruler-plus" aria-label="Increase ruler length"')+'<div class="tool-row stage-tools">'+btn('Place arrow on main grid','place-stage','primary','id="place-stage"')+btn('Edit length','edit-length','secondary','id="edit-length" hidden')+btn('Apply length','apply-length','primary','id="apply-length" hidden')+btn('Cancel','cancel-length','text','id="cancel-length" hidden')+btn('Clear length','stage-clear','text','id="stage-clear" hidden')+'</div></div><p id="stage-instruction" class="caption"></p></section>';
+}
+function directionKey(c){
+ const up='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4.5 6.5 8 3l3.5 3.5"/></svg>';
+ const right='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>';
+ const names=c.verticalPlane?['Up','Right']:['N','E'];
+ return '<div class="direction-key" id="direction-key" role="group" aria-label="'+(c.verticalPlane?'Direction key: up and right.':'Direction key: north is up; east is right.')+'"><span>'+up+names[0]+'</span><span>'+right+names[1]+'</span></div>';
+}
+function forceNameMarkup(c,mode){
+ if(!c.forceX)return '';
+ return '<form id="force-name-form" class="force-name" aria-label="Identify Force X"><label for="force-name"><strong>Suggest a name for Force X.</strong></label><div class="force-name-row"><input id="force-name" type="text" maxlength="70" placeholder="Enter a force name" autocomplete="off" spellcheck="false" aria-describedby="force-name-status">'+(mode==='guided'?'<button type="submit" class="btn secondary" id="force-name-check">Check name</button>':'')+'</div><p class="caption" id="force-name-status" role="status">'+(mode==='exam'?'Your name is checked when you check the diagram.':'Use what is acting on the object to decide.')+'</p></form>';
+}
+function attachForceName(){
+ const input=$('#force-name'),form=$('#force-name-form');
+ if(!input)return;
+ const status=$('#force-name-status');
+ input.addEventListener('input',e=>{
+  S.forceName=e.target.value.trim();S.nameState='';S.checked=false;S.showModel=false;
+  status.classList.remove('needs-work');
+  status.textContent=S.mode==='exam'?'Your name is checked when you check the diagram.':'Use what is acting on the object to decide.';
+  drawDynamic();sync();
+ });
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(S.mode!=='guided')return;
+  const ok=forceNameOK(S.c,S.forceName);
+  S.nameState=ok?'correct':'retry';
+  status.classList.toggle('needs-work',!ok);
+  status.textContent=ok?'Correct: '+S.c.forceX.name+'. '+S.c.forceX.why:!S.forceName?'Type a force name first.':'Not quite. Think about what produces X in this situation.';
+  drawDynamic();sync();
+ });
+}
+function render(){
+ const {c,mode,i,pool}=S;
+ div.innerHTML='<div class="lessonbar">'+btn('Main menu','menu','text')+'<label class="tag">Diagram <select id="which" aria-label="Choose diagram">'+pool.map((x,k)=>'<option value="'+k+'" '+(k===i?'selected':'')+'>'+(k+1)+' · '+esc(x.title)+'</option>').join('')+'</select></label><span class="tag">'+(mode==='guided'?'Guided workshop':'Exam practice')+'</span></div>'+
+ '<section class="problem"><p class="eyebrow">'+names[S.level]+(isForces(c)?' · '+forceTitle(c):'')+' · '+(i+1)+' of '+pool.length+'</p><h1 tabindex="-1">'+esc(c.title)+'</h1><p>'+esc((mode==='exam'||c.id==='ig05'||c.id==='ig09')&&examScenarios[c.id]?examScenarios[c.id]:c.scenario)+'</p><ul class="data">'+(c.given||[]).map(([n,m,d])=>'<li>'+esc(n)+': '+m+' '+esc(c.unit)+' · '+esc(d)+'</li>').join('')+'<li class="scale-note">Question scale: 1 cm represents '+c.scale+' '+esc(c.unit)+'</li></ul>'+forceNameMarkup(c,mode)+'</section>'+methodMenu()+
+ '<div class="layout"><section class="board-col" aria-label="Drawing workspace"><div class="board-meta"><p class="grid-scale" id="grid-scale"><strong>Grid scale:</strong> <strong>1 cm</strong> per large square side.</p>'+directionKey(c)+'</div><div class="workspace-head"><div class="steps" id="steps" role="group" aria-label="Select an arrow"></div><div class="tool-row quick-tools">'+btn('Protractor','protractor','secondary','id="pro-tool" aria-pressed="false"')+btn('Back to arrows','draw','secondary','id="draw-tool" hidden')+btn('Hide protractor','hide','text','id="hide-tool" hidden')+btn('Set length on ruler','stage-jump','secondary','id="ruler-jump"')+'</div></div><div class="board-message"><p class="caption" id="board-help"></p><p class="status" role="status" id="status"></p></div><div class="paper" id="drawing-paper"><svg class="board" id="board" viewBox="0 0 '+W*U+' '+H*U+'" role="group" tabindex="0" aria-describedby="grid-scale direction-key board-help" aria-label="Main vector grid. Set a length on the ruler first.">'+
+ '<defs><pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ece6d1"/></pattern><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d9d1b3"/></pattern>'+
+ colors.map((col,k)=>marker('arr'+k,col)).join('')+marker('model','#775099')+marker('given','#5a6359')+'</defs>'+
+ '<path d="M0 0H600V440H0Z" fill="url(#minor)"/><path d="M0 0H600V440H0Z" fill="url(#grid)"/><g id="fixed"></g><g id="arrows"></g><g id="origin-marker" aria-hidden="true" pointer-events="none"></g><g id="pro"></g><g id="keys"></g></svg></div>'+stageMarkup()+copyTools()+
+ '<div class="workspace-actions actions">'+btn('Check diagram','check','primary','id="check"')+btn(i+1===pool.length?'Choose another diagram':'Next diagram','next')+'</div><p class="caption" id="check-help"></p><div class="model-bar" id="model-bar" hidden><strong>Purple dashed = model drawing</strong>'+btn('Back to feedback','feedback','text')+'</div></section>'+
+ '<aside class="panel workspace-tools" aria-label="Drawing tools"><div id="rot-panel" class="rot-panel" hidden><p class="caption">Drag the centre to move. Drag the circular handle to rotate. The number below is the tool’s rotation, not the arrow angle.</p><div class="rotate-row">'+btn('−1°','ccw','secondary','aria-label="Turn counterclockwise one degree"')+'<input id="rotate" type="range" min="0" max="359" step="1" value="0" aria-label="Protractor rotation clockwise from east">'+btn('+1°','cw','secondary','aria-label="Turn clockwise one degree"')+'<output id="rotation">0°</output></div><p class="caption">Read from the zero on the same side as your reference line. Outer scale: zero on the right. Inner scale: zero on the left.</p>'+(mode==='guided'?btn('Centre on selected tail','centre','text','id="centre-tool"'):'')+'</div><p class="active-note" id="active-note" '+(mode==='guided'?'':'hidden')+'></p>'+(mode==='guided'?'<div class="actions guided-controls">'+btn('Check selected arrow','arrow-check','secondary','id="arrow-check"')+btn('Next arrow','next-arrow','secondary','id="next-arrow"')+'</div>':'')+'<details class="drawing-options"><summary>Drawing options</summary>'+snapMenu()+'<div class="actions">'+btn('Extend selected arrow','ray','secondary','id="ray-tool" aria-pressed="false"')+btn('Erase arrow','erase','secondary','id="erase-tool"')+btn('Reset diagram','reset','text')+'</div></details></aside></div><div id="feedback"></div>';
+ attach();attachStage();attachForceName();
+ $('#snap-mode').addEventListener('change',e=>{
+  snapMode=e.target.value;transient=null;S.stageDrag=null;drag=null;cursor=null;
+  drawDynamic();sync('Snap changed. Arrows already drawn are unchanged.');
+ });
+ drawFixed();drawDynamic();sync();
+ $('h1').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function marker(id,c){
+ return '<marker id="'+id+'" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="'+c+'"/></marker>';
+}
+const X=p=>p.x*U,Y=p=>p.y*U;
+function circle(p,r,attributes=''){return '<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+r+'" '+attributes+'/>';}
+function line(a,b,attributes=''){return '<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" '+attributes+'/>';}
+function text(p,t,attr=''){return '<text x="'+X(p)+'" y="'+Y(p)+'" '+attr+'>'+esc(t)+'</text>';}
+function drawFixed(){
+ const b=S.g.origin;
+ $('#fixed').innerHTML='<g aria-hidden="true">'+'<rect class="grid-key-square" x="'+U+'" y="'+(H-2)*U+'" width="'+U+'" height="'+U+'" fill="#dcead9" stroke="#38614b" stroke-width="1.65"/>'+text(point(1.5,H-.52),'1 cm','text-anchor="middle" font-size="13" font-weight="700" fill="#484b3b"')+
+ (S.g.reference?line(S.g.reference.tail,S.g.reference.tip,'stroke="#5a6359" stroke-width="3.2" opacity=".78" marker-end="url(#given)"')+text(add(S.g.reference.tip,point(.13,-.15)),'Given F','font-size="13" fill="#414740" font-weight="700"'):'')+
+  '</g>';
+ $('#origin-marker').innerHTML=circle(b,3.4,'class="origin-dot" fill="#292c21" stroke="#fffdf4" stroke-width="2.2"')+text(add(b,point(-.23,.29)),'O','class="origin-label" text-anchor="end" font-size="15" font-weight="700" fill="#26291f" style="paint-order:stroke;stroke:#fffdf4;stroke-width:3px;stroke-linejoin:round"');
+}
+function arrow(arrow,i,ghost=false){
+ const {tail,tip}=arrow, selected=S.selected===i&&!ghost;
+ const attrs=ghost?'stroke="#775099" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#model)" opacity=".82"':'stroke="'+colors[i]+'" stroke-width="'+(selected?3.6:3)+'" '+(netArrow(S.c,i)?'stroke-dasharray="7 5" ':'')+'marker-end="url(#arr'+i+')"';
+ const mid=point((tail.x+tip.x)/2,(tail.y+tip.y)/2-.19);
+ const name=label(S.c,i),short=name.startsWith('Horizontal')?'Horizontal':name.startsWith('Vertical')?'Vertical':name;
+ return line(tail,tip,attrs)+(ghost||isForces(S.c)?'':text(mid,short,'font-size="15" font-weight="800" fill="'+shades[i]+'" text-anchor="middle" style="paint-order:stroke;stroke:#fffdf1;stroke-width:4px"'))+
+ (selected&&!S.tool?circle(tip,5.2,'class="marker-handle"'):'');
+}
+function forceLabels(live){
+ const used=[];
+ return live.map((a,i)=>{
+  if(!a)return '';
+  const d=sub(a.tip,a.tail),len=dist(a.tip,a.tail);
+  if(len<.035)return '';
+  const short=label(S.c,i)==='Normal contact force'?'Normal contact':label(S.c,i);
+  const m=point((a.tail.x+a.tip.x)/2,(a.tail.y+a.tip.y)/2);
+  const vx=d.x/len,vy=d.y/len,w=short.length*.097;
+  const options=[.34,-.34,.88,-.88,1.45,-1.45,2,-2].flatMap(k=>[0,.55,-.55].map(q=>point(m.x-vy*k+vx*q,m.y+vx*k+vy*q)));
+  const p=options.find(p=>p.x-w>.05&&p.x+w<W-.05&&p.y>.35&&p.y<H-.2&&used.every(o=>Math.abs(o.y-p.y)>.47||Math.abs(o.x-p.x)>o.w+w+.12)&&dist(p,S.g.origin)>.5)||point(Math.min(W-w,Math.max(w,m.x)),Math.min(H-.3,Math.max(.4,m.y-.4-i*.42)));
+  used.push({...p,w});
+  return (dist(p,m)>.70?line(m,p,'stroke="'+shades[i]+'" stroke-width="1" opacity=".58"'):'')+text(p,short,'font-size="14" font-weight="800" fill="'+shades[i]+'" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#fffdf1;stroke-width:4px"');
+ }).join('');
+}
+function endpoints(){
+ return [S.g.origin,...S.arrows.filter(Boolean).map(a=>a.tip),...(S.method==='parallelogram'?S.copies.filter(Boolean).map(a=>a.tip):[])];
+}
+function grabRadius(){
+ const width=$('#board').getBoundingClientRect().width||W*U;
+ return Math.max(.30,Math.min(.75,14/width*W));
+}
+function copyTail(p,i){
+ if(!forceCopiesAvailable(S.c))return placementPoint(p);
+ const other=S.arrows[1-i]?.tip;
+ return other&&dist(other,p)<=grabRadius()?other:p;
+}
+function placementPoint(p,snapOrigin=false){
+ const origin=S.g.origin;
+ if(snapOrigin){
+  const radius=grabRadius();
+  const toO=dist(p,origin);
+  if(S.mode==='guided'&&!isForces(S.c)){
+   const next=endpoints().slice(1).reduce((best,q)=>dist(q,p)<dist(best,p)?q:best,origin);
+   if(next!==origin&&dist(next,p)<.24)return next;
+  }
+  return toO<=radius?origin:p;
+ }
+ if(S.mode!=='guided')return p;
+ const closest=endpoints().sort((a,b)=>dist(a,p)-dist(b,p))[0];
+ return closest&&dist(closest,p)<.24?closest:p;
+}
+function previewPlacement(){
+ const a=S.place;
+ if(!a)return null;
+ if(a.tail)return S.placeCursor&&dist(S.placeCursor,a.tail)>=.05?aim(translate(a.source,a.tail),S.placeCursor):null;
+ return a.kind==='copy'&&S.placeCursor?translate(a.source,copyTail(S.placeCursor,a.i)):null;
+}
+function armPlacement(kind,i,source){
+ if(!source)return;
+ S.place={kind,i,source};S.placeCursor=null;S.tool=false;transient=null;cursor=null;
+ drawDynamic();sync((kind==='copy'?'Placing a copy of ':'Placing ')+label(S.c,i)+'.');
+ $('#board-help').scrollIntoView({block:'start'});$('#board').focus({preventScroll:true});
+}
+function placeTail(p){
+ S.place.tail=placementPoint(p,true);S.placeCursor=null;drawDynamic();
+ sync(S.place.tail===S.g.origin?'Tail snapped to O.':'Tail set.');
+}
+function finishPlacement(p){
+ const task=S.place;if(!task)return;
+ if(task.kind==='arrow'&&!task.tail){placeTail(p);return;}
+ if(task.kind==='arrow'&&dist(task.tail,p)<.05){sync('Aim away from the tail to set a direction.');return;}
+ const q=task.kind==='copy'?translate(task.source,copyTail(p,task.i)):aim(translate(task.source,task.tail),p);
+ if(isOffBoard(q,W,H)){
+  S.placeCursor=null;drawDynamic();sync('That puts the arrowhead off the grid. '+(task.kind==='copy'?'Try another tail position.':'Try another direction, or press Esc and place again.'));return;
+ }
+ S.place=null;S.placeCursor=null;cursor=null;
+ if(task.kind==='copy'){
+  S.copies[task.i]=q;S.checked=false;S.showModel=false;drawDynamic();sync('Dotted copy of '+label(S.c,task.i)+' placed.');return;
+ }
+ S.selected=task.i;putArrow(q);
+}
+function dotted(a,i,model=false){
+ if(!a)return '';
+ const tint=model?'#775099':colors[i];
+ return line(a.tail,a.tip,'stroke="'+tint+'" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6" opacity=".92" marker-end="url(#'+(model?'model':'arr'+i)+')"');
+}
+
+function drawDynamic(){
+ const live=S.arrows.slice();if(transient)live[S.selected]=transient;
+ if(S.editLength!==null){const preview=resizedArrow(live[S.selected],S.editLength);if(preview&&!isOffBoard(preview,W,H))live[S.selected]=preview;}
+ const selected=live[S.selected];
+ const lines=live.map((a,i)=>({a,i})).filter(x=>x.a);
+ if(isForces(S.c))lines.sort((x,y)=>dist(y.a.tail,y.a.tip)-dist(x.a.tail,x.a.tip));
+ const ray=S.ray&&selected?(()=>{const d=sub(selected.tip,selected.tail),len=Math.hypot(d.x,d.y);return len>.10?line(selected.tip,add(selected.tail,point(18*d.x/len,18*d.y/len)),'stroke="'+colors[S.selected]+'" stroke-width="1.4" stroke-dasharray="5 5" opacity=".66"'):'';
+ })():'';
+ const para=S.method==='parallelogram',placePreview=previewPlacement();
+ const snapCue=S.place?.kind==='arrow'&&!S.place.tail&&S.placeCursor&&placementPoint(S.placeCursor,true)===S.g.origin?circle(S.g.origin,11,'class="origin-snap-cue" fill="#dcead9" fill-opacity=".84" stroke="#38614b" stroke-width="1.8" pointer-events="none" aria-hidden="true"'):'';
+ const modelCopies=para&&S.showModel?[translate(S.g.ideal[0],S.g.ideal[1].tip),translate(S.g.ideal[1],S.g.ideal[0].tip)].map((a,i)=>dotted(a,i,true)).join(''):'';
+ const ghost=placePreview?line(placePreview.tail,placePreview.tip,'stroke="'+colors[S.place.i]+'" opacity=".58" stroke-width="3" stroke-dasharray="4 5" marker-end="url(#arr'+S.place.i+')"')+circle(placePreview.tail,5,'fill="#f0c481" stroke="#5b4b34"'):'';
+ $('#arrows').innerHTML=ray+modelCopies+(S.showModel?S.g.ideal.map((a,i)=>arrow(a,i,true)).join(''):'')+(copiesAvailable()?S.copies.map((a,i)=>dotted(a,i)).join(''):'')+lines.map(({a,i})=>arrow(a,i)).join('')+(isForces(S.c)?forceLabels(live):'')+ghost+snapCue+(S.place?.tail?circle(S.place.tail,4.5,'fill="#b96234" stroke="#fff" stroke-width="1.5"'):'');
+ $('#keys').innerHTML=cursor&&!S.tool?circle(cursor,7,'fill="none" stroke="#4564a5" stroke-width="2" stroke-dasharray="2 2"'):'';
+ drawProtractor();drawStage();
+}
+function buildDial(){
+ let out='<path class="tool-hit" d="M-108 0A108 108 0 0 1 108 0Z" fill="#f0ae61" fill-opacity=".20" stroke="#8a562d" stroke-width="1.7"/><path d="M-86 0A86 86 0 0 1 86 0" fill="none" stroke="#a47646" stroke-width="1" opacity=".65"/><path d="M-109 0H109" stroke="#734420" stroke-width="1.7"/>';
+ for(let a=0;a<=180;a+=5){
+  const p=(r)=>[r*Math.cos(rad(a)),-r*Math.sin(rad(a))];const p1=p(a%10===0?98:103),p2=p(108);
+  out+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#764521" stroke-width="'+(a%10===0?1.3:.75)+'"/>';
+  if(a>0&&a<180&&a%30===0){
+   const o=p(94),z=p(72);out+='<text x="'+o[0]+'" y="'+o[1]+'" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#572f16">'+a+'</text><text x="'+z[0]+'" y="'+z[1]+'" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#275c58">'+(180-a)+'</text>';
+  }
+ }
+ return out+'<text x="101" y="-9" font-size="11" fill="#572f16" text-anchor="middle">0</text><text x="-97" y="-9" font-size="11" fill="#572f16" text-anchor="middle">180</text><text x="-80" y="-7" font-size="10" fill="#275c58" text-anchor="middle">0</text><text x="79" y="-7" font-size="10" fill="#275c58" text-anchor="middle">180</text><circle class="tool-hit" cx="0" cy="0" r="11" fill="#fff4dd" stroke="#79461d" stroke-width="1.5"/><path d="M-6 0H6M0-6V6" stroke="#79461d" stroke-width="1.5" pointer-events="none"/><path d="M108 0H128" stroke="#79461d" stroke-width="1.5"/><circle class="tool-hit" data-turn="1" cx="133" cy="0" r="13" fill="#fff4dd" stroke="#79461d" stroke-width="1.6"/><path d="M129 3a5 5 0 1 1 7-1m0-4v4h-4" stroke="#79461d" stroke-width="1.3" fill="none" pointer-events="none"/>';
+}
+const dial=buildDial();
+function drawProtractor(){
+ const p=S.proto;paintDial($('#pro'),p,S.visible,S.tool);
+ const input=$('#rotate');if(input){input.value=p.rot;$('#rotation').textContent=fmt(p.rot,0)+'°';}
+}
+function paintDial(layer,p,visible,active){
+ if(!layer)return;
+ layer.innerHTML=visible?'<g transform="translate('+X(p)+' '+Y(p)+') rotate('+p.rot+')" style="pointer-events:'+(active?'auto':'none')+'" aria-hidden="true">'+(active?dial:dial.replaceAll('class="tool-hit"',''))+'</g>':'';
+ if(visible&&p.rot!==0)layer.querySelectorAll('text').forEach(t=>t.setAttribute('transform','rotate('+(-p.rot)+' '+t.getAttribute('x')+' '+t.getAttribute('y')+')'));
+}
+function resizedArrow(a,length){
+ const old=dist(a.tail,a.tip);
+ return old>1e-8&&length>0?{...a,tip:add(a.tail,point((a.tip.x-a.tail.x)*length/old,(a.tip.y-a.tail.y)*length/old))}:null;
+}
+function rulerValue(){
+ const placed=S.arrows[S.selected];
+ return S.editLength??(placed?dist(placed.tail,placed.tip):S.staged[S.selected]||0);
+}
+function drawStage(){
+ const placed=S.arrows[S.selected],editing=S.editLength!==null,length=rulerValue(),x=rulerX(length);
+ const edited=editing?resizedArrow(placed,length):null,valid=edited&&!isOffBoard(edited,W,H);
+ $('#stage-arrows').innerHTML=length?'<path d="M0 21H'+x+'" stroke="#234e41" stroke-width="3.5"/><path d="M'+x+' 10V37" stroke="#234e41" stroke-width="2"/><circle cx="'+x+'" cy="21" r="4" fill="#234e41"/>':'';
+ $('#stage-board').setAttribute('aria-valuenow',fmt(length,3));
+ $('#stage-board').setAttribute('aria-valuetext',fmt(length,3)+' centimetres');
+ $('#stage-board').setAttribute('aria-disabled',String(!!placed&&!editing));
+ $('#stage-instruction').textContent=editing?(valid?'The tail and direction stay fixed.':'Choose a length that fits on the grid.'):placed?'Use Edit length to resize without moving the tail.':'Tap the ruler or use − and +.';
+ $('#ruler-length').textContent=length?fmt(length,3)+' cm':'No length set';
+ $('#place-stage').hidden=!!placed;
+ $('#place-stage').disabled=!length||!!placed;
+ $('#edit-length').hidden=!placed||editing;
+ $('#apply-length').hidden=!editing;
+ $('#apply-length').disabled=!valid;
+ $('#cancel-length').hidden=!editing;
+ $('#stage-clear').hidden=!!placed||!length;
+ $('#stage-clear').disabled=!length||!!placed;
+ const locked=!!placed&&!editing,max=rulerMax();
+ $('#ruler-minus').hidden=locked;$('#ruler-plus').hidden=locked;
+ $('#ruler-minus').disabled=!length||locked;$('#ruler-plus').disabled=length>=max-1e-8||locked;
+}
+function rulerMax(){const step=rulerStep();return Math.floor((RMAX+1e-8)/step)*step;}
+function setLength(value){
+ const editing=S.editLength!==null;
+ if(S.arrows[S.selected]&&!editing)return;
+ const step=rulerStep(),length=Math.min(rulerMax(),Math.max(0,Math.round((value+1e-10)/step)*step));
+ if(editing){S.editLength=length;drawDynamic();}else{S.staged[S.selected]=length;drawStage();}
+}
+function selectArrow(i){
+ if(i<0||i>=S.arrows.length)return;
+ S.place=null;S.placeCursor=null;S.stageDrag=null;S.editLength=null;S.selected=i;S.tool=false;S.ray=false;cursor=null;transient=null;
+ drawDynamic();sync('');
+}
+function pickArrow(p,width){
+ const near=Math.max(.22,11/width*W);
+ const list=S.arrows.map((a,i)=>({a,i})).filter(x=>x.a);
+ const heads=list.map(({a,i})=>({i,d:dist(a.tip,p),part:'head'})).filter(hit=>hit.d<=near);
+ if(heads.length)return heads.sort((a,b)=>a.d-b.d||(b.i===S.selected)-(a.i===S.selected))[0];
+ const shafts=list.map(({a,i})=>{
+  const v=sub(a.tip,a.tail),w=sub(p,a.tail),nn=v.x*v.x+v.y*v.y;
+  const f=Math.min(1,Math.max(0,(v.x*w.x+v.y*w.y)/nn));
+  return {i,d:f*dist(a.tail,a.tip)<.18?Infinity:dist(p,add(a.tail,point(f*v.x,f*v.y))),part:'shaft'};
+ }).filter(hit=>hit.d<near*.66);
+ return shafts.sort((a,b)=>a.d-b.d||(b.i===S.selected)-(a.i===S.selected))[0];
+}
+function attachStage(){
+ const board=$('#stage-board');
+ const pointer=e=>{
+  const b=board.getBoundingClientRect();
+  setLength((e.clientX-b.left)/b.width*RMAX);
+ };
+ board.addEventListener('pointerdown',e=>{
+  if(e.button>0||S.stageDrag!==null||(S.arrows[S.selected]&&S.editLength===null))return;
+  e.preventDefault();board.focus({preventScroll:true});S.stageDrag=e.pointerId;board.setPointerCapture(e.pointerId);pointer(e);
+ });
+ board.addEventListener('pointermove',e=>{if(S.stageDrag===e.pointerId)pointer(e);});
+ board.addEventListener('pointerup',e=>{if(S.stageDrag===e.pointerId){pointer(e);S.stageDrag=null;}});
+ board.addEventListener('pointercancel',()=>{S.stageDrag=null;});
+ board.addEventListener('keydown',e=>{
+  const dir={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+  if(!dir&&!['Home','End'].includes(e.key))return;
+  e.preventDefault();setLength(e.key==='Home'?0:e.key==='End'?RMAX:rulerValue()+dir*rulerStep()*(e.shiftKey?5:1));
+ });
+}
+function guideTail(){
+ const i=S.selected,k=S.c.kind;
+ return S.arrows[i]?.tail||(i===0||S.method==='parallelogram'||(i===2&&(k==='sum'||k==='subtract'))?S.g.origin:S.arrows[i-1]?.tip);
+}
+function sync(message){
+ const i=S.selected,k=S.c.kind,b=$('#board');
+ b.classList.toggle('tool-mode',S.tool);snapHelp();
+ const para=S.method==='parallelogram';
+ if($('#par-method')){
+  $('#par-method').setAttribute('aria-pressed',String(para));$('#chain-method').setAttribute('aria-pressed',String(!para));
+  $('#method-tip').textContent=S.mode==='exam'?'Either construction is accepted.':para?'Place both solid arrows at O. Then use the dotted copies to find the opposite corner.':'Place each new arrow’s tail at the previous arrowhead.';
+ }
+ $('#copy-tools').hidden=!copiesAvailable();
+ for(let i=0;i<2;i++){
+  $('#copy-'+i).disabled=!S.arrows[i];
+  $('#copy-'+i).textContent=(S.copies[i]?'Move copy of ':'Copy ')+label(S.c,i);
+ }
+ $('#copies-clear').hidden=!S.copies.some(Boolean);
+ $('#copies-clear').disabled=!S.copies.some(Boolean);
+ $('#stage-name').textContent=label(S.c,i);
+ drawStage();
+ $('#draw-tool').hidden=!S.tool;$('#pro-tool').hidden=S.tool;$('#pro-tool').setAttribute('aria-pressed',String(S.tool));$('#hide-tool').hidden=!S.visible;$('#rot-panel').hidden=!S.tool;
+ $('#steps').innerHTML=S.arrows.map((x,n)=>btn('<X>','step:'+n,'secondary').replace('class="btn secondary"','class="step" aria-pressed="'+(n===i)+'"').replace('&lt;X&gt;','<span class="badge">'+(n+1)+'</span><span>'+esc(label(S.c,n))+'</span><em class="offscreen">'+(x?'Drawn':'Not drawn')+'</em>'+(x?'<span class="step-tick" aria-hidden="true">✓</span>':''))).join('');
+ $('#active-note').textContent=S.mode==='guided'?note(S.c,i):'Editing '+label(S.c,i)+'. You can check your work after drawing every arrow.';
+ $('#board-help').textContent=S.place?(S.place.kind==='copy'?'Choose a tail for the dotted copy. Its length and angle stay fixed.':S.place.tail?'Point in the direction you want, then click. The length is fixed. Esc cancels.':'Click to place the tail, then click to aim. A tail placed near O snaps to it. You can also drag to aim.') : S.tool?'Move the centre to the vertex. Read from the zero that lines up with the reference direction.':S.arrows[i]?'Select any arrow. Drag its head to rotate, or use Edit length on the ruler.':'Set the length on the ruler, then choose Place arrow on main grid.';
+ const remaining=S.arrows.filter(a=>!a).length;
+ $('#check').disabled=!!S.place||S.editLength!==null||!!remaining||!!(S.c.forceX&&!S.forceName);
+ $('#check-help').textContent=S.editLength!==null?'Apply or cancel the length edit first.':remaining?remaining+' arrow'+(remaining===1?'':'s')+' left to draw.':S.c.forceX&&!S.forceName?'Name Force X before checking.':'';
+ $('#erase-tool').disabled=!S.arrows[i];
+ $('#ruler-jump').textContent=S.arrows[i]?'Length ruler':'Set length on ruler';
+ $('#ray-tool').setAttribute('aria-pressed',String(S.ray));$('#ray-tool').disabled=!S.arrows[S.selected];
+ if(message!==undefined)$('#status').textContent=message;
+ if(!S.checked)$('#feedback').innerHTML='';
+ $('#model-bar').hidden=!S.showModel;
+ if($('#arrow-check'))$('#arrow-check').disabled=!!S.place||!S.arrows[i];
+ if($('#next-arrow'))$('#next-arrow').disabled=!S.arrows[i]||i>=S.arrows.length-1;
+ if($('#centre-tool'))$('#centre-tool').disabled=!guideTail();
+ b.setAttribute('aria-label',S.tool?'Protractor on drawing grid. Arrow keys move its centre. Use the rotation controls to turn it.':S.place?'Main grid. Arrow keys move the placement cursor. Space confirms.':S.arrows[i]?'Main grid. Drag the arrowhead or use the arrow keys to rotate.':'Main vector grid. Set a length on the ruler first.');
+}
+function getPoint(event,board,clamp=true){
+ const wide=W,high=H;
+ const b=board.getBoundingClientRect(),x=(event.clientX-b.left)/b.width*wide,y=(event.clientY-b.top)/b.height*high;
+ return clamp?bound(point(x,y),wide,high):point(x,y);
+}
+function bound(p,w=W,h=H){return point(Math.min(w-.12,Math.max(.12,p.x)),Math.min(h-.12,Math.max(.12,p.y)));}
+function attach(){
+ const board=$('#board');
+ board.addEventListener('pointerdown',ev=>{
+  if(ev.button>0&&ev.pointerType==='mouse')return;
+  ev.preventDefault(); if(drag)return; board.setPointerCapture(ev.pointerId);
+  cursor=null;
+  const p=getPoint(ev,board);
+  if(S.place){drag={kind:'place',id:ev.pointerId,start:p,clientX:ev.clientX,clientY:ev.clientY};S.placeCursor=p;drawDynamic();return;}
+  if(S.tool){
+   const raw=getPoint(ev,board,false),local=sub(raw,S.proto);
+   const angle=Math.atan2(local.y,local.x)*180/Math.PI;
+   const handle=point(Math.cos(rad(S.proto.rot))*133/U,Math.sin(rad(S.proto.rot))*133/U);
+   const turn=ev.target.getAttribute?.('data-turn')||dist(local,handle)<.44;
+   const down=-Math.sin(rad(S.proto.rot))*local.x+Math.cos(rad(S.proto.rot))*local.y;
+   const inside=Math.hypot(local.x,local.y)<=.36||(down<=.14&&Math.hypot(local.x,local.y)<=2.8);
+   if(!turn&&!inside){sync('Drag the protractor itself, or its circular rotation handle.');return;}
+   drag={kind:turn?'rotate':'move',id:ev.pointerId,start:raw,from:{...S.proto},angle};return;
+  }
+  if(S.editLength!==null){sync('Apply or cancel the length edit first.');return;}
+  const hit=pickArrow(p,board.getBoundingClientRect().width);
+  if(hit){
+   if(hit.i!==S.selected)selectArrow(hit.i);
+   if(hit.part==='head')drag={kind:'aim',id:ev.pointerId,old:S.arrows[hit.i]};
+   return;
+  }
+  sync(S.arrows[S.selected]?'Select another arrow on the grid or above it.':'Set a length on the ruler first.');
+ });
+ board.addEventListener('pointermove',ev=>{
+  if(S.place&&(!drag||drag.kind==='place')){S.placeCursor=getPoint(ev,board);drawDynamic();return;}
+  if(!drag||drag.id!==ev.pointerId)return;
+  if(drag.kind==='move'){
+   const q=bound(add(drag.from,sub(getPoint(ev,board,false),drag.start)));S.proto.x=q.x;S.proto.y=q.y;drawProtractor();return;
+  }
+  if(drag.kind==='rotate'){
+   const q=sub(getPoint(ev,board,false),S.proto);
+   S.proto.rot=Math.round(norm(drag.from.rot+Math.atan2(q.y,q.x)*180/Math.PI-drag.angle))%360;drawProtractor();return;
+  }
+  if(drag.kind==='aim'){const q=aim(drag.old,getPoint(ev,board,false));transient=isOffBoard(q,W,H)?drag.old:q;drawDynamic();}
+ });
+ board.addEventListener('pointerup',ev=>{
+  if(!drag||drag.id!==ev.pointerId)return;
+  const d=drag;drag=null;
+  if(d.kind==='place'){
+   const p=getPoint(ev,board);
+   if(S.place?.kind==='arrow'&&!S.place.tail&&Math.hypot(ev.clientX-d.clientX,ev.clientY-d.clientY)>(ev.pointerType==='touch'?8:5))placeTail(d.start);
+   finishPlacement(p);return;
+  }
+  if(d.kind==='aim'&&transient){transient=null;putArrow(aim(d.old,getPoint(ev,board,false)),true);}
+ });
+ board.addEventListener('pointercancel',()=>{drag=null;transient=null;drawDynamic();});
+ board.addEventListener('keydown',e=>{
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(!delta&&![' ','Enter','Escape'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Escape'){S.editLength=null;S.place=null;S.placeCursor=null;transient=null;cursor=null;drawDynamic();sync('Placement cancelled.');return;}
+  if(delta){
+   const d=point(delta[0]*(e.shiftKey?.5:.1),delta[1]*(e.shiftKey?.5:.1));
+   if(S.place){S.placeCursor=bound(add(S.placeCursor||S.place.tail||S.g.origin,d));cursor=S.placeCursor;drawDynamic();}
+   else if(S.tool){const p=bound(add(S.proto,d));S.proto.x=p.x;S.proto.y=p.y;drawProtractor();}
+   else if(S.arrows[S.selected]&&S.editLength===null){
+    const a=S.arrows[S.selected],step=(e.shiftKey?5:1)*((e.key==='ArrowUp'||e.key==='ArrowRight')?1:-1);
+    putArrow(rotateArrow(a,bearing(sub(a.tip,a.tail))+step,snapMode==='free'?0:1),true);
+   }
+   return;
+  }
+  if(S.place)finishPlacement(S.placeCursor||S.place.tail||S.g.origin);
+ });
+ $('#rotate').addEventListener('input',e=>{S.proto.rot=Number(e.target.value);drawProtractor();});
+ $('#which').addEventListener('change',e=>{const i=Number(e.target.value);if(!movingOkay()){e.target.value=S.i;return;}open(S.level,S.mode,i,S.section);});
+}
+function movingOkay(){return S.checked||(!S.arrows.some(Boolean)&&!S.staged.some(Boolean))||window.confirm('Leave this diagram? Your current drawing will be cleared.');}
+function putArrow(a,rotating=false){
+ if(isOffBoard(a,W,H)){transient=null;drawDynamic();sync('That direction puts the arrowhead off the grid.');return;}
+ if(dist(a.tail,a.tip)<1e-8)return;
+ const i=S.selected,prior=S.arrows[i],wasDrawn=!!prior,name=label(S.c,i);
+ if(copiesAvailable()&&i<2&&prior&&dist(sub(prior.tip,prior.tail),sub(a.tip,a.tail))>1e-7)S.copies[i]=null;
+ S.arrows[i]=a;S.checked=false;S.showModel=false;
+ const next=S.mode==='exam'&&!rotating?S.arrows.findIndex((x,k)=>k>i&&!x):-1;
+ if(!wasDrawn&&next>=0){S.selected=next;cursor=null;S.ray=false;}
+ drawDynamic();sync(name+(rotating?' rotated. Length unchanged.':' placed.')+(!wasDrawn&&next>=0?' Now draw '+label(S.c,next)+'.':''));
+}
+function forceReview(){
+ if(!isForces(S.c))return '';
+ const net=forceNet(S.c,S.arrows),balance=S.c.forceTask==='balance';
+ const value=fmt(net.magnitude,1)+' N'+(net.magnitude>=.05?' '+directionWords(S.c,net.angle):'');
+ return '<p class="force-review"><strong>'+(balance?'Net force after adding '+esc(S.c.missing.toLowerCase()):'Sum of your applied-force arrows')+': '+esc(value)+'.</strong> '+(balance?'The target is 0 N. A small residual can come from drawing tolerances.':'This sum should match the dashed resultant. The dashed arrow itself is not another applied force.')+'</p>';
+}
+function check(){
+ if(S.editLength!==null||S.arrows.some(x=>!x)||(S.c.forceX&&!S.forceName))return;
+ S.checked=true;
+ const review=checks(S.c,S.g,S.arrows,S.method);
+ const passed=review.reduce((s,r)=>s+Number(r.direction)+Number(r.scale)+Number(r.placement),0);
+ const total=review.length*3, x=S.c.forceX, nameOkay=x?forceNameOK(S.c,S.forceName):false;
+ const identification=x?'<p class="force-ident-result '+(nameOkay?'':'needs-work')+'"><strong>Force X: '+(nameOkay?'correct':'not quite')+'.</strong> '+(nameOkay?'':'You wrote “'+esc(S.forceName)+'”. ')+esc(x.name)+'. '+esc(x.why)+'</p>':'';
+ $('#feedback').innerHTML='<section class="results" tabindex="-1"><p class="eyebrow">DIAGRAM FEEDBACK</p><h2>'+passed+' of '+total+' checks met</h2><p class="caption">Practice tolerances, not Cambridge marks. '+(S.c.verticalPlane?'Directions are given relative to the horizontal or vertical.':'Angles below are relative to east.')+'</p>'+identification+'<ul class="result-list">'+review.map((r,i)=>{
+  const good=r.direction&&r.scale&&r.placement;
+  return '<li class="'+(good?'':'retry')+'"><strong>'+esc(x?.index===i?'Force X: '+x.name:r.goal)+'</strong><small>'+esc('Length: '+r.length+' cm ('+r.measured+' '+S.c.unit+'); target '+r.modelLength+' cm.')+'</small><small>'+esc('Direction: '+directionWords(S.c,r.angle)+'; target '+directionWords(S.c,r.modelAngle)+'.')+'</small><small>'+esc('Scale '+(r.scale?'✓':'needs work')+' · Direction '+(r.direction?'✓':'needs work')+' · Placement '+(r.placement?'✓':r.placementTip))+'</small></li>';
+ }).join('')+'</ul>'+forceReview()+(copiesAvailable()&&S.copies.some(Boolean)?'<p class="caption"><strong>Dotted copies:</strong> '+copyChecks(S.arrows,S.copies).filter(Boolean).map(x=>esc(label(S.c,x.of)+(x.okay?' starts at the other arrow’s tip.':' needs to start at the other arrow’s tip.'))).join(' ')+'</p>':'')+'<div class="actions">'+btn(S.showModel?'Hide model arrows':'Show model arrows','model','secondary','id="model-switch" aria-pressed="'+S.showModel+'"')+'<span class="caption model-label" id="model-note" '+(S.showModel?'':'hidden')+'>The purple dashed lines show the model construction.</span></div></section>';
+ const results=$('.results');results.focus({preventScroll:true});results.scrollIntoView({block:'nearest'});
+}
+div.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;
+ const [a,x,y]=b.dataset.action.split(':');if(a==='play'||a==='forces'){open(x,y,0,a==='forces'?'forces':'vectors');return;}if(!S)return;
+ if(a==='menu'){if(movingOkay())menu();return;}
+ if(a==='next'){if(!movingOkay())return;open(S.level,S.mode,S.i+1,S.section);return;}
+ if(a==='reset'){
+  if((!S.arrows.some(Boolean)&&!S.staged.some(Boolean))||window.confirm('Clear all arrows and reset the protractor?'))open(S.level,S.mode,S.i,S.section);
+  return;
+ }
+ if(a==='check'){check();return;}
+ if(a==='method'){
+  if(!parallelogramAllowed(S.c)||!['chain','parallelogram'].includes(x)||S.method===x)return;
+  S.editLength=null;S.method=x;S.g=geometry(S.c,x);S.place=null;S.placeCursor=null;S.checked=false;S.showModel=false;transient=null;
+  drawFixed();drawDynamic();sync(x==='parallelogram'?'Parallelogram selected. Both solid arrows go from O.':'Head-to-tail selected. Use the previous arrowhead for your next tail.');return;
+ }
+ if(a==='stage-jump'){$('#ruler-panel').scrollIntoView({block:'center'});$('#stage-board').focus({preventScroll:true});return;}
+ if(a==='place-stage'){const n=S.staged[S.selected];if(n&&!S.arrows[S.selected])armPlacement('arrow',S.selected,{tail:point(0,0),tip:vec(n,0)});return;}
+ if(a==='copy'&&copiesAvailable()){S.editLength=null;const i=Number(x);armPlacement('copy',i,S.arrows[i]);return;}
+ if(a==='copies-clear'){S.copies=[null,null];S.place=null;S.placeCursor=null;S.checked=false;S.showModel=false;drawDynamic();sync('Dotted copies cleared.');return;}
+ if(a==='ruler-nudge'){setLength(rulerValue()+Number(x)*rulerStep());return;}
+ if(a==='edit-length'){
+  const arrow=S.arrows[S.selected];if(!arrow)return;
+  S.place=null;S.placeCursor=null;S.editLength=dist(arrow.tail,arrow.tip);S.tool=false;
+  drawDynamic();sync('');$('#stage-board').focus({preventScroll:true});return;
+ }
+ if(a==='cancel-length'){
+  S.editLength=null;drawDynamic();sync('Length unchanged.');$('#edit-length').focus({preventScroll:true});return;
+ }
+ if(a==='apply-length'){
+  const i=S.selected,old=S.arrows[i],length=S.editLength;if(length===null||!old)return;
+  const q=resizedArrow(old,length);
+  if(!q||isOffBoard(q,W,H))return;
+  S.editLength=null;
+  if(Math.abs(dist(old.tail,old.tip)-length)<1e-8){drawDynamic();sync('Length unchanged.');$('#edit-length').focus({preventScroll:true});return;}
+  const resetCopies=copiesAvailable()&&i<2&&S.copies.some(Boolean);
+  if(resetCopies)S.copies=[null,null];
+  S.staged[i]=length;putArrow(q);
+  sync(label(S.c,i)+' length updated.'+(resetCopies?' Place the dotted copies again.':''));
+  $('#edit-length').focus({preventScroll:true});return;
+ }
+ if(a==='stage-clear'){if(!S.arrows[S.selected])S.staged[S.selected]=null;drawStage();return;}
+ if(a==='arrow-check'){
+  const c=checks(S.c,S.g,S.arrows,S.method)[S.selected];if(!c)return;
+  const issues=[];
+  if(!c.placement)issues.push(c.placementTip);
+  if(!c.scale)issues.push(c.longer?'Your arrow is too long for the scale.':'Your arrow is too short for the scale.');
+  if(!c.direction)issues.push('Check the direction against the given reference.');
+  sync(issues.length?issues.join(' '):label(S.c,S.selected)+': length, direction and placement are within tolerance.');return;
+ }
+ if(a==='centre'){
+  const r=guideTail();
+  if(!r)return;
+  S.proto.x=r.x;S.proto.y=r.y;drawProtractor();sync('Protractor centred on the selected tail.');return;
+ }
+ if(a==='next-arrow'){selectArrow(Math.min(S.selected+1,S.arrows.length-1));$('#steps').scrollIntoView({block:'nearest'});return;}
+ if(a==='step'){selectArrow(Number(x));return;}
+ if(a==='feedback'){const r=$('.results');if(r){r.scrollIntoView({block:'start'});r.focus({preventScroll:true});}return;}
+ if(a==='model'){S.showModel=!S.showModel;drawDynamic();b.textContent=S.showModel?'Hide model arrows':'Show model arrows';b.setAttribute('aria-pressed',String(S.showModel));$('#model-note').hidden=!S.showModel;$('#model-bar').hidden=!S.showModel;if(S.showModel){$('#drawing-paper').scrollIntoView({block:'start'});$('#board').focus({preventScroll:true});}return;}
+ if(a==='ray'){S.ray=!S.ray;drawDynamic();sync();return;}
+ if(a==='cw'||a==='ccw'){S.proto.rot=norm(S.proto.rot+(a==='cw'?1:-1)*(e.shiftKey?5:1));drawProtractor();return;}
+ if(['protractor','draw','step','next-arrow','erase'].includes(a)){S.place=null;S.placeCursor=null;}
+ if(a==='protractor'){S.editLength=null;S.visible=true;S.tool=true;}
+ if(a==='draw'){S.tool=false;}
+ if(a==='hide'){S.visible=false;S.tool=false;$('#pro-tool').hidden=false;$('#pro-tool').focus();}
+
+ if(a==='erase'){S.editLength=null;if(S.selected<2)S.copies[S.selected]=null;S.arrows[S.selected]=null;S.checked=false;S.showModel=false;}
+ transient=null;cursor=null;
+ drawDynamic();sync(a==='erase'?'Arrow cleared.':a==='step'?'Editing '+label(S.c,S.selected)+'.':'');
+});
+menu();
+})();
+
+</script>
+</body></html>
