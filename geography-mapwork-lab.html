@@ -1,0 +1,830 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f0d5"><title>Mapwork Lab</title><meta name="description" content="Practise mapwork on an interactive topographic map."><style>
+:root{color-scheme:light;--bg:#f6f0d5;--sheet:#fffbee;--ink:#242820;--muted:#57574a;--line:#d3c8a7;--pine:#234e41;--wash:#e3ecdf;--blue:#2a6071;--wrong:#843c26;--round:14px;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}button,input,select{font:inherit}button,select{cursor:pointer}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15}h1{font-size:clamp(1.65rem,4vw,2.8rem)}h2{font-size:clamp(1.1rem,3vw,1.35rem)}.shell{width:min(1120px,calc(100% - 28px));margin-inline:auto}.mast{border-bottom:1px solid var(--line);background:#fbf6df}.brand{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand strong{display:flex;align-items:center;gap:8px}.brand>span,.eyebrow{font-weight:750;color:var(--pine);letter-spacing:.085em;font-size:.76rem}.mark{background:var(--pine);color:white;border-radius:7px;padding:6px;font-size:.82rem}.skip{position:absolute;left:-999px}.skip:focus{left:4px;top:4px;z-index:4;background:white;padding:8px}footer{border-top:1px solid var(--line);color:var(--muted);margin-top:20px;padding:12px 0 24px;font-size:.88rem}.hero{padding:26px 0 18px}.hero>*+*{margin-top:8px}.lede,.muted,.small{color:var(--muted)}.small{font-size:.87rem}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,.question,.map-panel,.control-panel,.results{background:var(--sheet);border:1px solid var(--line);border-radius:var(--round);padding:clamp(11px,2vw,16px)}.card>*+*{margin-top:7px}.actions,.row{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap}.btn{min-height:44px;padding:8px 13px;border-radius:8px;border:1px solid var(--pine);background:var(--pine);color:white;font-weight:750}.btn.alt{background:transparent;color:var(--pine);border-color:var(--line)}.btn.alt[aria-pressed=true]{background:var(--wash);border-color:var(--pine)}.btn.text{background:transparent;color:var(--pine);border-color:transparent;text-decoration:underline;text-underline-offset:3px}.btn:disabled{cursor:not-allowed;opacity:.55}.lesson{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}.lesson .btn{padding-left:0}.lesson .small:last-child{margin-left:auto}.question{margin-bottom:10px}.question h1{font-size:clamp(1.2rem,3vw,1.75rem);margin:3px 0 6px}.question details{margin-top:6px}.question summary,.map-panel summary{font-weight:700;color:var(--pine);cursor:pointer}.workspace{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(245px,1fr);gap:12px;align-items:start}.map-panel,.control-panel{min-width:0}.map-head{justify-content:space-between;margin-bottom:7px}.map-head h2{font-size:1.07rem}.map-board{width:100%;height:auto;display:block;touch-action:none;outline-offset:3px;background:#f9f3db;border-radius:8px}.tool-bar{margin-top:8px}.tool-bar .btn{font-size:.88rem}.toolhelp{min-height:1.6em;margin-top:5px}.map-status{font-size:.88rem;color:var(--pine);min-height:.2em}.control-panel h2{margin-bottom:5px}.control-panel .small{margin:4px 0}.control-panel .actions{margin-top:8px}fieldset{border:0;padding:0;margin:0}label,legend{font-weight:700}input[type=text],select{max-width:100%;min-height:44px;border:1px solid #9d956e;border-radius:7px;background:white;color:var(--ink);padding:7px 10px}input[type=text]{width:100%}input[type=range]{accent-color:var(--pine);width:min(280px,100%);min-height:38px}.status:not(:empty){margin-top:10px;padding:8px;border-radius:8px;border:1px solid #b6ccac;background:var(--wash)}.status.bad:not(:empty){border-color:#dcb4a4;color:#623321;background:#f8e7df}.scale-row{justify-content:space-between}.scale-row details{margin-left:auto}.scale-row summary{font-size:.87rem}.legend{display:flex;gap:6px 10px;flex-wrap:wrap;font-size:.84rem;margin-top:5px}.legend b{color:var(--muted)}.key-grid,.key-contour,.key-water{display:inline-block;width:16px;border-top:2px solid;vertical-align:middle;margin-right:3px}.key-grid{color:#22647b}.key-contour{color:#986134}.key-water{color:#327b93}.map-detail,.tool-controls{margin-top:7px;border-top:1px solid var(--line);padding-top:7px}.tool-controls:empty{display:none}.tool-controls .btn{padding:6px 9px}.axis-number{font:700 21px Arial;fill:#164f63}.name{font:700 18px Arial;fill:#293a30;paint-order:stroke;stroke:#fcf7e6;stroke-width:4.5;stroke-linejoin:round}.point-height{font:700 17px Arial;fill:#412944;paint-order:stroke;stroke:#fcf7e6;stroke-width:4.2}.contour-no{font:700 16px Arial;fill:#663e20;paint-order:stroke;stroke:#fbf4d9;stroke-width:4.8}.axis-name{font:700 15px Arial;fill:#235e73;letter-spacing:.055em}.bearing-mark{font:700 17px Arial;fill:#553d16;paint-order:stroke;stroke:#fff9e4;stroke-width:3}.map-board [data-point]{cursor:pointer}.route{pointer-events:none}.result-row{padding:6px 0;list-style:none}.results{margin-top:16px}.results ul{padding:0}.results h1{margin-bottom:7px}.results .actions{margin-top:12px}.step-summary{margin-top:13px}.bar-small{font-size:.8rem;color:var(--muted)}.map-preview{margin-top:16px}.map-preview svg{width:100%;display:block;border-radius:10px}.map-preview figcaption{margin-top:5px}.math{font-family:"Cambria Math",Cambria,serif;font-style:italic}[hidden]{display:none!important}:focus-visible{outline:3px solid #397193;outline-offset:2px}
+@media(max-width:820px){.workspace{grid-template-columns:minmax(0,1fr);gap:8px}.map-panel{padding:7px}.control-panel{padding:10px}.question{padding:10px}.tool-bar{gap:5px}.brand>span{display:none}.name{font-size:22px}.axis-number{font-size:23px}.point-height{font-size:19px}.bearing-mark{font-size:20px}.map-head{margin-bottom:4px}}
+@media(max-width:490px){.tiles{grid-template-columns:1fr}.shell{width:calc(100% - 18px)}.hero{padding:14px 0 11px}.lesson .small:last-child{margin-left:0}.map-head h2{font-size:.98rem}.tool-bar .btn{min-height:44px;font-size:.81rem;padding:5px 8px}.map-head .small{font-size:.77rem}.control-panel input{font-size:16px}}
+.minute-inset{display:block;width:min(100%,430px);height:auto;margin:5px auto 0;font:600 13px Arial;color:var(--ink);overflow:visible}.minute-inset .subtle{fill:var(--muted);font-size:12px}.tool-controls output{font-weight:750;color:var(--pine);min-width:118px}.scale-row{padding-top:4px}.map-board text{pointer-events:none}#answer-form>label{display:block;margin-top:4px}.map-board [data-handle]{cursor:grab}
+.zoom-tools{margin-top:6px}.zoom-tools .btn{min-width:44px;padding:5px 8px}#zoom-labels{pointer-events:none}
+.key-spot,.key-trig{display:inline-block;vertical-align:middle;margin-right:4px;background:#744675;width:9px;height:9px}.key-spot{border-radius:50%}.key-trig{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.key-answers{margin:0;padding:0;border:0;display:grid;gap:7px;min-inline-size:0}
+.key-answers legend{margin:0 0 6px}
+.key-choice{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:7px 9px;min-height:44px;border:1px solid #d5cbb0;border-radius:8px;background:#fffcf0;cursor:pointer}
+.key-choice:has(input:checked){background:#e5eee0;border-color:#416b4d}
+.key-choice input[type=radio]{width:18px;height:18px;min-height:0;padding:0;flex:none;margin:0;accent-color:#285744}
+.key-legend-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(133px,100%),1fr));gap:5px 9px;font-size:.86rem;min-width:0}
+.key-legend{width:100%}
+.key-legend-items span{display:flex;align-items:center;gap:6px}
+.key-legend-items svg{width:22px;height:22px;border:1px solid #c3b89c;border-radius:3px;flex:none}
+
+.profile-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.key-choice.profile-choice{display:block!important;min-width:0;padding:.4rem .45rem;background:#fffae7}
+.profile-choice:has(:checked){background:#f3edc9;border:2px solid #346274;padding:calc(.4rem - 1px) calc(.45rem - 1px)}
+.profile-label{display:flex;gap:.35rem;align-items:center;font-weight:bold;font-size:.9rem}
+.profile-chart{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
+.profile-reveal .profile-chart{max-width:25rem}
+.profile-reveal{margin-top:.75rem;padding-top:.65rem;border-top:1px solid #9b967b}
+.workspace:has(.profile-options){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media(max-width:800px){.workspace:has(.profile-options){grid-template-columns:1fr}}
+@media(max-width:480px){.profile-options .profile-chart text{font-size:17px}.profile-options .profile-chart text:nth-last-of-type(1){font-size:15px}}
+
+.given-profile{border:1px solid #c5b997;border-radius:8px;background:#fff9e4;padding:.5rem;margin:0 0 .8rem}
+.given-profile .profile-chart{max-width:34rem;margin-inline:auto}
+
+</style></head><body><a class="skip" href="#view">Skip to activity</a><header class="mast"><div class="shell brand"><strong><span class="mark" aria-hidden="true">ML</span> Mapwork Lab</strong><span>GEOGRAPHY WORKSHOP</span></div></header><main id="view" class="shell"></main><footer class="shell"><a href="games.html#geography">Back to Classroom Games</a> · Original fictional training map. Not an official examination resource.</footer><script>
+(function(){
+'use strict';
+const W=8,H=6,U=100,E0=23,N0=46,CM_PER_KM=2,CI=20;
+const points={
+ bridge:{x:1.7,y:4.8,name:'Mill Bridge'},
+ school:{x:3.2,y:4.8,name:'School'},
+ mast:{x:5.6,y:3.9,name:'Mast',height:347},
+ trig:{x:2.3,y:2.1,name:'Trig beacon',height:426,trig:true},
+ lodge:{x:3.2,y:1.8,name:'Ridge Lodge'},
+ weir:{x:1.7,y:5.6,name:'Weir'},
+ quarry:{x:6.8,y:1.2,name:'Old Quarry'},
+ hut:{x:4.4,y:4.2,name:'Field Hut'},
+ chapel:{x:6.6,y:4.7,name:'Chapel'},
+ farm:{x:5.6,y:5.4,name:'Birch Farm',height:192}
+};
+const p=(x,y)=>({x,y});
+function refs(q,{H:H0=H,E0:E=E0,N0:N=N0}={}){
+ const u=Math.floor(q.x*10+1e-8),v=Math.floor((H0-q.y)*10+1e-8);
+ const a=10*E+u,b=10*N+v;
+ return {four:String(Math.floor(a/10)).padStart(2,'0')+String(Math.floor(b/10)).padStart(2,'0'),six:String(a).padStart(3,'0')+String(b).padStart(3,'0')};
+}
+const bearing=(a,b)=>(Math.atan2(b.x-a.x,a.y-b.y)*180/Math.PI+360)%360;
+const bearingLabel=d=>String(Math.round(d)%360).padStart(3,'0')+'°';
+const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+const angleGap=(a,b)=>Math.abs(((a-b+540)%360)-180);
+const f=(value,n=2)=>Number(value.toFixed(n)).toString();
+function contour(h,ring,t){
+ const base=ring.r;
+ const warp=1+.08*Math.cos(3*t+ring.phase)+.04*Math.sin(5*t);
+ return p(h[0]+base*warp*Math.cos(t),h[1]+ring.sy*base*warp*Math.sin(t));
+}
+const hills=[
+ {centre:[2.31,2.07],rings:[1.6,1.42,1.24,1.07,.91,.75,.60,.46,.32,.16].map((r,i)=>({r,sy:.84,phase:.4,level:240+i*20}))},
+ {centre:[5.60,3.90],rings:[1.34,1.16,.98,.80,.62,.43,.23].map((r,i)=>({r,sy:.79,phase:1.05,level:220+i*20}))}
+];
+const contourTargets={
+ c300:{q:contour(hills[0].centre,hills[0].rings[3],Math.PI*.92),h:300,label:'C'},
+ c260:{q:contour(hills[1].centre,hills[1].rings[2],Math.PI*1.84),h:260,label:'D'},
+ c360:{q:contour(hills[0].centre,hills[0].rings[6],Math.PI*1.53),h:360,label:'E'}
+};
+const latPoints={
+ station:{name:'Cape Station',lat:-34.5,lon:18.75},
+ island:{name:'Shelter Island',lat:-35.25,lon:19.5},
+ pier:{name:'Signal Pier',lat:-(34+20/60+30/3600),lon:20+15/60+15/3600},
+ camp:{name:'Dune Camp',lat:-(33+45/60+30/3600),lon:19+30/60+45/3600},
+ cove:{name:'East Cove',lat:-(34+30/60+15/3600),lon:21+10/60+30/3600}
+};
+function dms(v,lat){
+ const total=Math.round(Math.abs(v)*3600);
+ return Math.floor(total/3600)+'° '+String(Math.floor(total/60)%60).padStart(2,'0')+'′ '+String(total%60).padStart(2,'0')+'″ '+(lat?(v<0?'S':'N'):(v<0?'W':'E'));
+}
+function parseDMS(v,lat){
+ const m=String(v??'').trim().match(/^([0-9]{1,3})(?:\s*[°]\s*|\s+)([0-9]{1,2})(?:\s*['′’]\s*|\s+)([0-9]{1,2})\s*["″”]?\s*([NSEW])$/i);
+ if(!m)return NaN;
+ const d=Number(m[1]),j=Number(m[2]),s=Number(m[3]),hem=m[4].toUpperCase(),limit=lat?90:180;
+ if(j>=60||s>=60||d>limit||(d===limit&&(j||s))||!(lat?'NS':'EW').includes(hem))return NaN;
+ return (d+j/60+s/3600)*(hem==='S'||hem==='W'?-1:1);
+}
+const latToMap=q=>p((q.lon-18)*2,(-33-q.lat)*2);
+const mapToLat=q=>({lon:18+q.x/2,lat:-33-q.y/2});
+const keyAreas={
+ orchard:{path:'M415 183L536 190 547 272 442 287 414 251Z',centre:p(4.78,2.32),caption:'Orchard',colour:'#e2ecd2',ink:'#456247'},
+ woodland:{path:'M707 249Q744 239 779 263L776 365Q746 385 696 358Z',centre:p(7.38,3.0),caption:'Woodland',colour:'#dce9cb',ink:'#315e46'},
+ residential:{path:'M283 508L406 503 423 570 397 582 286 578Z',centre:p(3.49,5.42),caption:'Residential area',colour:'#f0ddc8',ink:'#75524c'},
+ quarry:{path:'M635 64L718 55 759 96 724 152 644 153 613 118Z',centre:p(6.82,1.07),caption:'Quarry',colour:'#ebe1da',ink:'#604f51'}
+};
+const keyItem=(id,type,target,answers,right,evidence)=>({id,skill:'mapkey',type,target,answers,right,evidence});
+const keyBank=[
+ keyItem('k1','symbol','river',['Contour','River','Track','Grid line'],1,'The continuous winding blue line represents flowing water. Grid lines are straight and contours on this map are brown.'),
+ keyItem('k2','landuse','orchard',['Orchard','Woodland','Residential area','Quarry'],0,'Small trees in regular rows inside a field boundary indicate an orchard. Woodland has irregular clusters.'),
+ keyItem('k3','symbol','trig',['School','Spot height','Bridge','Trig beacon'],3,'The triangle marks a trig beacon: a fixed survey point. A spot height on this map uses a dot.'),
+ keyItem('k4','landuse','residential',['Orchard','Quarry','Residential area','Woodland'],2,'The close group of building footprints along short streets indicates a residential area.'),
+ keyItem('k5','symbol','track',['Contour','Track','River','Grid line'],1,'The pale dashed line in a brown corridor matches the track symbol in the map key.'),
+ keyItem('k6','landuse','woodland',['Residential area','Orchard','Quarry','Woodland'],3,'The irregular groups of trees indicate woodland rather than trees planted in rows.'),
+ keyItem('k7','symbol','spot',['Spot height','Trig beacon','Contour','Grid intersection'],0,'The dot and its adjacent number give the height of that one point, not the height along a contour.'),
+ keyItem('k8','landuse','quarry',['Woodland','Quarry','Residential area','Orchard'],1,'The repeated short hatching marks the worked edge of an excavation. Here it indicates land used for quarrying.')
+];
+const bank=[
+ {id:'p1',skill:'grid',type:'four',at:'bridge'},
+ {id:'p2',skill:'grid',type:'four',at:'school'},
+ {id:'p3',skill:'grid',type:'six',at:'mast'},
+ {id:'p4',skill:'grid',type:'six',at:'trig'},
+ {id:'p5',skill:'grid',type:'six',at:'hut'},
+ {id:'p6',skill:'grid',type:'locate4',at:'lodge'},
+ {id:'p7',skill:'grid',type:'locate6',at:'weir'},
+ {id:'h1',skill:'height',type:'interval'},
+ {id:'h2',skill:'height',type:'spot',at:'mast'},
+ {id:'h3',skill:'height',type:'contour',at:'c300'},
+ {id:'h4',skill:'height',type:'difference',from:'trig',to:'mast'},
+ {id:'h5',skill:'height',type:'contour',at:'c260'},
+ {id:'h6',skill:'height',type:'contour',at:'c360'},
+ {id:'h7',skill:'height',type:'between',low:340,high:360},
+ {id:'b1',skill:'bearing',type:'bearing',from:'bridge',to:'school'},
+ {id:'b2',skill:'bearing',type:'bearing',from:'hut',to:'mast'},
+ {id:'b3',skill:'bearing',type:'bearing',from:'school',to:'trig'},
+ {id:'b4',skill:'bearing',type:'bearing',from:'mast',to:'hut'},
+ {id:'b5',skill:'bearing',type:'bearing',from:'weir',to:'bridge'},
+ {id:'d1',skill:'distance',type:'distance',from:'bridge',to:'school',unit:'km'},
+ {id:'d2',skill:'distance',type:'distance',from:'weir',to:'bridge',unit:'m'},
+ {id:'d3',skill:'distance',type:'distance',from:'school',to:'trig',unit:'km'},
+ {id:'d4',skill:'distance',type:'mapcm',from:'mast',to:'hut',unit:'cm'},
+ {id:'d5',skill:'distance',type:'distance',from:'farm',to:'mast',unit:'km'},
+ {id:'l1',skill:'dms',type:'dms',at:'station'},
+ {id:'l2',skill:'dms',type:'dms',at:'island'},
+ {id:'l3',skill:'dms',type:'dms',at:'pier'},
+ {id:'l4',skill:'dms',type:'dms',at:'camp'},
+ {id:'l5',skill:'dms',type:'dms',at:'cove'},
+ {id:'l6',skill:'dms',type:'locateDMS',at:'island'},
+ ...keyBank
+];
+const coast={W:6,H:5,E0:30,N0:40,name:'Breakwater Bay',points:{
+ lighthouse:{...p(2.4,2.4),name:'Lighthouse',height:12},
+ breakwater:{...p(3.6,1.9),name:'Breakwater head'},
+ bench:{...p(1.99,3.50),name:'Inland road',height:46},
+ shore:{...p(2.93,3.74),name:'Coast road',height:12},
+ summit:{...p(1.55,2.4),name:'Lookout',height:136}
+}};
+const rings=[20,40,60,80,100,120].map((height,i)=>{
+ const l=[1.42,1.15,.88,.63,.40,.19][i],r=[.78,.59,.43,.30,.18,.08][i];
+ const n=[2.0,1.70,1.39,1.04,.67,.27][i],s=[1.99,1.82,1.58,1.32,.94,.38][i];
+ return {height,pts:Array.from({length:144},(_,j)=>{
+  const a=j*Math.PI/72,c=Math.cos(a),v=Math.sin(a);
+  return p(1.55+c*(c<0?l:r),2.4+v*(v<0?n:s));
+ })};
+});
+const mesa={W:6,H:5,E0:50,N0:20,name:'Redstone Plain',points:{
+ westTop:{...p(2.24,2.5),name:'',height:126},
+ eastTop:{...p(4.02,2.5),name:'',height:126}
+}};
+const mesaRings=[20,40,60,80,100,120].map((height,i)=>{
+ const l=[2.48,1.90,1.47,1.18,.99,.86][i],r=[2.48,2.36,2.18,1.92,1.58,1.12][i];
+ const y=[1.67,1.43,1.21,1.01,.82,.65][i];
+ const round=v=>Math.sign(v)*Math.pow(Math.abs(v),.63);
+ return {height,pts:Array.from({length:144},(_,j)=>{
+  const a=j*Math.PI/72,c=round(Math.cos(a)),v=round(Math.sin(a));
+  return p(3+c*(c<0?l:r),2.5+y*v);
+ })};
+});
+const cross=(a,b)=>a.x*b.y-a.y*b.x;
+function transect(a,b,ha,hb,levels=rings,anchors=[{...coast.points.summit,summit:true}]){
+ const z=distance(a,b),v=p(b.x-a.x,b.y-a.y);
+ const s=[{t:0,h:ha},{t:1,h:hb}];
+ for(const {height,pts} of levels)for(let i=0;i<pts.length;i++){
+  const c=pts[i],d=pts[(i+1)%pts.length],w=p(d.x-c.x,d.y-c.y),q=p(c.x-a.x,c.y-a.y),det=cross(v,w);
+  if(Math.abs(det)<1e-10)continue;
+  const t=cross(q,w)/det,u=cross(q,v)/det;
+  if(t>1e-8&&t<1-1e-8&&u>=0&&u<=1&&!s.some(k=>Math.abs(k.t-t)<1e-8))s.push({t,h:height,contour:true});
+ }
+ for(const c of anchors){
+  const t=distance(a,c)/z;
+  if(t>0&&t<1&&Math.abs(distance(a,c)+distance(c,b)-z)<1e-7&&!s.some(k=>Math.abs(k.t-t)<1e-8))s.push({t,h:c.height,summit:!!c.summit});
+ }
+ return {a,b,z,s:s.sort((a,b)=>a.t-b.t)};
+}
+function profileItem(id,section,right,note){
+ const {s}=section;
+ const reverse=s.map(k=>({t:1-k.t,h:k.h})).reverse();
+ // Same axes for every choice. Each wrong graph makes a different reading error.
+ const spaced=s.map((k,i)=>({...k,t:i/(s.length-1)}));
+ const shifted=s.map(k=>({...k,t:k.t+.19*Math.sin(Math.PI*k.t)}));
+ const options=[reverse,spaced,shifted];options.splice(right,0,s);
+ const errors=['This reads the line from B to A. Start at A, on the left of the graph.','This makes successive height readings equally far apart. Use the spacing on the map: close contours mean a steep slope.','This puts the summit too far along A–B. Transfer distances as well as heights.'];
+ errors.splice(right,0,'');
+ return {id,map:'coast',skill:'profile',type:'profile',section,right,options,errors,note};
+}
+const axis=p(.06,2.4),lighthouse=p(2.4,2.4);
+const diag=transect(p(.22,1.07),p(2.994,3.844),12,12);
+const along=(g,t)=>p(g.a.x+(g.b.x-g.a.x)*t,g.a.y+(g.b.y-g.a.y)*t);
+const hits=(g,h)=>g.s.filter(k=>k.contour&&k.h===h);
+const desc40=hits(diag,40).at(-1);
+const trimmed=transect(diag.a,along(diag,desc40.t),12,40);
+const reversed=transect(lighthouse,axis,12,12);
+const near80=hits(reversed,80)[0].t;
+const betweenT=(hits(diag,60).at(-1).t+hits(diag,80).at(-1).t)/2;
+const heightStart=transect(p(.67,2.4),lighthouse,60,12);
+const step=(id,section,prompt,answers,right,method,note,mark)=>({id,map:'coast',skill:'profile',type:'profileStep',section,prompt,answers,right,method,note,mark});
+const mesaSection=transect(p(.25,2.5),p(5.52,2.5),12,12,mesaRings,Object.values(mesa.points));
+const lighthouseSection=transect(axis,p(2.9,2.4),12,10,rings,[{...coast.points.summit,summit:true},coast.points.lighthouse]);
+const roadSection=transect(p(.61,.05),p(2.55,4.9),12,8,rings,[{...coast.points.summit,summit:true},coast.points.bench]);
+const onLine=(g,pt)=>distance(g.a,pt)/g.z;
+function feature(id,map,section,mark,answers,right,note){
+ return {...step(id,section,'What feature on the map is at point X on the cross-section?',answers,right,
+  'Read the distance from A to X on the profile. Measure that same distance along A–B on the map, starting at A.',note,mark),map,type:'profileFeature'};
+}
+const profileBank=[
+ profileItem('ab1',transect(p(.06,2.4),p(2.4,2.4),12,12),2,'The descent towards B is steeper: the same 20 m drops happen over shorter distances.'),
+ profileItem('ab2',transect(p(1.55,4.66),p(1.55,.20),12,12),0,'The summit is about halfway, but the higher contours bunch more tightly on the A side. Read the whole shape, not just the peak.'),
+ profileItem('ab3',transect(p(.30,3.65),p(2.70,1.25),12,12),3,'Even though the transect runs diagonally, measure along the line from A. Do not use the easting or northing difference on its own.'),
+ profileItem('ab4',heightStart,1,'A is already at 60 m. The profile starts at that height and descends to 12 m only at B.'),
+ profileItem('ab5',trimmed,0,'B ends on the 40 m contour. Stop the profile there, rather than continuing downhill to the coast.'),
+ step('ab6',diag,'At what height should you plot contour crossing X?',['40 m','60 m','80 m','100 m'],1,
+  'Start at A and count up by 20 m for each contour you cross on the way to X.',
+  'From A the first three contours are 20 m, 40 m and 60 m. X is on the third one, so plot it at 60 m.',hits(diag,60)[0].t),
+ step('ab7',reversed,'Approximately how far from A should you plot contour crossing X?',['0.15 km',f(near80*reversed.z,2)+' km','1.25 km',f((1-near80)*reversed.z,2)+' km'],1,
+  'Measure along A–B from A to X. Compare that length with the 1 km grid squares.',
+  'Start the horizontal axis at A. X is '+f(near80*reversed.z,2)+' km from A, not '+f((1-near80)*reversed.z,2)+' km measured back from B.',near80),
+ step('ab8',diag,'Which range contains the height of X?',['40 m to 60 m','Exactly 70 m','80 m to 100 m','60 m to 80 m'],3,
+  'Find the contour on either side of X along the line. Between two contours you can bracket the height, but not read it exactly.',
+  'X is between the 60 m and 80 m contours. You cannot conclude it is exactly 70 m, even if the point looks halfway between them.',betweenT),
+ step('ab9',trimmed,'How many times does the profile reach or cross the 100 m level?',['Once','Three times','Twice','It never reaches 100 m.'],2,
+  'Trace A–B from start to finish. The same contour can be crossed on the way up and again on the way down.',
+  'The profile crosses 100 m once before the summit and once after it. The two crossings belong at different distances from A.'),
+ step('ab10',trimmed,'Calculate the vertical drop from the Lookout summit to B.',['96 m','100 m','120 m','176 m'],0,
+  'Use the printed spot height at the Lookout and the height marked at B. Find the difference, not the sum.',
+  'The Lookout is 136 m and B is 40 m, so the vertical drop is 136 − 40 = 96 m.'),
+ feature('fe1','coast',lighthouseSection,onLine(lighthouseSection,coast.points.lighthouse),['The lookout','The lighthouse','The breakwater head','The inland road'],
+  1,'X is 2.34 km from A. Follow A–B past the hill and match that position to the lighthouse, not the higher lookout.'),
+ feature('fe2','coast',roadSection,onLine(roadSection,coast.points.bench),['The coast road','The lighthouse','The inland road','The lookout'],
+  2,'X is about '+f(distance(roadSection.a,coast.points.bench),2)+' km from A. That puts it where A–B crosses the inland road at the 46 m spot height.'),
+ {...profileItem('mes1',mesaSection,1,'The wide, nearly level summit and the steep sides indicate a mesa. The west slope steepens uphill; the east slope gets gentler uphill.'),
+  map:'mesa',errors:['This reverses A and B. Check which side has the closest contours near the foot.','','The contours are not equally spaced, and the summit should be broad and flat.','The flat top starts and ends in the wrong places. Transfer the contour distances from A.']},
+ {...step('mes2',mesaSection,'Which describes the western slope on the A side of the mesa?',['Convex: steep near the foot, gentle near the top','Concave: gentle near the foot, steep near the top','Uniform: the same gradient all the way','Flat: the contour height does not change'],1,
+  'Climb from A. Compare the wide contour spacing low down with the close spacing near the summit.',
+  'The slope is concave. Wide spacing near the foot means gentle ground; the closer contours uphill mean the slope steepens.'),map:'mesa',showProfile:true},
+ {...step('mes3',mesaSection,'Which describes the eastern slope on the B side of the mesa?',['Concave: gentle near the foot, steep near the top','Uniform: evenly spaced contours','Convex: steep near the foot, gentle near the top','Flat: the contour height does not change'],2,
+  'Climb from B. Where along your climb are the contours closest together?',
+  'The slope is convex. The contours are packed near the foot at B and farther apart near the top, so the slope gets gentler uphill.'),map:'mesa',showProfile:true},
+ feature('fe3','mesa',mesaSection,(3.10-mesaSection.a.x)/mesaSection.z,['The foot of the western slope','A sharp summit','The foot of the eastern slope','The flat top of the mesa'],3,
+  'X lies inside the innermost contour and between the two 126 m spot heights. The broad, nearly level section is the mesa top, not a sharp summit.')
+
+];
+const coastBank=[
+ {id:'cb1',skill:'grid',type:'four',at:'lighthouse'},
+ {id:'cb2',skill:'grid',type:'six',at:'lighthouse'},
+ {id:'cb3',skill:'bearing',type:'bearing',from:'lighthouse',to:'breakwater'},
+ {id:'cb4',skill:'distance',type:'distance',from:'lighthouse',to:'breakwater',unit:'km'},
+ {id:'cb5',skill:'height',type:'difference',from:'bench',to:'shore'},
+ {id:'cb6',skill:'coast',type:'route',answers:['Inland road. Its marked elevation is 46 m.','Coast road. Its marked elevation is 12 m.','Coast road. The contours are farther apart.','Inland road. Contours prove it will not flood.'],right:0,evidence:'46 m is 34 m higher than 12 m. Elevation is evidence of higher ground, but on its own it does not prove a route is safe from flooding.'},
+].map(q=>({...q,map:'coast'}));
+
+const forceNum=s=>/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)?Number(s.replace(',','.')):NaN;
+function check(q,input){
+ const raw=String(input??'').trim(),c=q.map==='coast'?coast:undefined,ps=c?.points??points,pt=ps[q.at];
+ if(q.skill==='profile'||q.type==='route')return {ok:raw!==''&&Number(raw)===q.right,expected:q.type==='profile'?'Profile '+String.fromCharCode(65+q.right):q.answers[q.right]};
+ if(q.skill==='mapkey')return {ok:raw!==''&&Number(raw)===q.right,expected:q.answers[q.right]};
+ if(q.skill==='dms'){
+  const a=latPoints[q.at],expected=dms(a.lat,true)+' · '+dms(a.lon,false);
+  if(q.type==='locateDMS')return {ok:!!input&&distance(input,latToMap(a))<=.13,expected,point:latToMap(a)};
+  const lat=parseDMS(input?.lat,true),lon=parseDMS(input?.lon,false);
+  return {ok:Math.abs(lat-a.lat)<=1e-6&&Math.abs(lon-a.lon)<=1e-6,expected,format:Number.isFinite(lat)&&Number.isFinite(lon)};
+ }
+
+ if(q.type==='four'||q.type==='six'){
+  const expected=refs(pt,c)[q.type],got=raw.replace(/\s+/g,'');
+  return {ok:got===expected,expected};
+ }
+ if(q.type==='locate4'||q.type==='locate6'){
+  const mode=q.type==='locate4'?'four':'six',expected=refs(pt,c)[mode];
+  if(!input||typeof input!=='object')return {ok:false,expected};
+  const actual=refs(input,c)[mode];
+  return {ok:mode==='four'?actual===expected:actual===expected||distance(input,pt)<=.085,expected,actual,point:pt};
+ }
+ if(q.type==='between'){
+  const expected=q.low+' to '+q.high;
+  const a=raw.match(/\d+(?:\.\d+)?/g);
+  return {ok:a?.length===2&&Number(a[0])===q.low&&Number(a[1])===q.high,expected};
+ }
+ const unit=q.type==='bearing'?'°':q.unit||'m';
+ const got=forceNum(raw.replace(/\s*(km|cm|m|°)$/i,'').trim());
+ if(q.type==='bearing'){
+  const expected=bearing(ps[q.from],ps[q.to]);
+  const format=/^[0-9]{3}\s*°?$/.test(raw)&&got>=0&&got<360;
+  return {ok:format&&angleGap(got,expected)<=2,expected:bearingLabel(expected),format};
+ }
+ if(q.type==='distance'||q.type==='mapcm'){
+  const km=distance(ps[q.from],ps[q.to]),expected=q.type==='mapcm'?km*CM_PER_KM:q.unit==='m'?km*1000:km;
+  const submitted=raw.match(/[a-z]+$/i)?.[0].toLowerCase();
+  const okUnit=!submitted||submitted===unit;
+  return {ok:okUnit&&Math.abs(got-expected)<=(unit==='m'?35:unit==='cm'?.12:.06),expected:f(expected)+' '+unit};
+ }
+ const expected=q.type==='interval'?CI:q.type==='spot'?pt.height:q.type==='contour'?contourTargets[q.at].h:Math.abs(ps[q.from].height-ps[q.to].height);
+ return {ok:got===expected&&(!/[a-z]/i.test(raw)||/m$/i.test(raw)&&!/(km|cm)$/i.test(raw)),expected:expected+' m'};
+}
+const api={W,H,U,E0,N0,CM_PER_KM,CI,points,hills,contour,contourTargets,latPoints,dms,parseDMS,latToMap,mapToLat,bank,coast,mesa,coastBank,profileBank,rings,mesaRings,keyAreas,bearing,bearingLabel,distance,refs,check,f,p};
+if(typeof module==='object')module.exports=api;else window.GEO=api;
+})();
+
+</script><script>
+(function(){
+'use strict';
+const {W:WW,H:WH,U,E0:WE,N0:WN,CM_PER_KM,CI,points:willow,hills,contour,contourTargets,latPoints,dms,latToMap,mapToLat,bank,coast,mesa,coastBank,profileBank,rings,mesaRings,keyAreas,bearing,bearingLabel,distance,refs,check,f,p}=window.GEO;
+let W=WW,H=WH,E0=WE,N0=WN,points=willow;
+const skills={
+ grid:['Position on a grid','Read and plot 4- and 6-figure references.'],
+ height:['Contour and spot heights','Read elevations, intervals and differences in height.'],
+ bearing:['Three-figure bearings','Start at north and turn clockwise to the direction of travel.'],
+ distance:['Distance and scale','Measure straight-line distances on a 1:50,000 map.'],
+ mapkey:['Map Key','Identify map symbols and use map clues to recognise land use.'],
+ profile:['Cross-sections','Match profiles and practise transferring distances and heights from A to B.'],
+ dms:['Latitude and longitude','Read degrees, minutes and seconds on a separate coordinate chart.']
+};
+const coastal=q=>q.map==='coast';
+const redstone=q=>q.map==='mesa';
+const featureQ=q=>q.type==='profileFeature';
+const root=document.querySelector('#view'),$=s=>root.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const x=q=>q.x*U,y=q=>q.y*U;
+const ln=(a,b,a2='')=>'<line x1="'+x(a)+'" y1="'+y(a)+'" x2="'+x(b)+'" y2="'+y(b)+'" '+a2+'/>';
+const dot=(q,r,a='')=>'<circle cx="'+x(q)+'" cy="'+y(q)+'" r="'+r+'" '+a+'/>';
+const tx=(q,t,a='')=>'<text x="'+x(q)+'" y="'+y(q)+'" '+a+'>'+esc(t)+'</text>';
+const button=(s,action,cls='alt',attrs='')=>'<button type="button" class="btn '+cls+'" data-action="'+action+'" '+attrs+'>'+esc(s)+'</button>';
+const pointKey=q=>points[q]?.name||'';
+const betweenP=(()=>{const a=contour(hills[0].centre,hills[0].rings[5],2.05),b=contour(hills[0].centre,hills[0].rings[6],2.05);return p((a.x+b.x)/2,(a.y+b.y)/2)})();
+const clamp=q=>p(Math.max(0,Math.min(W-1e-5,q.x)),Math.max(0,Math.min(H-1e-5,q.y)));
+const pick=q=>S.q.type.startsWith('locate');
+const isDMS=q=>q.skill==='dms';
+let S=null,drag=null;
+function gridDraw(dmsMode){
+ let g='';
+ for(let i=0;i<=W;i+=(dmsMode?2:1)){
+  g+=ln(p(i,0),p(i,H),'stroke="#287087" stroke-width="1.6" stroke-opacity=".57"');
+  const n=dmsMode?(18+i/2)+'° E':E0+i;
+  g+=tx(p(i,-.09),n,'class="axis-number" text-anchor="middle"')+tx(p(i,H+.27),n,'class="axis-number" text-anchor="middle"');
+ }
+ for(let j=0;j<=H;j+=(dmsMode?2:1)){
+  g+=ln(p(0,j),p(W,j),'stroke="#287087" stroke-width="1.6" stroke-opacity=".57"');
+  const n=dmsMode?(33+j/2)+'° S':N0+H-j;
+  g+=tx(p(dmsMode?-.12:-.13,j+.07),n,'class="axis-number" text-anchor="end"')+tx(p(W+.12,j+.07),n,'class="axis-number" text-anchor="start"');
+ }
+ if(dmsMode)for(let i=1;i<8;i+=2)g+=ln(p(i,0),p(i,H),'stroke="#45788b" stroke-width="1" stroke-dasharray="5 4" opacity=".45"');
+ if(dmsMode)for(let j=1;j<6;j+=2)g+=ln(p(0,j),p(W,j),'stroke="#45788b" stroke-width="1" stroke-dasharray="5 4" opacity=".45"');
+ return g;
+}
+function symbolMark(key){
+ const common='stroke-width="2" stroke-linecap="round"';
+ if(key==='river')return '<path d="M2 19Q8 11 13 14T22 6" fill="none" stroke="#357e99" stroke-width="3"/>';
+ if(key==='track')return '<path d="M2 15L22 9" stroke="#a68d71" stroke-width="5"/><path d="M2 15L22 9" stroke="#faf4d6" stroke-width="2.5" stroke-dasharray="3 2"/>';
+ if(key==='spot')return '<circle cx="12" cy="12" r="4" fill="#744675"/>';
+ if(key==='trig')return '<path d="M4 18L12 5l8 13Z" fill="#744675"/>';
+ const a=keyAreas[key];if(!a)return '';
+ const trees=key==='orchard'?'<g fill="#55744c"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/></g>':key==='woodland'?'<path d="M2 12L6 4L10 12ZM12 10L16 2L20 10ZM9 22L14 13L19 22Z" fill="#416a4e"/>':key==='residential'?'<path d="M3 4h7v6H3z M14 15h7v6h-7z" fill="#855950"/><path d="M0 13h24" stroke="#a48573" stroke-width="1"/>' :'<path d="M3 7h18M5 7l2 6M11 7l2 6M17 7l2 6" fill="none" stroke="#6a5154" '+common+'/>';
+ return trees;
+}
+function keyDefs(){
+ return Object.entries(keyAreas).map(([k,a])=>'<pattern id="key-fill-'+k+'" patternUnits="userSpaceOnUse" width="24" height="24"><rect width="24" height="24" fill="'+a.colour+'"/>'+symbolMark(k)+'</pattern>').join('');
+}
+function keyLand(){
+ return Object.entries(keyAreas).map(([k,a])=>'<path d="'+a.path+'" fill="url(#key-fill-'+k+')" stroke="'+a.ink+'" stroke-width="1.7"/>').join('');
+}
+function keyLegend(){
+ const entries=[['river','River'],['track','Track'],['trig','Trig beacon'],['spot','Spot height'],...Object.entries(keyAreas).map(([id,a])=>[id,a.caption])];
+ return '<details class="key-legend"><summary>Map key</summary><div class="legend key-legend-items">'+entries.map(([id,name])=>'<span><svg viewBox="0 0 24 24" aria-hidden="true">'+(keyAreas[id]?'<rect width="24" height="24" fill="'+keyAreas[id].colour+'"/>':'')+symbolMark(id)+'</svg>'+esc(name)+'</span>').join('')+'</div></details>';
+}
+function keyLocation(q){
+ return keyAreas[q.target]?.centre??({river:p(1.39,3.33),track:p(3.56,4.65),trig:points.trig,spot:points.mast})[q.target];
+}
+function keyHighlight(q){
+ const a=keyAreas[q.target],c=keyLocation(q),colour='#743654';
+ const labelAttr='class="name" fill="'+colour+'" font-weight="800"';
+ if(a)return '<path d="'+a.path+'" fill="none" stroke="#fffdf0" stroke-width="8" pointer-events="none"/><path d="'+a.path+'" fill="none" stroke="'+colour+'" stroke-width="4.2" stroke-dasharray="9 5" pointer-events="none"/>'+tx(p(c.x,c.y-.63),'Area X',labelAttr+' text-anchor="middle"');
+ return dot(c,25,'fill="none" stroke="#fffdf0" stroke-width="8" pointer-events="none"')+dot(c,25,'fill="none" stroke="'+colour+'" stroke-width="4" stroke-dasharray="6 4" pointer-events="none"')+tx(p(c.x-.28,c.y-.23),'X',labelAttr+' text-anchor="end"');
+}
+function topoLayer(){
+ let g='<rect x="0" y="0" width="800" height="600" fill="#f5efcf"/><path d="M3 10C50 24 58 88 82 114S136 164 131 226 146 314 154 384 188 452 175 483 164 506 169 560L191 600H149L134 566C114 506 149 460 121 422S102 311 100 253 58 162 52 137 32 70 0 51Z" fill="#dfe7cf"/><path d="M505 0C503 42 610 35 639 87S709 105 761 62L800 75V0Z" fill="#dce6c7"/>';
+ if(S.q.skill==='mapkey')g+=keyLand();
+ const shades=['#ede7bb','#ede3b4','#eadcae','#e9d6a7','#e9cfa1','#e8c89a','#e9c493','#e8bd88','#e7b780','#e5b278'];
+ for(const hill of hills)for(const [i,ring] of hill.rings.entries()){
+  let d='';
+  for(let n=0;n<90;n++){
+   const t=contour(hill.centre,ring,n/90*2*Math.PI);
+   d+=(n?'L':'M')+f(x(t),2)+' '+f(y(t),2);
+  }
+  g+='<path d="'+d+'Z" fill="'+shades[Math.min(i,9)]+'" stroke="#986134" stroke-width="'+(ring.level%100===0?2.35:1.17)+'"/>';
+  if(i%2===0||ring.level%100===0){
+   const q=contour(hill.centre,ring,i%4<=1?Math.PI*.18:Math.PI*1.31);
+   g+=tx(q,ring.level,'class="contour-no" text-anchor="middle"');
+  }
+ }
+ g+='<path d="M60 0C37 65 69 85 94 137S141 194 131 247 138 334 149 385 175 450 170 480 162 529 170 560 189 584 200 600" fill="none" stroke="#357e99" stroke-width="5.1"/><path d="M0 483Q98 457 170 480T320 480C372 468 397 447 440 420S473 405 493 435 554 482 641 473 755 449 800 462M320 480Q320 309 320 180L362 123Q428 118 530 71" fill="none" stroke="#a68d71" stroke-width="6"/><path d="M0 483Q98 457 170 480T320 480C372 468 397 447 440 420S473 405 493 435 554 482 641 473 755 449 800 462M320 480Q320 309 320 180L362 123Q428 118 530 71" fill="none" stroke="#faf4d6" stroke-width="3.4" stroke-dasharray="5 4"/>';
+ return g;
+}
+function latLayer(){
+ return '<rect width="800" height="600" fill="#dbe9e5"/><path d="M0 0H800V338C733 346 703 287 643 303S572 351 515 316 449 259 391 295 327 326 288 291 223 259 181 294 109 346 70 309 25 290 0 303Z" fill="#eee5bd" stroke="#648e83" stroke-width="3"/><path d="M275 452Q285 426 307 439T326 465 301 468 275 452Z" fill="#e9e1b7" stroke="#648e83" stroke-width="2"/>';
+}
+function labelPoint(q,key,dmsMode=false){
+ const label=p(q.x+(q.x>W-1.7?-.12:.12),q.y-.12),right=q.x>W-1.7;
+ const symbol=q.trig?'<path d="M'+(x(q)-7)+' '+(y(q)+5)+'l7 -13 7 13Z" fill="#744675" stroke="#fff8df" stroke-width="2"/>':dot(q,q.height?6:5,'fill="'+(q.height?'#744675':'#294f44')+'" stroke="#fff8e7" stroke-width="2"');
+ return '<g>'+symbol+(!dmsMode&&S.q.skill==='mapkey'&&(key==='trig'||key==='quarry')||!q.name?'':tx(label,q.name,'class="name" '+(right?'text-anchor="end"':'')))+(q.height?tx(p(label.x,q.y+.15),q.height+' m','class="point-height" '+(right?'text-anchor="end"':'')):'')+'</g>';
+}
+function coastalLayer(){
+ const land='M0 0H362C372 68 329 105 334 157C325 189 296 198 297 230S329 259 319 280C291 324 335 355 320 395S330 474 317 500H0Z';
+ let g='<rect width="600" height="500" fill="#d4e8e7"/><path d="'+land+'" fill="#f5edcd" stroke="#548886" stroke-width="2.2"/>';
+ const shades=['#eee7bb','#ece0b3','#ebd9ad','#ead1a3','#e7c598','#e5b887'];
+ for(const [i,r] of rings.entries()){
+  g+='<path d="'+r.pts.map((pt,j)=>(j?'L':'M')+x(pt)+' '+y(pt)).join('')+'Z" fill="'+shades[i]+'" stroke="#8b5c2f" stroke-width="'+(r.height===100?2:1.45)+'"/>';
+ }
+ for(const [i,r] of rings.entries()){
+  const a=r.pts[86-i*2];g+=tx(a,r.height,'class="contour-no" text-anchor="middle"');
+ }
+ g+='<path d="M224 477Q233 434 289 408T321 377L306 405Q278 436 259 487Z" fill="url(#marsh)" stroke="#71916a"/><path d="M215 500Q238 458 266 438T321 384" fill="none" stroke="#357e99" stroke-width="3.8"/><path d="M306 330q17 18 12 38m-19-32q14 16 10 35m-18-28q11 13 9 27" fill="none" stroke="#ae8541" stroke-width="2"/>';
+ g+='<path d="M203 314Q229 320 258 302L284 269 273 223M188 500Q173 438 185 389L199 350 204 317M233 496Q262 448 287 406L293 374Q309 327 284 269M298 224L360 190" fill="none" stroke="#a1765e" stroke-width="6"/><path d="M203 314Q229 320 258 302L284 269 273 223M188 500Q173 438 185 389L199 350 204 317M233 496Q262 448 287 406L293 374Q309 327 284 269" fill="none" stroke="#fff5d9" stroke-width="2.4"/>';
+ for(let i=0;i<17;i++){const a=238+(i%5)*10+(i%3)*2,b=313+Math.floor(i/5)*12-(i%5)*2;g+='<rect x="'+a+'" y="'+b+'" width="6" height="5" rx="1" fill="#855b50"/>';}
+ g+=tx(p(4.44,2.72),'Breakwater','class="name" text-anchor="middle" fill="#386d77"')+tx(p(4.44,2.94),'Bay','class="name" text-anchor="middle" fill="#386d77"');
+ g+=tx(p(4.30,3.86),'Wetland','class="name" fill="#305d47" text-anchor="middle"')+ln(p(3.86,3.83),p(3.06,4.01),'stroke="#305d47" stroke-width="1.4"');
+ return g;
+}
+function mesaLayer(){
+ let g='<rect width="600" height="500" fill="#f5edcd"/><path d="M0 352C118 366 123 434 219 440S363 410 439 452 519 476 600 473V500H0Z" fill="#e8e9cc"/>';
+ const shades=['#f1e6bf','#edddb4','#ecd4a5','#eaca98','#ebbc89','#e9b480'];
+ for(const [i,r] of mesaRings.entries())g+='<path d="'+r.pts.map((pt,j)=>(j?'L':'M')+f(x(pt),2)+' '+f(y(pt),2)).join('')+'Z" fill="'+shades[i]+'" stroke="#8b5c2f" stroke-width="'+(r.height===100?2:1.5)+'"/>';
+ for(const [i,r] of mesaRings.entries())g+=tx(r.pts[94+i*7],r.height,'class="contour-no" text-anchor="middle"');
+ return g;
+}
+const choiceQ=q=>q.skill==='mapkey'||q.skill==='profile'||q.type==='route';
+const letter=i=>String.fromCharCode(65+i);
+function profileGraph(series,section,reveal=false,mark=null,feature=false){
+ const gx=t=>35+t*239,gy=h=>105-h*.57;
+ const l=(x1,y1,x2,y2,stroke)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'"/>';
+ const t=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="11" fill="#35332a">'+esc(s)+'</text>';
+ let g=t(32,12,'m','end')+l(35,14,35,105,'#555')+l(35,105,274,105,'#555');
+ for(const h of [0,40,80,120,160])g+=l(35,gy(h),274,gy(h),'#dbd8c9')+t(30,gy(h)+4,h,'end');
+ if(feature){
+  g+=t(35,118,'A')+t(274,118,'B')+t(155,148,'Distance from A (km)');
+  for(let d=0;d<section.z-.24;d+=(section.z>4?1:.5)){
+   const px=gx(d/section.z);g+=l(px,102,px,108,'#555')+t(px,133,f(d,1));
+  }
+  g+=t(274,133,f(section.z,2));
+ }else g+=t(35,119,'A')+t(274,119,'B')+t(154,119,f(section.z,2)+' km from A to B');
+ g+='<polyline points="'+series.map(k=>gx(k.t)+','+gy(k.h)).join(' ')+'" fill="none" stroke="#234c63" stroke-width="2.6" stroke-linejoin="round"/>';
+ if(reveal){
+  for(const k of series)if(k.contour||k.summit)g+='<circle cx="'+gx(k.t)+'" cy="'+gy(k.h)+'" r="'+(k.summit?'4':'2.7')+'" fill="'+(k.summit?'#8c444c':'#226c77')+'"/>';
+  if(mark!=null&&!feature){
+   const k=series.find(v=>Math.abs(v.t-mark)<1e-7), px=gx(mark),py=k?gy(k.h):23;
+   g+=l(px,py,px,105,'#8a455b')+t(px,134,'X');
+   if(k)g+='<circle cx="'+px+'" cy="'+py+'" r="4" fill="#8a455b"/>';
+  }
+  const peak=series.find(k=>k.summit);
+  if(peak)g+=t(gx(peak.t),gy(peak.h)-8,'136 m');
+ }
+ if(feature&&mark!=null){
+  const j=series.findIndex(k=>k.t>=mark-1e-10), end=series[j], begin=series[j-1]??end;
+  const h=end.t===begin.t?end.h:begin.h+(end.h-begin.h)*(mark-begin.t)/(end.t-begin.t),px=gx(mark),py=gy(h);
+  g+='<line x1="'+px+'" y1="'+py+'" x2="'+px+'" y2="105" stroke="#8a455b" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="'+px+'" cy="'+py+'" r="3.5" fill="#8a455b" stroke="#fff8de" stroke-width="1.3"/><text x="'+px+'" y="'+(py-7)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#79364e" paint-order="stroke" stroke="#fff8de" stroke-width="3">X</text>';
+ }
+ return '<svg class="profile-chart" viewBox="0 0 288 '+(feature?153:mark==null?124:140)+'" role="img" aria-label="'+(feature?'Cross-section with X '+f(mark*section.z,2)+' kilometres from A':reveal?'Correct profile with contour crossings marked':'Profile graph: '+series.filter((k,i)=>i===0||i===series.length-1||k.h===136||k.h===80).map(k=>k.h+' metres at '+f(k.t*section.z,2)+' kilometres from A').join('; '))+'">'+g+'</svg>';
+}
+function profileOverlay(q){
+ const {a,b,s}=q.section;
+ const at=t=>p(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
+ let g=ln(a,b,'stroke="#fff8df" stroke-width="6"')+ln(a,b,'stroke="#27465f" stroke-width="2.8" stroke-dasharray="7 3"');
+ if(S.completed)for(const k of s)if(k.contour)g+=dot(at(k.t),3.7,'fill="#226c77" stroke="#fff6df" stroke-width="1.4"');
+ if(q.mark!=null&&(!featureQ(q)||S.completed)){
+  const pt=at(q.mark);
+  g+=dot(pt,7,'fill="#8a455b" stroke="#fff9df" stroke-width="2" data-cross-marker="X"')+tx(p(pt.x+.045,pt.y+.23),'X','class="name" text-anchor="middle"');
+ }
+ for(const [label,pt,k] of [['A',a,s[0]],['B',b,s[s.length-1]]])g+=dot(pt,6,'fill="#254354" stroke="#fff9df" stroke-width="2"')+tx(p(pt.x,pt.y-.12),label+' · '+k.h+' m','class="name" text-anchor="'+(pt.x<.25?'start':'middle')+'"');
+ return g;
+}
+
+function mapMarkup(dmsMode){
+ const coords=dmsMode?Object.entries(latPoints).map(([key,q])=>[key,{...latToMap(q),name:q.name}]):Object.entries(points);
+ const outer=dmsMode?88:55;
+ return '<svg class="map-board" id="map" viewBox="'+(-outer)+' -48 '+(W*U+2*outer)+' '+(H*U+90)+'" role="group" aria-label="'+(dmsMode?'Fictional latitude and longitude chart; latitude increases toward north.':'Fictional topographic map with one kilometre grid squares; north is up.')+'" tabindex="0"><defs><clipPath id="clip"><rect width="'+W*U+'" height="'+H*U+'"/></clipPath><pattern id="marsh" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#dce8ca"/><path d="M3 9V5m0 2L1 5m2 2 3-3" fill="none" stroke="#6d8e64"/></pattern><pattern id="tenths" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1b5266" stroke-opacity=".48" stroke-width=".8"/></pattern>'+(!dmsMode&&S.q.skill==='mapkey'?keyDefs():'')+'</defs><g clip-path="url(#clip)">'+(dmsMode?latLayer():coastal(S.q)?coastalLayer():redstone(S.q)?mesaLayer():topoLayer())+'</g>'+gridDraw(dmsMode)+'<rect width="'+W*U+'" height="'+H*U+'" fill="none" stroke="#766e56" stroke-width="2"/>'+(!dmsMode?tx(p(W/2,H+.40),'EASTINGS','class="axis-name" text-anchor="middle"'):'')+'<g id="overlay-pre" clip-path="url(#clip)"></g>'+coords.filter(([key])=>S.q.skill!=='profile'||key==='summit'||featureQ(S.q)||redstone(S.q)).map(([key,q])=>labelPoint(q,key,dmsMode)).join('')+'<g id="overlay" clip-path="url(#clip)"></g><g id="zoom-labels" aria-hidden="true"></g></svg>';
+}
+function toolbar(q){
+ const t=q.id==='ab7'?button('Ruler','tool:ruler','alt','aria-pressed="false" id="tool-ruler"'):q.skill==='profile'?'':isDMS(q)?button('Minute inset','tool:minute','alt','aria-pressed="false" id="tool-minute"'):[['grid','Tenths grid'],['bearing','Protractor'],['ruler','Ruler']].filter(([id])=>!choiceQ(q)&&(id!=='bearing'||q.type==='bearing')).map(([id,l])=>button(l,'tool:'+id,'alt','aria-pressed="false" id="tool-'+id+'"')).join('')+button('Zoom map','zoom','alt','id="zoom-map" aria-pressed="false"');
+ return '<div class="tool-bar actions" aria-label="Map tools">'+t+button('Clear tool','tool:none','text','id="tool-clear" hidden')+'</div><p class="small toolhelp" id="tool-help"></p><div id="tool-controls" class="tool-controls"></div><div id="zoom-tools" class="actions zoom-tools" hidden><span class="small">Pan map</span>'+[['N','↑'],['W','←'],['E','→'],['S','↓']].map(([direction,symbol])=>button(symbol,'pan:'+direction,'alt','aria-label="Pan '+direction+'"')).join('')+'</div><div class="map-status" role="status" id="map-status"></div>';
+}
+function menu(){
+ S=null;
+ root.innerHTML='<section class="hero"><p class="eyebrow">PRACTICAL GEOGRAPHY</p><h1>Read the map. Make a measurement.</h1><p class="lede">Practise on three fictional topographic maps and a separate latitude and longitude chart.</p></section><div class="tiles">'+Object.entries(skills).map(([id,[title,desc]])=>'<article class="card"><p class="eyebrow">'+(id==='profile'?profileBank:bank.filter(q=>q.skill===id)).length+' ACTIVITIES</p><h2>'+title+'</h2><p class="muted">'+desc+'</p><div class="actions">'+button('Guided practice','start:'+id+':guided','primary','aria-label="'+title+' guided practice"')+button('Quick check','start:'+id+':review','alt','aria-label="'+title+' quick check"')+(id==='profile'?button('Find the feature','start:features:guided','alt')+button('Mesa and slopes','start:landforms:guided','alt'):'')+'</div></article>').join('')+'<article class="card"><p class="eyebrow">'+(2*Object.keys(skills).length)+' QUESTIONS</p><h2>Mixed mapwork</h2><p class="muted">Two questions from each skill, with feedback after each answer.</p>'+button('Start mixed check','start:mixed:review','primary')+'</article><article class="card"><p class="eyebrow">'+coastBank.length+' ACTIVITIES</p><h2>Coastal map challenge</h2><p class="muted">Apply your grid, bearing, scale and height skills at Breakwater Bay.</p><div class="actions">'+button('Guided practice','start:coast:guided','primary')+button('Quick check','start:coast:review','alt')+'</div></article></div>';
+}
+function pickPool(skill){
+ if(skill==='coast')return coastBank;
+ if(skill==='features')return profileBank.filter(featureQ);
+ if(skill==='landforms')return profileBank.filter(q=>redstone(q)&&!featureQ(q));
+ if(skill==='profile')return profileBank;
+ if(skill!=='mixed')return bank.filter(q=>q.skill===skill);
+ return Object.keys(skills).flatMap(key=>{const q=key==='profile'?profileBank:bank.filter(x=>x.skill===key);return q.map(value=>({value,order:Math.random()})).sort((a,b)=>a.order-b.order).slice(0,2).map(r=>r.value)});
+}
+function start(skill,mode){
+ const items=pickPool(skill);
+ S={skill,mode,items,i:0,done:[],wrong:[],attempts:0};
+ openQuestion();
+}
+function wording(q){
+ if(q.prompt)return q.prompt;
+ if(q.type==='profile')return 'Which cross-section matches the line from A to B?';
+ if(q.type==='route')return 'Based on the mapped spot heights, which road is on higher ground and what is the evidence?';
+ if(q.skill==='mapkey')return q.type==='landuse'?'What is the main land use in the outlined Area X?':'What does the map symbol circled at X represent?';
+ if(q.type==='four'||q.type==='six')return 'Give the '+q.type+'-figure grid reference of '+pointKey(q.at)+'.';
+ if(q.type==='locate4'||q.type==='locate6'){
+  const type=q.type==='locate4'?'four':'six';
+  return 'Tap the '+(type==='four'?'square containing':'point at')+' grid reference '+refs(points[q.at],coastal(q)?coast:undefined)[type]+'.';
+ }
+ if(q.type==='interval')return 'State the contour interval on this map.';
+ if(q.type==='spot')return 'Give the spot height at the '+pointKey(q.at)+'.';
+ if(q.type==='contour')return 'Give the height in metres of the contour at marker '+contourTargets[q.at].label+'.';
+ if(q.type==='difference')return 'Calculate the difference in height between '+pointKey(q.from)+' and the '+pointKey(q.to)+'.';
+ if(q.type==='between')return 'Point H lies between two contours. Give the lower and upper contour heights that bound its height, in that order.';
+ if(q.type==='bearing')return 'Give the three-figure bearing of '+pointKey(q.to)+' from '+pointKey(q.from)+'.';
+ if(q.type==='distance'||q.type==='mapcm')return 'Measure the straight-line distance from '+pointKey(q.from)+' to '+pointKey(q.to)+(q.type==='mapcm'?' in map centimetres.':' in '+(q.unit==='m'?'metres.':'kilometres.'));
+ if(q.type==='locateDMS'){const a=latPoints[q.at];return 'Tap the marked place at '+dms(a.lat,true)+', '+dms(a.lon,false)+'.';}
+ return 'Give the latitude and longitude of '+latPoints[q.at].name+' in degrees, minutes and seconds.';
+}
+function hint(q){
+ if(q.method)return q.method;
+ if(q.type==='profile')return 'Start at A. Follow the line to B, marking each contour crossing. The closer the crossings, the steeper that part of the profile.';
+ if(q.type==='route')return 'Compare the two printed spot heights. Height tells you which point is higher, not whether a road will flood.';
+ if(q.skill==='mapkey')return q.type==='landuse'?'Look at the pattern inside Area X, not just the colour. Compare it with the samples in the map key.':'Match the shape and line style inside the circle to the map key.';
+ if(q.skill==='grid')return 'Read eastings first, then northings. Four figures name the square using its bottom-left grid intersection. For six figures, read tenths to the right and up within that square.';
+ if(q.skill==='height')return 'Contours join points of equal elevation. A spot height is the printed elevation at one specific point. The contour interval is the change in height between adjacent contours.';
+ if(q.skill==='bearing')return 'Keep the protractor centre on the starting point. Use north as 000°, turn clockwise and write three digits. The reverse journey is not the same bearing.';
+ if(q.skill==='distance')return 'Align the ruler from the first point to the second. Scale 1:50,000 means 2 map cm represent 1 km, so 1 map cm represents 500 m.';
+ return 'Write latitude (north or south of the equator) first, then longitude (east or west of Greenwich). 1° = 60′ and 1′ = 60″. Use the minute inset for seconds.';
+}
+function answerMarkup(q){
+ if(q.type==='profile')return '<fieldset id="key-answers" class="key-answers profile-answers"><legend>Choose the matching profile.</legend><div class="profile-options">'+q.options.map((v,i)=>'<label class="key-choice profile-choice"><span class="profile-label"><input type="radio" name="key-answer" value="'+i+'">Profile '+letter(i)+'</span>'+profileGraph(v,q.section)+'</label>').join('')+'</div></fieldset>';
+ if(choiceQ(q))return '<fieldset id="key-answers" class="key-answers"><legend class="small">Choose one answer.</legend>'+q.answers.map((name,i)=>'<label class="key-choice"><input type="radio" name="key-answer" value="'+i+'"><span>'+esc(name)+'</span></label>').join('')+'</fieldset>';
+
+ if(pick(q))return '<p class="small" id="picked">No point selected yet.</p><p class="small">Tap the map or use the arrow keys, then Space.</p>';
+ if(q.type==='dms')return '<label for="lat">Latitude</label><input id="lat" type="text" autocomplete="off" placeholder="e.g. 34 12 30 S"><label for="lon">Longitude</label><input id="lon" type="text" autocomplete="off" placeholder="e.g. 19 04 15 E">';
+ const ph=q.type==='four'?'4 digits':q.type==='six'?'6 digits':q.type==='bearing'?'3 digits':q.type==='between'?'e.g. 240 to 260':'Number'+(q.unit?' in '+q.unit:' in m');
+ return '<label for="answer">Your answer</label><input id="answer" type="text" autocomplete="off" inputmode="'+(['four','six','bearing'].includes(q.type)?'numeric':q.type==='between'?'text':'decimal')+'" maxlength="34" placeholder="'+ph+'">';
+}
+function openQuestion(){
+ const m=coastal(S.items[S.i])?coast:redstone(S.items[S.i])?mesa:{W:WW,H:WH,E0:WE,N0:WN,points:willow};
+ ({W,H,E0,N0,points}=m);
+ Object.assign(S,{q:S.items[S.i],tool:'none',pin:null,keyboard:p(W/2,H/2),feedback:null,completed:false,attempts:0,angle:0,bearingOrigin:null,keyVisible:false,ruler:[null,null],rTarget:0,zoom:null});drag=null;
+ const q=S.q,d=isDMS(q);
+ root.innerHTML='<div class="lesson">'+button('Main menu','menu','text')+'<span class="small">'+(S.mode==='guided'?'Guided practice':'Quick check')+' · '+(S.i+1)+' of '+S.items.length+'</span><span class="small">'+(skills[q.skill]?.[0]??'Coastal challenge')+'</span></div><section class="question"><p class="eyebrow">QUESTION '+(S.i+1)+'</p><h1 tabindex="-1">'+esc(wording(q))+'</h1>'+(S.mode==='guided'?'<details><summary>Method hint</summary><p class="small">'+esc(hint(q))+'</p></details>':'')+'</section><div class="workspace"><section class="map-panel"><div class="map-head row"><h2>'+(d?'Shelter Coast coordinate chart':coastal(q)?'Breakwater Bay topographic map':redstone(q)?'Redstone Plain topographic map':'Willow Valley topographic map')+'</h2><span class="small">'+(d?'Angular coordinates · north up':'1 : 50,000 · 1 km grid · north up')+'</span></div>'+mapMarkup(d)+(d?'':q.skill==='mapkey'?'<div class="row scale-row">'+keyLegend()+'</div>':'<div class="row scale-row"><details><summary>Map key</summary><div class="legend"><b><i class="key-grid"></i>1 km grid</b><b><i class="key-contour"></i>Contour'+(q.type==='interval'?'':' · '+CI+' m interval')+'</b><b><i class="key-water"></i>River</b><b><i class="key-spot"></i>Spot height</b><b><i class="key-trig"></i>Trig beacon</b></div></details></div>')+toolbar(q)+'</section><section class="control-panel"><h2>'+(featureQ(q)||q.showProfile?'Cross-section A–B':'Answer')+'</h2>'+(featureQ(q)||q.showProfile?'<div class="given-profile">'+profileGraph(q.section.s,q.section,false,q.mark??null,featureQ(q))+'</div>':'')+'<form id="answer-form">'+answerMarkup(q)+'<div class="actions"><button class="btn" id="check" type="submit">Check answer</button>'+button('Next question','next','alt','id="next" hidden')+'</div></form><div class="status" id="feedback" role="status"></div></section></div>';
+ bind();paint();$('h1').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function focusMap(){
+ const el=$('#map');el.focus({preventScroll:true});
+}
+function scaleMarks(){
+ if(coastal(S.q)||redstone(S.q))return '<g aria-label="Scale: one kilometre"><path d="M465 442h100v26H465Z" fill="#f6f2d9"/><path d="M465 442h50v8H465Z" fill="#263c34"/><path d="M515 442h50v8H515Z" fill="#f6f2d9" stroke="#263c34"/>'+tx(p(4.65,4.65),'0','font-size="16" text-anchor="middle"')+tx(p(5.58,4.65),'1 km','font-size="16" text-anchor="middle"')+'</g>';
+ const start=p(5.52,.34),end=p(7.52,.34);
+ return '<g aria-label="0 to 2 km scale bar"><rect x="536" y="12" width="242" height="43" rx="5" fill="#fff9e8" stroke="#9c9779"/><path d="M552 26H652V35H552Z" fill="#263c34"/><path d="M652 26H752V35H652Z" fill="#f9f3db" stroke="#263c34"/>'+tx(p(start.x,.49),'0','font-size="16" text-anchor="middle"')+tx(p(start.x+1,.49),'1','font-size="16" text-anchor="middle"')+tx(p(end.x,.49),'2 km','font-size="16" text-anchor="middle"')+'</g>';
+}
+function targetLayer(q){
+ let a=q.skill==='mapkey'?keyHighlight(q):q.skill==='profile'?profileOverlay(q):'',pre='';
+ if(q.type==='four'||q.type==='six'){
+  const pt=points[q.at];
+  a+=dot(pt,.105*U,'fill="none" stroke="#734a73" stroke-width="3.5"');
+ }
+ if(q.type==='contour'){
+  const t=contourTargets[q.at];a+=dot(t.q,8,'fill="#7d4569" stroke="#fff9e4" stroke-width="3"')+tx(p(t.q.x-.08,t.q.y-.14),t.label,'class="name" text-anchor="end"');
+ }
+ if(q.type==='between')a+=dot(betweenP,6,'fill="#7d4569" stroke="#fff9e4" stroke-width="2.6"')+tx(p(betweenP.x+.09,betweenP.y-.12),'H','class="name"');
+ if(q.skill==='dms'&&q.type==='dms')a+=dot(latToMap(latPoints[q.at]),12,'fill="none" stroke="#734a73" stroke-width="3.5"');
+ if(q.from&&q.to&&q.type!=='difference'&&(q.type!=='bearing'||S.bearingOrigin)){
+  const from=points[q.from],to=points[q.to];
+  for(const [pt,i] of [[from,1],[to,2]])a+=dot(pt,11,'fill="none" stroke="#246779" stroke-width="2.5" stroke-dasharray="3 2"')+tx(p(pt.x+.14,pt.y+.18),i,'font-size="19" font-weight="bold" fill="#154d60" paint-order="stroke" stroke="#fcf7e6" stroke-width="4"');
+ }
+ if(S.tool==='grid'&&!isDMS(q)){
+  const src=pick(q)?S.pin||S.keyboard:q.at?points[q.at]:S.pin||S.keyboard;
+  if(src){
+   const a=Math.floor(src.x),b=Math.floor(src.y);
+   pre+='<rect x="'+a*U+'" y="'+b*U+'" width="100" height="100" fill="url(#tenths)" stroke="#1a5e75" stroke-width="2"/>';
+  }
+ }
+ if(S.pin)a+=dot(S.pin,9,'fill="#fffbed" stroke="#9c4327" stroke-width="3"')+ln(p(S.pin.x-.065,S.pin.y),p(S.pin.x+.065,S.pin.y),'stroke="#9c4327" stroke-width="2"')+ln(p(S.pin.x,S.pin.y-.065),p(S.pin.x,S.pin.y+.065),'stroke="#9c4327" stroke-width="2"');
+ if(S.keyVisible)a+=dot(S.keyboard,11,'fill="none" stroke="#774e93" stroke-width="2.2" stroke-dasharray="3 2"');
+ return {a,pre};
+}
+function dial(centre){
+ const r=1.15,theta=S.angle*Math.PI/180;
+ let a=dot(centre,r*U,'fill="#fff8d8" fill-opacity=".83" stroke="#947334" stroke-width="2.4"');
+ const polar=(b,l)=>p(centre.x+Math.sin(b)*l,centre.y-Math.cos(b)*l);
+ for(let t=0;t<360;t+=5){
+  const deg=t*Math.PI/180,major=t%30===0;
+  a+=ln(polar(deg,r),polar(deg,r-(major?.12:.054)),'stroke="#856122" stroke-width="'+(major?2:1)+'"');
+  if(major)a+=tx(polar(deg,r-.285),String(t).padStart(3,'0'),'class="bearing-mark" text-anchor="middle" dominant-baseline="middle"');
+ }
+ a+=ln(centre,polar(0,1.7),'stroke="#283526" stroke-width="2" stroke-dasharray="6 4"');
+ a+=tx(polar(0,1.78),'N','class="name" text-anchor="middle"');
+ a+=ln(centre,polar(theta,2.85),'stroke="#8b3e2a" stroke-width="3.4"');
+ a+=dot(polar(theta,1.35),10,'data-handle="bearing" fill="#fff8df" stroke="#8b3e2a" stroke-width="3"');
+ return a+dot(centre,4,'fill="#26382b"');
+}
+function ruler(){
+ const [a,b]=S.ruler;
+ const fmtDot=(q,n)=>dot(q,10,'data-handle="ruler-'+n+'" fill="#fff8df" stroke="#335f4b" stroke-width="3"')+tx(p(q.x+.09,q.y-.13),n?'B':'A','class="name"');
+ if(!a)return '';
+ if(!b)return fmtDot(a,0);
+ const len=distance(a,b);
+ if(len<1e-6)return fmtDot(a,0)+fmtDot(b,1);
+ const dx=(b.x-a.x)/len,dy=(b.y-a.y)/len;
+ let g=ln(a,b,'stroke="#fff9df" stroke-width="13" opacity=".91"')+ln(a,b,'stroke="#315d48" stroke-width="2.5"');
+ for(let n=0;n<=Math.floor(len*CM_PER_KM*10+1e-7);n++){
+  const t=n/(CM_PER_KM*10);
+  const q=p(a.x+dx*t,a.y+dy*t);
+  const big=n%10===0,half=n%5===0;
+  if(!big&&!half&&W>6&&n%2!==0)continue;
+  const ht=big?.13:half?.09:.04;
+  g+=ln(p(q.x-dy*ht,q.y+dx*ht),p(q.x+dy*ht,q.y-dx*ht),'stroke="#315d48" stroke-width="'+(big?2:1.12)+'"');
+ }
+ return g+fmtDot(a,0)+fmtDot(b,1);
+}
+function minuteInset(){
+ const q=S.q,z=latPoints[q.at],lat=Math.abs(z.lat),lon=z.lon;
+ const al=Math.floor(lat*60+.00001),ol=Math.floor(lon*60+.00001),sy=(lat*60-al)*240,sx=(lon*60-ol)*240;
+ const edgeLat=n=>Math.floor(n/60)+'° '+String(n%60).padStart(2,'0')+'′ S';
+ const edgeLon=n=>Math.floor(n/60)+'° '+String(n%60).padStart(2,'0')+'′ E';
+ let svg='<rect x="91" y="34" width="240" height="240" fill="#f9f0d4" stroke="#347486" stroke-width="2"/>';
+ for(let i=0;i<=60;i+=5){
+  const k=4*i,major=i%15===0;
+  svg+='<path d="M'+(91+k)+' 34V274M91 '+(34+k)+'H331" stroke="#54828e" stroke-opacity="'+(major?.56:.25)+'" stroke-width="'+(major?1.2:1)+'"/>';
+  if(major&&i>0&&i<60)svg+='<text x="'+(91+k)+'" y="294" text-anchor="middle">'+i+'″</text><text x="80" y="'+(39+k)+'" text-anchor="end">'+i+'″</text>';
+ }
+ return '<section class="map-detail"><h2>One-minute inset</h2><p class="small">Read the seconds from the top-left corner: farther south means a larger S value; farther east means a larger E value.</p><svg class="minute-inset" viewBox="0 0 422 323" role="img" aria-label="Enlarged one-minute square, subdivided every five arcseconds">'+svg+'<text x="91" y="23" text-anchor="middle">'+edgeLon(ol)+'</text><text x="331" y="23" text-anchor="middle">'+edgeLon(ol+1)+'</text><text x="80" y="39" text-anchor="end">'+edgeLat(al)+'</text><text x="80" y="279" text-anchor="end">'+edgeLat(al+1)+'</text><circle cx="'+(91+sx)+'" cy="'+(34+sy)+'" r="7" fill="#784164" stroke="#fff9e2" stroke-width="2.2"/><text x="211" y="317" class="subtle" text-anchor="middle">Longitude seconds (towards east)</text></svg></section>';
+}
+const toolHints={
+ none:'Choose a map tool only if it helps.',
+ grid:'Tenths divide a one-kilometre square into 100 m steps.',
+ bearing:'Tap a direction or drag the round handle. The protractor reads clockwise from north.',
+ ruler:'Tap both places to align the ruler. Drag A or B to adjust.',
+ minute:'Use the inset to read seconds within a one-minute square.'
+};
+function fullView(){
+ const outer=isDMS(S.q)?88:55;
+ return [-outer,-48,W*U+2*outer,H*U+90];
+}
+function view(){
+ if(!S.zoom)return fullView();
+ const vw=520,vh=690/910*vw;
+ const left=Math.max(-38,Math.min(W*U+38-vw,x(S.zoom)-vw/2)),top=Math.max(-34,Math.min(H*U+34-vh,y(S.zoom)-vh/2));
+ return [left,top,vw,vh];
+}
+function paintZoom(){
+ const v=view();$('#map').setAttribute('viewBox',v.join(' '));
+ const key=$('#zoom-map');if(!key){$('#zoom-labels').innerHTML='';return;}
+ key.setAttribute('aria-pressed',String(!!S.zoom));
+ key.textContent=S.zoom?'Show full map':'Zoom map';
+ $('#zoom-tools').hidden=!S.zoom;
+ let labels='';
+ if(S.zoom){
+  const l=v[0]/U,t=v[1]/U,r=(v[0]+v[2])/U,b=(v[1]+v[3])/U;
+  const attr='class="axis-number" style="font-size:16px;paint-order:stroke;stroke:#fff7da;stroke-width:5"';
+  for(let i=Math.max(0,Math.ceil(l+.16));i<=Math.min(W,Math.floor(r-.16));i++)labels+=tx(p(i,Math.max(t+.205,.07)),E0+i,attr+' text-anchor="middle"');
+  for(let i=Math.max(0,Math.ceil(t+.22));i<=Math.min(H,Math.floor(b-.16));i++)labels+=tx(p(Math.max(l+.19,.07),i+.045),N0+H-i,attr);
+ }
+ $('#zoom-labels').innerHTML=labels;
+}
+function paint(){
+ const q=S.q,{a,pre}=targetLayer(q);
+ paintZoom();
+ $('#overlay-pre').innerHTML=pre;
+ $('#overlay').innerHTML=(isDMS(q)?'':scaleMarks())+a+(S.tool==='bearing'&&S.bearingOrigin?dial(S.bearingOrigin):S.tool==='ruler'?ruler():'');
+ $('#tool-help').textContent=featureQ(q)?'X appears on the cross-section first. Find the matching position on the map.':q.type==='profile'?'Read the line from A to B. All four options use the same axes.':S.tool==='bearing'&&!S.bearingOrigin?'Tap the starting point on the map to place the protractor. With a keyboard, move the cursor with the arrow keys and press Space.':(q.skill==='mapkey'?'Open the map key if you need it.':toolHints[S.tool]);
+ for(const key of ['grid','bearing','ruler','minute'])$('#tool-'+key)?.setAttribute('aria-pressed',String(key===S.tool));
+ $('#tool-clear').hidden=S.tool==='none';
+ if($('#picked'))$('#picked').textContent=S.pin?'Position marked. Check your answer when ready.':'No point selected yet.';
+ const el=$('#tool-controls');
+ if(S.tool==='bearing'&&S.bearingOrigin){
+  if(!$('#angle-readout'))el.innerHTML='<div class="row"><output id="angle-readout" aria-live="polite"></output>'+button('−1°','turn:-1','alt','aria-label="Turn one degree anticlockwise"')+button('+1°','turn:1','alt','aria-label="Turn one degree clockwise"')+'</div>';
+  $('#angle-readout').textContent='Protractor '+bearingLabel(S.angle);
+ }else if(S.tool==='ruler'){
+  if(!$('#ruler-readout'))el.innerHTML='<div class="row"><output id="ruler-readout" aria-live="polite"></output>'+button('Reset ruler','ruler-reset','text')+'</div>';
+  $('#ruler-readout').textContent=S.ruler[1]?f(distance(...S.ruler)*CM_PER_KM)+' map cm':S.ruler[0]?'Mark the second end.':'Mark the first end.';
+ }else if(S.tool==='minute'){
+  el.innerHTML=q.type==='locateDMS'?'<p class="small">The overview chart is enough for this marked-place question. The reading questions use one-minute insets.</p>':minuteInset();
+ }else if(el.innerHTML)el.innerHTML='';
+}
+function coords(e){
+ const map=$('#map'),r=map.getBoundingClientRect(),[vx,vy,vw,vh]=view();
+ return p(((e.clientX-r.left)/r.width*vw+vx)/U,((e.clientY-r.top)/r.height*vh+vy)/U);
+}
+function nearFeature(pt){
+ let best=null;
+ for(const q of Object.values(points))if(distance(q,pt)<.19&&(!best||distance(q,pt)<distance(best,pt)))best=q;
+ return best||pt;
+}
+function setTool(id){
+ if(id==='bearing'&&S.q.type!=='bearing')return;
+ S.bearingOrigin=null;S.angle=0;
+ S.tool=S.tool===id?'none':id;
+ $('#map-status').textContent='';
+ paint();
+ if(S.tool==='bearing')focusMap();
+}
+function boardInput(pt){
+ if(S.tool==='bearing'){
+  if(!S.bearingOrigin){
+   const c=points[S.q.from], width=$('#map').getBoundingClientRect().width;
+   const range=Math.max(.11,Math.min(.34,.12*view()[2]/Math.max(width,1)));
+   if(distance(c,pt)>range){
+    $('#map-status').textContent='Not the starting point. Look for the place named after “from”.';
+    paint();return;
+   }
+   S.bearingOrigin=c;S.angle=0;S.keyVisible=false;
+   $('#map-status').textContent='Protractor placed at '+c.name+'.';
+  }else if(distance(S.bearingOrigin,pt)>.08){
+   S.angle=Math.round(bearing(S.bearingOrigin,pt))%360;
+  }
+ }else if(S.tool==='ruler'){
+  if(S.rTarget===0){S.ruler[0]=nearFeature(pt);S.ruler[1]=null;S.rTarget=1;}
+  else{S.ruler[1]=nearFeature(pt);S.rTarget=0;}
+ }else if(pick(S.q)){
+  S.pin=pt;
+ }else if(S.tool==='grid'){
+  S.pin=pt;
+ }
+ paint();
+}
+function bind(){
+ const map=$('#map');
+ map.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;
+  const pt=coords(e);
+  if(pt.x<-.02||pt.x>W||pt.y<-.02||pt.y>H)return;
+  const tag=e.target.getAttribute?.('data-handle');
+  map.focus({preventScroll:true});S.keyVisible=false;
+  if(tag){
+   drag=tag;map.setPointerCapture(e.pointerId);e.preventDefault();return;
+  }
+  boardInput(clamp(pt));
+ });
+ map.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const pt=clamp(coords(e));
+  if(drag==='bearing')boardInput(pt);
+  else{S.ruler[Number(drag.slice(-1))]=nearFeature(pt);paint();}
+ });
+ for(const event of ['pointerup','pointercancel'])map.addEventListener(event,()=>{drag=null;});
+ map.addEventListener('keydown',e=>{
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(!delta&&e.key!==' '&&e.key!=='Enter')return;
+  e.preventDefault();
+  if(!delta){boardInput(S.keyboard);return;}
+  if(S.tool==='bearing'&&S.bearingOrigin){
+   S.angle=(S.angle+(delta[0]||-delta[1])*(e.shiftKey?5:1)+360)%360;
+  }else{
+   const step=e.shiftKey?.5:.1;
+   S.keyboard=clamp(p(S.keyboard.x+delta[0]*step,S.keyboard.y+delta[1]*step));S.keyVisible=true;
+  }
+  paint();
+ });
+
+ $('#answer-form').addEventListener('submit',e=>{e.preventDefault();grade();});
+}
+function why(q){
+ if(q.skill==='profile')return q.note;
+ if(choiceQ(q))return q.evidence;
+ if(q.type==='four'||q.type==='six'||q.type==='locate4'||q.type==='locate6')return 'Read right (easting), then up (northing). Use the lower-left corner for the whole square; six figures add one tenth to each coordinate.';
+ if(q.type==='interval')return 'Compare neighbouring contour lines, not just the nearest two printed labels: some lines are unnumbered.';
+ if(q.type==='contour')return 'Follow the line itself. A point on the same contour has the same height even when there is no number right beside it.';
+ if(q.type==='between')return 'The two neighbouring contours bound the unknown height. Do not treat the halfway position as an exact spot height.';
+ if(q.type==='spot')return 'A spot height is the elevation printed next to the marked point.';
+ if(q.type==='difference')return 'Subtract the lower elevation from the higher one. Both spot heights are measured from the same datum.';
+ if(q.type==='bearing')return 'Centre the protractor at '+pointKey(q.from)+', start at grid north and turn clockwise towards '+pointKey(q.to)+'.';
+ if(q.type==='mapcm'||q.type==='distance')return 'The line measures '+f(distance(points[q.from],points[q.to])*CM_PER_KM)+' map cm. Each map centimetre represents 500 m.';
+ return 'Read latitude before longitude. Degrees are split into 60 minutes and each minute into 60 seconds; include the hemisphere letters.';
+}
+function grade(){
+ if(S.completed)return;
+ const q=S.q,v=choiceQ(q)?$('input[name="key-answer"]:checked')?.value:pick(q)?S.pin:q.type==='dms'?{lat:$('#lat').value,lon:$('#lon').value}:$('#answer').value;
+ if(!v||(typeof v==='object'&&q.type==='dms'&&(!v.lat.trim()||!v.lon.trim()))){
+  $('#feedback').textContent=pick(q)?'Mark a point on the map first.':choiceQ(q)?'Choose an answer first.':'Enter your answer first.';return;
+ }
+ const result=check(q,v);S.attempts++;S.feedback=result;
+ const el=$('#feedback'),show=result.ok||S.mode==='review'||S.attempts>=2;
+ el.classList.toggle('bad',!result.ok);
+ if(show){
+  el.innerHTML='<strong>'+(result.ok?'Correct.':'Answer: '+esc(result.expected)+'.')+'</strong><p>'+esc(why(q))+'</p>'+(q.skill==='profile'&&!featureQ(q)?(!result.ok&&q.errors?'<p>'+esc(q.errors[Number(v)])+'</p>':'')+'<div class="profile-reveal"><b>How it transfers</b><p>Each blue dot on the map marks a contour crossing. Transfer its distance from A and its height to the graph. '+(redstone(q)?'The two 126 m spot heights help show the mesa’s broad top.':'Use the printed 136 m spot height for the summit.')+'</p>'+profileGraph(q.section.s,q.section,true,q.mark)+'</div>':'');
+  S.completed=true;$('#next').hidden=false;$('#check').disabled=true;
+  if(choiceQ(q))$('#key-answers').disabled=true;
+  if(q.skill==='profile')paint();
+  S.done.push({q,ok:result.ok&&S.attempts===1});
+ }else el.innerHTML='<strong>Not quite.</strong><p>'+esc(result.format===false&&q.type==='bearing'?'Use three digits from 000 to 359.':result.format===false&&q.type==='dms'?'Use degrees, minutes, seconds and a hemisphere letter for both coordinates.':q.type==='profile'?q.errors[Number(v)]:hint(q))+'</p>';
+}
+function summary(){
+ const correct=S.done.filter(x=>x.ok).length;
+ const missed=[...new Set(S.done.filter(x=>!x.ok).map(x=>(skills[x.q.skill]?.[0]??'Coastal challenge')))];
+ root.innerHTML='<section class="results"><p class="eyebrow">ROUND COMPLETE</p><h1>'+correct+' of '+S.done.length+' correct first time</h1><p class="small">'+(missed.length?'Revisit: '+esc(missed.join(', '))+'.':'All answers were correct on the first attempt.')+'</p><div class="actions">'+button('Practise again','start:'+S.skill+':'+S.mode,'primary')+button('Main menu','menu','alt')+'</div></section>';
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');
+ if(!b)return;
+ const [act,id,mode]=b.dataset.action.split(':');
+ if(act==='menu'){menu();return;}
+ if(act==='start'){start(id,mode);return;}
+ if(!S)return;
+ if(act==='tool'){setTool(id);return;}
+ if(act==='zoom'){
+  const q=S.q;
+  if(S.zoom)S.zoom=null;
+  else if(q.from&&q.to)S.zoom=p((points[q.from].x+points[q.to].x)/2,(points[q.from].y+points[q.to].y)/2);
+  else if(q.skill==='mapkey')S.zoom=keyLocation(q);
+  else if(q.type==='contour')S.zoom=contourTargets[q.at].q;
+  else if(!pick(q)&&points[q.at])S.zoom=points[q.at];
+  else S.zoom=S.pin||S.keyboard;
+  paint();return;
+ }
+ if(act==='pan'&&S.zoom){
+  const [dx,dy]={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]}[id];
+  S.zoom=clamp(p(S.zoom.x+dx*1.25,S.zoom.y+dy*1.25));paint();return;
+ }
+ if(act==='turn'&&S.tool==='bearing'&&S.bearingOrigin){S.angle=(S.angle+Number(id)+360)%360;paint();return;}
+ if(act==='ruler-reset'){S.ruler=[null,null];S.rTarget=0;paint();return;}
+ if(act==='next'){S.i++;if(S.i>=S.items.length)summary();else openQuestion();}
+});
+menu();
+})();
+
+</script></body></html>
