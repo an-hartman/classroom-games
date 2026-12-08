@@ -34,9 +34,11 @@ button{touch-action:manipulation}
  .game-layout,.chamber-layout{grid-template-columns:minmax(0,1fr)}
  .game-layout>*,.chamber-layout>*,.roster-list,.main-nav button{min-width:0}
 }
+.save-tools{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap;margin:.5rem 0}.save-help{margin:.25rem 0 1rem}.reset-dialog{width:min(27rem,calc(100% - 2rem));max-width:100%;box-sizing:border-box;background:#14273f;color:#f6f1df;border:1px solid #6284a5;border-radius:16px;padding:1.25rem;box-shadow:0 18px 65px #0009}.reset-dialog::backdrop{background:#06101dd9}.reset-dialog h2{margin:0 0 .6rem}.reset-dialog .action-row{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem}.reset-dialog button{min-height:44px}
 </style></head>
 <body><header class="topbar"><a class="brand" href="#discover"><span class="brand-star" aria-hidden="true">✦</span><span>PARTICLE<br>QUEST</span></a><span class="course">CAMBRIDGE 9702 <span>2025–2027</span></span><button id="motion" class="quiet" aria-pressed="false">Reduce motion</button><div class="header-stats"><span><b id="discovered-count">0</b> / 21 discovered</span><span><b id="built-count">0</b> / 6 built</span></div></header>
-<main><div class="game-title"><div><span class="eyebrow">THE TINY UNIVERSE EXPEDITION</span><h1>Discover. Build. Reveal.</h1></div><p>Find your building blocks.<br>See what they become.</p></div><nav class="main-nav" aria-label="Game areas"><button data-view="discover" class="active" aria-current="page"><span>01</span> Discover</button><button data-view="chamber"><span>02</span> Particle chamber <b id="ready-count">0 ready</b></button><button data-view="guide"><span>03</span> Field guide</button></nav><div id="notice" class="notice" role="status" aria-live="polite"></div><noscript><p class="notice visible warn">This preview is not running scripts. Open this HTML file in a web browser to play.</p></noscript><div id="game"></div><footer><p>Pixel creatures, props and angry antiparticle eyebrows are memory aids. Progress lasts for this session.</p><details><summary>Science & syllabus notes</summary><p>Core particle topics follow <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf" target="_blank" rel="noopener">Cambridge 9702, 2025–2027, section 11</a>. Named mesons and discovery stories are enrichment. Force carriers appear last as optional bonus discoveries. Quarks and leptons are fundamental; baryons and mesons are composite hadrons. Fundamental bosons are discovered, not assembled from quarks. A pot of glue is a memory aid for the gluon’s role. No graviton has been detected. Chamber recipes illustrate quark composition, not a literal laboratory production process.</p></details></footer></main><script>
+<main><div class="game-title"><div><span class="eyebrow">THE TINY UNIVERSE EXPEDITION</span><h1>Discover. Build. Reveal.</h1></div><p>Find your building blocks.<br>See what they become.</p></div><nav class="main-nav" aria-label="Game areas"><button data-view="discover" class="active" aria-current="page"><span>01</span> Discover</button><button data-view="chamber"><span>02</span> Particle chamber <b id="ready-count">0 ready</b></button><button data-view="guide"><span>03</span> Field guide</button></nav><div id="notice" class="notice" role="status" aria-live="polite"></div><noscript><p class="notice visible warn">This preview is not running scripts. Open this HTML file in a web browser to play.</p></noscript><div id="game"></div><footer><p>Pixel creatures, props and angry antiparticle eyebrows are memory aids. Discoveries and builds are saved on this browser when storage is available.</p><div class="save-tools"><span id="save-status" role="status"></span><button id="reset-progress" class="quiet" type="button">Reset progress</button></div><p class="save-help">Progress does not sync between devices.</p><details><summary>Science & syllabus notes</summary><p>Core particle topics follow <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf" target="_blank" rel="noopener">Cambridge 9702, 2025–2027, section 11</a>. Named mesons and discovery stories are enrichment. Force carriers appear last as optional bonus discoveries. Quarks and leptons are fundamental; baryons and mesons are composite hadrons. Fundamental bosons are discovered, not assembled from quarks. A pot of glue is a memory aid for the gluon’s role. No graviton has been detected. Chamber recipes illustrate quark composition, not a literal laboratory production process.</p></details></footer></main><dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-desc"><h2 id="reset-title">Reset Particle Quest?</h2><p id="reset-desc">This clears all unlocked particles and completed builds in this browser. You can’t undo it.</p><form method="dialog" class="action-row"><button class="secondary" type="submit" value="cancel" autofocus>Keep my progress</button><button class="primary" type="submit" value="reset">Reset all progress</button></form></dialog>
+<script>
 const groups=['Quarks','Leptons','Baryons','Mesons','Force carriers'];
 // name, family, symbol, charge, artwork, nickname, description, discovery, learning note, question, answers, correct answer
 const raw=[
@@ -109,8 +111,62 @@ window.PARTICLE_DATA=particles;
 
 </script><script>
 const game=new ParticleGame.Game(window.PARTICLE_DATA);
-const ui={view:'discover',current:0,group:0,guideCurrent:0,guideGroup:0,target:10,result:null,animating:false,reveal:false,reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches,lastDiscovery:null};
+const startUI=()=>({view:'discover',current:0,group:0,guideCurrent:0,guideGroup:0,target:10,result:null,animating:false,reveal:false,reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches,lastDiscovery:null});
+const ui=startUI();
 const root=document.querySelector('#game');
+const SAVE_KEY='classroom-games:particle-quest:progress:v1';
+const saveStatus=document.querySelector('#save-status');
+const resetDialog=document.querySelector('#reset-dialog');
+const resetButton=document.querySelector('#reset-progress');
+let combineTimer=null;
+const setSaveStatus=text=>{saveStatus.textContent=text};
+function validProgress(raw){
+ const loaded=JSON.parse(raw);
+ if(!loaded||loaded.version!==1||!Array.isArray(loaded.collected)||!Array.isArray(loaded.built))throw Error('Invalid save');
+ const collected=new Set(loaded.collected.filter(id=>Number.isInteger(id)&&game.isFundamental(id)));
+ const built=new Set(loaded.built.filter(id=>Number.isInteger(id)&&game.recipes.some(r=>r.id===id&&r.parts.every(p=>collected.has(p)))));
+ return {collected,built};
+}
+function restoreProgress(){
+ try{
+  const raw=window.localStorage.getItem(SAVE_KEY);
+  if(!raw){setSaveStatus('Autosave is on for this browser.');return}
+  const {collected,built}=validProgress(raw);
+  game.collected=collected;game.built=built;
+  setSaveStatus('Saved progress restored in this browser.');
+ }catch{setSaveStatus('Saved progress could not be loaded. You can still play.')}
+}
+function autosave(){
+ try{
+  window.localStorage.setItem(SAVE_KEY,JSON.stringify({version:1,collected:[...game.collected],built:[...game.built]}));
+  setSaveStatus('Progress saved in this browser.');
+ }catch{setSaveStatus('Autosave unavailable. Progress may be lost when you leave.')}
+}
+function restartGame(message){
+ window.clearTimeout(combineTimer);combineTimer=null;
+ game.collected.clear();game.built.clear();game.questions.clear();game.clear();
+ const reduced=ui.reduced;Object.assign(ui,startUI(),{reduced});
+ render();setSaveStatus(message);
+}
+resetButton.addEventListener('click',()=>{resetDialog.returnValue='';resetDialog.showModal()});
+resetDialog.addEventListener('close',()=>{
+ if(resetDialog.returnValue!=='reset')return;
+ try{window.localStorage.removeItem(SAVE_KEY)}
+ catch{setSaveStatus('Could not clear browser storage. Progress was not reset.');resetButton.focus();return}
+ restartGame('Progress reset. Autosave is on for your new run.');
+ resetButton.focus();
+});
+window.addEventListener('storage',event=>{
+ if(event.key!==SAVE_KEY&&event.key!==null)return;
+ try{
+  const raw=window.localStorage.getItem(SAVE_KEY);
+  if(raw===null){restartGame('Progress was reset in this browser.');return}
+  const {collected,built}=validProgress(raw);
+  game.collected=collected;game.built=built;render();
+  setSaveStatus('Progress updated from another tab.');
+ }catch{setSaveStatus('Could not read the save from another tab.')}
+});
+restoreProgress();
 const fundamentalOrder=[...game.fundamentals].sort((a,b)=>a.group-b.group).map(p=>p.id);
 const familyNames={0:'Quarks',1:'Leptons',2:'Baryons',3:'Mesons',4:'Force carriers · bonus'};
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -140,13 +196,13 @@ function renderChamber(){const ingredients=game.particles.filter(p=>p.group===0&
 function renderGuide(){const p=game.particle(ui.guideCurrent);const recipe=game.recipes.find(r=>r.id===p.id);const unlocked=game.unlocked(p.id);return `<div class="guide-header"><div><h2>Your field guide</h2><p>${game.collected.size+game.built.size} / 27 information sheets unlocked.</p></div><span class="badge">FUNDAMENTAL + COMPOSITE</span></div><div class="game-layout">${roster(true)}<section>${unlocked?sheet(p.id):`<article class="guide-lock panel"><div class="portrait-stage locked-stage">${sprite(p.id)}</div><h3>This information sheet is locked.</h3><p>${recipe?'Build this composite in the chamber to reveal its portrait, composition, charge calculation and discovery story.':'Answer a discovery question correctly to reveal this fundamental particle and its field notes.'}</p><div class="action-row"><button class="primary" ${recipe?`data-target="${p.id}"`:`data-go-discover="${p.id}"`}>${recipe?'Go to the chamber':'Discover this particle'}</button></div></article>`}</section></div>`}
 function render(){document.body.classList.toggle('reduce-motion',ui.reduced);document.querySelector('#motion').setAttribute('aria-pressed',String(ui.reduced));document.querySelector('#discovered-count').textContent=game.collected.size;document.querySelector('#built-count').textContent=game.built.size;document.querySelector('#ready-count').textContent=game.buildable().filter(r=>!game.built.has(r.id)).length+' ready';document.querySelectorAll('.main-nav button').forEach(b=>{const active=b.dataset.view===ui.view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});root.innerHTML=(game.built.size===6?'<div class="complete-note">All six composites built! Your expedition field notes are complete. Keep exploring the fundamental and bonus collections.</div>':'')+(ui.view==='discover'?renderDiscover():ui.view==='chamber'?renderChamber():renderGuide());}
 function resetResult(){ui.result=null;ui.reveal=false}
-function combine(){if(ui.animating)return;const result=game.combine(ui.target);ui.result=result;if(!result.correct){render();return}ui.animating=true;render();const duration=ui.reduced?0:800;window.setTimeout(()=>{ui.animating=false;if(ui.view==='chamber')render();announce(`${result.recipe.particle.name} ${result.first?'built! Its information sheet is now unlocked.':'rebuilt! Your ingredients are ready to use again.'}`)},duration)}
+function combine(){if(ui.animating)return;const result=game.combine(ui.target);ui.result=result;if(!result.correct){render();return}if(result.first)autosave();ui.animating=true;render();const duration=ui.reduced?0:800;combineTimer=window.setTimeout(()=>{combineTimer=null;ui.animating=false;if(ui.view==='chamber')render();announce(`${result.recipe.particle.name} ${result.first?'built! Its information sheet is now unlocked.':'rebuilt! Your ingredients are ready to use again.'}`)},duration)}
 function addIngredient(id,slot){if(ui.animating)return;if(game.add(id,slot)){resetResult();render();announce(`${game.particle(id).name} added to the chamber.`)}else announce('The chamber has three slots. Remove a particle to change the combination.',true)}
 document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;const d=button.dataset;if(button.id==='motion'){ui.reduced=!ui.reduced;render();return}if(ui.animating&&['target','freeBuild','clear','newBuild','remove','add','combine'].some(k=>k in d))return;
  if('view'in d)setView(d.view);
  else if('family'in d){const group=+d.family;if(ui.view==='guide'){ui.guideGroup=group;ui.guideCurrent=game.particles.find(p=>p.group===group).id}else{ui.group=group;ui.current=game.fundamentals.find(p=>p.group===group).id}ui.reveal=false;render()}
  else if('select'in d){const id=+d.select;if(ui.view==='guide')ui.guideCurrent=id;else ui.current=id;ui.reveal=false;render()}
- else if('answer'in d){const result=game.answer(ui.current,+d.answer);if(result.ignored)return;if(result.correct){ui.reveal=true;ui.lastDiscovery={id:ui.current,newRecipes:result.newRecipes};announce(`${game.particle(ui.current).name} discovered! ${result.newRecipes.length?result.newRecipes.map(r=>r.particle.name).join(' and ')+' ready to build.':'Your collection has a new fundamental particle.'}`);render();root.querySelector('.unlock-summary button')?.focus()}else{announce('Not quite. Try a new question; this information sheet stays locked.',true);render();root.querySelector('[data-retry]')?.focus()}}
+ else if('answer'in d){const result=game.answer(ui.current,+d.answer);if(result.ignored)return;if(result.correct){autosave();ui.reveal=true;ui.lastDiscovery={id:ui.current,newRecipes:result.newRecipes};announce(`${game.particle(ui.current).name} discovered! ${result.newRecipes.length?result.newRecipes.map(r=>r.particle.name).join(' and ')+' ready to build.':'Your collection has a new fundamental particle.'}`);render();root.querySelector('.unlock-summary button')?.focus()}else{announce('Not quite. Try a new question; this information sheet stays locked.',true);render();root.querySelector('[data-retry]')?.focus()}}
  else if('retry'in d){game.retry(ui.current);ui.reveal=false;render();root.querySelector('[data-answer]')?.focus()}
  else if('step'in d){const next=fundamentalOrder[fundamentalOrder.indexOf(ui.current)+ +d.step];if(next!==undefined)openDiscovery(next)}
  else if('goDiscover'in d)openDiscovery(+d.goDiscover);
