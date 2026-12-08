@@ -530,7 +530,7 @@
             }
 
             get freeValency() {
-                const usedValency = this.bonds.reduce((sum, b) => sum + b.order, 0);
+                const usedValency = this.bonds.reduce((sum, b) => sum + (b.ionic ? 2 : b.order), 0);
                 return this.valency - usedValency;
             }
 
@@ -579,13 +579,15 @@
                 }
 
                 ctx.fillStyle = '#fff'; ctx.font = '24px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(this.element, this.x, this.y + 2);
+                const ion = this.bonds.some(b => b.ionic);
+                if (ion) ctx.font = 'bold 19px monospace';
+                ctx.fillText(ion ? this.element + (this.element === 'Mg' ? '²⁺' : '²⁻') : this.element, this.x, this.y + 2);
             }
         }
 
         class Bond {
             constructor(p1, p2, order=1) { 
-                this.p1 = p1; this.p2 = p2; this.order = order; 
+                this.p1 = p1; this.p2 = p2; this.order = order; this.ionic = isMgOPair(p1, p2); 
                 this.len = p1.radius + p2.radius + 15; 
             }
             update() {
@@ -598,6 +600,14 @@
         }
 
         // --- CORE LOGIC ---
+        function isMgOPair(p1, p2) {
+            return (p1.element === 'Mg' && p2.element === 'O') ||
+                   (p2.element === 'Mg' && p1.element === 'O');
+        }
+        function canJoin(p1, p2) {
+            const needed = isMgOPair(p1, p2) ? 2 : 1;
+            return p1.freeValency >= needed && p2.freeValency >= needed;
+        }
         function areBonded(p1, p2) { return p1.bonds.some(b => b.p1 === p2 || b.p2 === p2); }
         function createSparks(x, y, color, count) { for (let i = 0; i < count; i++) state.sparks.push(new Spark(x, y, color)); }
 
@@ -891,25 +901,114 @@
         // --- WIN CONDITION ---
         function getFormulaString(composition) { return Object.keys(composition).sort().map(k => `${k}${composition[k]}`).join(''); }
 
+        // Expected products in the game's bond model, independent of atom positions and IDs.
+        // MgO and NaOH use the game's simplified connections, not literal covalent structures.
+        function productGraph(elements, bonds) {
+            const atoms = elements.split(' ');
+            const orders = atoms.map(() => Array(atoms.length).fill(0));
+            for (const [i, j, order = 1] of bonds) orders[i][j] = orders[j][i] = order;
+            return { atoms, orders };
+        }
+
+        const PRODUCT_GRAPHS = {
+            HCl: productGraph('H Cl', [[0,1]]),
+            NH3: productGraph('N H H H', [[0,1],[0,2],[0,3]]),
+            NaOH: productGraph('Na O H', [[0,1],[1,2]]),
+            H2: productGraph('H H', [[0,1]]),
+            MgO: productGraph('Mg O', [[0,1]]),
+            H2O: productGraph('O H H', [[0,1],[0,2]]),
+            O2: productGraph('O O', [[0,1,2]]),
+            SO3: productGraph('S O O O', [[0,1,2],[0,2,2],[0,3,2]]),
+            Fe: productGraph('Fe', []),
+            CO2: productGraph('C O O', [[0,1,2],[0,2,2]]),
+            FeCl3: productGraph('Fe Cl Cl Cl', [[0,1],[0,2],[0,3]]),
+            PCl3: productGraph('P Cl Cl Cl', [[0,1],[0,2],[0,3]]),
+            PCl5: productGraph('P Cl Cl Cl Cl Cl', [[0,1],[0,2],[0,3],[0,4],[0,5]]),
+            CH3Cl: productGraph('C Cl H H H', [[0,1],[0,2],[0,3],[0,4]]),
+            C2H6O: productGraph('C C O H H H H H H', [[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8]]),
+            C2H4Br2: productGraph('C C Br Br H H H H', [[0,1],[0,2],[1,3],[0,4],[0,5],[1,6],[1,7]]),
+            CH4O: productGraph('C O H H H H', [[0,1],[0,2],[0,3],[0,4],[1,5]]),
+            C2H6: productGraph('C C H H H H H H', [[0,1],[0,2],[0,3],[0,4],[1,5],[1,6],[1,7]]),
+            C4H8O2: productGraph('C C O O C C H H H H H H H H',
+                [[0,1],[1,2,2],[1,3],[3,4],[4,5],[0,6],[0,7],[0,8],[4,9],[4,10],[5,11],[5,12],[5,13]]),
+            C6H12O6: productGraph('C C C C C C O O O O O O H H H H H H H H H H H H',
+                [[0,1],[1,2],[2,3],[3,4],[4,5],[0,6,2],[0,12],
+                 [1,7],[7,13],[1,14],[2,8],[8,15],[2,16],[3,9],[9,17],[3,18],
+                 [4,10],[10,19],[4,20],[5,11],[11,21],[5,22],[5,23]])
+        };
+
+        function particleGraph(particles) {
+            const index = new Map(particles.map((p, i) => [p, i]));
+            const bonds = [];
+            particles.forEach((p, i) => p.bonds.forEach(b => {
+                const j = index.get(b.p1 === p ? b.p2 : b.p1);
+                if (j > i) bonds.push([i, j, b.order]);
+            }));
+            return productGraph(particles.map(p => p.element).join(' '), bonds);
+        }
+
+        function sameProductGraph(actual, target) {
+            if (!target || actual.atoms.length !== target.atoms.length) return false;
+            const vertexKey = (g, i) => g.atoms[i] + ':' + g.orders[i]
+                .flatMap((order, j) => order ? [g.atoms[j] + order] : []).sort().join(',');
+            const keys = target.atoms.map((_, i) => vertexKey(target, i));
+            const allowed = actual.atoms.map((_, i) => {
+                const key = vertexKey(actual, i);
+                return keys.flatMap((k, j) => k === key ? [j] : []);
+            });
+            const visit = actual.atoms.map((_, i) => i).sort((a, b) => allowed[a].length - allowed[b].length);
+            const map = Array(visit.length).fill(-1);
+            const used = new Set();
+            function match(n) {
+                if (n === visit.length) return true;
+                const i = visit[n];
+                for (const j of allowed[i]) {
+                    if (used.has(j) || visit.slice(0, n).some(k => actual.orders[i][k] !== target.orders[j][map[k]])) continue;
+                    map[i] = j; used.add(j);
+                    if (match(n + 1)) return true;
+                    used.delete(j);
+                }
+                return false;
+            }
+            return match(0);
+        }
+
         function checkWinCondition() {
             if(state.phase !== 2) return;
             updateMoleculeIds();
-            const groups = {};
-            state.particles.forEach(p => {
-                if(!groups[p.moleculeId]) groups[p.moleculeId] = {};
-                groups[p.moleculeId][p.element] = (groups[p.moleculeId][p.element] || 0) + 1;
-            });
+            const groups = new Map();
+            for (const p of state.particles) {
+                if (!groups.has(p.moleculeId)) groups.set(p.moleculeId, []);
+                groups.get(p.moleculeId).push(p);
+            }
 
-            const currentMols = Object.values(groups).map(comp => getFormulaString(comp)).sort();
-            const targetMols = [];
-            state.tumblers.forEach(t => {
-                if(!t.isReactant) {
-                    for(let i=0; i<t.val; i++) targetMols.push(getFormulaString(t.item.composition));
-                }
+            const components = [...groups.values()].map(particles => {
+                const composition = {};
+                for (const p of particles) composition[p.element] = (composition[p.element] || 0) + 1;
+                return { particles, formula: getFormulaString(composition) };
             });
-            targetMols.sort();
+            const targets = state.tumblers.filter(t => !t.isReactant).flatMap(t =>
+                Array.from({ length: t.val }, () => ({
+                    formula: getFormulaString(t.item.composition), graph: PRODUCT_GRAPHS[t.item.formula]
+                })));
+            const currentCounts = components.map(c => c.formula).sort();
+            const targetCounts = targets.map(t => t.formula).sort();
+            const formulasMatch = currentCounts.length === targetCounts.length &&
+                currentCounts.every((formula, i) => formula === targetCounts[i]);
+            const structuresMatch = formulasMatch && components.every(({ particles, formula }) => {
+                const graph = particleGraph(particles);
+                const i = targets.findIndex(t => t.formula === formula && sameProductGraph(graph, t.graph));
+                if (i < 0) return false;
+                targets.splice(i, 1);
+                return true;
+            });
+            const phaseTitle = document.getElementById('phase-title');
+            const isMagnesium = state.mode === 'inorganic' && LEVELS_INORGANIC[state.levelIdx].name === 'Magnesium Combustion';
+            const stageText = formulasMatch && !structuresMatch ? '2 · Check connections and bond order'
+                : isMagnesium ? '2 · Bring Mg and O together to transfer two electrons' : '2 · Build the products';
+            if (phaseTitle.innerText !== stageText) phaseTitle.innerText = stageText;
 
-            if(currentMols.length === targetMols.length && currentMols.every((val, index) => val === targetMols[index])) {
+            if (structuresMatch) {
                 state.phase = 3; playWin();
                 document.getElementById('level-complete').style.display = 'flex';
                 setTimeout(() => {
@@ -949,7 +1048,13 @@
                     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
                     if(state.phase === 2) { ctx.shadowBlur = 8; ctx.shadowColor = '#ffffff'; }
 
-                    if (b.order === 1) {
+                    if (b.ionic) {
+                        ctx.save();
+                        ctx.setLineDash([3, 4]); ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 2;
+                        ctx.shadowBlur = 0;
+                        ctx.beginPath(); ctx.moveTo(b.p1.x,b.p1.y); ctx.lineTo(b.p2.x,b.p2.y); ctx.stroke();
+                        ctx.restore();
+                    } else if (b.order === 1) {
                         ctx.beginPath(); ctx.moveTo(b.p1.x, b.p1.y); ctx.lineTo(b.p2.x, b.p2.y); ctx.stroke();
                     } else if (b.order === 2) {
                         ctx.beginPath(); ctx.moveTo(b.p1.x+ox, b.p1.y+oy); ctx.lineTo(b.p2.x+ox, b.p2.y+oy); ctx.stroke();
@@ -967,7 +1072,7 @@
             if (state.phase === 2 && state.dragTarget) {
                 let closest = null; let minDist = Infinity;
                 state.particles.forEach(p => {
-                    if (p !== state.dragTarget && p.freeValency > 0 && state.dragTarget.freeValency > 0) {
+                    if (p !== state.dragTarget && canJoin(p, state.dragTarget)) {
                         let existingBond = state.bonds.find(b => (b.p1 === p && b.p2 === state.dragTarget) || (b.p2 === p && b.p1 === state.dragTarget));
                         if (!existingBond || existingBond.order < 3) {
                             let d = Math.hypot(p.x - state.dragTarget.x, p.y - state.dragTarget.y);
