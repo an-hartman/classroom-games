@@ -1,0 +1,527 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shape Space · VSEPR Lab</title><meta name="description" content="An interactive Cambridge AS Chemistry lab on electron regions and molecular shape."><style>
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;--paper:#f3ebca;--ink:#202c25;--green:#234438;--panel:#fff8df;--line:#cabd93;--muted:#425348}body{background:var(--paper);color:var(--ink);font:1rem/1.48 Arial,sans-serif;margin:0}.frame{width:min(1080px,calc(100% - 1.5rem));margin:auto}header{border-bottom:1px solid var(--line);background:#ede1b4}header .frame{min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:.6rem}.wordmark{font-weight:800;font-size:1.16rem}.tag{color:#3a594b;font-weight:800;letter-spacing:.075em;font-size:.79rem}.intro{padding:1.4rem 0 .6rem}.intro .tag{margin:0}.intro h1{font-size:clamp(1.75rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.06;margin:.32em 0 .2em}.intro p:last-child{margin:.45rem 0 .6rem}h2{font-size:1.3rem;margin:0 0 .45rem}button{font:inherit;min-height:44px;border:1px solid #a89c75;padding:.5rem .75rem;border-radius:.52rem;background:#f7efce;color:var(--ink);cursor:pointer}button:hover{background:#ebe2b8}button[aria-pressed=true],button.primary{background:var(--green);color:#fff;border-color:var(--green)}button[aria-pressed=true]:hover,button.primary:hover{background:#17372c}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #28638a;outline-offset:2px}nav,.options,.scene-tools{display:flex;flex-wrap:wrap;gap:.38rem;margin:.5rem 0 .75rem}.work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.7rem;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:.85rem;padding:clamp(.65rem,2vw,1rem);min-width:0}.scene-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}.scene-head h2{margin:0}.switch{font-size:.9rem;display:flex;align-items:center;min-height:44px;gap:.35rem}.switch input{accent-color:var(--green);width:1.15rem;height:1.15rem}.switch:has(input:disabled){visibility:hidden}#scene{display:block;width:100%;max-height:330px;aspect-ratio:440/290;background:#f6eed1;border:1px solid #d4c69c;border-radius:.6rem;touch-action:none;cursor:grab;user-select:none}#scene:active{cursor:grabbing}.scene-tools{align-items:center;margin:.55rem 0 0}.scene-tools span{font-size:.87rem;color:var(--muted)}.scene-tools button:not(#resetView){min-width:44px}.scene-tools button{padding:.36rem .53rem}#sceneCaption{font-size:.9rem;margin:.45rem 0 0;color:var(--muted)}.task p{margin:.4rem 0 .7rem}.answer-choices{display:grid;gap:.35rem;margin:.6rem 0}.answer-choices button{text-align:left}.feedback{border-left:4px solid #8a582e;background:#f5e7c2;padding:.65rem .75rem;border-radius:.25rem}.feedback.good{border-color:#49694a;background:#e8edcf}.result-line{font-size:1.07rem}.facts{margin:.6rem 0;padding-left:1.2rem}footer{color:var(--muted);padding:1rem 0;font-size:.88rem}a{color:#244c3e}.minor{font-size:.9rem;color:var(--muted)}@media(max-width:740px){.work{grid-template-columns:1fr}.intro{padding:1rem 0 .3rem}#scene{max-height:275px}.scene-tools span{flex-basis:100%}}@media(max-width:380px){nav button{padding:.4rem .58rem}.scene-tools{gap:.25rem}}
+.tilt{display:grid;gap:.18rem;margin:.4rem 0 .7rem;font-size:.94rem;font-weight:bold}.tilt input{width:100%;min-height:36px;accent-color:var(--green)}
+.header-actions{display:flex;align-items:center;gap:.65rem}.header-actions button{font-size:.86rem;white-space:nowrap;min-height:36px;padding:.25rem .6rem}@media(max-width:420px){.header-actions .tag{display:none}}
+.model-key{display:flex;flex-wrap:wrap;gap:.35rem .75rem;margin:.5rem 0 0;padding-top:.45rem;border-top:1px solid #e6dbb5;font-size:.81rem;color:#405247}.model-key span{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}.model-key i{width:.78rem;height:.78rem;border-radius:50%;background:var(--swatch);border:1px solid var(--ring)}.model-sphere[data-element="C"] text,.model-sphere[data-element="N"] text,.model-sphere[data-element="O"] text{text-shadow:0 1px 2px #24202d80}
+#scene{background:radial-gradient(ellipse at 51% 45%,#fffae7,#e9dcab)}
+.model-hidden{grid-template-columns:minmax(0,650px)}.predictions{display:grid;gap:.6rem;margin:.65rem 0}.predictions label{display:grid;gap:.22rem;font-weight:700;font-size:.92rem}.predictions select{font:inherit;color:var(--ink);padding:.38rem .44rem;min-height:44px;background:#fffaf0;border:1px solid #a89c75;border-radius:.5rem}.predictions select:focus-visible{outline:3px solid #28638a;outline-offset:2px}.shape-facts{margin:.65rem 0;padding:.55rem .65rem;background:#efe8c7;border-radius:.5rem}.shape-facts dt{font-size:.84rem;color:#3f5548;margin-bottom:.1rem}.shape-facts dd{font-size:1.02rem;font-weight:700;margin:0 0 .45rem}.shape-facts dd:last-child{margin-bottom:0}#showPrediction{margin-left:.33rem}#arrControl .tilt{margin:.55rem 0 .25rem}
+#steps .optional-mode:not([aria-pressed=true]){background:transparent;border-color:#ad9f75}#steps .optional-mode{margin-left:auto}.model-picker{margin:.35rem 0 .6rem}.model-picker button{min-width:52px}.rotate-details{margin:.35rem 0 0;color:var(--muted);font-size:.87rem}.rotate-details summary{cursor:pointer;width:max-content;padding:.2rem 0}.rotate-details summary:focus-visible{outline:3px solid #28638a;outline-offset:2px}#dragHint{margin:.35rem 0 0;font-size:.87rem;color:var(--muted)}#arrActions{margin:.45rem 0 0}#arrActions .feedback{margin:.4rem 0}.correct-answer{background:#e8edcf;border-color:#49694a}
+@media(max-width:740px){#steps .optional-mode{margin-left:0}#scene{max-height:235px}.model-picker{margin:.3rem 0 .45rem}#sceneCaption{margin-top:.25rem}#modelKey{margin-top:.35rem;padding-top:.27rem}.panel.task{padding-top:.7rem}}
+
+/* Practice menu and question rhythm */
+.intro{max-width:42rem;padding-bottom:1rem}.intro h1{margin-bottom:.2em}.intro:has(#heroText[hidden]){padding-bottom:.25rem}
+.mode-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.mode-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--line);background:var(--panel);border-radius:.85rem;border-top:4px solid #527968}
+.mode-card:nth-child(2){border-top-color:#90643b}.mode-card:nth-child(3){border-top-color:#5e5a88}
+.mode-card h2{font-size:1.5rem;margin:.45rem 0 .25rem}.mode-card p{margin:0 0 1.2rem;color:var(--muted);flex:1}
+.eyebrow,.menu-foot,#questionCount{font-size:.9rem;color:var(--muted)}.eyebrow{font-weight:700}.menu-foot{margin:.9rem 0}
+.session-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(72px,24%);gap:.85rem;align-items:center;padding:.55rem 0 .85rem}
+.session-head h2,.session-head p{margin:0;line-height:1.2}.session-head h2{font-size:1.18rem}
+#progress{width:100%;height:.55rem;accent-color:var(--green)}
+.work{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem}.work.model-hidden{grid-template-columns:minmax(0,42rem)}.task{padding:clamp(1rem,3vw,1.35rem)}
+.task-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:.85rem}
+.question-controls .feedback{margin-top:.85rem}.answer-choices{gap:.55rem}.answer-choices button{padding:.65rem .8rem}
+.answer-choices button:disabled,.model-picker button:disabled{cursor:default}.answer-choices .correct-answer:disabled{background:#e8edcf;color:var(--ink);border:2px solid #49694a}
+.predictions{margin:1rem 0;gap:.85rem}.predictions label{font-size:1rem}.predictions select{font-size:1rem}
+.review{margin:.85rem 0}.review summary{cursor:pointer;font-weight:700}.review ol{padding-left:1.25rem}.review li{padding:.35rem 0}.review ol{list-style:none;padding-left:.25rem}
+.tilt{display:flex;align-items:center;gap:.6rem;font-size:1rem;padding:.4rem 0}.tilt input{accent-color:var(--green);min-width:0;flex:1;height:44px}.tilt output{min-width:3.4em;text-align:right}
+#scene{max-height:290px}
+@media(max-width:740px){
+ .mode-cards{grid-template-columns:1fr;gap:.6rem}.mode-card{padding:.8rem 1rem}.mode-card h2{font-size:1.25rem}.mode-card p{margin-bottom:.55rem}
+ .work,.work.model-hidden{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .arrange-work .task{display:contents}.arrange-work .question-body,.arrange-work .question-controls{background:var(--panel);border:1px solid var(--line);border-radius:.85rem;padding:.7rem .85rem}
+ .arrange-work .question-body{order:0}.arrange-work .scene-panel{order:1}.arrange-work .question-controls{order:2}.arrange-work .question-controls .task-actions{margin-top:0}
+ .arrange-work .question-controls .feedback{margin:0 0 .65rem}.arrange-work .question-body p:last-child{margin-bottom:0}
+ #scene{max-height:215px}
+}
+
+</style></head><body>
+<header><div class="frame"><span class="wordmark">Shape Space</span><div class="header-actions"><span class="tag">CAMBRIDGE AS CHEMISTRY</span><button type="button" id="shapeSound" aria-label="Sound effects" aria-pressed="true">Sound on</button></div></div></header>
+<main class="frame">
+<section class="intro"><p class="tag">VSEPR LAB</p><h1 id="mainTitle" tabindex="-1">Shape Space</h1><p id="heroText">Practise molecular shape, bond angles and lone-pair reasoning. Start with whichever skill you want to work on.</p></section>
+<section id="menu" aria-label="Choose a practice mode"><div id="modeCards" class="mode-cards"></div><p class="menu-foot">Start with Predict if this is your first pass. Switch modes without losing your place while this page is open.</p></section>
+<section id="session" aria-labelledby="modeTitle" hidden>
+<div class="session-head"><button type="button" data-home>All modes</button><div><h2 id="modeTitle" tabindex="-1"></h2><p id="questionCount"></p></div><progress id="progress" aria-label="Questions completed"></progress></div>
+<div id="work" class="work">
+<section class="panel task" aria-labelledby="taskTitle"><div class="question-body"><h2 id="taskTitle" tabindex="-1"></h2><div id="instructions"></div></div><div class="question-controls"><div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div><div id="taskActions" class="task-actions"></div></div></section>
+<section id="scenePanel" class="panel scene-panel" aria-labelledby="sceneTitle">
+<div class="scene-head"><h2 id="sceneTitle">Four regions</h2><label class="switch"><input id="atomsOnly" type="checkbox" disabled> Atoms only</label></div>
+<div id="modelPicker" class="options model-picker" aria-label="Choose a model"></div>
+<svg id="scene" viewBox="0 0 440 290" role="img" aria-label="Rotatable model of four electron regions"></svg>
+<div id="arrControl" hidden></div>
+
+<p id="dragHint">Drag the model to rotate.</p>
+<details class="rotate-details"><summary>Rotation controls</summary><div class="scene-tools" aria-label="Rotate the model"><button type="button" data-spin="left" aria-label="Rotate left">←</button><button type="button" data-spin="right" aria-label="Rotate right">→</button><button type="button" data-spin="up" aria-label="Rotate up">↑</button><button type="button" data-spin="down" aria-label="Rotate down">↓</button><button type="button" id="resetView">Reset view</button></div></details>
+<p id="sceneCaption"></p><div id="modelKey" class="model-key" aria-label="Model key" hidden></div>
+</section>
+</div></section>
+<footer>Shape Space is a model, not a quantum simulation. Clouds show the direction of lone-pair regions, not their exact shapes or sizes. <a href="https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf#page=21">Cambridge AS Chemistry 9701 §3.5</a></footer>
+</main><script>
+'use strict';
+(() => {
+const KEY='shape-space-sound';
+const cues={
+  select:[[392,0,.23,.025]],
+  hide:[[494,0,.18,.018],[392,.065,.23,.017]],
+  reveal:[[392,0,.19,.019],[494,.065,.25,.018]],
+  settle:[[329.63,0,.2,.019]],
+  recenter:[[349.23,0,.19,.017],[440,.072,.27,.017]],
+  success:[[440,0,.28,.033],[587.33,.09,.34,.029]],
+  ready:[[392,0,.3,.024],[523.25,.10,.36,.022],[659.25,.21,.40,.019]]
+};
+function createSound(env){
+ let enabled=true, audio=null, bus=null, active=new Set(), last=-Infinity, generation=0;
+ try{enabled=env.localStorage.getItem(KEY)!=='off'}catch{}
+ function toggle(){
+   enabled=!enabled;
+   generation++;
+   try{env.localStorage.setItem(KEY,enabled?'on':'off')}catch{}
+   if(!enabled){
+     for(const oscillator of active)try{oscillator.stop()}catch{}
+     active.clear();
+   }
+   return enabled;
+ }
+ function bell(hz,t,len,volume){
+   // Two sine components give a quiet struck-glass timbre without a sharp attack.
+   for(const [ratio,amp] of [[1,1],[2,.08]]){
+     const osc=audio.createOscillator(), gain=audio.createGain();
+     osc.type='sine';osc.frequency.setValueAtTime(hz*ratio,t);
+     gain.gain.setValueAtTime(.0001,t);
+     gain.gain.exponentialRampToValueAtTime(volume*amp,t+.035);
+     gain.gain.exponentialRampToValueAtTime(.0001,t+len);
+     osc.connect(gain);gain.connect(bus);active.add(osc);
+     osc.onended=()=>{osc.disconnect();gain.disconnect();active.delete(osc)};
+     osc.start(t);osc.stop(t+len+.012);
+   }
+ }
+ function play(name){
+   const Ctx=env.AudioContext||env.webkitAudioContext;
+   if(!enabled||!Ctx||!Object.hasOwn(cues,name))return;
+   try{
+     if(!audio){
+       audio=new Ctx();
+       bus=audio.createGain();bus.gain.value=.78;bus.connect(audio.destination);
+     }
+     const ticket=generation;
+     const playWhenReady=()=>{
+       if(!enabled||ticket!==generation)return;
+       const now=audio.currentTime;
+       if(now-last<.13)return;
+       last=now;
+       for(const [hz,offset,len,vol] of cues[name])bell(hz,now+.007+offset,len,vol);
+     };
+     if(audio.state==='suspended')audio.resume().then(playWhenReady).catch(()=>{});
+     else playWhenReady();
+   }catch{/* visual feedback works even if audio is unavailable */}
+ }
+ return {play,toggle,get enabled(){return enabled}};
+}
+if(typeof module==='object'){module.exports={createSound};return}
+window.shapeSound=createSound(window);
+const control=document.getElementById('shapeSound');
+function label(){
+ control.textContent=window.shapeSound.enabled?'Sound on':'Sound off';
+ control.setAttribute('aria-pressed',String(window.shapeSound.enabled));
+}
+control.addEventListener('click',()=>{
+ if(window.shapeSound.toggle())window.shapeSound.play('select');
+ label();
+});
+label();
+})();
+
+</script><script>
+'use strict';
+(() => {
+const colors={
+ A:{name:'Centre',light:'#8faea1',mid:'#426e61',dark:'#213c35',edge:'#25483f',label:'#ffffff'},
+ region:{name:'Electron region',light:'#d5ece3',mid:'#81b6a5',dark:'#467c71',edge:'#2f6258',label:'#19362f'},
+ B:{name:'Boron',light:'#e8b993',mid:'#ac7451',dark:'#69402f',edge:'#704936',label:'#ffffff'},
+ C:{name:'Carbon',light:'#74808e',mid:'#3a4350',dark:'#1f2730',edge:'#25313e',label:'#ffffff'},
+ S:{name:'Sulfur',light:'#ffe49a',mid:'#c39438',dark:'#74521d',edge:'#75511f',label:'#241c0a'},
+ P:{name:'Phosphorus',light:'#ffc19f',mid:'#cf8256',dark:'#7d4c34',edge:'#8b5338',label:'#281509'},
+ N:{name:'Nitrogen',light:'#86add8',mid:'#3865a0',dark:'#1d3966',edge:'#24497b',label:'#ffffff'},
+ O:{name:'Oxygen',light:'#e68e7d',mid:'#a74235',dark:'#70291f',edge:'#802f24',label:'#ffffff'},
+ F:{name:'Fluorine',light:'#e3e9b4',mid:'#9caf62',dark:'#576934',edge:'#526437',label:'#263522'},
+ H:{name:'Hydrogen',light:'#fffef5',mid:'#e5e8e6',dark:'#a4b3b5',edge:'#738385',label:'#27373b'},
+ LP:{name:'Lone pair',mid:'#c999c4',edge:'#835479'}
+};
+const sphereDefs=Object.entries(colors).filter(([,c])=>c.light).map(([k,c])=>
+ `<radialGradient id="sphere-${k}" cx="32%" cy="27%" r="72%"><stop stop-color="${c.light}"/><stop offset=".53" stop-color="${c.mid}"/><stop offset="1" stop-color="${c.dark}"/></radialGradient>`).join('');
+const background='<radialGradient id="regionCloud"><stop stop-color="#c99bc4" stop-opacity=".84"/><stop offset="1" stop-color="#eddaea" stop-opacity=".62"/></radialGradient>';
+function sphere(key,label,x,y,r){
+ const c=colors[key], f=r>20?17:13, yText=y+f*.345;
+ return `<g class="model-sphere" data-element="${key}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#sphere-${key})" stroke="${c.edge}" stroke-width="1.2"/><ellipse cx="${x-r*.36}" cy="${y-r*.43}" rx="${r*.29}" ry="${r*.12}" transform="rotate(-30 ${x-r*.36} ${y-r*.43})" fill="white" opacity=".30"/><text x="${x}" y="${yText}" font-size="${f}" fill="${c.label}">${label}</text></g>`;
+}
+const rodWidth=depth=>7.5+depth*.9;
+// Along the rod, find the part of each sphere that lies closer to the camera.
+function atomOcclusion([x,y,bx,by],fromZ,toZ,[sx,sy,sz,r],width){
+ const len=Math.hypot(bx-x,by-y);
+ if(len<.1)return '';
+ const ux=(bx-x)/len,uy=(by-y)/len;
+ const dt=(sx-x)*ux+(sy-y)*uy, dw=-(sx-x)*uy+(sy-y)*ux;
+ if(Math.abs(dw)>r+width/2+1)return '';
+ const lo=Math.max(0,dt-r),hi=Math.min(len,dt+r);
+ if(hi<=lo)return '';
+ const near=[],far=[],steps=Math.max(2,Math.ceil((hi-lo)*2));
+ const coord=(t,w)=>(x+ux*t-uy*w).toFixed(2)+','+(y+uy*t+ux*w).toFixed(2);
+ for(let n=0;n<=steps;n++){
+  const t=lo+(hi-lo)*n/steps;
+  const front=Math.max(0,fromZ+(toZ-fromZ)*t/len-sz);
+  const cap=Math.sqrt(Math.max(0,r*r-(t-dt)**2-front**2));
+  near.push(coord(t,dw-cap));far.push(coord(t,dw+cap));
+ }
+ return 'M'+near.join(' L')+' L'+far.reverse().join(' L')+' Z';
+}
+function bondMask(axis,fromZ,toZ,spheres,id,width){
+ const silhouettes=spheres.map(s=>atomOcclusion(axis,fromZ,toZ,s,width)).filter(Boolean);
+ return `<mask id="bond-mask-${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="290"><rect width="440" height="290" fill="white"/>${silhouettes.map(d=>`<path fill="black" d="${d}"/>`).join('')}</mask>`;
+}
+function rod([x,y,bx,by],name,depth,width=rodWidth(depth)){
+ const l=Math.hypot(bx-x,by-y);
+ if(l<.1)return {defs:'',html:''};
+ const nx=(y-by)/l,ny=(bx-x)/l;
+ const r=width/2, id='rod-'+name;
+ return {
+  defs:`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x+nx*r}" y1="${y+ny*r}" x2="${x-nx*r}" y2="${y-ny*r}"><stop stop-color="#667674"/><stop offset=".28" stop-color="#b1beb0"/><stop offset=".49" stop-color="#899d94"/><stop offset="1" stop-color="#495c58"/></linearGradient>`,
+  html:`<line class="model-rod" x1="${x}" y1="${y}" x2="${bx}" y2="${by}" stroke="url(#${id})" stroke-width="${width}" stroke-linecap="butt"/>`
+ };
+}
+const api={colors,sphere,sphereDefs,rod,rodWidth,bondMask,atomOcclusion,background};
+if(typeof module==='object')module.exports=api;else window.shapeArt=api;
+})();
+
+</script><script>
+'use strict';
+(() => {
+const explanations={
+ co2:'Two C=O double bonds count as two regions, not four. The regions point in opposite directions.',
+ bf3:'Three bonding regions and no central lone pair spread out evenly in one plane.',
+ ch4:'Four bonding regions and no lone pairs spread evenly in 3D, giving a tetrahedral shape.',
+ nh3:'Three bonds and one lone pair give four electron regions. Only the bonded atoms determine the name trigonal pyramidal. Lone-pair repulsion reduces the H–N–H angle from 109.5°.',
+ h2o:'Two bonds and two lone pairs give four electron regions. The atoms form a bent shape. The two lone pairs compress the H–O–H angle to about 104.5°.',
+ pf5:'Three equatorial bonds lie 120° apart. The two axial bonds are 180° apart and each is 90° to the equatorial bonds.',
+ sf6:'Four bonds form a square plane. One bond points above it and one below it. Adjacent bonds meet at 90° and opposite bonds at 180°.',
+ nh4:'The nitrogen has four bonding regions and no lone pair in NH₄⁺. All four N–H bonds are equivalent, including the one formed by donation of a lone pair.'
+};
+const predict=[
+ ['co2','Carbon forms two double bonds to oxygen. The carbon has no lone pair.','Linear','180°'],
+ ['bf3','Boron forms three single bonds to fluorine and has no lone pair.','Trigonal planar','120°'],
+ ['ch4','Carbon forms four single bonds to hydrogen and has no lone pair.','Tetrahedral','109.5°'],
+ ['nh3','Nitrogen forms three bonds to hydrogen and has one lone pair.','Trigonal pyramidal','107°','Tetrahedral'],
+ ['h2o','Oxygen forms two bonds to hydrogen and has two lone pairs.','Bent','104.5°','Tetrahedral'],
+ ['pf5','Phosphorus forms five bonds to fluorine and has no lone pair.','Trigonal bipyramidal','90° and 120°'],
+ ['sf6','Sulfur forms six bonds to fluorine and has no lone pair.','Octahedral','90°'],
+ ['nh4','In NH₄⁺, nitrogen forms four bonds to hydrogen and has no lone pair.','Tetrahedral','109.5°']
+];
+const quiz=[
+ ['How many electron regions are there around the carbon in O=C=O?',['2','3','4'],0,explanations.co2],
+ ['Which two molecules have the same arrangement of electron regions but different molecular shapes?',['CO₂ and H₂O','CH₄ and NH₃','BF₃ and NH₃'],1,'CH₄ and NH₃ both have four electron regions. NH₃ has one lone pair, so the atoms are trigonal pyramidal rather than tetrahedral.'],
+ ['Which has the smaller bond angle, NH₃ or H₂O?',['NH₃, because it has three bonds','Neither; each has four electron regions','H₂O, because a second lone pair compresses the bond angle further'],2,'H₂O has a bond angle of about 104.5° compared with 107° in NH₃. Lone pairs repel more strongly than bonding pairs.'],
+ ['Which pair has three atoms bonded to the centre but different molecular shapes?',['BF₃ and NH₃','CO₂ and H₂O','CH₄ and NH₄⁺'],0,'Sketch both: all four atoms in BF₃ are in one plane. In NH₃ the lone pair gives a fourth region; the nitrogen is above the plane of the three hydrogens.'],
+ ['State the angle between two equatorial P–F bonds in PF₅.',['90°','120°','180°'],1,'Three equatorial bonds divide a full turn into three equal angles.'],
+ ['State the angle between an axial and an equatorial P–F bond in PF₅.',['109.5°','120°','90°'],2,'An axial bond points perpendicular to the equatorial plane.'],
+ ['How many other S–F bonds are 90° from one chosen bond in SF₆?',['Four','Three','Five'],0,'There are six bonds altogether. One points directly opposite the chosen bond, leaving four at 90°.'],
+ ['A student draws the N–H bond formed by lone-pair donation in NH₄⁺ at a different angle to the others. What should be corrected?',['The ion is square planar','All four bonds are equivalent and all H–N–H angles are 109.5°','Nitrogen still has a lone pair and the shape is trigonal pyramidal'],1,explanations.nh4],
+ ['In H–C≡N, the carbon has no lone pair. Predict the H–C–N angle.',['120°','109.5°','180°'],2,'The C–H bond and the C≡N triple bond are two regions. They point in opposite directions.'],
+ ['The central atom of PCl₃ has three bonding regions and one lone pair. Which molecule has the same shape?',['NH₃','BF₃','PF₅'],0,'Both PCl₃ and NH₃ are trigonal pyramidal. This does not mean their exact angles are identical.'],
+ ['Which molecule is predicted to be trigonal planar using the given information?',['SCl₂: two bonds, two central lone pairs','BCl₃: three bonds, no central lone pair','SiH₄: four bonds, no central lone pair'],1,'Three regions and no lone pairs give a planar triangle of bonded atoms around boron.'],
+ ['A student says H₂O should be linear because only two H atoms are visible. What is missing from the explanation?',['The oxygen has four bonds','Oxygen forms a double bond to each H','Two lone pairs also occupy regions around oxygen'],2,'The electron-region arrangement is roughly tetrahedral; the positions of the two H atoms give a bent molecular shape.']
+];
+const data={predict,explanations,quiz};
+if(typeof module==='object')module.exports=data;else window.shapeQuestions=data;
+})();
+
+</script><script>
+'use strict';
+(() => {
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0);
+const unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
+const angle=(a,b)=>deg(Math.acos(Math.max(-1,Math.min(1,dot(a,b)))));
+const arm=(az,z)=>[Math.sqrt(1-z*z)*Math.cos(az),Math.sqrt(1-z*z)*Math.sin(az),z];
+const z107=-Math.sqrt((Math.cos(rad(107))+.5)/1.5);
+const trig=z=>[0,120,240].map(a=>arm(rad(a),z));
+const top=[0,0,1];
+const water=[[Math.sin(rad(52.25)),0,-Math.cos(rad(52.25))],[-Math.sin(rad(52.25)),0,-Math.cos(rad(52.25))],[0,.81649658,.57735027],[0,-.81649658,.57735027]].map(unit);
+const defs={
+ ch4:{f:'CH₄',name:'Methane',atom:'C',v:[...trig(-1/3),top],b:4,shape:'Tetrahedral',a:'109.5°'},
+ nh3:{f:'NH₃',name:'Ammonia',atom:'N',v:[...trig(z107),top],b:3,shape:'Trigonal pyramidal',a:'107°'},
+ h2o:{f:'H₂O',name:'Water',atom:'O',v:water,b:2,shape:'Bent',a:'104.5°'}
+};
+const bf3={f:'BF₃',name:'Boron trifluoride',atom:'B',outer:'F',v:trig(0),b:3,shape:'Trigonal planar',a:'120°'};
+const gallery={
+ co2:{f:'CO₂',name:'Carbon dioxide',atom:'C',outer:'O',v:[[1,0,0],[-1,0,0]],b:2,order:2,shape:'Linear',a:'180°',choices:['90°','120°','180°'],answer:'180°',reason:'Each C=O double bond counts as one electron region. The two regions around carbon point in opposite directions.'},
+ bf3:{...bf3,choices:['90°','109.5°','120°'],answer:'120°',reason:'Three bonding regions and no central lone pairs spread out evenly in one plane.'},
+ sf6:{f:'SF₆',name:'Sulfur hexafluoride',atom:'S',outer:'F',v:[[1,0,0],[0,1,0],[-1,0,0],[0,-1,0],[0,0,1],[0,0,-1]],b:6,shape:'Octahedral',a:'90° adjacent · 180° opposite',choices:['All 90°','90° adjacent, 180° opposite','All 120°'],answer:'90° adjacent, 180° opposite',reason:'Four fluorine atoms form a square around sulfur; the other two lie above and below that plane. Opposite pairs are 180° apart.'}
+};
+const models={...defs,...gallery,
+ pf5:{f:'PF₅',name:'Phosphorus pentafluoride',atom:'P',outer:'F',v:[...trig(0),top,[0,0,-1]],b:5,shape:'Trigonal bipyramidal',a:'90° axial–equatorial · 120° equatorial · 180° axial'},
+ nh4:{f:'NH₄⁺',name:'Ammonium ion',atom:'N',v:defs.ch4.v,b:4,shape:'Tetrahedral',a:'109.5°'}
+};
+const arr=[
+ [[1,0,0],[0,1,0],[-1,0,0],[0,-1,0]],
+ defs.ch4.v,
+ [[1,0,0],[1,.55,.4],[0,1,0],[-.6,-.8,-1]].map(unit)
+];
+const folding=tilt=>[0,90,180,270].map((a,i)=>arm(rad(a),Math.sin(rad(tilt))*(i%2?-1:1)));
+const smallest=list=>Math.min(...list.flatMap((v,i)=>list.slice(i+1).map(w=>angle(v,w))));
+// Project a prolate ellipsoid in camera coordinates. The shape becomes circular end on.
+function cloudProjection([x,y],long=31,short=15){
+ const plane=Math.min(1,Math.hypot(x,y));
+ return {major:Math.hypot(short,Math.sqrt(long*long-short*short)*plane),minor:short,theta:plane<1e-9?0:deg(Math.atan2(-y,x))};
+}
+const plane=n=>Array.from({length:n},(_,i)=>arm(i*2*Math.PI/n,0));
+const candidate=(v,b)=>({v,b});
+const region=(n,prompt,sets,correct,why)=>({n,prompt,sets:sets.map(v=>candidate(v)),correct,why});
+const arrange=[
+ region(2,'Choose the arrangement that separates two electron regions most.',[plane(2),[[1,0,0],[0,1,0]],[arm(0,0),arm(rad(120),0)]],0,'Two regions spread to opposite sides of the centre: 180° apart.'),
+ region(3,'Which arrangement keeps even the closest two regions farthest apart?',[plane(4).slice(0,3),trig(0),defs.ch4.v.slice(0,3)],1,'Three regions in a plane divide 360° into three angles of 120°.'),
+ region(4,'Four identical regions repel. Choose their arrangement in three dimensions.',[arr[0],arr[2],arr[1]],2,'In a tetrahedron all nearest angles are 109.5°. A flat square has neighbouring angles of only 90°.'),
+ {n:4,prompt:'Start with a flat square. Lift two opposite regions and lower the other two until the closest pair is as far apart as possible.',slider:true,why:'Around 35° of tilt gives the tetrahedral arrangement. All angles between pairs are then about 109.5°.'},
+ region(5,'Look for two axial positions and three equatorial positions. Which model matches?',[plane(5),models.pf5.v,[...plane(4),top]],1,'Trigonal bipyramidal: three rods in the equatorial plane, one above and one below.'),
+ region(6,'Choose the octahedral model. Look for three pairs of opposite regions.',[plane(6),[...trig(.55),...trig(-.55)],models.sf6.v],2,'The octahedron has three perpendicular axes. Each axis carries a pair of opposite bonds.'),
+ {n:4,mol:'nh3',prompt:'Choose the NH₃ model that accounts for the central lone pair and the orientation of all three N–H bonds.',sets:[candidate([...trig(0),top],3),candidate(defs.nh3.v,3),candidate(defs.ch4.v,4)],correct:1,why:'Three bonds and one lone pair give a roughly tetrahedral arrangement of regions. The nitrogen is above the triangle of H atoms.'},
+ {n:4,mol:'h2o',prompt:'Choose the H₂O model that accounts for the orientation of the two O–H bonds and both lone pairs.',sets:[candidate(plane(4),2),candidate(defs.h2o.v,2),candidate([...[arm(0,0),arm(Math.PI,0)],top,[0,0,-1]],2)],correct:1,why:'Oxygen has two bonding and two lone-pair regions. It is bent, with an H–O–H angle of about 104.5°, not linear and not a flat four-region square.'}
+];
+const tiltCorrect=tilt=>smallest(folding(tilt))>=108;
+if(typeof module==='object'){module.exports={defs,bf3,gallery,models,arr,arrange,angle,smallest,folding,cloudProjection,tiltCorrect};return}
+const art=window.shapeArt, q=window.shapeQuestions;
+const $=id=>document.getElementById(id),scene=$('scene'), task=$('instructions'), feedback=$('feedback');
+const sound=name=>window.shapeSound?.play(name);
+const modes={
+ predict:{title:'Predict',desc:'Use the bonding information to predict the shape and bond angle. Then rotate the model to check.',items:q.predict},
+ arrange:{title:'Arrange',desc:'Rotate competing models and choose how the electron regions should sit in 3D.',items:arrange},
+ quiz:{title:'Quiz',desc:'Apply the same rules without a model. Includes unfamiliar examples and common mistakes.',items:q.quiz}
+};
+const states={};
+const newState=()=>({i:0,score:0,misses:[],attempts:0,choice:0,tilt:0,shape:'',angle:'',regions:'',locked:false,note:'',good:false});
+for(const key of Object.keys(modes))states[key]=newState();
+let mode=null,yaw=-.45,pitch=-.53,pointer=null,settleTimer;
+const current=()=>modes[mode]?.items[states[mode].i];
+function available(){
+ if(mode==='predict')return models[current()[0]];
+ const item=current(),st=states.arrange;
+ if(item.slider)return {v:folding(st.tilt),b:4};
+ const chosen=item.sets[st.choice];
+ return item.mol?{...models[item.mol],...chosen}:{...chosen,b:chosen.v.length};
+}
+function camera(){
+ const key=mode==='predict'?current()?.[0]:current()?.mol;
+ [yaw,pitch]=key==='h2o'?[-.8,1.05]:key==='bf3'?[-.16,.28]:key==='co2'?[-.24,.24]:key==='pf5'||key==='sf6'?[-.37,.31]:[-.45,-.53];
+ if(!$('scenePanel').hidden)draw();
+}
+function project([x,y,z]){
+ const c=Math.cos(yaw),s=Math.sin(yaw), t=Math.cos(pitch),u=Math.sin(pitch);
+ const X=c*x+s*z, Z=-s*x+c*z;
+ return [X,t*y-u*Z,u*y+t*Z];
+}
+function point(v,radius=104){
+ const [x,y,z]=project(v), scale=1+z*.11;
+ return [220+x*radius*scale,142-y*radius*scale,z];
+}
+function line(x,y,s,d,color,width,dash=''){
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+s+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'" '+dash+' stroke-linecap="round"/>';
+}
+function draw(){
+ const d=available(), outer=d.outer??'H', arrangement=mode==='arrange'&&!current().mol, hide=$('atomsOnly').checked&&!arrangement, vec=d.v;
+ const sticks=[], rodDefs=[], bonds=[];
+ const spheres=[[220,142,0,22]];
+ const queue=[{z:0,html:art.sphere(arrangement?'A':d.atom,arrangement?'A':d.atom,220,142,22)}];
+ vec.forEach((v,i)=>{
+   const lone=!arrangement&&i>=d.b;
+   if(lone){
+     if(hide)return;
+     const [x,y,z]=point(v,64), shape=cloudProjection(project(v)), scale=1+.075*z;
+     const opacity=1-.25*Math.max(0,z); // Keep atom labels readable when a near cloud crosses one.
+     queue.push({z:z*.62,html:'<g class="lone-region" opacity="'+opacity+'"><ellipse class="lone-cloud" cx="'+x+'" cy="'+y+'" rx="'+shape.major*scale+'" ry="'+shape.minor*scale+'" transform="rotate('+shape.theta+' '+x+' '+y+')" fill="url(#regionCloud)" stroke="#835479" stroke-width="1.2" stroke-dasharray="4 3"/><text x="'+x+'" y="'+(y+4)+'" fill="#56324e" font-size="11" stroke="#f7e8ef" stroke-width=".85" paint-order="stroke">LP</text></g>'});
+     return;
+   }
+   const [x,y,z]=point(v), radius=16+z*3;
+   spheres.push([x,y,z*104,radius]);
+   bonds.push({x,y,z,i});
+   queue.push({z,html:art.sphere(arrangement?'region':outer,arrangement?i+1:outer,x,y,radius)});
+ });
+ let arc='';
+ if(mode==='predict'&&states.predict.locked&&current()[0]!=='co2'){
+  const [a,b]=d.v, cos=dot(a,b), sweep=Math.acos(Math.max(-1,Math.min(1,cos))), sin=Math.sin(sweep);
+  const points=Array.from({length:31},(_,i)=>{
+   const t=i/30;return point(a.map((n,k)=>(Math.sin((1-t)*sweep)*n+Math.sin(t*sweep)*b[k])/sin),50)
+  });
+  arc='<polyline fill="none" stroke="#8b4c22" stroke-width="2.6" stroke-dasharray="2 2" points="'+points.map(p=>p.slice(0,2).join(',')).join(' ')+'"/>';
+ }
+ // Bond masks compare the rod's depth against the curved front of each atom.
+ // Drawing masked rods after the spheres lets a foreground bond cross an atom's face.
+ bonds.sort((a,b)=>a.z-b.z).forEach(({x,y,z,i})=>{
+   const len=Math.hypot(x-220,y-142);
+   if(len<.5)return;
+   const offsets=d.order===2?[3.1,-3.1]:[0];
+   offsets.forEach((offset,j)=>{
+     const dx=offset*(142-y)/len,dy=offset*(x-220)/len;
+     const axis=[220+dx,142+dy,x+dx,y+dy], id=i+'-'+j;
+     const width=arrangement?2.4:d.order===2?3.7:art.rodWidth(z);
+     const mask=art.bondMask(axis,0,z*104,spheres,id,width);
+     const rod=arrangement?{html:line(...axis,'#648b79',width),defs:''}:art.rod(axis,id,z,width);
+     rodDefs.push(rod.defs,mask);
+     sticks.push('<g mask="url(#bond-mask-'+id+')">'+rod.html+'</g>');
+   });
+
+ });
+ scene.innerHTML='<defs>'+art.background+art.sphereDefs+rodDefs.join('')+'</defs><g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">'+queue.sort((a,b)=>a.z-b.z).map(o=>o.html).join('')+sticks.join('')+arc+'</g>';
+ const key=$('modelKey');
+ key.hidden=arrangement;
+ if(!arrangement){
+   const entries=[d.atom,outer,...(d.b<d.v.length&&!hide?['LP']:[])];
+   const html=entries.map(k=>'<span><i aria-hidden="true" style="--swatch:'+art.colors[k].mid+';--ring:'+art.colors[k].edge+'"></i>'+art.colors[k].name+' ('+k+')</span>').join('');
+   if(key.innerHTML!==html)key.innerHTML=html;
+ }
+ scene.setAttribute('aria-label',arrangement?'Rotatable model of '+vec.length+' electron regions':
+    'Rotatable '+d.name+' model: '+d.b+' bonded '+art.colors[outer].name.toLowerCase()+' atoms'+(hide?', lone pairs hidden':', '+(d.v.length-d.b)+' lone pair'+(d.v.length-d.b===1?'':'s')+' shown'));
+}
+const shapes=['Linear','Bent','Trigonal planar','Trigonal pyramidal','Tetrahedral','Trigonal bipyramidal','Octahedral'];
+const angles=['90°','104.5°','107°','109.5°','120°','180°','90° and 120°','90° and 180°'];
+const btn=(label,attr,value='',className='')=>'<button type="button" class="'+className+'" data-'+attr+'="'+value+'">'+label+'</button>';
+const select=(id,label,options,picked)=>'<label for="'+id+'">'+label+'<select id="'+id+'"><option value="">Choose one</option>'+options.map(x=>'<option'+(x===picked?' selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+function showNote(){
+ const st=states[mode];
+ feedback.hidden=!st.note;
+ feedback.textContent=st.note;
+ feedback.classList.toggle('good',st.good);
+}
+function render(){
+ const home=!mode, config=modes[mode], st=states[mode], item=current(), done=!home&&!item;
+ $('menu').hidden=!home;
+ $('session').hidden=home;
+ $('heroText').hidden=!home;
+ if(home){
+   $('modeCards').innerHTML=Object.entries(modes).map(([id,c])=>{
+    const s=states[id], label=s.i===c.items.length?'View results':s.i||s.attempts||s.locked||s.shape||s.angle||s.regions||s.choice||s.tilt||s.picked?'Resume '+c.title:'Start '+c.title;
+    return '<article class="mode-card"><span class="eyebrow">'+c.items.length+' questions</span><h2>'+c.title+'</h2><p>'+c.desc+'</p>'+btn(label,'mode',id,'primary')+'</article>';
+   }).join('');
+   return;
+ }
+ $('modeTitle').textContent=config.title;
+ $('questionCount').textContent=done?'Round complete':'Question '+(st.i+1)+' of '+config.items.length;
+ $('progress').max=config.items.length;$('progress').value=st.i+(st.locked&&item?1:0);
+ const arranging=mode==='arrange', showModel=!done&&(arranging||mode==='predict'&&st.locked);
+ $('scenePanel').hidden=!showModel;
+ $('work').classList.toggle('model-hidden',!showModel);
+ $('work').classList.toggle('arrange-work',showModel&&arranging);
+ $('arrControl').hidden=!showModel||!arranging||!item.slider;
+ $('modelPicker').hidden=!showModel||!arranging||!!item.slider;
+ $('modelPicker').innerHTML=$('modelPicker').hidden?'':item.sets.map((_,i)=>'<button type="button" data-candidate="'+i+'" aria-pressed="'+(i===st.choice)+'" '+(st.locked?'disabled':'')+'>Model '+String.fromCharCode(65+i)+'</button>').join('');
+ $('arrControl').innerHTML=$('arrControl').hidden?'':'<label class="tilt" for="lift">Tilt <input id="lift" type="range" min="0" max="65" step=".5" value="'+st.tilt+'" '+(st.locked?'disabled':'')+'><output id="tiltValue" for="lift">'+st.tilt+'°</output></label>';
+ const canHide=showModel&&mode==='predict'&&models[item[0]].v.length>models[item[0]].b;
+ $('atomsOnly').disabled=!canHide;
+ if(showModel){
+   const d=available();
+   $('sceneTitle').textContent=arranging?(item.mol?d.f+' · Model '+String.fromCharCode(65+st.choice):item.n+' electron regions'):d.f+' · '+d.name;
+   $('sceneCaption').textContent=arranging?'Turn the model to check what lies in the plane and what points out of it.':canHide?'LP marks a lone pair. Toggle Atoms only to compare the molecular shape with the arrangement of all regions.':'The view changes as you rotate; the bond angles do not.';
+   draw();
+ }
+ $('taskActions').innerHTML='';
+ if(done){
+   $('taskTitle').textContent=config.title+' complete';
+   task.innerHTML='<p class="result-line"><strong>'+st.score+' of '+config.items.length+'</strong> correct first try.</p>'+
+     (st.misses.length?'<details class="review"><summary>Review '+st.misses.length+' to revisit</summary><ol>'+st.misses.map(i=>'<li><strong>Question '+(i+1)+'.</strong> '+review(mode,i)+'</li>').join('')+'</ol></details>':'<p>Every question correct on your first try.</p>')+
+     (mode==='quiz'?'<p><strong>Try on paper:</strong> Sketch BF₃ and NH₃. Label their bond angles and explain why only one is planar.</p>':'');
+   $('taskActions').innerHTML=btn('Back to modes','home','','primary')+btn('Retry this round','restart');
+   feedback.hidden=true;return;
+ }
+ if(mode==='predict'){
+   const [key, prompt, , , regionAnswer]=item,d=models[key];
+   $('taskTitle').textContent='Predict the shape of '+d.f;
+   task.innerHTML='<p>'+prompt+'</p>'+(st.locked
+    ?'<dl class="shape-facts">'+(regionAnswer?'<dt>Electron-region arrangement</dt><dd>'+regionAnswer+'</dd>':'')+'<dt>Molecular shape</dt><dd>'+d.shape+'</dd><dt>Reference bond angle(s)</dt><dd>'+item[3]+'</dd></dl><p>'+q.explanations[key]+'</p>'
+    :'<div class="predictions">'+(regionAnswer?select('guessRegions','Electron-region arrangement',['Linear','Trigonal planar','Tetrahedral'],st.regions):'')+select('guessShape','Molecular shape',shapes,st.shape)+select('guessAngle','Reference bond angle(s)',angles,st.angle)+'</div>'+(['pf5','sf6'].includes(key)?'<p class="minor">For this question, give the angles between neighbouring bonds only.</p>':''));
+ }else if(arranging){
+   $('taskTitle').textContent=item.slider?'Build a tetrahedral arrangement':item.mol?'Arrange the bonds and lone pairs':'Arrange '+item.n+' electron regions';
+   task.innerHTML='<p>'+item.prompt+'</p>'+(st.locked?'<p>'+item.why+'</p>':!item.slider?'<p class="minor">Switch between models above. Rotation does not change the arrangement.</p>':'<p class="minor">Compare the closest pair, not the angle that is biggest.</p>');
+ }else{
+   $('taskTitle').textContent='Apply the rules';
+   task.innerHTML='<p><strong>'+item[0]+'</strong></p><div class="answer-choices">'+item[1].map((label,i)=>'<button type="button" data-option="'+i+'" aria-pressed="'+(st.picked&&st.choice===i?true:false)+'" '+(st.locked?'disabled':'')+' class="'+(st.locked&&item[2]===i?'correct-answer':'')+'">'+label+'</button>').join('')+'</div>'+(st.locked?'<p>'+item[3]+'</p>':'');
+ }
+ if(st.locked)$('taskActions').innerHTML=btn(st.i===config.items.length-1?'See results':'Next question','next','','primary');
+ else $('taskActions').innerHTML=btn(mode==='arrange'?(item.slider?'Check tilt':'Check model'):'Check answer','submit','','primary')+(st.attempts?btn('Show answer','reveal'):'');
+ showNote();
+}
+function review(m,i){
+ const item=modes[m].items[i];
+ return m==='predict'?models[item[0]].f+': '+q.explanations[item[0]]:m==='arrange'?item.why:item[3];
+}
+function enter(m){
+ mode=m; $('atomsOnly').checked=false;render();camera();
+ (m?$('modeTitle'):$('mainTitle')).focus();
+}
+function lock(correct,text){
+ const st=states[mode];
+ if(correct&&st.attempts===0)st.score++;
+ else if(!st.misses.includes(st.i))st.misses.push(st.i);
+ st.locked=true;st.note=text;st.good=correct;
+ render();camera();
+ $('taskTitle').focus();
+ sound(correct?'success':'reveal');
+}
+function submit(){
+ const item=current(),st=states[mode];
+ if(!item||st.locked)return;
+ let good,hint;
+ if(mode==='predict'){
+   if(!st.shape||!st.angle||(item[4]&&!st.regions)){st.note='Complete each choice before checking.';st.good=false;showNote();return}
+   good=st.shape===item[2]&&st.angle===item[3]&&(!item[4]||item[4]===st.regions);
+   hint=item[4]&&st.regions!==item[4]?'Count the bonding regions and the lone-pair regions together to name their arrangement.':st.shape===item[2]?'The shape is right. Check the angle or set of angles again.':st.angle===item[3]?'The angle is right. Name the pattern made by the bonded atoms, not by all electron regions.':'Count each bond or lone pair as one region; use the bonded atoms to name the shape.';
+ }else if(mode==='arrange'){
+   good=item.slider?tiltCorrect(st.tilt):st.choice===item.correct;
+   const gap=item.slider?smallest(folding(st.tilt)).toFixed(1):null;
+   hint=item.slider?'The closest two are '+gap+'° apart. Aim for about 109.5°.':item.mol?'Count the lone pairs, then rotate and check whether the bonds actually form the intended shape.':'Try another model. Rotate it and compare the closest pairs or the pairs on opposite sides.';
+ }else{
+   if(st.picked!==true){st.note='Choose an option first.';st.good=false;showNote();return}
+   good=st.choice===item[2];hint='Not quite. Try another option or show the explanation.';
+ }
+ if(good){lock(true,item.slider?'Correct. The closest gap is '+smallest(folding(st.tilt)).toFixed(1)+'°.':'Correct.');return}
+ st.attempts++; st.note=hint;st.good=false;render();
+ feedback.setAttribute('tabindex','-1');feedback.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if(a.mode){enter(a.mode);return}
+ if('home' in a){enter(null);return}
+ if(!mode)return;
+ const st=states[mode],item=current();
+ if('restart' in a){states[mode]=newState();enter(mode);return}
+ if(!item)return;
+ if('candidate' in a&&!st.locked){st.choice=+a.candidate;st.note='';render();$('modelPicker').querySelector('[data-candidate="'+st.choice+'"]').focus({preventScroll:true});sound('select')}
+ if('option' in a&&!st.locked){st.choice=+a.option;st.picked=true;st.note='';render();task.querySelector('[data-option="'+st.choice+'"]').focus({preventScroll:true});sound('select')}
+ if('submit' in a)submit();
+ if('reveal' in a&&!st.locked&&st.attempts){
+   if(mode==='arrange'){if(item.slider)st.tilt=35.5;else st.choice=item.correct}
+   lock(false,'Answer shown. This question is in your review.');
+ }
+ if('next' in a&&st.locked){
+   const {i,score,misses}=st; states[mode]={...newState(),i:i+1,score,misses};$('atomsOnly').checked=false;
+   render();camera();$('taskTitle').focus();
+ }
+ if(a.spin&&!$('scenePanel').hidden){
+   yaw+=(a.spin==='left'?-1:a.spin==='right'?1:0)*.24;
+   pitch+=(a.spin==='up'?1:a.spin==='down'?-1:0)*.24;draw();
+ }
+ if(b.id==='resetView'){camera();sound('recenter')}
+});
+task.addEventListener('change',e=>{
+ if(mode!=='predict'||states.predict.locked)return;
+ if(e.target.id==='guessRegions')states.predict.regions=e.target.value;
+ if(e.target.id==='guessShape')states.predict.shape=e.target.value;
+ if(e.target.id==='guessAngle')states.predict.angle=e.target.value;
+});
+$('atomsOnly').addEventListener('change',()=>{draw();sound($('atomsOnly').checked?'hide':'reveal')});
+$('arrControl').addEventListener('input',e=>{if(e.target.id==='lift'){const s=states.arrange;s.tilt=+e.target.value;s.note='';$('tiltValue').textContent=s.tilt+'°';showNote();draw()}});
+$('arrControl').addEventListener('change',e=>{if(e.target.id==='lift'){clearTimeout(settleTimer);settleTimer=setTimeout(()=>sound('settle'),155)}});
+scene.addEventListener('pointerdown',e=>{if(e.button!==0)return;pointer=[e.pointerId,e.clientX,e.clientY];scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(!pointer||e.pointerId!==pointer[0])return;yaw+=(e.clientX-pointer[1])*.012;pitch+=(e.clientY-pointer[2])*.012;pointer=[e.pointerId,e.clientX,e.clientY];draw()});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,e=>{if(pointer?.[0]===e.pointerId)pointer=null});
+render();
+})();
+
+</script></body></html>
