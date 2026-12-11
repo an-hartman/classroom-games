@@ -87,7 +87,8 @@
 </div>
 <svg class="stage" id="dScene" viewBox="0 0 360 244" role="img" aria-label="A metal strip above a salt solution">
 <defs>
- <linearGradient id="glassV"><stop stop-color="#789cb94c"/><stop offset=".12" stop-color="#517d9d15"/><stop offset=".85" stop-color="#517d9d0b"/><stop offset="1" stop-color="#8fbed649"/></linearGradient>
+ <linearGradient id="glassV"><stop stop-color="#c1e3f43d"/><stop offset=".035" stop-color="#bcecff2b"/><stop offset=".09" stop-color="#537a9021"/><stop offset=".24" stop-color="#b8ddec06"/><stop offset=".78" stop-color="#b8ddec07"/><stop offset=".95" stop-color="#abdef833"/><stop offset="1" stop-color="#d8f1ff48"/></linearGradient>
+ <linearGradient id="beakerFoot" x2="0" y2="1"><stop stop-color="#d5edfc20"/><stop offset=".62" stop-color="#779cb229"/><stop offset="1" stop-color="#def4ff70"/></linearGradient>
  <linearGradient id="solutionGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop id="dTop" stop-color="#498ed7" stop-opacity=".49"/><stop id="dBottom" offset="1" stop-color="#205278" stop-opacity=".86"/></linearGradient>
  <linearGradient id="dStripGrad"><stop stop-color="#111a21" stop-opacity=".47"/><stop offset=".21" stop-color="#000" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity=".23"/><stop offset="1" stop-color="#1a1922" stop-opacity=".63"/></linearGradient>
  <linearGradient id="dWaterFront" x1="0%" y1="0%" x2="0%" y2="100%"><stop id="dVeilTop" stop-color="#498ed7" stop-opacity=".12"/><stop id="dVeilBottom" offset="1" stop-color="#498ed7" stop-opacity=".28"/></linearGradient>
@@ -96,7 +97,9 @@
 <path d="M0 197H360" stroke="#9fc5dd1d"/>
 <ellipse cx="180" cy="217" rx="128" ry="10" fill="#050e19" opacity=".65"/>
 <path id="dGlassBody" d="M78 67V202Q78 216 97 216H263Q282 216 282 202V66Q284 58 294 56C273 52 230 50 181 50C124 50 78 56 78 67Z" fill="url(#glassV)"/>
-<path id="dRearRim" d="M78 67C78 56 124 50 181 50C230 50 273 52 294 56" fill="none" stroke="#a8c5d7" stroke-opacity=".58" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M78 67C78 57 125 50 181 50C230 50 278 53 294 56C283 59 285 63 281 67C264 77 224 82 180 82C124 82 78 76 78 67Z" fill="#759cb319"/>
+<path id="dRearRim" d="M78 67C78 57 125 50 181 50C230 50 278 53 294 56" fill="none" stroke="#c6e2f3" stroke-opacity=".73" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M84 66C96 58 140 54 181 54C226 54 264 57 283 59" fill="none" stroke="#d8eeff" stroke-opacity=".30" stroke-width="1"/>
 <path id="dLiquid" d="M80 116Q128 120 180 117T280 116V202Q280 214 263 214H97Q80 214 80 202Z" fill="url(#solutionGrad)"/>
 <g id="dStrip" transform="translate(0 -10)">
  <path d="M180 3V39" fill="none" stroke="#718a96" stroke-width="2.5"/>
@@ -107,12 +110,14 @@
  <g id="dDeposit"></g>
 </g>
 <rect x="80" y="116" width="202" height="100" clip-path="url(#dWaterClip)" fill="url(#dWaterFront)"/>
-<path d="M80 116Q128 120 180 117T280 116" fill="none" stroke="#d0f5ff" stroke-width="1.5" opacity=".63"/>
+<path d="M80 116C99 108 142 105 180 105S261 108 280 116C258 122 216 125 180 125S101 122 80 116Z" fill="#a8dff629" stroke="#c9eff8" stroke-opacity=".44" stroke-width=".75"/>
+<path d="M81 116C112 122 146 125 180 125S248 122 279 116" fill="none" stroke="#e5f9ff" stroke-width="1.45" opacity=".65"/>
 <g id="dRipples" fill="none" stroke="#e3f8ff" opacity="0"><ellipse id="dRipple" cx="180" cy="117" rx="22" ry="3.2" stroke-width="1"/><path d="M158 119q22 4 44 0" stroke-width=".8"/></g>
 <path id="dGlassOutline" d="M78 67V202Q78 216 97 216H263Q282 216 282 202V66Q284 58 294 56" fill="none" stroke="#c4dbe8" stroke-opacity=".91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path id="dFrontRim" d="M78 67C78 77 124 83 180 83C221 83 262 79 282 66" fill="none" stroke="#e3f4fc" stroke-opacity=".73" stroke-width="1.5" stroke-linecap="round"/>
 <path d="M89 76v114m181-109v96m-22-88h15m-9 15h9m-15 15h15m-9 15h9m-15 15h15m-9 15h9m-15 15h15" fill="none" stroke="#d9e9ed" stroke-opacity=".38" stroke-width="1.2"/>
-<path d="M99 208q72 11 161 0" fill="none" stroke="#deedf8" stroke-opacity=".28" stroke-width="2"/>
+<path d="M81 199Q81 209 98 210c36 3 127 3 164 0q18-1 18-11l-1 5q-3 12-17 12H98q-17 0-17-12Z" fill="url(#beakerFoot)"/>
+<path d="M97 210q79 6 165 0" fill="none" stroke="#f0f9ff" stroke-opacity=".36" stroke-width="1.3"/>
 <path d="M89 87v108q0 7 8 10M273 95v91" fill="none" stroke="#e5f9ff" stroke-opacity=".20" stroke-width="3" stroke-linecap="round"/>
 <path d="M99 220q79 6 162 0" fill="none" stroke="#9dc9e6" stroke-opacity=".15" stroke-width="2"/>
 <text id="dDrawingNote" x="180" y="234" text-anchor="middle" font-size="12" fill="#d2e9f5"></text>
@@ -159,7 +164,7 @@
 <h2>Burette and flask</h2><p class="pill" id="tRunLabel"></p>
 <svg class="stage titration-stage" id="tScene" viewBox="0 0 420 315" role="img" aria-label="Burette above a conical flask">
 <defs>
-<linearGradient id="tGlass"><stop stop-color="#8ccedc" stop-opacity=".1"/><stop offset=".25" stop-color="#d7f8ff" stop-opacity=".3"/><stop offset=".65" stop-color="#7ab0c4" stop-opacity=".05"/><stop offset="1" stop-color="#bde5ee" stop-opacity=".25"/></linearGradient>
+<linearGradient id="tGlass"><stop stop-color="#bbddeb" stop-opacity=".28"/><stop offset=".08" stop-color="#d7f8ff" stop-opacity=".20"/><stop offset=".19" stop-color="#7ab0c4" stop-opacity=".11"/><stop offset=".43" stop-color="#a8c6d2" stop-opacity=".035"/><stop offset=".75" stop-color="#a8c6d2" stop-opacity=".055"/><stop offset=".94" stop-color="#a5d9ed" stop-opacity=".21"/><stop offset="1" stop-color="#d7f5ff" stop-opacity=".33"/></linearGradient>
 <clipPath id="tFlaskMask"><path d="M86 206H129V223L157 281Q163 294 145 294H70Q54 294 58 281L86 223Z"/></clipPath>
 <clipPath id="tTubeMask"><rect x="96" y="30" width="22" height="123" rx="4"/></clipPath>
 <clipPath id="tZoomMask"><rect x="234" y="64" width="155" height="141" rx="7"/></clipPath>
@@ -174,6 +179,8 @@
 <text x="107" y="19" font-size="12" text-anchor="middle" fill="#bbd2de">NaOH burette</text>
 <path d="M96 31V149Q96 155 103 157V186H111V157Q118 155 118 149V31Z" fill="url(#tGlass)" stroke="#a7d7df" stroke-width="1.5"/>
 <path id="tColumn" fill="#a8e4ed" opacity=".54" clip-path="url(#tTubeMask)"/>
+<ellipse cx="107" cy="31" rx="11" ry="2.5" fill="#192c37" stroke="#d4f2fa" stroke-width=".9"/>
+<path d="M113 38v105" stroke="#c4e6f3" stroke-opacity=".32" stroke-width=".8"/>
 <path d="M101 37v108" stroke="#d7f4ff" stroke-opacity=".27" fill="none" stroke-width="2"/>
 <path d="M96 77h7v9h-7m22-9h-7v9h7" fill="none" stroke="#a3bdc9" stroke-opacity=".72" stroke-width="2"/>
 <g id="tFullTicks" stroke="#c8e2eb"></g>
@@ -182,7 +189,9 @@
 <circle id="tDrop" cx="107" cy="191" r="4" fill="#b5f4ff" visibility="hidden"/>
 <g id="tFlask"><path d="M86 206H129V223L157 281Q163 294 145 294H70Q54 294 58 281L86 223Z" fill="url(#tGlass)" stroke="#a7d7df" stroke-width="1.5"/>
 <path id="tFlaskLiquid" clip-path="url(#tFlaskMask)" stroke="#cbe4ee" stroke-width="1.1"/><ellipse cx="108" cy="205" rx="23" ry="3.5" fill="#aecdd21c" stroke="#b8dcea" stroke-opacity=".84" stroke-width="1.4"/>
-<path d="M92 212v13l-27 55m61-50 22 49m-72 10q32 4 59 0" fill="none" stroke="#dbf6ff" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M85 211q21 4 45 0m-38 2v12l-26 54m83 1-23-52v-15" fill="none" stroke="#d8f6ff" stroke-opacity=".31" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M62 282q4 8 22 8h46q19 0 24-8l-1 5q-3 7-17 7H76q-12 0-16-7Z" fill="#bce7f437"/>
+<path d="M74 290q35 4 67 0" fill="none" stroke="#effbff" stroke-opacity=".48" stroke-width="1.3" stroke-linecap="round"/></g>
 <text x="107" y="308" font-size="12" text-anchor="middle" fill="#bbd2de">Acid + indicator</text>
 <rect x="223" y="41" width="175" height="179" rx="12" fill="#0d1a27" stroke="#477180"/>
 <text x="311" y="57" text-anchor="middle" fill="#cfebee" font-size="12">Burette close-up · cm³</text>
@@ -861,7 +870,7 @@ function diagram(){
  const cup=(cat==='cu'?'#2a7799':cat==='fe2'?'#477a62':cat==='fe3'?'#9d7746':'#6e9db8');
  const title='Sample '+alpha(lab.sample);
  const svg=pick('saltScene');
- const defs='<defs><linearGradient id="saltGlass"><stop stop-color="#b6e5f2" stop-opacity=".30"/><stop offset=".28" stop-color="#74afd2" stop-opacity=".10"/><stop offset=".72" stop-color="#aee3f2" stop-opacity=".05"/><stop offset="1" stop-color="#b6e5f2" stop-opacity=".30"/></linearGradient><linearGradient id="saltLiquid" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".58"/><stop offset="1" stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".88"/></linearGradient><clipPath id="saltClip"><path d="M146 38v103a34 27 0 0068 0V38Z"/></clipPath></defs>';
+ const defs='<defs><linearGradient id="saltGlass"><stop stop-color="#b6e5f2" stop-opacity=".34"/><stop offset=".07" stop-color="#b6e5f2" stop-opacity=".19"/><stop offset=".20" stop-color="#74afd2" stop-opacity=".11"/><stop offset=".54" stop-color="#aee3f2" stop-opacity=".034"/><stop offset=".88" stop-color="#aee3f2" stop-opacity=".14"/><stop offset="1" stop-color="#e2f5fc" stop-opacity=".35"/></linearGradient><linearGradient id="saltLiquid" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".58"/><stop offset="1" stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".88"/></linearGradient><clipPath id="saltClip"><path d="M146 38v103a34 27 0 0068 0V38Z"/></clipPath></defs>';
  const label='<rect x="137" y="5" width="86" height="23" rx="11" fill="#b8e6f316" stroke="#c5e9f246"/><text x="180" y="20" text-anchor="middle" fill="#e0f1f8" font-size="12" font-weight="700">'+title+'</text>';
  const shelf='<path d="M0 152H360" stroke="#add4e517"/><ellipse cx="181" cy="174" rx="81" ry="9" fill="#080f18" opacity=".54"/>';
  if(isFlame){
@@ -875,8 +884,8 @@ function diagram(){
    Array.from({length:36},(_,i)=>'<circle cx="'+(149+(i*29)%63)+'" cy="'+(106+(i*19)%45)+'" r="'+(1.1+(i*7%9)*.21)+'" opacity="'+(.4+(i%4)*.16)+'"/>').join('')+'</g>';
   }
   if(r?.kind==='gas')swirls=Array.from({length:11},(_,i)=>'<circle class="salt-gas" cx="'+(151+i*17%57)+'" cy="'+(112+i*19%36)+'" r="'+(2+(i%4))+'" stroke="#d2f5ff" fill="none" style="animation-delay:-'+i*.13+'s"/>').join('');
-  const second=lab.test==='carb'&&lab.stage===2?'<rect x="147" y="36" width="66" height="11" rx="3" fill="#9a8068" stroke="#d1af87"/><path d="M191 44V34q0-7 8-7h42q15 0 15 15v92" fill="none" stroke="#c0dce9" stroke-width="3" stroke-linecap="round"/><path d="M235 85v58q0 13 15 13t15-13V85" fill="url(#saltGlass)" stroke="#a6c4d4"/><path d="M236 121H264v22q0 12-14 12t-14-12Z" fill="'+(r?.kind==='cloud'?'#eef3db':'#89b5c478')+'"/><text x="250" y="176" text-anchor="middle" fill="#c3dae9" font-size="11">Limewater</text>':'';
-  svg.innerHTML=defs+label+shelf+'<path d="M146 38v103a34 27 0 0068 0V38" fill="url(#saltGlass)" stroke="#b1d4e8" stroke-width="2"/><ellipse cx="180" cy="38" rx="38" ry="5.2" fill="#82a9c52a" stroke="#bfdae6" stroke-width="1.6"/><path d="M145 41q35 5 70 0" fill="none" stroke="#edf9ff" stroke-opacity=".42"/><path d="M147 97q33 -4 66 0v44a33 26 0 01-66 0Z" fill="url(#saltLiquid)"/><path d="M149 99q31 3 62 0" fill="none" stroke="#c7f0fd" opacity=".61"/>'+swirls+'<path d="M153 49v89q0 10 7 16m48-101v78" stroke="#e0f5ff" stroke-width="2" stroke-opacity=".32" stroke-linecap="round" fill="none"/><path d="M162 160q16 11 34 0" fill="none" stroke="#d8edf8" stroke-opacity=".25"/>'+second;
+  const second=lab.test==='carb'&&lab.stage===2?'<rect x="147" y="36" width="66" height="11" rx="3" fill="#9a8068" stroke="#d1af87"/><path d="M191 44V34q0-7 8-7h42q15 0 15 15v92" fill="none" stroke="#c0dce9" stroke-width="3" stroke-linecap="round"/><path d="M235 85v58q0 13 15 13t15-13V85" fill="url(#saltGlass)" stroke="#a6c4d4"/><path d="M236 121q14 3 28 0v22q0 12-14 12t-14-12Z" fill="'+(r?.kind==='cloud'?'#eef3db':'#89b5c478')+'"/><ellipse cx="250" cy="85" rx="15" ry="3" fill="#b0d8ec19" stroke="#c8e1ed" stroke-width=".9"/><path d="M239 92v47q0 9 6 12m17-56v42m-25-18q14 3 26 0" fill="none" stroke="#e1f5fc" stroke-opacity=".5" stroke-width=".8"/><text x="250" y="176" text-anchor="middle" fill="#c3dae9" font-size="11">Limewater</text>':'';
+  svg.innerHTML=defs+label+shelf+'<path d="M146 38v103a34 27 0 0068 0V38" fill="url(#saltGlass)" stroke="#b1d4e8" stroke-width="2"/><ellipse cx="180" cy="38" rx="38" ry="5.2" fill="#82a9c52a" stroke="#bfdae6" stroke-width="1.6"/><path d="M145 41q35 5 70 0" fill="none" stroke="#edf9ff" stroke-opacity=".42"/><path d="M147 98q33 5 66 0v43a33 26 0 01-66 0Z" fill="url(#saltLiquid)"/><path d="M147 98q33-8 66 0q-33 6-66 0Z" fill="#add9eb33" stroke="#c7f0fd" stroke-opacity=".38" stroke-width=".65"/><path d="M149 98q31 5 62 0" fill="none" stroke="#dbf6ff" opacity=".66" stroke-width="1.05"/>'+swirls+'<path d="M153 49v89q0 10 7 16m48-101v78" stroke="#e0f5ff" stroke-width="2" stroke-opacity=".32" stroke-linecap="round" fill="none"/><path d="M162 160q16 11 34 0" fill="none" stroke="#d8edf8" stroke-opacity=".25"/>'+second;
  }
  svg.setAttribute('aria-label',r?(lab.cue?r.desc:'Result shown. Text observation cue is available below.'):'Fresh portion of '+title.toLowerCase());
 }
