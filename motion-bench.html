@@ -634,7 +634,13 @@ function paintBody(body,p,i){
  else {ctx.roundRect(-m.w/2,-m.h/2,m.w,m.h,p.kind==='ramp'?3:6)}
  ctx.fill();ctx.stroke();
  if(p.kind==='fixture'){ctx.fillStyle='#f5dd9c';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill()}
- else if(m.r){ctx.strokeStyle='#ffdec9';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(2,-4);ctx.lineTo(16,-15);ctx.stroke()}
+ else if(m.r){
+   if(!edit){
+     const marker=clamp(m.r*.11,2.1,4.2),rim=m.r-marker-3;
+     ctx.beginPath();ctx.arc(rim*Math.cos(-.7),rim*Math.sin(-.7),marker,0,Math.PI*2);
+     ctx.fillStyle='#fff1dc';ctx.fill();
+   }
+ }
  else{ctx.strokeStyle=p.kind==='ramp'?'#a1bdb0':'#d0e9de';ctx.lineWidth=1.75;ctx.beginPath();ctx.moveTo(-m.w/2+5,-m.h/2+4);ctx.lineTo(m.w/2-5,-m.h/2+4);ctx.stroke()}
  if(p.tag==='mass'){
    ctx.fillStyle='#153a3a';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText(material(p).mass+' kg',0,4);
@@ -717,6 +723,20 @@ function drawInstruments(){
  if(measureCursor){const {x,y}=measureCursor;ctx.strokeStyle='#8c3d24';line({x:x-6,y},{x:x+6,y});line({x,y:y-6},{x,y:y+6})}
  ctx.restore();
 }
+function paintResultantBadge(body,magnitude){
+ const text=magnitude<.1?'ΣF ≈ 0 N':'ΣF = '+magnitude.toFixed(1)+' N';
+ const {min,max}=body.bounds, right=max.x+17;
+ ctx.save();ctx.font='bold 19px Arial';ctx.textBaseline='middle';ctx.textAlign='left';
+ const w=ctx.measureText(text).width+18,h=31;
+ const placeRight=right+w<W-8||min.x-w-17<8;
+ const x=clamp(placeRight?right:min.x-w-17,8,W-w-8);
+ const y=clamp(min.y-h-10,8,FLOOR-h-6);
+ const anchorX=placeRight?max.x:min.x, anchorY=clamp(min.y+10,10,FLOOR-8);
+ ctx.strokeStyle='#9b471e';ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();
+ ctx.moveTo(anchorX,anchorY);ctx.lineTo(placeRight?x:x+w,y+h/2);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.roundRect(x,y,w,h,8);ctx.fillStyle='#fff3e5';ctx.fill();ctx.stroke();
+ ctx.fillStyle='#813214';ctx.fillText(text,x+9,y+h/2+1);ctx.restore();
+}
 function paintVectors(){
  const readout=$('forceReadout');
  const m=vectorModes[vectorMode];if(!m){readout.hidden=true;return;}
@@ -761,13 +781,14 @@ function paintVectors(){
      }
    }
  }
- if(vectorMode==='forces'&&!edit){
+ if(vectorMode==='forces'&&!edit&&time>0){
    const free=bodies.filter(b=>!b.isStatic), chosen=bodies[selected];
    const b=chosen&&!chosen.isStatic?chosen:free.length===1?free[0]:null;
    if(b){
     const a=accelerations[bodies.indexOf(b)], magnitude=a?b.mass*Math.hypot(a.x,a.y):0;
     const result=magnitude<.1?'≈ 0 N · forces balance':'= '+magnitude.toFixed(1)+' N';
     const text='Resultant ΣF '+result;
+    if(magnitude<1)paintResultantBadge(b,magnitude);
     readout.hidden=false;if(readout.textContent!==text)readout.textContent=text;
    }else readout.hidden=true;
  }else readout.hidden=true;
