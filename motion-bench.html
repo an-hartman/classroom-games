@@ -50,6 +50,8 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 #vectorLegend[data-mode=velocity]{color:#164f97}#vectorLegend[data-mode=acceleration]{color:#762656}#vectorLegend[data-mode=forces]{color:#7f3517}
 .motor-settings{background:#e9f3f3a6;border:1px solid #a4bdc1;border-radius:12px;margin:8px 0;padding:0 9px 5px}
 #forceReadout{display:block;flex-basis:100%;margin-top:1px;color:#334750;font-weight:bold;line-height:1.35}
+.inspect-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;margin:6px 0 3px;border-radius:9px;background:#eaf7fa;border:1px solid #a2c5cc;color:#174a5d;font-size:.88rem;font-weight:bold}
+.inspect-bar button{min-height:40px;padding:4px 9px;font-size:.83rem}
 
 </style></head>
 <body><main>
@@ -69,7 +71,8 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 <div id="workspace" hidden><h2 id="sceneTitle" tabindex="-1">Sandbox</h2>
 <section class="bench" aria-label="Physics workbench">
  <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span></div>
- <canvas id="board" width="600" height="460" tabindex="0" aria-label="Physics scene. In build mode, drag to draw, tap to place a default piece, or press Enter to place one in the centre."></canvas>
+ <canvas id="board" width="600" height="460" tabindex="0" aria-label="Physics scene. Tap an object to select it. In Build, choose a shape to draw or place. While running, drag a free object to tug it."></canvas>
+ <div id="inspectBar" class="inspect-bar" hidden><span id="inspectName" role="status"></span><button id="inspectEdit" type="button" hidden>Reset to edit</button></div>
  <div class="vector-controls"><label for="vectors">Vector arrows</label><select id="vectors"><option value="off">Off</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="forces">Forces</option></select><span id="vectorLegend" hidden></span><output id="forceReadout" hidden></output></div>
  <div class="run"><button id="play" class="primary">Run</button><button id="step">Step</button><button id="reset">Reset run</button></div>
  <div class="instruments" role="group" aria-label="Measurements">
@@ -304,7 +307,7 @@ const presets={
 const spec={fixture:{r:12,name:'Fixture',fill:'#243e51'},ball:{r:24,name:'Ball',fill:'#cf683d'},block:{w:61,h:57,name:'Block',fill:'#699c9b'},ramp:{w:205,h:20,name:'Ramp',fill:'#3e675c'}};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-let scene='ramps', builds={}, tool='select', selected=-1, jointStart=null, joints=[], edit=true, running=false,time=0,parts=[], bodies=[], engine, drag=null, tug=null, previous=0, accum=0;
+let scene='ramps', builds={}, tool='select', selected=-1, jointStart=null, joints=[], edit=true, running=false,time=0,parts=[], bodies=[], engine, drag=null, tug=null, runTouch=null, previous=0, accum=0;
 try{const data=JSON.parse(localStorage.getItem(storage));if(data){if(Object.hasOwn(presets,data.scene))scene=data.scene;builds=data.builds||{}}}catch{}
 function store(){try{localStorage.setItem(storage,JSON.stringify({scene,builds}))}catch{}}
 function data(){return builds[scene]||(builds[scene]=clone(presets[scene]))}
@@ -595,6 +598,14 @@ function toJoint(link){
  }
 }
 
+function syncSelectionBar(p){
+ const panel=$('inspectBar'), label=$('inspectName');
+ const joint=joints[activeJoint], name=p?spec[p.kind].name:joint?(joint.label==='Rope'?'String':joint.label):'';
+ const detail=p?(material(p).fixed?' · fixed':' · '+material(p).mass.toFixed(1)+' kg'):'';
+ const value=name?name+' selected'+detail:'';
+ panel.hidden=!name;$('inspectEdit').hidden=!name||edit||running;
+ if(label.textContent!==value)label.textContent=value;
+}
 function sync(){
  $('mode').textContent=running?'RUNNING':edit?'BUILD':'PAUSED';
  $('play').textContent=running?'Pause':edit?'Run':'Resume';
@@ -603,7 +614,7 @@ function sync(){
  const n=(data().links||[]).filter(x=>x.kind==='pivot'||x.kind==='spring'||x.kind==='rope').length;
  $('count').textContent=parts.length+' '+(parts.length===1?'object':'objects')+(n?' · '+n+' '+(n===1?'joint':'joints'):'');
  toolButtons.forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',String(b.dataset.tool===tool))});
- const p=parts[selected];$('edit').hidden=!edit||!p;
+ const p=parts[selected];syncSelectionBar(p);$('edit').hidden=!edit||!p;
  const rotation=edit&&p&&p.kind!=='fixture';
  $('angleSetting').hidden=!rotation;
  const traceable=!!(edit&&p&&!material(p).fixed);
@@ -616,7 +627,7 @@ function sync(){
  }
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
- $('hint').textContent=running?'Drag a free piece to tug it. Pause to inspect.':!edit?'Step to advance by 0.1 s, or reset to edit.':tool==='select'?(p?'Drag the selected piece or use the controls below.':(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+ $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?'Drag the selected piece or use the controls below.':(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
@@ -626,8 +637,8 @@ function load(){
 function paintBody(body,p,i){
  const m=shape(p),x=body.position.x,y=body.position.y;
  ctx.save();ctx.translate(x,y);ctx.rotate(body.angle);
- const selectedHere=edit&&i===selected;
- if(selectedHere){ctx.setLineDash([5,5]);ctx.strokeStyle='#173e33';ctx.lineWidth=2;ctx.beginPath();if(m.r)ctx.arc(0,0,m.r+6,0,7);else ctx.rect(-m.w/2-5,-m.h/2-5,m.w+10,m.h+10);ctx.stroke();ctx.setLineDash([])}
+ const selectedHere=i>=0&&i===selected;
+ if(selectedHere){ctx.setLineDash([5,5]);ctx.strokeStyle='#145e7b';ctx.lineWidth=2.8;ctx.beginPath();if(m.r)ctx.arc(0,0,m.r+6,0,7);else ctx.rect(-m.w/2-5,-m.h/2-5,m.w+10,m.h+10);ctx.stroke();ctx.setLineDash([])}
  ctx.fillStyle=m.fill;ctx.strokeStyle='#173e33';ctx.lineWidth=2.1;
  ctx.beginPath();
  if(m.r)ctx.arc(0,0,m.r,0,Math.PI*2);
@@ -926,42 +937,74 @@ function pickJoint(p){
  });
  return best;
 }
+function pickBody(p,touch){
+ const hits=Query.point(bodies,p);if(hits.length)return hits.at(-1);
+ const margin=(touch?10:3)*W/Math.max(1,canvas.getBoundingClientRect().width);let found,nearest=margin;
+ for(let i=bodies.length-1;i>=0;i--){
+  const b=bodies[i],m=shape(parts[i]),dx=p.x-b.position.x,dy=p.y-b.position.y;
+  const c=Math.cos(b.angle),s=Math.sin(b.angle),x=c*dx+s*dy,y=c*dy-s*dx;
+  const d=m.r?Math.max(0,Math.hypot(x,y)-m.r):Math.hypot(Math.max(0,Math.abs(x)-m.w/2),Math.max(0,Math.abs(y)-m.h/2));
+  if(d<nearest){nearest=d;found=b;}
+ }
+ return found;
+}
+function selectAt(p,e,inspectJoints=true){
+ const hit=pickBody(p,e.pointerType==='touch'),near=inspectJoints?pickJoint(p):-1;
+ const pivot=joints[near]?.label==='Pivot';
+ const nearPivot=pivot&&distance(p,Constraint.pointAWorld(joints[near]))<=8*W/Math.max(1,canvas.getBoundingClientRect().width);
+ activeJoint=hit&&!nearPivot?-1:near;
+ selected=activeJoint>=0?-1:bodies.indexOf(hit);
+ return activeJoint>=0?null:hit;
+}
 function startTug(id,b,p){
  const joint=Constraint.create({pointA:{x:p.x,y:p.y},bodyB:b,pointB:{x:p.x-b.position.x,y:p.y-b.position.y},length:0,stiffness:.047,damping:.17});
  tug={id,joint};Composite.add(engine.world,joint);
 }
 function stopTug(){
+ runTouch=null;
  if(tug){Composite.remove(engine.world,tug.joint);tug=null}
 }
 canvas.onpointerdown=e=>{
- if(e.button!==0||drag||tug||measureDrag)return;
+ if((e.pointerType!=='touch'&&e.button!==0)||e.isPrimary===false||drag||tug||runTouch||measureDrag)return;
  const p=point(e);
  if(measuring){measureDown(e,p);return}
- if(running){
-   const hit=Query.point(bodies,p).filter(b=>!b.isStatic).at(-1);
-   if(hit){startTug(e.pointerId,hit,p);canvas.setPointerCapture(e.pointerId);draw()}
-   return;
+ if(running||!edit){
+   const hit=selectAt(p,e,!running);
+   if(running&&hit&&!hit.isStatic){
+    const dx=p.x-hit.position.x,dy=p.y-hit.position.y,c=Math.cos(hit.angle),s=Math.sin(hit.angle);
+    runTouch={id:e.pointerId,hit,x:e.clientX,y:e.clientY,lx:c*dx+s*dy,ly:c*dy-s*dx};
+    canvas.setPointerCapture(e.pointerId);
+   }
+   sync();draw();return;
  }
- if(!edit)return;
  if(tool==='spring'||tool==='rope'||tool==='pivot'){jointTap(p);return}
  if(tool==='fixture'){place(tool,p);return}
  if(tool!=='select'){drag={id:e.pointerId,kind:tool,start:p,end:p};canvas.setPointerCapture(e.pointerId);draw();return}
- const hit=Query.point(bodies,p).at(-1);
- const near=pickJoint(p);
- activeJoint=hit&&joints[near]?.label!=='Pivot'?-1:near;
- selected=activeJoint>=0?-1:bodies.indexOf(hit);
- if(selected>=0){const d=parts[selected];pointerBefore=clone(data());drag={id:e.pointerId,x:p.x-d.x,y:p.y-d.y};canvas.setPointerCapture(e.pointerId)}
+ selectAt(p,e);
+ if(selected>=0){
+   const d=parts[selected];pointerBefore=clone(data());
+   drag={id:e.pointerId,x:p.x-d.x,y:p.y-d.y,sx:e.clientX,sy:e.clientY,moved:false};
+   canvas.setPointerCapture(e.pointerId);
+ }
  sync();draw();
 };
 canvas.onpointermove=e=>{
  if(measuring){measureMove(e,point(e));return}
+ if(runTouch?.id===e.pointerId){
+  const a=runTouch;if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<5)return;
+  runTouch=null;
+  const {hit,lx,ly}=a,c=Math.cos(hit.angle),s=Math.sin(hit.angle);
+  startTug(e.pointerId,hit,{x:hit.position.x+c*lx-s*ly,y:hit.position.y+s*lx+c*ly});
+ }
  if(tug?.id===e.pointerId){const p=point(e);tug.joint.pointA.x=clamp(p.x,0,W);tug.joint.pointA.y=clamp(p.y,0,FLOOR);return}
  if(!drag||drag.id!==e.pointerId)return;const p=point(e);
  if(drag.kind){drag.end=p;draw();return}
+ if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;drag.moved=true;
  const part=parts[selected];position(part,p.x-drag.x,p.y-drag.y);Body.setPosition(bodies[selected],part);draw();
 };
 canvas.onpointerup=e=>{
  if(measureDrag?.id===e.pointerId){measureDrag=null;return}
+ if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
  if(drag?.id!==e.pointerId)return;
  const p=drag;drag=null;
@@ -973,14 +1016,16 @@ function finishMove(){
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  if(measureDrag?.id===e.pointerId){measureDrag=null;return}
+ if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
  if(drag?.id===e.pointerId){const drawing=!!drag.kind;drag=null;if(!drawing)finishMove();draw()}
 };
 canvas.onkeydown=e=>{
  if(measuring){measureKeys(e);return}
+ if(!edit&&e.key==='Enter'&&parts.length){e.preventDefault();activeJoint=-1;selected=(selected+1)%parts.length;sync();draw();return;}
  if(!edit)return;
  if(e.key==='Enter'&&tool!=='select'&&tool!=='spring'&&tool!=='rope'&&tool!=='pivot'){e.preventDefault();place(tool,{x:W/2,y:H/3});return}
- if(e.key==='Enter'&&parts.length){e.preventDefault();selected=(selected+1)%parts.length;sync();draw();return}
+ if(e.key==='Enter'&&parts.length){e.preventDefault();activeJoint=-1;selected=(selected+1)%parts.length;sync();draw();return}
  const delta={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
  if(delta&&parts[selected]){e.preventDefault();const p=parts[selected];remember();position(p,p.x+delta[0],p.y+delta[1]);applyBuild()}
 };
@@ -1045,6 +1090,7 @@ $('scenes').onclick=()=>{
 };
 $('play').onclick=()=>{closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
 $('step').onclick=()=>{drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
+$('inspectEdit').onclick=()=>{tool='select';$('reset').click();};
 $('reset').onclick=()=>{closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
 function trackSlider(id,apply){
  const el=$(id);
