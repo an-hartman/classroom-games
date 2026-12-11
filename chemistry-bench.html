@@ -10,6 +10,24 @@
 .t-draw-wrap{display:grid;grid-template-columns:minmax(45px,.55fr) repeat(3,minmax(0,1fr));gap:4px;align-items:stretch;margin:12px 0}.t-draw-wrap label{display:block;min-width:0}.t-draw-wrap input{width:100%;min-width:0;color:var(--ink);background:#172b31;font:inherit;font-size:clamp(12px,2.4vw,15px);padding:6px 4px;min-height:44px;border:1px solid var(--line);border-radius:7px}.t-draw-wrap input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.t-draw-lead{align-self:center;font-size:12px}.tt-select{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:7px}.tt-select legend{font-size:14px}.tt-select label{display:inline-flex;gap:4px;align-items:center;min-height:40px;margin-right:6px;font-size:14px}.tt-select input{accent-color:var(--accent);width:16px;height:16px}
 #tZoomHit{cursor:zoom-in}#tZoomHit:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}#tZoomDialog{background:#1a3037;color:var(--ink);border:1px solid var(--line);border-radius:17px;width:min(410px,calc(100% - 24px));padding:14px}#tZoomDialog::backdrop{background:#030a0ed9}.t-large-zoom{display:block;width:100%;max-height:56vh;margin:12px 0}.t-exam-draw{grid-template-columns:minmax(35px,.5fr) repeat(3,minmax(0,1fr)) minmax(36px,.45fr)}.t-use{display:grid!important;place-items:center;min-width:0}.t-use input{width:18px;min-height:18px;margin:0;accent-color:var(--accent)}.t-raw-log{display:flex;flex-wrap:wrap;gap:5px 17px;padding:5px 0 8px;font-variant-numeric:tabular-nums}.t-exam-calcs{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.t-exam-calcs input{min-width:0;width:100%;color:var(--ink);background:#172b31;font:inherit;padding:7px 5px;min-height:44px;border:1px solid var(--line);border-radius:8px}#teFeedback ul{margin:2px;padding-left:23px}#teFeedback li+li{margin-top:6px}
 .salt-select{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px}.salt-select select{padding:6px 7px}.salt-stage{max-height:230px}.salt-stage text{font-family:Arial,sans-serif}#salts [aria-pressed=true]{border-color:var(--accent)}#saltObservation{width:100%;resize:vertical;min-height:64px;background:#14262d;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px}#saltObservation:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.salt-notes{display:grid;gap:5px;margin:10px 0;max-height:225px;overflow:auto}.salt-note{font-size:14px;padding:7px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.salt-note span{color:var(--muted);font-size:12px;display:block}.salt-note small{display:block;color:var(--accent);margin-top:3px}.salt-note.miss small{color:#ffd0b7}.salt-ions{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;margin-top:13px;font-size:14px}.salt-ions select{min-width:0;width:100%;padding:6px}.salt-ppt{animation:salt-settle .62s ease-out both}.salt-gas{animation:salt-bubble 1.5s linear infinite;transform-box:fill-box;transform-origin:center}.salt-ppt.salt-dissolve{animation:salt-fade .58s ease-in both}@keyframes salt-settle{from{opacity:.24;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}@keyframes salt-fade{0%{opacity:.8}100%{opacity:0}}@keyframes salt-bubble{0%{transform:translateY(6px) scale(.73);opacity:.05}70%{opacity:.8}100%{transform:translateY(-27px) scale(1.1);opacity:0}}@media(prefers-reduced-motion:reduce){.salt-ppt,.salt-gas{animation:none}.salt-ppt.salt-dissolve{opacity:0}}@media(max-width:430px){.salt-ions{grid-template-columns:65px minmax(0,1fr) minmax(0,1fr);font-size:13px}.salt-ions select{font-size:14px}.salt-select{width:100%}}
+/* Apparatus surfaces and evidence views share one high-contrast visual system. */
+:root{--glass:#23363cd9;--line:#a8ced54d}
+.head{border-bottom:1px solid #aacbd320;padding-bottom:13px}
+.mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,#8de2ca33,#91c6e010)}
+.glass{background:linear-gradient(143deg,#c3ede213,transparent 48%),var(--glass);box-shadow:0 14px 40px #02081138}
+.home-tiles .tile{align-content:start;grid-template-rows:auto auto minmax(2.65em,1fr) auto;gap:9px;border-top:2px solid #9be4d99c;transition:border-color .2s,background-color .2s}
+.home-tiles .tile:nth-child(2){border-top-color:#e7b38b}.home-tiles .tile:nth-child(3){border-top-color:#9bcde4}.home-tiles .tile:nth-child(4){border-top-color:#cbb5e3}
+.home-tiles .tile:hover{border-color:var(--accent)}.home-tiles .tile>span:not(.eyebrow){color:var(--muted);line-height:1.45}.home-tiles .tile b{font-size:14px}
+.station .grid{gap:16px}.station h2{line-height:1.23}.field{margin-block:12px}.modebar button{font-size:14px}
+.stage{background:radial-gradient(ellipse at 50% 31%,#284657,#101e2c 72%);box-shadow:inset 0 1px #badfe61c;text-rendering:optimizeLegibility}
+#flameScene{background:radial-gradient(ellipse at 50% 56%,#243749,#101b29 70%)}.flame{animation-duration:1.5s}.flame .core{animation-duration:.93s}
+#dScene{background:radial-gradient(ellipse at 50% 52%,#2b4452,#121f2d 76%)}.titration-stage{background:radial-gradient(ellipse at 39% 39%,#293e4a,#111e2a 75%)}
+#tZoomHit:hover{stroke:#8dd0d9;stroke-width:1.4;rx:12px}.t-large-zoom{border:1px solid #a5d6e177;border-radius:12px}.t-reading .actions input{flex:1;min-width:90px;max-width:220px}
+#tDrop[visibility=visible]{animation-timing-function:cubic-bezier(.46,.17,.78,.77)}.t-swirl{animation-timing-function:ease-in-out}
+.salt-stage{background:radial-gradient(ellipse at 50% 55%,#293e4d,#101b29 77%)}.salt-gas{animation-timing-function:ease-out}
+@media(max-width:700px){.station .grid{gap:13px}.stage{max-height:none}.head{padding-bottom:10px}.home-tiles .tile{grid-template-rows:auto;gap:7px;padding:16px}.home-tiles .tile strong{font-size:23px}}
+@media(max-width:385px){main{padding-inline:11px}.glass{padding:12px}.actions{gap:6px}.t-table th,.t-table td{padding:6px 3px;font-size:12px}.salt-select select{width:100%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.home-tiles .tile{transition:none}}
 </style>
 <main>
 <header class="head"><div class="brand"><span class="mark" aria-hidden="true">✧</span> Chemistry Bench</div><button id="stations" hidden>← Stations</button></header>
@@ -24,9 +42,22 @@
 <div class="palette" id="palette" aria-label="Known samples"></div>
 <svg class="stage" viewBox="0 0 360 226" role="img" id="flameScene" aria-label="A Bunsen burner with an uncoloured blue flame">
 <defs><radialGradient id="halo"><stop id="haloStop" stop-color="#459bff" stop-opacity=".5"/><stop offset="1" stop-color="#459bff" stop-opacity="0"/></radialGradient><linearGradient id="burner" x2="1" y2="0"><stop stop-color="#596b7b"/><stop offset=".53" stop-color="#b4c4cc"/><stop offset="1" stop-color="#405766"/></linearGradient><linearGradient id="outer" x1="0" y1="1" x2="0" y2="0"><stop id="flameFoot" stop-color="#506bff"/><stop id="flameTop" offset="1" stop-color="#459bff"/></linearGradient></defs>
+<defs><linearGradient id="burnerBase" x2="0" y2="1"><stop stop-color="#9baab2"/><stop offset=".35" stop-color="#516675"/><stop offset="1" stop-color="#243540"/></linearGradient><linearGradient id="heatPad" x2="0" y2="1"><stop stop-color="#52616b"/><stop offset="1" stop-color="#2c3844"/></linearGradient></defs>
+<path d="M0 190H360" stroke="#9fc5dd15"/>
+<ellipse cx="180" cy="213" rx="120" ry="8" fill="#070c16" opacity=".55"/>
+<path d="M121 200H240l22 11H106Z" fill="url(#heatPad)" stroke="#9dabac54"/>
+<path d="M106 211h156v4H106Z" fill="#202d38"/>
 <ellipse cx="179" cy="111" rx="95" ry="91" fill="url(#halo)"/>
 <g class="flame"><path id="outerFlame" d="M180 37C186 66 211 88 211 121c0 18-10 36-31 36s-32-15-32-34c0-28 19-49 22-64 3 9 4 11 5 12 4-11 6-24 5-34Z" fill="url(#outer)"/><path id="innerFlame" class="core" d="M177 91c6 19 20 26 20 43 0 12-7 21-18 21-12 0-18-8-18-20 0-17 10-27 16-44Z" fill="#c9eeff" opacity=".87"/></g>
-<rect x="166" y="156" width="28" height="48" rx="4" fill="url(#burner)"/><rect x="161" y="193" width="38" height="11" rx="4" fill="#627290"/><rect x="147" y="204" width="67" height="10" rx="5" fill="#718397"/><path d="M193 197Q229 185 252 204Q277 223 315 207" fill="none" stroke="#748792" stroke-width="5"/>
+<path d="M190 196q33 -11 62 8t64 -1" fill="none" stroke="#1a3135" stroke-width="9" stroke-linecap="round"/>
+<path d="M190 194q33 -11 62 8t64 -1" fill="none" stroke="#7a9a8e" stroke-width="5" stroke-linecap="round"/>
+<path d="M190 192q33 -11 62 8t64 -1" fill="none" stroke="#b9cdc0" stroke-opacity=".54"/>
+<rect x="166" y="156" width="28" height="48" rx="4" fill="url(#burner)" stroke="#c8d4da" stroke-opacity=".52"/>
+<ellipse cx="180" cy="156" rx="14" ry="3" fill="#21333e" stroke="#a5bcce"/>
+<path d="M170 163v16" stroke="#effaff" stroke-opacity=".26"/>
+<rect x="162" y="181" width="36" height="14" rx="3" fill="url(#burnerBase)" stroke="#a3b9c6" stroke-width=".65"/>
+<ellipse cx="174" cy="188" rx="4" ry="3.3" fill="#11212c"/><ellipse cx="186" cy="188" rx="4" ry="3.3" fill="#11212c"/>
+<path d="M169 202h22l13 6H155Z" fill="url(#burnerBase)" stroke="#a09493" stroke-opacity=".54"/><rect x="147" y="207" width="67" height="7" rx="4" fill="url(#burnerBase)" stroke="#adc2d0" stroke-opacity=".45"/>
 <g id="wire" class="wire" transform="translate(54 37)"><path d="M188 114H288" stroke="#dbe7ed" stroke-width="2.4"/><rect x="273" y="109" width="27" height="10" rx="4" fill="#728d9d"/><ellipse cx="183" cy="114" rx="5.5" ry="3" fill="none" stroke="#dbe7ed" stroke-width="2"/></g>
 </svg>
 <div class="actions controls"><button class="primary" id="test">Test selected sample</button><button id="blank">Clean loop &amp; check blank</button></div>
@@ -62,6 +93,7 @@
  <linearGradient id="dWaterFront" x1="0%" y1="0%" x2="0%" y2="100%"><stop id="dVeilTop" stop-color="#498ed7" stop-opacity=".12"/><stop id="dVeilBottom" offset="1" stop-color="#498ed7" stop-opacity=".28"/></linearGradient>
  <clipPath id="dWaterClip"><path d="M79 116H281V202Q281 216 263 216H97Q79 216 79 202Z"/></clipPath>
 </defs>
+<path d="M0 197H360" stroke="#9fc5dd1d"/>
 <ellipse cx="180" cy="217" rx="128" ry="10" fill="#050e19" opacity=".65"/>
 <path id="dGlassBody" d="M78 67V202Q78 216 97 216H263Q282 216 282 202V66Q284 58 294 56C273 52 230 50 181 50C124 50 78 56 78 67Z" fill="url(#glassV)"/>
 <path id="dRearRim" d="M78 67C78 56 124 50 181 50C230 50 273 52 294 56" fill="none" stroke="#a8c5d7" stroke-opacity=".58" stroke-width="1.5" stroke-linecap="round"/>
@@ -80,7 +112,9 @@
 <path id="dGlassOutline" d="M78 67V202Q78 216 97 216H263Q282 216 282 202V66Q284 58 294 56" fill="none" stroke="#c4dbe8" stroke-opacity=".91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path id="dFrontRim" d="M78 67C78 77 124 83 180 83C221 83 262 79 282 66" fill="none" stroke="#e3f4fc" stroke-opacity=".73" stroke-width="1.5" stroke-linecap="round"/>
 <path d="M89 76v114m181-109v96m-22-88h15m-9 15h9m-15 15h15m-9 15h9m-15 15h15m-9 15h9m-15 15h15" fill="none" stroke="#d9e9ed" stroke-opacity=".38" stroke-width="1.2"/>
-<path d="M99 208q72 11 161 0" fill="none" stroke="#deedf8" stroke-opacity=".22" stroke-width="2"/>
+<path d="M99 208q72 11 161 0" fill="none" stroke="#deedf8" stroke-opacity=".28" stroke-width="2"/>
+<path d="M89 87v108q0 7 8 10M273 95v91" fill="none" stroke="#e5f9ff" stroke-opacity=".20" stroke-width="3" stroke-linecap="round"/>
+<path d="M99 220q79 6 162 0" fill="none" stroke="#9dc9e6" stroke-opacity=".15" stroke-width="2"/>
 <text id="dDrawingNote" x="180" y="234" text-anchor="middle" font-size="12" fill="#d2e9f5"></text>
 </svg>
 <div class="actions"><button class="primary action-wide" id="dRun" disabled>Run test</button><button id="dReset">Reset</button><button id="dReplay" hidden>Replay</button></div>
@@ -130,14 +164,25 @@
 <clipPath id="tTubeMask"><rect x="96" y="30" width="22" height="123" rx="4"/></clipPath>
 <clipPath id="tZoomMask"><rect x="234" y="64" width="155" height="141" rx="7"/></clipPath>
 </defs>
+<defs><linearGradient id="tSteel"><stop stop-color="#536875"/><stop offset=".45" stop-color="#a1b4be"/><stop offset="1" stop-color="#465c6a"/></linearGradient></defs>
+<path d="M0 272H211" stroke="#a8c6d519"/>
+<ellipse cx="108" cy="294" rx="65" ry="8" fill="#070d16" opacity=".50"/>
+<path d="M34 281h43l11 7H22Z" fill="#738794" stroke="#a6bbc4" stroke-opacity=".59"/><path d="M22 288h66v4H22Z" fill="#293b48"/>
+<rect x="51" y="39" width="8" height="246" rx="3" fill="url(#tSteel)"/>
+<path d="M56 82h39" stroke="#7c95a3" stroke-width="6" stroke-linecap="round"/><path d="M57 80h39" stroke="#c4d6df" stroke-opacity=".46" stroke-width="1.5"/>
+<rect x="46" y="76" width="17" height="12" rx="3" fill="#39505c" stroke="#9ab2bf"/><path d="M43 82h8" stroke="#c3d8e0" stroke-width="2" stroke-linecap="round"/>
 <text x="107" y="19" font-size="12" text-anchor="middle" fill="#bbd2de">NaOH burette</text>
 <path d="M96 31V149Q96 155 103 157V186H111V157Q118 155 118 149V31Z" fill="url(#tGlass)" stroke="#a7d7df" stroke-width="1.5"/>
 <path id="tColumn" fill="#a8e4ed" opacity=".54" clip-path="url(#tTubeMask)"/>
+<path d="M101 37v108" stroke="#d7f4ff" stroke-opacity=".27" fill="none" stroke-width="2"/>
+<path d="M96 77h7v9h-7m22-9h-7v9h7" fill="none" stroke="#a3bdc9" stroke-opacity=".72" stroke-width="2"/>
 <g id="tFullTicks" stroke="#c8e2eb"></g>
-<path d="M96 165H119M119 161V170" stroke="#aaedda" stroke-width="3" stroke-linecap="round"/>
+<rect x="100" y="162" width="16" height="7" rx="2" fill="#86bfb6" stroke="#c5e8dd"/>
+<path d="M113 165h12m0-4v8" stroke="#b6dcd5" stroke-width="3" stroke-linecap="round"/><path d="M106 187h2" stroke="#d6f5fd" stroke-width="2" stroke-linecap="round"/>
 <circle id="tDrop" cx="107" cy="191" r="4" fill="#b5f4ff" visibility="hidden"/>
 <g id="tFlask"><path d="M86 206H129V223L157 281Q163 294 145 294H70Q54 294 58 281L86 223Z" fill="url(#tGlass)" stroke="#a7d7df" stroke-width="1.5"/>
-<path id="tFlaskLiquid" clip-path="url(#tFlaskMask)" stroke="#cbe4ee" stroke-width="1.1"/><path d="M83 203H133" stroke="#a7d7df" stroke-width="3" stroke-linecap="round"/></g>
+<path id="tFlaskLiquid" clip-path="url(#tFlaskMask)" stroke="#cbe4ee" stroke-width="1.1"/><ellipse cx="108" cy="205" rx="23" ry="3.5" fill="#aecdd21c" stroke="#b8dcea" stroke-opacity=".84" stroke-width="1.4"/>
+<path d="M92 212v13l-27 55m61-50 22 49m-72 10q32 4 59 0" fill="none" stroke="#dbf6ff" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/></g>
 <text x="107" y="308" font-size="12" text-anchor="middle" fill="#bbd2de">Acid + indicator</text>
 <rect x="223" y="41" width="175" height="179" rx="12" fill="#0d1a27" stroke="#477180"/>
 <text x="311" y="57" text-anchor="middle" fill="#cfebee" font-size="12">Burette close-up · cm³</text>
@@ -483,12 +528,12 @@ function tOutcome(){
 function tZoom(){
  const v=tRead(),y=137,scale=90;
  const parts=['<rect x="290" y="63" width="48" height="145" fill="#95d8ec20" stroke="#8cbbc9"/>',
-  '<path d="M290 133Q314 141 338 133V209H290Z" fill="#8bd8ec71" stroke="#a7edf3" stroke-width="1.3"/>',
+  '<path d="M290 133Q314 141 338 133V209H290Z" fill="#8bd8ec71" stroke="#dcfbff" stroke-width="1.65"/>',
   '<path d="M241 137H289" stroke="#bcebdd" stroke-dasharray="3 4" opacity=".74"/>'];
  for(let i=Math.max(0,Math.floor((v-.85)*10));i<=Math.min(500,Math.ceil((v+.85)*10));i++){
   const yy=y+(i/10-v)*scale, major=i%10===0, mid=i%5===0;
   parts.push(`<path d="M338 ${yy}h${major?19:mid?14:8}" stroke="#adcfd8" opacity="${major?1:.8}"/>`);
-  if(major||mid)parts.push(`<text x="363" y="${yy+4}" fill="#cfebee" font-size="12">${(i/10).toFixed(1)}</text>`);
+  if(major||mid)parts.push(`<text x="363" y="${yy+4}" fill="#eefcff" font-weight="600" font-size="13">${(i/10).toFixed(1)}</text>`);
  }
  $('tZoom').innerHTML=parts.join('');$('tZoomLarge').innerHTML=$('tZoom').innerHTML;
  const yy=33+v/50*116;
@@ -817,10 +862,11 @@ function diagram(){
  const title='Sample '+alpha(lab.sample);
  const svg=pick('saltScene');
  const defs='<defs><linearGradient id="saltGlass"><stop stop-color="#b6e5f2" stop-opacity=".30"/><stop offset=".28" stop-color="#74afd2" stop-opacity=".10"/><stop offset=".72" stop-color="#aee3f2" stop-opacity=".05"/><stop offset="1" stop-color="#b6e5f2" stop-opacity=".30"/></linearGradient><linearGradient id="saltLiquid" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".58"/><stop offset="1" stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".88"/></linearGradient><clipPath id="saltClip"><path d="M146 38v103a34 27 0 0068 0V38Z"/></clipPath></defs>';
- const label='<text x="180" y="20" text-anchor="middle" fill="#c3dae9" font-size="13">'+title+'</text>';
+ const label='<rect x="137" y="5" width="86" height="23" rx="11" fill="#b8e6f316" stroke="#c5e9f246"/><text x="180" y="20" text-anchor="middle" fill="#e0f1f8" font-size="12" font-weight="700">'+title+'</text>';
+ const shelf='<path d="M0 152H360" stroke="#add4e517"/><ellipse cx="181" cy="174" rx="81" ry="9" fill="#080f18" opacity=".54"/>';
  if(isFlame){
   const colour=r?.kind==='flame'?(r.colour==='blue-green'?blueGreen:hues[r.colour]):'#469bff';
-  svg.innerHTML=defs+label+'<g class="flame"><path d="M182 34c3 22 24 38 24 66a26 29 0 01-52 0c0-21 13-34 17-53 3 11 3 14 5 19 2-12 4-22 6-32z" fill="'+colour+'"/><path d="M180 80c5 14 13 20 13 32a13 17 0 01-26 0c0-12 10-23 13-32z" fill="#ebf7ff" opacity=".84"/></g><path d="M168 129h24v38h-24z" fill="#7797a8"/><rect x="150" y="166" width="60" height="9" rx="4" fill="#95adbd"/>';
+  svg.innerHTML=defs+label+shelf+'<g class="flame"><path d="M182 34c3 22 24 38 24 66a26 29 0 01-52 0c0-21 13-34 17-53 3 11 3 14 5 19 2-12 4-22 6-32z" fill="'+colour+'"/><path d="M180 80c5 14 13 20 13 32a13 17 0 01-26 0c0-12 10-23 13-32z" fill="#ebf7ff" opacity=".84"/></g><path d="M191 155q31-9 54 6t63 0" fill="none" stroke="#456872" stroke-width="5" stroke-linecap="round"/><rect x="168" y="129" width="24" height="42" rx="3" fill="url(#saltGlass)" stroke="#a5bac4"/><ellipse cx="180" cy="130" rx="12" ry="2.5" fill="#253744" stroke="#bbcdd6"/><rect x="166" y="151" width="28" height="9" rx="3" fill="#6f8998"/><circle cx="176" cy="156" r="2.2" fill="#172934"/><circle cx="184" cy="156" r="2.2" fill="#172934"/><rect x="150" y="166" width="60" height="9" rx="4" fill="#718d9d" stroke="#b6c8d0" stroke-opacity=".52"/>';
  }else{
   let swirls='';
   if(r&&['ppt','keep','dissolve'].includes(r.kind)){
@@ -829,8 +875,8 @@ function diagram(){
    Array.from({length:36},(_,i)=>'<circle cx="'+(149+(i*29)%63)+'" cy="'+(106+(i*19)%45)+'" r="'+(1.1+(i*7%9)*.21)+'" opacity="'+(.4+(i%4)*.16)+'"/>').join('')+'</g>';
   }
   if(r?.kind==='gas')swirls=Array.from({length:11},(_,i)=>'<circle class="salt-gas" cx="'+(151+i*17%57)+'" cy="'+(112+i*19%36)+'" r="'+(2+(i%4))+'" stroke="#d2f5ff" fill="none" style="animation-delay:-'+i*.13+'s"/>').join('');
-  const second=lab.test==='carb'&&lab.stage===2?'<path d="M210 43Q241 31 255 54v63" fill="none" stroke="#8eaebf" stroke-width="2"/><path d="M235 85v58q0 13 15 13t15-13V85" fill="url(#saltGlass)" stroke="#a6c4d4"/><path d="M236 121H264v22q0 12-14 12t-14-12Z" fill="'+(r?.kind==='cloud'?'#eef3db':'#89b5c478')+'"/><text x="250" y="176" text-anchor="middle" fill="#c3dae9" font-size="11">Limewater</text>':'';
-  svg.innerHTML=defs+label+'<path d="M146 38v103a34 27 0 0068 0V38" fill="url(#saltGlass)" stroke="#b1d4e8" stroke-width="2"/><path d="M142 37q38 -8 76 0" fill="none" stroke="#b3cfe0" stroke-width="2"/><path d="M147 97q33 -4 66 0v44a33 26 0 01-66 0Z" fill="url(#saltLiquid)"/><path d="M149 99q31 3 62 0" fill="none" stroke="#c7f0fd" opacity=".61"/>'+swirls+'<path d="M152 47v90m57 -77v75" stroke="#e0f5ff" stroke-opacity=".27" fill="none"/>'+second;
+  const second=lab.test==='carb'&&lab.stage===2?'<rect x="147" y="36" width="66" height="11" rx="3" fill="#9a8068" stroke="#d1af87"/><path d="M191 44V34q0-7 8-7h42q15 0 15 15v92" fill="none" stroke="#c0dce9" stroke-width="3" stroke-linecap="round"/><path d="M235 85v58q0 13 15 13t15-13V85" fill="url(#saltGlass)" stroke="#a6c4d4"/><path d="M236 121H264v22q0 12-14 12t-14-12Z" fill="'+(r?.kind==='cloud'?'#eef3db':'#89b5c478')+'"/><text x="250" y="176" text-anchor="middle" fill="#c3dae9" font-size="11">Limewater</text>':'';
+  svg.innerHTML=defs+label+shelf+'<path d="M146 38v103a34 27 0 0068 0V38" fill="url(#saltGlass)" stroke="#b1d4e8" stroke-width="2"/><ellipse cx="180" cy="38" rx="38" ry="5.2" fill="#82a9c52a" stroke="#bfdae6" stroke-width="1.6"/><path d="M145 41q35 5 70 0" fill="none" stroke="#edf9ff" stroke-opacity=".42"/><path d="M147 97q33 -4 66 0v44a33 26 0 01-66 0Z" fill="url(#saltLiquid)"/><path d="M149 99q31 3 62 0" fill="none" stroke="#c7f0fd" opacity=".61"/>'+swirls+'<path d="M153 49v89q0 10 7 16m48-101v78" stroke="#e0f5ff" stroke-width="2" stroke-opacity=".32" stroke-linecap="round" fill="none"/><path d="M162 160q16 11 34 0" fill="none" stroke="#d8edf8" stroke-opacity=".25"/>'+second;
  }
  svg.setAttribute('aria-label',r?(lab.cue?r.desc:'Result shown. Text observation cue is available below.'):'Fresh portion of '+title.toLowerCase());
 }
