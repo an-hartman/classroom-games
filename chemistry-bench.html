@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Bench</title>
+<style>
+:root{color-scheme:dark;--ink:#f0f7f7;--muted:#bcced4;--accent:#a2f3da;--line:#c3e9ea40;--glass:#24393ead}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% -8%,#25554a,transparent 48%),radial-gradient(ellipse at 100% 73%,#352c4c,transparent 57%),#101b24;color:var(--ink);font:16px Arial,sans-serif;min-height:100vh}main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,36px)}h1,h2,h3,p{margin:0}p{line-height:1.45}a{color:var(--accent)}button,select{color:inherit;background:#213940;border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:44px;font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button.primary,[aria-pressed=true].mode{color:#0e322a;background:var(--accent);font-weight:bold;border-color:transparent}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.head,.actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.head{margin-bottom:22px}.actions{justify-content:flex-start}.brand{display:flex;align-items:center;gap:9px;font-weight:700}.mark{border:1px solid var(--line);background:#a2f3da19;color:var(--accent);padding:6px 8px;border-radius:10px;font-size:19px}.eyebrow{font-size:12px;color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:.13em}.hero h1{font-size:clamp(42px,8vw,76px);margin:.08em 0}.hero p,.muted{color:var(--muted)}.hero p{max-width:53ch}.glass{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:19px;padding:clamp(13px,3vw,23px);min-width:0}.tile{display:grid;gap:10px;text-align:left;margin-top:22px;width:min(100%,510px);padding:22px}.tile strong{font-size:28px}.tile b{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}.station h1{font-size:clamp(27px,5vw,42px);margin:.15em 0}.station h2{font-size:19px;margin-bottom:8px}.stage{width:100%;display:block;height:auto;max-height:320px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 48% 47%,#1c3445,#0e1b29 75%);margin:10px 0}.flame{transform-origin:180px 158px;animation:flicker .92s ease-in-out infinite alternate}.flame .core{transform-origin:center bottom;transform-box:fill-box;animation:flicker .57s ease-in-out infinite alternate-reverse}.glow{transition:fill .2s}.wire{transition:transform .25s}.pill{display:inline-block;color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums}.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}.palette button{font-size:14px;padding:6px 3px}.palette [aria-pressed=true]{border-color:var(--accent);background:#a2f3da17}.state{min-height:1.45em;color:var(--muted);font-size:14px;margin-top:8px}.actions.controls{display:grid;grid-template-columns:1fr 1fr}.actions.controls button{padding:8px 5px}.feedback{background:#0d262a9c;border-left:3px solid var(--accent);padding:9px 11px;border-radius:6px;margin-top:12px;min-height:49px}.feedback[data-type=retry]{border-color:#ffafad;background:#a540331e}.prompt{margin-bottom:8px}.field{display:grid;gap:4px;margin:10px 0}.field select{width:100%;min-width:0}summary{cursor:pointer;padding:10px 0;color:var(--accent);min-height:44px}details{margin-top:10px}.compact{font-size:14px}.compact p{margin:6px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}.ref{display:grid;gap:1px;margin-top:8px}.ref-row{display:flex;justify-content:space-between;gap:4px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px}.modebar{margin:12px 0}.method{margin-top:12px}.modebar .pill{margin-left:auto}.sub{font-size:13px;padding:2px 0 0}.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#sceneColour{position:relative}.action-wide{flex:1}.notebook{margin-top:12px}
+@keyframes flicker{0%{transform:skewX(-3deg) scaleY(.94)}60%{transform:skewX(2deg) scaleY(1.06)}100%{transform:skewX(-1deg) scaleY(.98)}}@media(prefers-reduced-motion:reduce){.flame,.flame .core{animation:none}.wire,.glow{transition:none}}@media(max-width:700px){.grid{grid-template-columns:1fr}.stage{max-height:220px}.head{margin-bottom:14px}.modebar .pill{margin-left:0}.compact{font-size:14px}}
+.home-tiles{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}.home-tiles .tile{margin:0;width:100%;height:100%}.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.d-prediction [aria-pressed=true]{background:#a2f3da26;border-color:var(--accent);font-weight:700}.result-equation{font-family:"Cambria Math",Georgia,serif;color:var(--accent);padding:8px 0;overflow-wrap:anywhere}@media(max-width:600px){.home-tiles{grid-template-columns:1fr}.d-pair{grid-template-columns:1fr}}
+.titration-stage{max-height:350px}#tDrop[visibility=visible]{animation:t-drop .58s ease-in both}.t-swirl{transform-origin:107px 274px;animation:t-swirl .31s ease-in-out alternate 2}.t-reading input{background:#14262d;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 8px;width:138px;max-width:100%}.t-reading input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.t-reading label{font-size:14px}.t-reading p{min-height:1.4em}.t-table{font-variant-numeric:tabular-nums}.t-match{background:#87efc818}.t-warn{display:block;font-size:11px;color:#ffb8c6}.t-dose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.t-dose button{white-space:nowrap;padding:7px}.titration-stage text{font-family:Arial,sans-serif}@keyframes t-drop{from{transform:translateY(0)}to{transform:translateY(67px)}}@keyframes t-swirl{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}@media(max-width:700px){.titration-stage{max-height:none}}@media(max-width:360px){.t-dose button{font-size:13px}}@media(prefers-reduced-motion:reduce){.t-swirl,#tDrop[visibility=visible]{animation:none}}
+.t-draw-wrap{display:grid;grid-template-columns:minmax(45px,.55fr) repeat(3,minmax(0,1fr));gap:4px;align-items:stretch;margin:12px 0}.t-draw-wrap label{display:block;min-width:0}.t-draw-wrap input{width:100%;min-width:0;color:var(--ink);background:#172b31;font:inherit;font-size:clamp(12px,2.4vw,15px);padding:6px 4px;min-height:44px;border:1px solid var(--line);border-radius:7px}.t-draw-wrap input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.t-draw-lead{align-self:center;font-size:12px}.tt-select{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:7px}.tt-select legend{font-size:14px}.tt-select label{display:inline-flex;gap:4px;align-items:center;min-height:40px;margin-right:6px;font-size:14px}.tt-select input{accent-color:var(--accent);width:16px;height:16px}
+#tZoomHit{cursor:zoom-in}#tZoomHit:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}#tZoomDialog{background:#1a3037;color:var(--ink);border:1px solid var(--line);border-radius:17px;width:min(410px,calc(100% - 24px));padding:14px}#tZoomDialog::backdrop{background:#030a0ed9}.t-large-zoom{display:block;width:100%;max-height:56vh;margin:12px 0}.t-exam-draw{grid-template-columns:minmax(35px,.5fr) repeat(3,minmax(0,1fr)) minmax(36px,.45fr)}.t-use{display:grid!important;place-items:center;min-width:0}.t-use input{width:18px;min-height:18px;margin:0;accent-color:var(--accent)}.t-raw-log{display:flex;flex-wrap:wrap;gap:5px 17px;padding:5px 0 8px;font-variant-numeric:tabular-nums}.t-exam-calcs{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.t-exam-calcs input{min-width:0;width:100%;color:var(--ink);background:#172b31;font:inherit;padding:7px 5px;min-height:44px;border:1px solid var(--line);border-radius:8px}#teFeedback ul{margin:2px;padding-left:23px}#teFeedback li+li{margin-top:6px}
+.salt-select{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px}.salt-select select{padding:6px 7px}.salt-stage{max-height:230px}.salt-stage text{font-family:Arial,sans-serif}#salts [aria-pressed=true]{border-color:var(--accent)}#saltObservation{width:100%;resize:vertical;min-height:64px;background:#14262d;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px}#saltObservation:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.salt-notes{display:grid;gap:5px;margin:10px 0;max-height:225px;overflow:auto}.salt-note{font-size:14px;padding:7px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.salt-note span{color:var(--muted);font-size:12px;display:block}.salt-note small{display:block;color:var(--accent);margin-top:3px}.salt-note.miss small{color:#ffd0b7}.salt-ions{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;margin-top:13px;font-size:14px}.salt-ions select{min-width:0;width:100%;padding:6px}.salt-ppt{animation:salt-settle .62s ease-out both}.salt-gas{animation:salt-bubble 1.5s linear infinite;transform-box:fill-box;transform-origin:center}.salt-ppt.salt-dissolve{animation:salt-fade .58s ease-in both}@keyframes salt-settle{from{opacity:.24;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}@keyframes salt-fade{0%{opacity:.8}100%{opacity:0}}@keyframes salt-bubble{0%{transform:translateY(6px) scale(.73);opacity:.05}70%{opacity:.8}100%{transform:translateY(-27px) scale(1.1);opacity:0}}@media(prefers-reduced-motion:reduce){.salt-ppt,.salt-gas{animation:none}.salt-ppt.salt-dissolve{opacity:0}}@media(max-width:430px){.salt-ions{grid-template-columns:65px minmax(0,1fr) minmax(0,1fr);font-size:13px}.salt-ions select{font-size:14px}.salt-select{width:100%}}
+</style>
+<main>
+<header class="head"><div class="brand"><span class="mark" aria-hidden="true">✧</span> Chemistry Bench</div><button id="stations" hidden>← Stations</button></header>
+<section class="hero" id="home"><p class="eyebrow">Virtual practical bench</p><h1>Chemistry Bench</h1><p>Run a test, record what you observe, then use the evidence to identify your sample.</p>
+<div class="home-tiles"><button class="tile glass" id="openFlame"><span class="eyebrow">01 · Qualitative analysis</span><strong>Flame tests</strong><span>Compare six known ions or work through a tray of unknown samples.</span><b>Open the flame bench →</b></button>
+<button class="tile glass" id="openDisplace"><span class="eyebrow">02 · Metals</span><strong>Metal displacement</strong><span>Predict whether a solid metal can replace another metal in solution.</span><b>Open displacement bench →</b></button><button class="tile glass" id="openTitrate"><span class="eyebrow">03 · Volumetric analysis</span><strong>Acid–base titration</strong><span>Use a burette, spot the endpoint and compare repeat titres.</span><b>Open titration bench →</b></button><button class="tile glass" id="openSalts"><span class="eyebrow">04 · Qualitative analysis</span><strong>Unknown Salt Lab</strong><span>Use evidence from several tests to identify cations and anions.</span><b>Open salt bench →</b></button></div>
+</section>
+<section id="station" class="station" hidden><p class="eyebrow">01 · Qualitative analysis · IGCSE</p><h1 tabindex="-1">Flame tests</h1><p class="muted">Test a sample in the blue flame. A flame colour is an observation; an ion name is a conclusion.</p>
+<div class="actions modebar"><button class="mode" id="explore" aria-pressed="true">Known samples</button><button class="mode" id="mystery" aria-pressed="false">Unknown samples</button><span id="progress" class="pill"></span></div>
+<div class="grid">
+<div class="glass"><h2 id="apparatusTitle">Choose a known sample</h2>
+<div class="palette" id="palette" aria-label="Known samples"></div>
+<svg class="stage" viewBox="0 0 360 226" role="img" id="flameScene" aria-label="A Bunsen burner with an uncoloured blue flame">
+<defs><radialGradient id="halo"><stop id="haloStop" stop-color="#459bff" stop-opacity=".5"/><stop offset="1" stop-color="#459bff" stop-opacity="0"/></radialGradient><linearGradient id="burner" x2="1" y2="0"><stop stop-color="#596b7b"/><stop offset=".53" stop-color="#b4c4cc"/><stop offset="1" stop-color="#405766"/></linearGradient><linearGradient id="outer" x1="0" y1="1" x2="0" y2="0"><stop id="flameFoot" stop-color="#506bff"/><stop id="flameTop" offset="1" stop-color="#459bff"/></linearGradient></defs>
+<ellipse cx="179" cy="111" rx="95" ry="91" fill="url(#halo)"/>
+<g class="flame"><path id="outerFlame" d="M180 37C186 66 211 88 211 121c0 18-10 36-31 36s-32-15-32-34c0-28 19-49 22-64 3 9 4 11 5 12 4-11 6-24 5-34Z" fill="url(#outer)"/><path id="innerFlame" class="core" d="M177 91c6 19 20 26 20 43 0 12-7 21-18 21-12 0-18-8-18-20 0-17 10-27 16-44Z" fill="#c9eeff" opacity=".87"/></g>
+<rect x="166" y="156" width="28" height="48" rx="4" fill="url(#burner)"/><rect x="161" y="193" width="38" height="11" rx="4" fill="#627290"/><rect x="147" y="204" width="67" height="10" rx="5" fill="#718397"/><path d="M193 197Q229 185 252 204Q277 223 315 207" fill="none" stroke="#748792" stroke-width="5"/>
+<g id="wire" class="wire" transform="translate(54 37)"><path d="M188 114H288" stroke="#dbe7ed" stroke-width="2.4"/><rect x="273" y="109" width="27" height="10" rx="4" fill="#728d9d"/><ellipse cx="183" cy="114" rx="5.5" ry="3" fill="none" stroke="#dbe7ed" stroke-width="2"/></g>
+</svg>
+<div class="actions controls"><button class="primary" id="test">Test selected sample</button><button id="blank">Clean loop &amp; check blank</button></div>
+<p id="labState" class="state" role="status"></p>
+<div class="actions" style="margin-top:7px"><button id="cue" aria-pressed="false">Text colour cue: off</button></div>
+</div>
+<div class="glass" id="notes"><h2>Lab notes</h2>
+<p class="prompt muted" id="directions"></p>
+<div id="answerForm" hidden>
+<label class="field">1 · Record the flame colour<select id="observation"><option value="">Choose a colour</option><option>red</option><option>yellow</option><option>lilac</option><option>orange-red</option><option>light green</option><option>blue-green</option></select></label>
+<label class="field" id="inferenceField" hidden>2 · Identify the metal ion<select id="inference"><option value="">Choose an ion</option></select></label>
+<div class="actions"><button id="check" class="primary">Check observation</button><button id="next" hidden>Next unknown →</button></div>
+</div>
+<p class="feedback" id="feedback" role="status"></p>
+<details id="reference" class="compact"><summary>Flame colour reference</summary><div class="ref" id="refRows"></div><p>Based on the <a href="https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf#page=48" target="_blank" rel="noopener">Cambridge IGCSE Chemistry 0620 qualitative-analysis notes</a>.</p></details>
+<details class="compact method"><summary>Why use a clean loop?</summary><p>A blank is a control: the clean loop alone should not change the blue flame. A colour on the blank suggests contamination. Sodium contamination can mask a weaker colour.</p><p>This simulation uses pure samples, and the colours are idealised. Carry out any real flame tests only as directed by your teacher in a supervised lab.</p></details>
+<div class="notebook" id="notebook" hidden><details class="compact"><summary>Recorded results</summary><table><thead><tr><th scope="col">Sample</th><th scope="col">Colour</th><th scope="col">Ion</th></tr></thead><tbody id="records"></tbody></table></details></div>
+</div></div></section>
+<section id="displace" class="station" hidden>
+<p class="eyebrow">02 · Metals · IGCSE</p><h1 tabindex="-1">Metal displacement</h1>
+<p class="muted">Will the solid metal replace the metal ions in the solution? Predict first, then look for evidence.</p>
+<div class="actions modebar"><button class="mode" id="mixMode" aria-pressed="true">Choose a pair</button><button class="mode" id="challengeMode" aria-pressed="false">Predict 6 pairs</button><span class="pill" id="dProgress"></span></div>
+<div class="grid">
+<div class="glass"><h2>Set up the test</h2><div class="d-pair">
+<label class="field">Solid metal<select id="dMetal"></select></label>
+<label class="field">Salt solution<select id="dSolution"></select></label>
+</div>
+<svg class="stage" id="dScene" viewBox="0 0 360 244" role="img" aria-label="A metal strip above a salt solution">
+<defs>
+ <linearGradient id="glassV"><stop stop-color="#789cb94c"/><stop offset=".12" stop-color="#517d9d15"/><stop offset=".85" stop-color="#517d9d0b"/><stop offset="1" stop-color="#8fbed649"/></linearGradient>
+ <linearGradient id="solutionGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop id="dTop" stop-color="#498ed7" stop-opacity=".49"/><stop id="dBottom" offset="1" stop-color="#205278" stop-opacity=".86"/></linearGradient>
+ <linearGradient id="dStripGrad"><stop stop-color="#111a21" stop-opacity=".47"/><stop offset=".21" stop-color="#000" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity=".23"/><stop offset="1" stop-color="#1a1922" stop-opacity=".63"/></linearGradient>
+ <linearGradient id="dWaterFront" x1="0%" y1="0%" x2="0%" y2="100%"><stop id="dVeilTop" stop-color="#498ed7" stop-opacity=".12"/><stop id="dVeilBottom" offset="1" stop-color="#498ed7" stop-opacity=".28"/></linearGradient>
+ <clipPath id="dWaterClip"><path d="M79 116H281V202Q281 216 263 216H97Q79 216 79 202Z"/></clipPath>
+</defs>
+<ellipse cx="180" cy="217" rx="128" ry="10" fill="#050e19" opacity=".65"/>
+<path id="dGlassBody" d="M78 67V202Q78 216 97 216H263Q282 216 282 202V66Q284 58 294 56C273 52 230 50 181 50C124 50 78 56 78 67Z" fill="url(#glassV)"/>
+<path id="dRearRim" d="M78 67C78 56 124 50 181 50C230 50 273 52 294 56" fill="none" stroke="#a8c5d7" stroke-opacity=".58" stroke-width="1.5" stroke-linecap="round"/>
+<path id="dLiquid" d="M80 116Q128 120 180 117T280 116V202Q280 214 263 214H97Q80 214 80 202Z" fill="url(#solutionGrad)"/>
+<g id="dStrip" transform="translate(0 -10)">
+ <path d="M180 3V39" fill="none" stroke="#718a96" stroke-width="2.5"/>
+ <path d="M165 33h30v9h-30z" fill="#7b929f" stroke="#acbcc8" stroke-width="1"/>
+ <rect id="dStripMetal" x="167" y="40" width="26" height="75" rx="3" fill="#7893a1" stroke="#9fb2bf" stroke-width="1"/>
+ <rect x="168" y="41" width="24" height="73" rx="2" fill="url(#dStripGrad)"/>
+ <path d="M172 45v66m4-67v59m10-58v64" fill="none" stroke="#eef6fa" stroke-opacity=".12"/>
+ <g id="dDeposit"></g>
+</g>
+<rect x="80" y="116" width="202" height="100" clip-path="url(#dWaterClip)" fill="url(#dWaterFront)"/>
+<path d="M80 116Q128 120 180 117T280 116" fill="none" stroke="#d0f5ff" stroke-width="1.5" opacity=".63"/>
+<g id="dRipples" fill="none" stroke="#e3f8ff" opacity="0"><ellipse id="dRipple" cx="180" cy="117" rx="22" ry="3.2" stroke-width="1"/><path d="M158 119q22 4 44 0" stroke-width=".8"/></g>
+<path id="dGlassOutline" d="M78 67V202Q78 216 97 216H263Q282 216 282 202V66Q284 58 294 56" fill="none" stroke="#c4dbe8" stroke-opacity=".91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="dFrontRim" d="M78 67C78 77 124 83 180 83C221 83 262 79 282 66" fill="none" stroke="#e3f4fc" stroke-opacity=".73" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M89 76v114m181-109v96m-22-88h15m-9 15h9m-15 15h15m-9 15h9m-15 15h15m-9 15h9m-15 15h15" fill="none" stroke="#d9e9ed" stroke-opacity=".38" stroke-width="1.2"/>
+<path d="M99 208q72 11 161 0" fill="none" stroke="#deedf8" stroke-opacity=".22" stroke-width="2"/>
+<text id="dDrawingNote" x="180" y="234" text-anchor="middle" font-size="12" fill="#d2e9f5"></text>
+</svg>
+<div class="actions"><button class="primary action-wide" id="dRun" disabled>Run test</button><button id="dReset">Reset</button><button id="dReplay" hidden>Replay</button></div>
+<p id="dStatus" class="state" role="status"></p>
+</div>
+<div class="glass"><h2>Predict, then observe</h2>
+<p id="dQuestion" class="prompt muted"></p>
+<div class="actions d-prediction" role="group" aria-label="Predict the result"><button id="dYes" aria-pressed="false">Displacement</button><button id="dNo" aria-pressed="false">No displacement</button></div>
+<p id="dFeedback" class="feedback" role="status"></p>
+<div id="dResult" hidden><h3 style="margin-top:12px;font-size:16px">What happened?</h3><p id="dObservation" class="state"></p><p id="dEquation" class="result-equation"></p><p id="dExplain" class="muted compact"></p></div>
+<button class="primary" id="dNext" hidden style="margin-top:12px">Next pair →</button>
+<details id="dReference" class="compact"><summary>Reactivity series reference</summary><p>Most reactive → least reactive:</p><p><strong>K → Na → Ca → Mg → Al → (C) → Zn → Fe → (H) → Cu → Ag → Au</strong></p><p>Carbon and hydrogen are reference points, not metals. A solid metal higher in the series can displace ions of a metal lower down.</p><p><a href="https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf#page=27" target="_blank" rel="noopener">Cambridge IGCSE Chemistry 0620 §9.4</a></p></details>
+<details class="compact"><summary>What the simulation shows</summary><p>These are idealised aqueous displacement tests using Mg, Zn, Fe, Cu and Ag. The animation is sped up and shows the main changes, not an exact reaction rate. It does not model competing reactions or show the effects of surface oxide layers.</p></details>
+</div></div></section>
+<section id="titrate" class="station" hidden>
+<p class="eyebrow">03 · Volumetric analysis</p><h1 tabindex="-1">Acid–base titration</h1>
+<p class="muted" id="tIntro">Find the concentration of hydrochloric acid using 0.100 mol dm⁻³ sodium hydroxide. Stop at the first faint pink that persists after swirling.</p>
+<div class="actions modebar"><button class="mode" id="tPracticalMode" aria-pressed="true">Guided titration</button><button class="mode" id="tExamMode" aria-pressed="false">Exam practice</button><button class="mode" id="tTableMode" aria-pressed="false">Build the results table</button></div>
+<section class="glass" id="tTableTask" hidden aria-labelledby="tTableTitle">
+<h2 id="tTableTitle">Build a results table</h2>
+<p class="muted">A student recorded these burette readings. Put the results into a clear table, calculate the titres, then choose which trials to average.</p>
+<details class="compact" open><summary>Raw notebook readings</summary><p>Rough: started at 0.85 cm³, stopped at 24.80 cm³.<br>Accurate 1: started at 1.35 cm³, stopped at 24.85 cm³.<br>Accurate 2: started at 2.10 cm³, stopped at 25.65 cm³.<br>Accurate 3: started at 0.45 cm³, stopped at 24.35 cm³.</p></details>
+<p class="muted sub" style="margin:8px 0">Put quantity / unit in the headings. Record burette readings and titres to 2 decimal places.</p>
+<div class="t-draw-wrap">
+<label class="t-draw-lead">Headings</label>
+<label><span class="visually">Column 1 heading</span><input id="ttH0" placeholder="Column 1" autocomplete="off"></label>
+<label><span class="visually">Column 2 heading</span><input id="ttH1" placeholder="Column 2" autocomplete="off"></label>
+<label><span class="visually">Column 3 heading</span><input id="ttH2" placeholder="Column 3" autocomplete="off"></label>
+<span class="t-draw-lead">Rough</span><label><span class="visually">Rough column 1</span><input id="tt00" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Rough column 2</span><input id="tt01" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Rough column 3</span><input id="tt02" inputmode="decimal" autocomplete="off"></label>
+<span class="t-draw-lead">Trial 1</span><label><span class="visually">Trial 1 column 1</span><input id="tt10" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Trial 1 column 2</span><input id="tt11" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Trial 1 column 3</span><input id="tt12" inputmode="decimal" autocomplete="off"></label>
+<span class="t-draw-lead">Trial 2</span><label><span class="visually">Trial 2 column 1</span><input id="tt20" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Trial 2 column 2</span><input id="tt21" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Trial 2 column 3</span><input id="tt22" inputmode="decimal" autocomplete="off"></label>
+<span class="t-draw-lead">Trial 3</span><label><span class="visually">Trial 3 column 1</span><input id="tt30" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Trial 3 column 2</span><input id="tt31" inputmode="decimal" autocomplete="off"></label><label><span class="visually">Trial 3 column 3</span><input id="tt32" inputmode="decimal" autocomplete="off"></label>
+</div>
+<fieldset class="tt-select"><legend>Which titres should be used to calculate the mean?</legend>
+<label><input id="ttC0" type="checkbox"> Rough</label><label><input id="ttC1" type="checkbox"> Trial 1</label><label><input id="ttC2" type="checkbox"> Trial 2</label><label><input id="ttC3" type="checkbox"> Trial 3</label></fieldset>
+<div class="actions" style="margin-top:10px"><button class="primary" id="ttCheck">Check my table</button><button id="ttReset">Clear table</button></div>
+<p class="feedback" id="ttFeedback" role="status">Use titres that differ by no more than 0.10 cm³ and exclude the rough trial.</p>
+</section>
+
+<div class="grid" id="tPracticalGrid">
+<div class="glass">
+<h2>Burette and flask</h2><p class="pill" id="tRunLabel"></p>
+<svg class="stage titration-stage" id="tScene" viewBox="0 0 420 315" role="img" aria-label="Burette above a conical flask">
+<defs>
+<linearGradient id="tGlass"><stop stop-color="#8ccedc" stop-opacity=".1"/><stop offset=".25" stop-color="#d7f8ff" stop-opacity=".3"/><stop offset=".65" stop-color="#7ab0c4" stop-opacity=".05"/><stop offset="1" stop-color="#bde5ee" stop-opacity=".25"/></linearGradient>
+<clipPath id="tFlaskMask"><path d="M86 206H129V223L157 281Q163 294 145 294H70Q54 294 58 281L86 223Z"/></clipPath>
+<clipPath id="tTubeMask"><rect x="96" y="30" width="22" height="123" rx="4"/></clipPath>
+<clipPath id="tZoomMask"><rect x="234" y="64" width="155" height="141" rx="7"/></clipPath>
+</defs>
+<text x="107" y="19" font-size="12" text-anchor="middle" fill="#bbd2de">NaOH burette</text>
+<path d="M96 31V149Q96 155 103 157V186H111V157Q118 155 118 149V31Z" fill="url(#tGlass)" stroke="#a7d7df" stroke-width="1.5"/>
+<path id="tColumn" fill="#a8e4ed" opacity=".54" clip-path="url(#tTubeMask)"/>
+<g id="tFullTicks" stroke="#c8e2eb"></g>
+<path d="M96 165H119M119 161V170" stroke="#aaedda" stroke-width="3" stroke-linecap="round"/>
+<circle id="tDrop" cx="107" cy="191" r="4" fill="#b5f4ff" visibility="hidden"/>
+<g id="tFlask"><path d="M86 206H129V223L157 281Q163 294 145 294H70Q54 294 58 281L86 223Z" fill="url(#tGlass)" stroke="#a7d7df" stroke-width="1.5"/>
+<path id="tFlaskLiquid" clip-path="url(#tFlaskMask)" stroke="#cbe4ee" stroke-width="1.1"/><path d="M83 203H133" stroke="#a7d7df" stroke-width="3" stroke-linecap="round"/></g>
+<text x="107" y="308" font-size="12" text-anchor="middle" fill="#bbd2de">Acid + indicator</text>
+<rect x="223" y="41" width="175" height="179" rx="12" fill="#0d1a27" stroke="#477180"/>
+<text x="311" y="57" text-anchor="middle" fill="#cfebee" font-size="12">Burette close-up · cm³</text>
+<g id="tZoom" clip-path="url(#tZoomMask)"></g><rect id="tZoomHit" x="223" y="41" width="175" height="179" fill="transparent" tabindex="0" role="button" aria-label="Enlarge burette scale"/>
+<text x="311" y="238" text-anchor="middle" fill="#bbd2de" font-size="12">Read the bottom of the meniscus.</text>
+<text x="311" y="254" text-anchor="middle" fill="#bbd2de" font-size="12">The scale increases downwards.</text>
+</svg>
+<p id="tObservation" class="feedback" role="status"></p>
+<div class="actions" style="margin-top:12px" id="tPrepareActions"><button id="tPrepare" class="primary">Pipette 25.00 cm³ of acid</button></div>
+<div id="tTap" hidden style="margin-top:10px">
+<div class="actions t-dose" aria-label="Burette tap controls"><button id="tFast" class="primary">Add 5.00 cm³</button><button id="tMedium">Add 1.00 cm³</button><button id="tSmall">Add 0.20 cm³</button><button id="tDropBtn">Add one drop</button></div>
+<p class="muted sub" style="margin-top:5px">One drop adds 0.05 cm³. Each addition swirls the flask automatically.</p>
+</div>
+<div class="field t-reading" id="tEntry" hidden>
+<label for="tReading" id="tReadingLabel">Initial burette reading / cm³</label>
+<div class="actions"><input id="tReading" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1.20"><button id="tRecord" class="primary">Record initial</button></div>
+<p class="muted sub" id="tFeedback" role="status"></p>
+</div>
+<div class="actions" style="margin-top:9px"><button id="tZoomOpen">Enlarge meniscus</button><button id="tCue" aria-pressed="false">Show reading</button><span class="pill" id="tCueValue" hidden></span></div>
+<details class="compact" id="tMethod"><summary>Method and endpoint</summary>
+<p>The flask receives a 25.00 cm³ aliquot of acid and a few drops of phenolphthalein. The virtual burette is already rinsed and its tip is filled with sodium hydroxide. In the real lab, remove any air from the tip before you take the initial reading: otherwise some of the measured volume fills the tip instead of reaching the flask. With base in the burette and acid in the flask, the indicator starts colourless and becomes faintly pink at the endpoint.</p>
+<p>A pink streak that disappears on swirling does not mark the endpoint. Stop when the whole flask stays faintly pink after mixing. A strong pink means you have added too much alkali in this simulation. Read from eye level, to the nearest 0.05 cm³, and record both burette readings to two decimal places.</p>
+<p>This is an idealised simulation for supervised practical preparation, not a substitute for your teacher’s method and safety instructions.</p></details>
+</div>
+<div class="glass">
+<h2>Results</h2><p id="tSummary" class="muted prompt"></p>
+<table class="t-table"><thead><tr><th scope="col">Trial</th><th scope="col">Initial / cm³</th><th scope="col">Final / cm³</th><th scope="col">Titre / cm³</th></tr></thead><tbody id="tRows"></tbody></table>
+<div class="actions" style="margin-top:11px"><button id="tNext" class="primary" disabled>Next trial</button><button id="tRetry">Restart this trial</button></div>
+<div class="actions" id="teActions" hidden style="margin-top:10px"><button id="teFinish" class="primary" disabled>Build my report</button><button id="teBatch">New exam batch</button></div><p class="muted sub" id="tGuidedNote" style="margin-top:7px">Record both readings for the rough run too; use its titre as a guide. This bench uses a 0.10 cm³ concordance rule for accurate titres.</p>
+<details id="tCalc" class="compact" hidden><summary>Calculate the acid concentration</summary><p id="tPair"></p><p><strong>HCl + NaOH → NaCl + H₂O</strong>. The mole ratio is 1 : 1.</p><p id="tCalculation"></p></details>
+</div></div><section class="glass" id="tExamReport" hidden aria-labelledby="tExamReportTitle">
+<h2 id="tExamReportTitle" tabindex="-1">Submit your practical report</h2>
+<p class="muted">Build the table from the readings you recorded. Decide which accurate titres to use. Enter the mean titre to two decimal places, and the hydrochloric acid concentration to three significant figures.</p>
+<div id="tExamTable"></div>
+<div class="t-exam-calcs">
+<label class="field">Mean titre / cm³<input id="teMean" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="field">Concentration of HCl / mol dm⁻³<input id="teConc" type="text" inputmode="decimal" autocomplete="off"></label>
+</div>
+<div class="actions"><button id="teSubmit" class="primary">Submit for feedback</button><button id="teBack">Back to my trials</button></div>
+<div class="feedback" id="teFeedback" role="status" hidden></div>
+</section>
+<dialog id="tZoomDialog" aria-labelledby="tZoomTitle"><h2 id="tZoomTitle">Read the burette</h2><p class="muted">Use the bottom of the meniscus. The scale increases downwards.</p>
+<svg class="t-large-zoom" viewBox="224 61 173 148" role="img" aria-label="Enlarged burette scale"><rect x="224" y="61" width="173" height="148" fill="#0d1a27"/><g id="tZoomLarge"></g></svg>
+<button id="tZoomClose" class="primary">Close close-up</button></dialog>
+</section>
+<section id="salts" class="station" hidden>
+<p class="eyebrow">04 · Qualitative analysis · IGCSE / AS</p><h1 tabindex="-1">Unknown Salt Lab</h1>
+<p class="muted">Test fresh portions, record what you see at each stage, then identify the ions. A white precipitate by itself rarely settles it.</p>
+<div class="actions modebar"><button id="saltGuided" class="mode" aria-pressed="true">Aluminium vs zinc</button><button id="saltExam" class="mode" aria-pressed="false">Two unknown salts</button><label class="salt-select">Reference sheet<select id="saltLevel"><option value="ig">IGCSE 0620</option><option value="as">AS 9701</option></select></label></div>
+<div class="grid">
+<div class="glass"><h2>Test bench</h2>
+<div class="actions"><button id="saltA" aria-pressed="true">Sample A</button><button id="saltB" aria-pressed="false">Sample B</button><button id="saltFresh">Fresh portion</button></div>
+<svg class="stage salt-stage" id="saltScene" viewBox="0 0 360 192" role="img" aria-label="Test tube with a fresh sample"></svg>
+<label class="field">Test<select id="saltTest"></select></label>
+<div id="saltSteps" class="actions"></div><p id="saltStatus" class="state" role="status"></p>
+<button id="saltCue" aria-pressed="false" style="margin-top:8px">Text observation cue: off</button>
+</div>
+<div class="glass"><h2>Observation notebook</h2>
+<p class="muted" id="saltIntro"></p>
+<label class="field">Observation at this stage<textarea id="saltObservation" rows="2" maxlength="180" placeholder="Describe what happened, or record ‘no change’."></textarea></label>
+<div class="actions"><button id="saltRecord">Record observation</button></div>
+<div id="saltNotes" class="salt-notes" aria-label="Recorded observations"></div>
+<div class="salt-ions"><strong>Identify</strong><strong>Cation</strong><strong id="saltAnionHeader">Anion</strong>
+<span>Sample A</span><select id="saltC0" aria-label="Cation in sample A"></select><select id="saltN0" aria-label="Anion in sample A"></select>
+<span>Sample B</span><select id="saltC1" aria-label="Cation in sample B"></select><select id="saltN1" aria-label="Anion in sample B"></select></div>
+<div class="actions" style="margin-top:10px"><button class="primary" id="saltSubmit">Submit evidence</button><button id="saltNew">Reset pair</button></div>
+<div class="feedback" id="saltReport" role="status"></div>
+<details class="compact" id="saltReference"><summary>Qualitative-analysis reference</summary><div id="saltReferenceBody"></div></details>
+</div></div></section>
+</main>
+<script>
+const ions=[
+ {id:'li',name:'Lithium',symbol:'Li⁺',colour:'red',edge:'#ff425c',base:'#aa133d',core:'#ffb9bf'},
+ {id:'na',name:'Sodium',symbol:'Na⁺',colour:'yellow',edge:'#ffd32f',base:'#bd7200',core:'#fff3aa'},
+ {id:'k',name:'Potassium',symbol:'K⁺',colour:'lilac',edge:'#c396ff',base:'#6938aa',core:'#ead6ff'},
+ {id:'ca',name:'Calcium',symbol:'Ca²⁺',colour:'orange-red',edge:'#ff743a',base:'#b6313f',core:'#ffd4a3'},
+ {id:'ba',name:'Barium',symbol:'Ba²⁺',colour:'light green',edge:'#a5eb72',base:'#418553',core:'#e6ffc3'},
+ {id:'cu',name:'Copper(II)',symbol:'Cu²⁺',colour:'blue-green',edge:'#37dfbf',base:'#0a697b',core:'#b1fff0'}
+];
+const blue={edge:'#459bff',base:'#506bff',core:'#c9eeff'};
+const $=id=>document.getElementById(id);
+const s={mode:'known',index:0,clean:true,result:null,selected:'li',cue:false,step:'test',message:'',type:'',deck:[],rows:[]};
+function randomDeck(){const d=ions.slice();for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[j],d[i]]=[d[i],d[j]];}return d;}
+const current=()=>s.mode==='known'?ions.find(x=>x.id===s.selected):s.deck[s.index];
+const label=ion=>ion.name+' ('+ion.symbol+')';
+function paint(){
+ const c=s.result||blue;
+ for(const [id,col] of [['haloStop',c.edge],['flameTop',c.edge],['flameFoot',c.base]])$(id).setAttribute('stop-color',col);
+ $('innerFlame').setAttribute('fill',c.core);
+ $('wire').setAttribute('transform',s.result?'translate(0 0)':'translate(54 37)');
+ $('flameScene').setAttribute('aria-label',s.result?(s.cue||s.mode==='known'?'The sample gives a '+s.result.colour+' flame':'The sample changes the flame colour. Use the text colour cue if needed.'):'A Bunsen burner with an uncoloured blue flame');
+}
+function note(message,type=''){s.message=message;s.type=type;update();}
+function resetAnswers(){
+ $('observation').value='';$('inference').value='';
+}
+function update(){
+ const mystery=s.mode==='unknown',ion=current(),done=s.step==='done',solved=s.step==='solved';
+ $('explore').setAttribute('aria-pressed',String(!mystery));$('mystery').setAttribute('aria-pressed',String(mystery));
+ $('palette').hidden=mystery;
+ for(const b of $('palette').children)b.setAttribute('aria-pressed',String(s.selected===b.dataset.ion));
+ $('apparatusTitle').textContent=done?'Tray complete':mystery?'Unknown '+String.fromCharCode(65+s.index):'Test a known sample';
+ $('progress').textContent=mystery?s.rows.length+' / '+ions.length+' identified':'';
+ $('test').textContent=mystery?'Test unknown sample':'Test '+ion.name;
+ $('test').disabled=(!s.clean&&s.result!==ion)||done;
+ $('blank').disabled=done;
+ $('cue').setAttribute('aria-pressed',String(s.cue));$('cue').textContent='Text colour cue: '+(s.cue?'on':'off');
+ const clean=s.clean?'Clean loop ready. The blank flame is blue.':'Loop used. Clean it before switching samples.';
+ $('labState').textContent=s.result?(s.cue||!mystery?'Flame colour: '+s.result.colour+'.':'Flame changed. Record the colour you see.'):' '+clean;
+ $('directions').textContent=done?'Review the results, or start a fresh tray.':mystery?'Observe the flame, then identify the ion. The reference is available if you need it.':'Compare two similar colours, such as lithium red and calcium orange-red.';
+ $('answerForm').hidden=!mystery||s.step==='test'||done;
+ $('inferenceField').hidden=s.step==='observe';
+ $('observation').disabled=s.step!=='observe';$('inference').disabled=solved;
+ $('check').hidden=solved;$('check').textContent=s.step==='infer'?'Check ion':'Check observation';
+ $('next').hidden=!solved;$('next').textContent=s.index===ions.length-1?'See results →':'Next unknown →';
+ $('feedback').textContent=s.message;$('feedback').dataset.type=s.type;
+ $('notebook').hidden=!mystery||s.rows.length===0;
+ $('records').innerHTML=s.rows.map((ion,i)=>'<tr><td>'+String.fromCharCode(65+i)+'</td><td>'+ion.colour+'</td><td>'+label(ion)+'</td></tr>').join('');
+ paint();
+}
+function selectMode(mode){
+ s.mode=mode;s.index=0;s.clean=true;s.result=null;s.step='test';s.rows=[];
+ if(mode==='unknown')s.deck=randomDeck();
+ resetAnswers();$('reference').open=false;
+ note(mode==='known'?'Select an ion and test it.':'Test unknown A to get started.');
+}
+$('palette').innerHTML=ions.map(i=>'<button type="button" data-ion="'+i.id+'" aria-pressed="false">'+i.name+'<br>'+i.symbol+'</button>').join('');
+for(const b of $('palette').children)b.onclick=()=>{
+ s.selected=b.dataset.ion;const ion=current();
+ note(s.result===ion?'This is the sample already in the flame.':s.clean?'Ready to test '+label(ion)+'.':'Clean the loop and check the blank before testing a different sample.');
+};
+$('inference').innerHTML+=[...ions].sort((a,b)=>a.name.localeCompare(b.name)).map(i=>'<option value="'+i.id+'">'+label(i)+'</option>').join('');
+$('refRows').innerHTML=ions.map(i=>'<div class="ref-row"><span>'+label(i)+'</span><strong>'+i.colour+'</strong></div>').join('');
+$('test').onclick=()=>{
+ if($('test').disabled)return;
+ s.result=current();s.clean=false;
+ if(s.mode==='known') note(label(s.result)+' gives a '+s.result.colour+' flame.');
+ else {if(s.step==='test')s.step='observe';note('Look at the flame. What colour would you write down?');}
+};
+$('blank').onclick=()=>{
+ s.clean=true;s.result=null;
+ note('Blank check: the clean loop does not change the blue flame.');
+};
+$('check').onclick=()=>{
+ const ion=current();
+ if(s.step==='observe'){
+  if(!$('observation').value){note('Choose the observed colour first.','retry');return;}
+  if($('observation').value!==ion.colour){note('Look at the flame again, or turn on the text colour cue. This colour does not match.','retry');return;}
+  s.step='infer';note('Recorded: '+ion.colour+'. Now use that evidence to identify the ion.');
+  $('inference').focus();
+ }else if(s.step==='infer'){
+  if($('inference').value!==ion.id){note($('inference').value?'That ion gives a different flame colour. Compare it with your observation in the reference.':'Choose an ion first.','retry');return;}
+  s.rows.push(ion);s.step='solved';note('Correct. A '+ion.colour+' flame indicates '+label(ion)+'.');
+ }
+};
+$('next').onclick=()=>{
+ if(s.step!=='solved')return;
+ if(s.index===ions.length-1){s.step='done';s.result=null;note('All six identified. Select Unknown samples to start a fresh tray.');return;}
+ s.index++;s.step='test';s.result=null;resetAnswers();
+ note(s.clean?'The clean loop is ready. Test the next sample.':'Clean the used loop and check the blank, then test the next sample.');
+};
+$('cue').onclick=()=>{s.cue=!s.cue;update();};
+$('explore').onclick=()=>{if(s.mode!=='known')selectMode('known');};
+$('mystery').onclick=()=>{if(s.mode!=='unknown'||s.step==='done')selectMode('unknown');};
+$('stations').onclick=()=>{$('home').hidden=false;$('station').hidden=true;$('stations').hidden=true;$('openFlame').focus();};
+$('openFlame').onclick=()=>{$('home').hidden=true;$('station').hidden=false;$('stations').hidden=false;$('station').querySelector('h1').focus();};
+selectMode('known');
+const metals=[
+{id:'mg',name:'magnesium',s:'Mg',charge:2,ion:'Mg²⁺',wire:'#b9c9ce',water:'#86b4cf',salt:'Magnesium sulfate',deposit:'silvery-grey'},
+{id:'zn',name:'zinc',s:'Zn',charge:2,ion:'Zn²⁺',wire:'#829da6',water:'#86b4cf',salt:'Zinc sulfate',deposit:'grey'},
+{id:'fe',name:'iron',s:'Fe',charge:2,ion:'Fe²⁺',wire:'#656f7c',water:'#91c493',salt:'Iron(II) sulfate',deposit:'dark grey'},
+{id:'cu',name:'copper',s:'Cu',charge:2,ion:'Cu²⁺',wire:'#d58059',water:'#4c95e7',salt:'Copper(II) sulfate',deposit:'reddish-brown'},
+{id:'ag',name:'silver',s:'Ag',charge:1,ion:'Ag⁺',wire:'#e8e9ed',water:'#86b4cf',salt:'Silver nitrate',deposit:'silvery-grey'}
+];
+const mat=id=>metals.find(a=>a.id===id);
+const isDisplaced=(a,b)=>metals.indexOf(a)<metals.indexOf(b);
+const solutionAppearance=m=>m.id==='cu'?'blue':m.id==='fe'?'pale green':'colourless';
+function ionic(a,b){
+ const l=Math.max(a.charge,b.charge), nA=l/a.charge, nB=l/b.charge;
+ const leftA=nA===1?'':nA+' ', leftB=nB===1?'':nB+' ';
+ return leftA+a.s+'(s) + '+leftB+b.ion+'(aq) → '+leftA+a.ion+'(aq) + '+leftB+b.s+'(s)';
+}
+const d={type:'mix',prediction:null,result:null,deck:[],q:0,good:0,finished:false,running:false,job:0,started:null};
+const proper=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pair=()=>[mat($('dMetal').value),mat($('dSolution').value)];
+const dOpts=metals.map(m=>'<option value="'+m.id+'">');
+$('dMetal').innerHTML=dOpts.map((v,i)=>v+proper(metals[i].name)+' ('+metals[i].s+')</option>').join('');
+$('dSolution').innerHTML=dOpts.map((v,i)=>v+metals[i].salt+'</option>').join('');
+$('dMetal').value='fe';$('dSolution').value='cu';
+const dLimit=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+const dEase=x=>{x=dLimit(x);return x*x*(3-2*x);};
+const dMix=(a,b,t)=>{
+ const n=x=>Number.parseInt(x.slice(1),16), x=n(a),y=n(b), f=i=>Math.round(((x>>i)&255)*(1-t)+((y>>i)&255)*t);
+ return 'rgb('+[16,8,0].map(f).join(',')+')';
+};
+const clearLiquid='#a2b6c1';
+const liquid=m=>m.id==='fe'?'#80b998':m.id==='cu'?'#3185e4':clearLiquid;
+const dMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
+const dDuration=3900;
+function paintCoating(m,g){
+ if(g<=0)return '';
+ const dark=m.id==='cu'?'#762b17':m.id==='ag'?'#687581':'#364953';
+ const light=m.id==='cu'?'#fcb087':m.id==='ag'?'#f5faff':'#c4d7de';
+ const mid=m.id==='cu'?'#bc5b36':m.wire;
+ const start=57, h=58, n=14, polyL=[],polyR=[];
+ for(let i=0;i<=n;i++){
+  const y=start+i/n*h, edge=Math.min((y-start)/4,1);
+  polyL.push([168-(1.8+3.4*(.5+.5*Math.sin(i*4.61)))*g*edge,y]);
+  polyR.push([192+(1.6+3.8*(.5+.5*Math.cos(i*3.23)))*g*edge,y]);
+ }
+ const poly=[...polyL,...polyR.reverse()].map(([x,y])=>x.toFixed(1)+','+y.toFixed(1)).join(' ');
+ let paint='<polygon points="'+poly+'" fill="'+mid+'" stroke="'+dark+'" stroke-width=".9" opacity="'+(.84*g).toFixed(2)+'"/>';
+ for(let i=0;i<84;i++){
+  const threshold=.04+(i*37%89)/104, v=dLimit((g-threshold)*4);
+  if(!v)continue;
+  const x=165+(i*41%103)*.30,y=58+(i*73%129)*.46, r=(.8+(i*11%9)*.21)*v;
+  if(m.id==='ag'&&i%3===0)paint+='<path d="M'+x+' '+y+'l'+(r*1.65)+' '+(-r)+' '+r+' '+r+' '+(-r*1.7)+' '+(r*1.1)+'z" fill="'+light+'" opacity="'+v.toFixed(2)+'"/>';
+  else paint+='<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(2)+'" fill="'+[dark,light,mid][i%3]+'" opacity="'+(.76*v).toFixed(2)+'"/>';
+ }
+ return paint;
+}
+function dPaint(a,b,progress=0,out=false){
+ const dip=dEase(progress/.25), reaction=out?dEase((progress-.29)/.71):0;
+ const wobble=(1-dEase((progress-.27)/.18))*Math.sin(progress*34)*.8;
+ $('dStrip').setAttribute('transform','translate('+((dip>0&&dip<1)?wobble.toFixed(2):'0')+' '+(-10+69*dip).toFixed(2)+')');
+ $('dStripMetal').setAttribute('fill',a.wire);
+ const solution=dMix(liquid(b),liquid(a),reaction);
+ for(const id of ['dTop','dVeilTop','dVeilBottom'])$(id).setAttribute('stop-color',solution);
+ $('dBottom').setAttribute('stop-color',dMix(liquid(b),liquid(a),reaction));
+ const ripple=progress>=.12&&progress<=.54?Math.sin(Math.PI*(progress-.12)/.42)*.51:0;
+ $('dRipples').setAttribute('opacity',ripple.toFixed(2));
+ $('dRipple').setAttribute('rx',String(18+49*dLimit((progress-.12)/.42)));
+ $('dDeposit').innerHTML=paintCoating(b,reaction);
+ const description=progress===0?'Before dipping · '+solutionAppearance(b)+' solution':progress<.26?'Lowering the strip…':progress<1?(out&&progress>.42?'A coating grows on the submerged part':'Watching for a change…'):out?'Metal coating · '+solutionAppearance(a)+' solution':'No visible change';
+ if($('dDrawingNote').textContent!==description)$('dDrawingNote').textContent=description;
+ $('dScene').setAttribute('aria-label',progress===0?proper(a.name)+' strip above '+b.salt+' solution':progress<1?'Metal strip being dipped and observed':(out?proper(b.name)+' deposit on the submerged '+a.name+' strip; '+solutionAppearance(a)+' solution':'No visible change on the submerged metal or in the solution'));
+}
+function dCancel(){
+ if(d.job)cancelAnimationFrame(d.job);
+ d.job=0;d.running=false;d.started=null;
+}
+function dFinish(){
+ if(!d.running)return;
+ d.result=d.pending;
+ if(d.scoring&&d.type==='challenge'&&d.prediction===d.result)d.good++;
+ dCancel();dRender();
+}
+function dAnimate(isReplay=false){
+ d.pending=isReplay?d.result:isDisplaced(...pair());
+ d.scoring=!isReplay;d.running=true;d.started=null;
+ if(dMotion?.matches){dFinish();return;}
+ dRender();
+ const step=now=>{
+  if(!d.running)return;
+  if(d.started===null)d.started=now;
+  const t=dLimit((now-d.started)/dDuration);
+  if(t>=1){dFinish();return;}
+  dPaint(...pair(),t,d.pending);d.job=requestAnimationFrame(step);
+ };
+ d.job=requestAnimationFrame(step);
+}
+dMotion?.addEventListener('change',e=>{if(e.matches)dFinish();});
+function dRender(){
+ const [a,b]=pair(), did=d.result!==null&&!d.running, challenge=d.type==='challenge', correct=did&&d.prediction===d.result;
+ $('mixMode').setAttribute('aria-pressed',String(!challenge));$('challengeMode').setAttribute('aria-pressed',String(challenge));
+ $('dMetal').disabled=challenge||d.running;$('dSolution').disabled=challenge||d.running;
+ $('dProgress').textContent=challenge?(d.finished?'Score: '+d.good+' / 6':'Pair '+(d.q+1)+' of 6 · '+d.good+' correct'):'';
+ $('dQuestion').textContent=d.finished?'Round complete. Try six more pairs or switch to Choose a pair.':'Will solid '+a.name+' displace '+b.ion+' ions from solution?';
+ for(const [id,value] of [['dYes',true],['dNo',false]]){$(id).setAttribute('aria-pressed',String(d.prediction===value));$(id).disabled=did||d.finished||d.running;}
+ $('dRun').disabled=!d.running&&(d.prediction===null||did||d.finished);
+ $('dRun').textContent=d.running?'Skip animation':'Run test';
+ $('dReplay').hidden=!did||d.finished;
+ $('dReset').textContent=challenge?'Restart round':'Reset';
+ $('dNext').hidden=!challenge||!did||d.finished;
+ $('dNext').textContent=d.q===5?'See score':'Next pair →';
+ $('dStatus').textContent=d.finished?'Round finished.':did?'Test complete. Compare the strip and solution.':d.running?'Watch the submerged part of the strip.':'Make a prediction to run the test.';
+ $('dFeedback').textContent=d.finished?'You predicted '+d.good+' out of six correctly.':did?(correct?'Correct prediction.':'Not quite. Check which metal is higher in the series.'):(d.running?'Look for a coating or a colour change.':d.prediction===null?'Choose a prediction.':'Prediction locked in when you run the test.');
+ $('dFeedback').dataset.type=did&&!correct&&!d.finished?'retry':'';
+ $('dResult').hidden=!did||d.finished;
+ if(did){
+  if(d.result){
+   const liquid=solutionAppearance(a)===solutionAppearance(b)?'The solution stays '+solutionAppearance(a)+'.':'The '+solutionAppearance(b)+' solution becomes '+solutionAppearance(a)+'.';
+   $('dObservation').textContent='A '+b.deposit+' '+b.name+' deposit forms on the '+a.name+' strip. '+liquid;
+   $('dEquation').textContent=ionic(a,b);
+   $('dExplain').textContent=proper(a.name)+' is higher in the series. Its atoms lose electrons to form '+a.ion+' ions; '+b.ion+' ions gain electrons and become solid '+b.name+'.';
+  }else{
+   $('dObservation').textContent='No deposit or colour change is expected.';
+   $('dEquation').textContent='No displacement reaction';
+   $('dExplain').textContent=a===b?'The strip and dissolved ions are the same metal. There is no net displacement.':proper(a.name)+' is lower in the series than '+b.name+', so it cannot displace '+b.ion+' ions.';
+  }
+ }
+ dPaint(a,b,did?1:0,did&&d.result);
+}
+function dClear(){dCancel();d.prediction=null;d.result=null;dRender();}
+function shufflePairs(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
+}
+function dLoadPair(){
+ [$('dMetal').value,$('dSolution').value]=d.deck[d.q];dClear();
+}
+function dStart(type){
+ d.type=type;d.finished=false;d.good=0;d.q=0;
+ if(type==='challenge'){
+  const yes=[],no=[];
+  for(const a of metals)for(const b of metals)if(a!==b)(isDisplaced(a,b)?yes:no).push([a.id,b.id]);
+  d.deck=shufflePairs(shufflePairs(yes).slice(0,3).concat(shufflePairs(no).slice(0,3)));dLoadPair();
+ }else{dClear();}
+}
+$('mixMode').onclick=()=>{if(d.type!=='mix')dStart('mix');};
+$('challengeMode').onclick=()=>{if(d.type!=='challenge'||d.finished)dStart('challenge');};
+$('dMetal').onchange=dClear;$('dSolution').onchange=dClear;
+$('dYes').onclick=()=>{d.prediction=true;dRender();};
+$('dNo').onclick=()=>{d.prediction=false;dRender();};
+$('dRun').onclick=()=>{if(d.running){dFinish();return;}if(!$('dRun').disabled)dAnimate();};
+$('dReplay').onclick=()=>{if(!d.running&&d.result!==null)dAnimate(true);};
+$('dReset').onclick=()=>dStart(d.type);
+$('dNext').onclick=()=>{if(d.q<5){d.q++;dLoadPair();}else{d.finished=true;dRender();}};
+function openBench(id){
+ if(id!=='displace'&&d.running)dFinish();
+ if(id!=='titrate')tStopMotion();
+ $('home').hidden=id!=='home';$('station').hidden=id!=='station';$('displace').hidden=id!=='displace';$('titrate').hidden=id!=='titrate';$('stations').hidden=id==='home';
+ $('salts').hidden=id!=='salts';
+ if(id!=='home')$(id).querySelector('h1').focus();else $(lastBench==='salts'?'openSalts':lastBench==='titrate'?'openTitrate':lastBench==='displace'?'openDisplace':'openFlame').focus();
+ if(id!=='home')lastBench=id;window.scrollTo(0,0);
+}
+let lastBench='station';
+$('openSalts').onclick=()=>openBench('salts');$('openTitrate').onclick=()=>openBench('titrate');$('openDisplace').onclick=()=>openBench('displace');$('openFlame').onclick=()=>openBench('station');$('stations').onclick=()=>openBench('home');
+dRender();
+const tStartAt=[1.35,.65,2.40,1.10,3.25,.25,1.85];
+const tEquivalences=[19.03,27.08,24.18,21.68,29.58];
+let tBatch=Math.floor(Math.random()*tEquivalences.length);
+function tNewRun(exam=false){
+ return {trial:0,start:tStartAt[exam?(tBatch+1)%tStartAt.length:0],added:0,initial:null,actualInitial:null,prepared:false,done:false,moving:false,rows:[],cue:false,message:'',band:tEquivalences[tBatch],draft:{},draftIds:[]};
+}
+const tGuided=tNewRun();let tExam=tNewRun(true),titration=tGuided;
+const tFixed=v=>v.toFixed(2);
+const tEq=()=>titration===tExam?tExam.band:23.48;
+const tRead=()=>Math.round((titration.start+titration.added)*100)/100;
+function tOutcome(){
+ const diff=titration.added-tEq();
+ return diff>=.16?'overshot':diff>=.015?'endpoint':'before';
+}
+function tZoom(){
+ const v=tRead(),y=137,scale=90;
+ const parts=['<rect x="290" y="63" width="48" height="145" fill="#95d8ec20" stroke="#8cbbc9"/>',
+  '<path d="M290 133Q314 141 338 133V209H290Z" fill="#8bd8ec71" stroke="#a7edf3" stroke-width="1.3"/>',
+  '<path d="M241 137H289" stroke="#bcebdd" stroke-dasharray="3 4" opacity=".74"/>'];
+ for(let i=Math.max(0,Math.floor((v-.85)*10));i<=Math.min(500,Math.ceil((v+.85)*10));i++){
+  const yy=y+(i/10-v)*scale, major=i%10===0, mid=i%5===0;
+  parts.push(`<path d="M338 ${yy}h${major?19:mid?14:8}" stroke="#adcfd8" opacity="${major?1:.8}"/>`);
+  if(major||mid)parts.push(`<text x="363" y="${yy+4}" fill="#cfebee" font-size="12">${(i/10).toFixed(1)}</text>`);
+ }
+ $('tZoom').innerHTML=parts.join('');$('tZoomLarge').innerHTML=$('tZoom').innerHTML;
+ const yy=33+v/50*116;
+ $('tColumn').setAttribute('d',`M96 ${yy-1.7}q11 3.4 22 0V153H96Z`);
+}
+function tConcordant(){
+ const accurate=titration.rows.filter(o=>!o.rough&&o.status==='endpoint');
+ let best=null;
+ for(let j=0;j<accurate.length;j++)for(let k=j+1;k<accurate.length;k++){
+  const diff=Math.round(Math.abs(accurate[j].titre-accurate[k].titre)*100);
+  if(diff<=10&&(!best||diff<best.diff))best={pair:[accurate[j],accurate[k]],diff};
+ }
+ return best?.pair;
+}
+function tResults(){
+ const {rows}=titration, exam=titration===tExam;
+ if(exam){
+  $('tRows').innerHTML=rows.length?rows.map(r=>`<tr><th scope="row">${r.rough?'Rough':r.num}</th><td>${r.typedInitial||'—'}</td><td>${r.typedFinal||'—'}</td><td>—</td></tr>`).join(''):'<tr><td colspan="4">No readings saved yet.</td></tr>';
+  $('tSummary').textContent='Your readings are saved as entered. Run the rough trial and at least two accurate trials before building your report.';
+  $('tCalc').hidden=true;$('teFinish').disabled=rows.length<3||!titration.done;
+  return;
+ }
+ const pair=tConcordant();
+ const matched=row=>pair?.includes(row);
+ $('tRows').innerHTML=rows.length?rows.map((row)=>
+  `<tr${matched(row)?' class="t-match"':''}><th scope="row">${row.rough?'Rough':row.num}${row.status==='overshot'?'<small class="t-warn">Overshot</small>':''}</th><td>${tFixed(row.initial)}</td><td>${tFixed(row.final)}</td><td>${tFixed(row.titre)}</td></tr>`).join(''):'<tr><td colspan="4">No readings yet.</td></tr>';
+ $('tSummary').textContent=pair?'Two concordant titres highlighted. Use their mean.':rows.length?'Keep going until two accurate titres agree to within 0.10 cm³.':'First run a rough titration to see where the endpoint is.';
+ $('tCalc').hidden=!pair;
+ if(pair){
+  const mean=(pair[0].titre+pair[1].titre)/2, meanText=(Math.round((mean+1e-9)*100)/100).toFixed(2);
+  $('tPair').textContent='Mean titre = ('+tFixed(pair[0].titre)+' + '+tFixed(pair[1].titre)+') ÷ 2 = '+meanText+' cm³.';
+  $('tCalculation').textContent='NaOH moles = 0.100 × ('+meanText+' ÷ 1000). The flask contained the same number of moles of HCl. Divide by 0.02500 dm³: c(HCl) = '+(0.100*mean/25).toPrecision(3)+' mol dm⁻³.';
+ }
+}
+function tRender(){
+ const {trial,prepared,initial,done,cue,moving}=titration,out=tOutcome(), v=tRead(), exam=titration===tExam;
+ $('tIntro').textContent=exam?'Find the concentration of the hydrochloric acid using 0.100 mol dm⁻³ sodium hydroxide and phenolphthalein. Decide when to stop each trial.':'Find the concentration of hydrochloric acid using 0.100 mol dm⁻³ sodium hydroxide. Stop at the first faint pink that persists after swirling.';
+ $('tMethod').hidden=exam;$('tGuidedNote').hidden=exam;$('teActions').hidden=!exam;$('tCue').hidden=exam;
+ $('tRunLabel').textContent=trial?'Accurate trial '+trial:'Rough trial';
+ $('tPrepareActions').hidden=prepared;
+ $('tEntry').hidden=!prepared||done;
+ $('tTap').hidden=!prepared||initial===null||done;
+ $('tReadingLabel').textContent=(initial===null?'Initial':'Final')+' burette reading / cm³';
+ $('tRecord').textContent=initial===null?'Record initial':'Record final';
+ $('tRecord').disabled=moving||(!exam&&initial!==null&&out==='before');
+ $('tReading').disabled=moving||(!exam&&initial!==null&&out==='before');
+ $('tNext').disabled=!done;
+ $('tRetry').disabled=moving||done;
+ $('tPrepare').disabled=moving;
+ $('tCue').setAttribute('aria-pressed',String(cue));$('tCue').textContent=cue?'Hide reading':'Show reading';
+ $('tCueValue').hidden=exam||!cue;$('tCueValue').textContent=tFixed(v)+' cm³';
+ for(const [id,by] of [['tFast',5],['tMedium',1],['tSmall',.20],['tDropBtn',.05]])$(id).disabled=moving||v+by>50.0001;
+ $('tObservation').textContent=!prepared?'Pipette the acid into the flask. The virtual bench adds the indicator.':initial===null?
+  'Colourless. Record the initial burette reading before opening the tap.':
+  moving?(titration.added>=tEq()-1.25?'A pink streak appears as the base mixes. Wait until swirling finishes.':'The flask is swirling…'):
+  done?(exam?'Readings saved.':'Titre recorded in the results table.'):out==='endpoint'?
+  (exam?'The liquid remains faint pink after swirling.':'A faint pink persists after swirling. Stop and record your final reading.'):
+  out==='overshot'?(exam?'The liquid remains strong pink after swirling.':'Strong pink remains: you overshot. Record what happened or restart this trial.'):
+  (exam?'The liquid is colourless after swirling.':'Colourless after swirling. The endpoint has not been reached.');
+ $('tFeedback').textContent=titration.message;
+ $('tFlaskLiquid').setAttribute('d',prepared?`M49 ${267-Math.min(37,titration.added*.85)}q29 -2 58 0t63 0V299H48Z`:'');
+ $('tFlaskLiquid').setAttribute('fill',!prepared?'transparent':moving&&titration.added>=tEq()-1.25?'#ed86c4ad':out==='overshot'?'#ef5ab8c4':out==='endpoint'?'#f0bbda8c':'#b8ebed42');
+ $('tDrop').setAttribute('visibility',moving?'visible':'hidden');
+ $('tFlask').setAttribute('class',moving?'t-swirl':'');
+ tZoom();tResults();
+}
+let tTimer=null;
+function tStopMotion(){if(tTimer!==null){clearTimeout(tTimer);tTimer=null;}if(titration.moving){titration.moving=false;tRender();}}
+function tAdd(by){
+ if(titration.moving||titration.initial===null||titration.done||tRead()+by>50.0001)return;
+ titration.added=Math.round((titration.added+by)*100)/100;
+ titration.message='';titration.moving=true;tRender();
+ tTimer=setTimeout(tStopMotion,typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?125:730);
+}
+function tReset(advance){
+ tStopMotion();
+ if(advance){titration.trial++;titration.start=tStartAt[(titration.trial+(titration===tExam?tBatch+1:0))%tStartAt.length];}
+ titration.added=0;titration.initial=null;titration.actualInitial=null;titration.done=false;titration.prepared=false;titration.message='';
+ $('tReading').value='';tRender();
+}
+function tEnter(){
+ const val=$('tReading').value.trim().replace(',','.'), exam=titration===tExam;
+ if(!titration.prepared||titration.done||titration.moving||(!exam&&titration.initial!==null&&tOutcome()==='before'))return;
+ if(exam&&(!/^\d{1,2}(?:\.\d{1,4})?$/.test(val)||Number(val)>50)){
+  titration.message='Enter a number from 0 to 50.';tRender();return;
+ }
+ if(!exam&&(!/^\d{1,2}\.\d[05]$/.test(val)||Math.abs(Number(val)-tRead())>.001)){
+  titration.message='Check the meniscus. Enter two decimal places to the nearest 0.05 cm³, such as 1.20.';tRender();return;
+ }
+ const reading=tRead();
+ if(titration.initial===null){titration.initial=exam?val:reading;titration.actualInitial=reading;}
+ else{
+  const num=titration.trial, actualInitial=titration.actualInitial;
+  titration.rows.push({num,rough:num===0,initial:exam?Number(titration.initial):actualInitial,final:exam?Number(val):reading,
+   typedInitial:exam?titration.initial:tFixed(actualInitial),typedFinal:exam?val:tFixed(reading),
+   actualInitial,actualFinal:reading,titre:Math.round((reading-actualInitial)*100)/100,status:tOutcome()});
+  titration.done=true;
+ }
+ $('tReading').value='';titration.message='';tRender();
+}
+$('tFullTicks').innerHTML=Array.from({length:26},(_,i)=>`<path d="M117 ${33+i/25*116}h${i%5===0?8:4}"/>`).join('');
+$('tPrepare').onclick=()=>{titration.prepared=true;tRender();$('tReading').focus();};
+$('tCue').onclick=()=>{titration.cue=!titration.cue;tRender();};
+$('tRecord').onclick=tEnter;
+$('tReading').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tEnter();}};
+$('tFast').onclick=()=>tAdd(5);
+$('tMedium').onclick=()=>tAdd(1);
+$('tSmall').onclick=()=>tAdd(.20);
+$('tDropBtn').onclick=()=>tAdd(.05);
+$('tNext').onclick=()=>{if(titration.done)tReset(true);};
+$('tRetry').onclick=()=>{if(!titration.done)tReset(false);};
+tRender();
+
+const tTaskReadings=[[.85,24.80],[1.35,24.85],[2.10,25.65],[.45,24.35]];
+const tTaskHeading=/^(.+?)\s*\/\s*cm\s*(?:³|\^?3)$/i;
+function tHeading(text){
+ const matched=text.trim().match(tTaskHeading);
+ if(!matched)return -1;
+ const h=matched[1].trim().toLowerCase();
+ if(/^(?:initial|starting|start)(?: (?:burette|volume|reading))+$/.test(h))return 0;
+ if(/^(?:final|ending|end)(?: (?:burette|volume|reading))+$/.test(h))return 1;
+ if(/^(?:titre|volume (?:of (?:naoh|sodium hydroxide|alkali) )?(?:used|added|delivered)|(?:naoh|sodium hydroxide|alkali) volume used)$/.test(h))return 2;
+ return -1;
+}
+function tTableCheck(){
+ const headers=[0,1,2].map(i=>tHeading($('ttH'+i).value));
+ const msg=$('ttFeedback');
+ if(headers.includes(-1)||new Set(headers).size!==3){
+  msg.textContent='Your headings need to distinguish initial burette reading, final burette reading and titre. Use a slash (solidus) before cm³, for example “Final burette reading / cm³”.';return;
+ }
+ const rows=['rough trial','trial 1','trial 2','trial 3'];
+ for(const [i,[initial,final]] of tTaskReadings.entries()){
+  const expected=[initial,final,Math.round((final-initial)*100)/100];
+  for(const [j,kind] of headers.entries()){
+   const entry=$('tt'+i+j).value.trim().replace(',','.');
+   if(!/^\d{1,2}\.\d[05]$/.test(entry)){
+    msg.textContent='Check '+rows[i]+': give every burette reading and titre to two decimal places, ending in 0 or 5.';return;
+   }
+   if(Math.abs(Number(entry)-expected[kind])>1e-5){
+    msg.textContent=kind===2?'Check the '+rows[i]+' titre. Calculate final reading minus initial reading.':'Check the '+(kind===0?'initial':'final')+' reading for the '+rows[i]+' against the raw notebook readings.';return;
+   }
+  }
+ }
+ const checked=[0,1,2,3].map(i=>$('ttC'+i).checked);
+ if(checked[0]||!checked[1]||!checked[2]||checked[3]){
+  msg.textContent='Your table is correct. For the mean, exclude the rough trial and use only the two accurate titres that agree within 0.10 cm³.';return;
+ }
+ msg.textContent='Correct. Trials 1 and 2 gave 23.50 and 23.55 cm³. They differ by 0.05 cm³; their mean is 23.53 cm³ to two decimal places.';
+}
+function tSetMode(mode){
+ tStopMotion();
+ if(titration===tExam)tCaptureDraft();
+ const table=mode==='table',exam=mode==='exam';
+ if(!table)titration=exam?tExam:tGuided;
+ $('tTableTask').hidden=!table;$('tPracticalGrid').hidden=table;$('tExamReport').hidden=true;
+ $('tPracticalMode').setAttribute('aria-pressed',String(!table&&!exam));$('tExamMode').setAttribute('aria-pressed',String(exam));$('tTableMode').setAttribute('aria-pressed',String(table));
+ if(!table){$('tReading').value='';tRender();}
+}
+$('tPracticalMode').onclick=()=>tSetMode('guided');
+$('tExamMode').onclick=()=>tSetMode('exam');
+$('tTableMode').onclick=()=>tSetMode('table');
+$('ttCheck').onclick=tTableCheck;
+$('ttReset').onclick=()=>{
+ for(let i=0;i<3;i++)$('ttH'+i).value='';
+ for(let i=0;i<4;i++){$('ttC'+i).checked=false;for(let j=0;j<3;j++)$('tt'+i+j).value='';}
+ $('ttFeedback').textContent='Use titres that differ by no more than 0.10 cm³ and exclude the rough trial.';
+};
+
+function tOpenZoom(){
+ tZoom();
+ const dialog=$('tZoomDialog');
+ if(!dialog.open)dialog.showModal();
+ $('tZoomClose').focus();
+}
+$('tZoomHit').onclick=tOpenZoom;
+$('tZoomHit').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tOpenZoom();}};
+$('tZoomOpen').onclick=tOpenZoom;
+$('tZoomClose').onclick=()=>$('tZoomDialog').close();
+function tCaptureDraft(){
+ if(titration!==tExam)return;
+ const ids=tExam.draftIds;
+ for(const id of ids)if($(id))tExam.draft[id]=id.startsWith('teC')?$(id).checked:$(id).value;
+}
+function tBuildExamTable(){
+ const attempt=tExam.rows.length,minTrials=3;
+ if(attempt<minTrials)return;
+ tCaptureDraft();
+ const title='Saved readings (as entered)';
+ const head=`<div class="t-draw-wrap t-exam-draw"><span class="t-draw-lead">Trial</span>${[0,1,2].map(j=>`<label><span class="visually">Column ${j+1} heading</span><input id="teH${j}" placeholder="Column ${j+1}" autocomplete="off"></label>`).join('')}<span class="t-draw-lead">Mean?</span>`;
+ const rows=tExam.rows.map((r,i)=>`<span class="t-draw-lead">${r.rough?'Rough':r.num}</span>${[0,1,2].map(j=>`<label><span class="visually">Trial ${r.rough?'rough':r.num}, column ${j+1}</span><input id="te${i}_${j}" inputmode="decimal" autocomplete="off"></label>`).join('')}<label class="t-use"><input type="checkbox" id="teC${i}" aria-label="Include ${r.rough?'rough trial':'trial '+r.num} in mean"></label>`).join('');
+ const log=tExam.rows.map(r=>'<span>'+(r.rough?'Rough':'Trial '+r.num)+': '+(r.typedInitial||'—')+' → '+(r.typedFinal||'—')+' cm³</span>').join('');
+ $('tExamTable').innerHTML='<details open class="compact"><summary>'+title+'</summary><div class="t-raw-log">'+log+'</div></details><p class="muted sub">Use headings with units and select the accurate titres for your mean. This bench uses a 0.10 cm³ concordance rule.</p>'+head+rows+'</div>';
+ tExam.draftIds=[...Array.from({length:3},(_,j)=>'teH'+j),...tExam.rows.flatMap((r,i)=>['teC'+i,...[0,1,2].map(j=>'te'+i+'_'+j)])];
+ for(const id of tExam.draftIds)if($(id)&&tExam.draft[id]!==undefined){if(id.startsWith('teC'))$(id).checked=tExam.draft[id];else $(id).value=tExam.draft[id];}
+}
+const tNumberPattern=/^\d{1,2}\.\d[05]$/;
+const tPercent=(v,a)=>Math.abs(v-a)<.00001;
+function tCheckExam(){
+ if(titration!==tExam||tExam.rows.length<3)return;
+ const feedback=$('teFeedback');
+ const headers=[0,1,2].map(i=>tHeading($('teH'+i).value));
+ const validHeads=!headers.includes(-1)&&new Set(headers).size===3;
+ const labels=r=>r.rough?'the rough trial':'trial '+r.num;
+ const notes=[], observations=[];
+ if(!validHeads)notes.push('Headings: include initial burette reading, final burette reading and titre, each with / cm³.');
+ const readingMiss=tExam.rows.filter(r=>!tNumberPattern.test(r.typedInitial)||!tNumberPattern.test(r.typedFinal)||!tPercent(Number(r.typedInitial),r.actualInitial)||!tPercent(Number(r.typedFinal),r.actualFinal));
+ if(readingMiss.length)notes.push('Meniscus readings to review: '+readingMiss.map(labels).join(', ')+'. Use the bottom of the curve, nearest 0.05 cm³.');
+ const early=tExam.rows.filter(r=>r.status==='before'), late=tExam.rows.filter(r=>r.status==='overshot');
+ if(early.length)observations.push('Stopped too early in '+early.map(labels).join(', ')+': the flask had not reached the first persistent pink.');
+ if(late.length)observations.push('Overshot in '+late.map(labels).join(', ')+': strong pink remained after swirling.');
+ let numbersWrong=false, formatWrong=false, titresWrong=false;
+ if(validHeads)for(const [i,r] of tExam.rows.entries()){
+  const e=[r.actualInitial,r.actualFinal,r.titre];
+  for(const [j,kind] of headers.entries()){
+   const entry=$('te'+i+'_'+j).value.trim().replace(',','.');
+   if(!tNumberPattern.test(entry))formatWrong=true;
+   if(!entry||!tPercent(Number(entry),e[kind])){if(kind===2)titresWrong=true;else numbersWrong=true;}
+  }
+ }
+ if(formatWrong)notes.push('Precision: report readings and titres to two decimal places, ending in 0 or 5.');
+ if(numbersWrong)notes.push('Table readings: some entries do not match the actual meniscus positions.');
+ if(titresWrong)notes.push('Titres: subtract the initial burette reading from the final reading.');
+ const chosen=tExam.rows.filter((r,i)=>$('teC'+i).checked);
+ const canUse=chosen.length>=2&&chosen.every(r=>!r.rough&&r.status==='endpoint')&&
+  Math.round((Math.max(...chosen.map(r=>r.titre))-Math.min(...chosen.map(r=>r.titre)))*100)<=10;
+ if(!canUse)notes.push('Concordance: choose at least two accurate endpoint titres within 0.10 cm³, excluding the rough trial. If needed, go back and run more accurate trials.');
+ if(canUse){
+  const mean=chosen.reduce((n,r)=>n+r.titre,0)/chosen.length;
+  const meanValue=$('teMean').value.trim().replace(',','.');
+  if(!/^\d{1,2}\.\d{2}$/.test(meanValue)||!tPercent(Number(meanValue),Math.round((mean+1e-9)*100)/100))notes.push('Mean: average the chosen titres and report to two decimal places.');
+  const cValue=$('teConc').value.trim().replace(',','.');
+  const wanted=Number((0.100*mean/25).toPrecision(3));
+  const base=cValue.toLowerCase().split('e')[0].replace('.','').replace(/^0+/,'');
+  if(!/^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(cValue)||base.length!==3||!tPercent(Number(cValue),wanted))
+   notes.push('Concentration: HCl and NaOH react 1 : 1. Convert the mean titre and the acid aliquot to dm³ and give three significant figures.');
+ }
+ feedback.hidden=false;
+ feedback.innerHTML=(notes.length?'<ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'<p>Report correct. Your readings, table, concordant titres, mean and concentration check out.</p>')+(observations.length?'<ul>'+observations.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'');
+}
+function tExamPage(report){
+ if(report){
+  if(tExam.rows.length<3||!tExam.done)return;
+  tBuildExamTable();$('teFeedback').hidden=true;
+ }
+ $('tPracticalGrid').hidden=report;$('tExamReport').hidden=!report;
+ if(report)$('tExamReportTitle').focus();
+}
+$('teFinish').onclick=()=>tExamPage(true);
+$('teBack').onclick=()=>{tCaptureDraft();tExamPage(false);};
+$('teSubmit').onclick=tCheckExam;
+$('teBatch').onclick=()=>{
+ if((tExam.prepared||tExam.rows.length)&&!window.confirm('Start a different unknown acid? Your current exam readings and report will be cleared.'))return;
+ tStopMotion();
+ tBatch=(tBatch+1)%tEquivalences.length;
+ tExam=tNewRun(true);titration=tExam;
+ $('teMean').value='';$('teConc').value='';$('tReading').value='';
+ tExamPage(false);tRender();
+};
+
+(()=>{
+const pick=id=>document.getElementById(id);
+const cats={
+ al:['Aluminium','Al³⁺'],zn:['Zinc','Zn²⁺'],cu:['Copper(II)','Cu²⁺'],fe2:['Iron(II)','Fe²⁺'],fe3:['Iron(III)','Fe³⁺'],mg:['Magnesium','Mg²⁺'],ca:['Calcium','Ca²⁺'],na:['Sodium','Na⁺'],k:['Potassium','K⁺']
+};
+const ans={cl:['Chloride','Cl⁻'],br:['Bromide','Br⁻'],i:['Iodide','I⁻'],so:['Sulfate','SO₄²⁻'],co:['Carbonate','CO₃²⁻']};
+const kits=[[['al','cl'],['zn','so']],[['cu','so'],['na','co']],[['fe3','cl'],['zn','br']],[['k','i'],['mg','so']],[['ca','cl'],['na','br']],[['fe2','so'],['k','cl']]];
+const tests={oh:'Aqueous sodium hydroxide',nh:'Aqueous ammonia',hal:'Halide test',sulf:'Sulfate test',carb:'Carbonate and gas test',flame:'Flame test'};
+const hues={white:'#eef2eb','light blue':'#82d5ed',blue:'#357bfa','dark blue':'#183ab7',green:'#62956a','red-brown':'#ae633d',cream:'#eaddb8',yellow:'#ebd071',lilac:'#c9a8f9','orange-red':'#fb7746'};
+const testRules={
+ oh:{al:['white','clear'],zn:['white','clear'],cu:['light blue','keep'],fe2:['green','keep'],fe3:['red-brown','keep'],mg:['white','keep'],ca:['white','keep']},
+ nh:{al:['white','keep'],zn:['white','clear'],cu:['light blue','blue'],fe2:['green','keep'],fe3:['red-brown','keep'],mg:['white','keep']}
+};
+const flameColours={na:'yellow',k:'lilac',cu:'blue-green',ca:'orange-red'};
+const blueGreen='#45ecb5';
+const lab={mode:'guided',level:'ig',kit:0,pair:kits[0],sample:0,test:'oh',stage:0,result:null,records:[],cue:false,marked:false};
+const result=(kind,desc,colour='',extra={})=>({kind,desc,colour,...extra});
+const no=()=>result('none','No visible change.');
+function observe(key,stage,[cat,anion]){
+ if(key==='oh'||key==='nh'){
+  const rule=testRules[key][cat];
+  if(!rule)return no();
+  const [colour,excess]=rule;
+  if(stage===1)return result('ppt','A '+colour+' precipitate forms.',colour);
+  if(excess!=='keep')return result('dissolve',excess==='clear'?'The precipitate dissolves to give a colourless solution.':'The precipitate dissolves to give a dark blue solution.',colour,{liquid:excess==='blue'?'dark blue':''});
+  return result('keep','The '+colour+' precipitate remains; it is insoluble in excess.',colour);
+ }
+ if(key==='flame'){
+  const colour=flameColours[cat];return colour?result('flame','A '+colour+' flame is observed.',colour):result('flameNone','No characteristic flame colour.');
+ }
+ if(stage===1)return anion==='co'?result('gas','Effervescence: bubbles of gas are produced.'):no();
+ if(key==='hal'){
+  const colour={cl:'white',br:'cream',i:'yellow'}[anion];
+  return colour?result('ppt','A '+colour+' precipitate forms.',colour):no();
+ }
+ if(key==='sulf')return anion==='so'?result('ppt','A white precipitate forms.','white'):no();
+ if(key==='carb')return anion==='co'?result('cloud','The limewater turns milky.','white'):result('noCloud','The limewater remains clear; no gas was produced.');
+ return no();
+}
+const ionText=(r,id)=>r[id][0]+' ('+r[id][1]+')';
+const raw=(str)=>str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const solidMatch=s=>/precipit|ppt|solid|cloud/.test(s);
+function matches(str,o){
+ const s=str.trim().toLowerCase().replace(/[–—-]/g,' ');
+ const seen=c=>c==='red-brown'?/(red.*brown|brown.*red|rust)/.test(s):c==='light blue'?/(pale|light|sky) blue/.test(s):c==='blue-green'?/(blue.*green|green.*blue|turquoise)/.test(s):c==='orange-red'?/(orange.*red|red.*orange|brick red)/.test(s):s.includes(c);
+ const negative=/insolub|does not dissolv|did not dissolv|not dissolv|remain.*(?:ppt|precipit|solid)|(?:ppt|precipit|solid).*remain/.test(s);
+ if(o.kind==='ppt')return solidMatch(s)&&seen(o.colour)&&!/no (?:precip|ppt|solid)/.test(s);
+ if(o.kind==='keep')return negative;
+ if(o.kind==='dissolve')return /dissolv|disappear/.test(s)&&!negative&&(o.liquid?/dark blue|deep blue/.test(s):/colourless|colorless|\bclear\b/.test(s)&&!/\bblue\b/.test(s));
+ if(o.kind==='gas')return /fizz|bubbl|effervesce/.test(s)&&!/no (?:fizz|bubbl|effervesce)/.test(s);
+ if(o.kind==='cloud')return /milky|cloudy|white precip|white ppt/.test(s)&&!/no |not |doesn't|didn't/.test(s);
+ if(o.kind==='noCloud')return /clear|no change|no reaction/.test(s)&&!/milky|cloudy|white precip/.test(s);
+ if(o.kind==='flame')return seen(o.colour);
+ if(o.kind==='flameNone')return /no (?:change|colou?r|characteristic)|blue/.test(s)&&!/\b(?:yellow|lilac|green)\b/.test(s);
+ return /no (?:visible |observable )?change|no (?:precip|ppt|reaction|efferv|bubbl)|remains? (?:clear|colourless|colorless)/.test(s);
+}
+const current=()=>lab.pair[lab.sample];
+const testScope=()=>lab.mode==='guided'?['oh','nh']:Object.keys(tests);
+const stepsFor=key=>key==='oh'||key==='nh'?[['Add a few drops','few drops'],['Add excess','excess']]:
+ key==='hal'?[['Acidify with dilute nitric acid','acidify'],['Add silver nitrate','silver nitrate']]:
+ key==='sulf'?[['Acidify with dilute nitric acid','acidify'],['Add barium nitrate','barium nitrate']]:
+ key==='carb'?[['Add dilute nitric acid','add acid'],['Test gas with limewater','limewater']]:[['Test in blue flame','flame']];
+const alpha=i=>['A','B'][i];
+function diagram(){
+ const r=lab.result,[cat]=current(),isFlame=lab.test==='flame';
+ const cup=(cat==='cu'?'#2a7799':cat==='fe2'?'#477a62':cat==='fe3'?'#9d7746':'#6e9db8');
+ const title='Sample '+alpha(lab.sample);
+ const svg=pick('saltScene');
+ const defs='<defs><linearGradient id="saltGlass"><stop stop-color="#b6e5f2" stop-opacity=".30"/><stop offset=".28" stop-color="#74afd2" stop-opacity=".10"/><stop offset=".72" stop-color="#aee3f2" stop-opacity=".05"/><stop offset="1" stop-color="#b6e5f2" stop-opacity=".30"/></linearGradient><linearGradient id="saltLiquid" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".58"/><stop offset="1" stop-color="'+(r?.liquid?hues[r.liquid]:cup)+'" stop-opacity=".88"/></linearGradient><clipPath id="saltClip"><path d="M146 38v103a34 27 0 0068 0V38Z"/></clipPath></defs>';
+ const label='<text x="180" y="20" text-anchor="middle" fill="#c3dae9" font-size="13">'+title+'</text>';
+ if(isFlame){
+  const colour=r?.kind==='flame'?(r.colour==='blue-green'?blueGreen:hues[r.colour]):'#469bff';
+  svg.innerHTML=defs+label+'<g class="flame"><path d="M182 34c3 22 24 38 24 66a26 29 0 01-52 0c0-21 13-34 17-53 3 11 3 14 5 19 2-12 4-22 6-32z" fill="'+colour+'"/><path d="M180 80c5 14 13 20 13 32a13 17 0 01-26 0c0-12 10-23 13-32z" fill="#ebf7ff" opacity=".84"/></g><path d="M168 129h24v38h-24z" fill="#7797a8"/><rect x="150" y="166" width="60" height="9" rx="4" fill="#95adbd"/>';
+ }else{
+  let swirls='';
+  if(r&&['ppt','keep','dissolve'].includes(r.kind)){
+   swirls='<g class="salt-ppt '+(r.kind==='dissolve'?'salt-dissolve':'')+'" fill="'+(hues[r.colour]||hues.white)+'" clip-path="url(#saltClip)">'+
+   '<path d="M148 146q11 -11 22 -4t21 -1t21 4v20h-64Z" opacity=".89"/>'+
+   Array.from({length:36},(_,i)=>'<circle cx="'+(149+(i*29)%63)+'" cy="'+(106+(i*19)%45)+'" r="'+(1.1+(i*7%9)*.21)+'" opacity="'+(.4+(i%4)*.16)+'"/>').join('')+'</g>';
+  }
+  if(r?.kind==='gas')swirls=Array.from({length:11},(_,i)=>'<circle class="salt-gas" cx="'+(151+i*17%57)+'" cy="'+(112+i*19%36)+'" r="'+(2+(i%4))+'" stroke="#d2f5ff" fill="none" style="animation-delay:-'+i*.13+'s"/>').join('');
+  const second=lab.test==='carb'&&lab.stage===2?'<path d="M210 43Q241 31 255 54v63" fill="none" stroke="#8eaebf" stroke-width="2"/><path d="M235 85v58q0 13 15 13t15-13V85" fill="url(#saltGlass)" stroke="#a6c4d4"/><path d="M236 121H264v22q0 12-14 12t-14-12Z" fill="'+(r?.kind==='cloud'?'#eef3db':'#89b5c478')+'"/><text x="250" y="176" text-anchor="middle" fill="#c3dae9" font-size="11">Limewater</text>':'';
+  svg.innerHTML=defs+label+'<path d="M146 38v103a34 27 0 0068 0V38" fill="url(#saltGlass)" stroke="#b1d4e8" stroke-width="2"/><path d="M142 37q38 -8 76 0" fill="none" stroke="#b3cfe0" stroke-width="2"/><path d="M147 97q33 -4 66 0v44a33 26 0 01-66 0Z" fill="url(#saltLiquid)"/><path d="M149 99q31 3 62 0" fill="none" stroke="#c7f0fd" opacity=".61"/>'+swirls+'<path d="M152 47v90m57 -77v75" stroke="#e0f5ff" stroke-opacity=".27" fill="none"/>'+second;
+ }
+ svg.setAttribute('aria-label',r?(lab.cue?r.desc:'Result shown. Text observation cue is available below.'):'Fresh portion of '+title.toLowerCase());
+}
+function setOptions(el,record,selected){
+ el.innerHTML='<option value="">Choose an ion</option>'+Object.keys(record).map(i=>'<option value="'+i+'">'+record[i][1]+' · '+record[i][0]+'</option>').join('');
+ el.value=selected||'';
+}
+function reference(){
+ const as=lab.level==='as';
+ const rows=['al','zn','cu','fe2','fe3','mg','ca','na','k'].map(i=>{
+  const t=key=>{const a=testRules[key][i];if(!a)return 'No precipitate';return a[0]+' precipitate; '+(a[1]==='keep'?'insoluble in excess':a[1]==='blue'?'dissolves in excess → dark blue':'dissolves in excess → colourless');};
+  return '<p><strong>'+ionText(cats,i)+'</strong><br>NaOH: '+t('oh')+'. NH₃: '+t('nh')+'.</p>';
+ }).join('');
+ const extra=lab.mode==='guided'?'':'<p><strong>Anions:</strong> acidified silver nitrate gives white (chloride), cream (bromide), or yellow (iodide). For sulfate, acidify and add barium nitrate: white precipitate. Carbonate gives bubbles with dilute acid; the gas turns limewater milky.</p><p><strong>Flame:</strong> sodium yellow, potassium lilac, calcium orange-red, copper(II) blue-green.</p>';
+ pick('saltReferenceBody').innerHTML=rows+extra+
+ (as?'<p>AS note: use the supplied qualitative-analysis notes in practical questions. This bench uses nitrate reagents in separate acidified portions. Flame checks for sodium and potassium are IGCSE recap; the AS reference also includes ions outside this bench. <a href="https://www.cambridgeinternational.org/Images/567199-june-2024-question-paper-31.pdf#page=10" target="_blank" rel="noopener">Cambridge 9701 reference</a></p>':'<p>IGCSE note: calcium with ammonia is usually recorded as no precipitate or at most a very slight white precipitate. The bench shows no visible change. <a href="https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf#page=47" target="_blank" rel="noopener">Cambridge 0620 reference</a></p>');
+}
+function resetPortion(){lab.stage=0;lab.result=null;pick('saltObservation').value='';}
+function notes(){
+ pick('saltNotes').innerHTML=lab.records.length?lab.records.map(o=>'<div class="salt-note'+(lab.marked&&!matches(o.answer,o.result)?' miss':'')+'"><span>'+alpha(o.sample)+' · '+tests[o.test]+' · '+stepsFor(o.test)[o.stage-1][1]+'</span>'+raw(o.answer)+(lab.marked?'<small>'+(matches(o.answer,o.result)?'Observation accepted.':'Expected: '+o.result.desc)+'</small>':'')+'</div>').join(''):'<p class="muted sub">No observations recorded yet.</p>';
+}
+function displayedStep(){
+ const set=stepsFor(lab.test);
+ return lab.stage<set.length?'<button class="primary" id="saltAdvance">'+set[lab.stage][0]+'</button>':'<button id="saltComplete" disabled>Test finished</button>';
+}
+function recordReady(){
+ const recorded=lab.records.some(o=>o.sample===lab.sample&&o.test===lab.test&&o.stage===lab.stage);
+ return lab.stage>0&&!recorded&&!lab.marked;
+}
+function render(){
+ const guided=lab.mode==='guided';
+ for(const [id,pressed] of [['saltGuided',guided],['saltExam',!guided],['saltA',lab.sample===0],['saltB',lab.sample===1],['saltCue',lab.cue]])pick(id).setAttribute('aria-pressed',String(pressed));
+ pick('saltCue').textContent='Text observation cue: '+(lab.cue?'on':'off');
+ pick('saltSteps').innerHTML=displayedStep();
+ const next=pick('saltAdvance');
+ if(next){next.disabled=lab.marked||(!guided&&recordReady());next.onclick=()=>advance();}
+ pick('saltObservation').disabled=!recordReady();
+ pick('saltRecord').disabled=!recordReady();
+ pick('saltTest').disabled=lab.marked;pick('saltFresh').disabled=lab.marked;
+ pick('saltSubmit').disabled=lab.marked;
+ pick('saltStatus').textContent=!lab.result?'Use a fresh portion for each reagent.':lab.cue?lab.result.desc:
+  recordReady()?'Observe the tube, then record this stage before continuing.':'Observation saved. Continue the test or take a fresh portion.';
+ pick('saltNew').textContent=guided?'Reset pair':'New unknown pair';
+ diagram();notes();
+}
+function setMode(mode){
+ lab.mode=mode;lab.sample=0;lab.stage=0;lab.result=null;lab.records=[];lab.marked=false;lab.kit=mode==='exam'?(lab.kit+1)%kits.length:0;lab.pair=kits[lab.kit];
+ if(mode==='exam'&&(lab.kit%2))lab.pair=[...lab.pair].reverse();
+ lab.test='oh';
+ pick('saltTest').innerHTML=testScope().map(id=>'<option value="'+id+'">'+tests[id]+'</option>').join('');
+ pick('saltTest').value='oh';
+ for(let i=0;i<2;i++){
+  setOptions(pick('saltC'+i),mode==='guided'?{al:cats.al,zn:cats.zn}:cats);
+  setOptions(pick('saltN'+i),ans);
+  pick('saltN'+i).hidden=mode==='guided';
+  pick('saltC'+i).disabled=false;pick('saltN'+i).disabled=false;
+ }
+ pick('saltAnionHeader').textContent=mode==='guided'?'':'Anion';
+ pick('saltIntro').textContent=mode==='guided'?'Both samples are aluminium or zinc salts. Start with sodium hydroxide; use a fresh portion and ammonia when that evidence is not enough.':'Identify one cation and one anion in each sample. Write the actual observation at every stage you use; save each before adding the next reagent.';
+ pick('saltReport').textContent='Results and feedback appear after you submit.';
+ resetPortion();reference();render();
+}
+function advance(){
+ if(lab.marked||lab.stage>=stepsFor(lab.test).length||lab.mode==='exam'&&recordReady())return;
+ lab.stage++;lab.result=observe(lab.test,lab.stage,current());pick('saltObservation').value='';render();
+}
+function submit(){
+ const guided=lab.mode==='guided';
+ const cs=[0,1].map(i=>pick('saltC'+i).value), ns=[0,1].map(i=>pick('saltN'+i).value);
+ if(cs.some(x=>!x)||!guided&&ns.some(x=>!x)){pick('saltReport').textContent='Choose the ions for both samples before submitting.';return;}
+ if(![0,1].every(i=>lab.records.some(o=>o.sample===i))){pick('saltReport').textContent='Record at least one observation for each sample before submitting.';return;}
+ let correct=0;
+ let details=[];
+ const supported=o=>lab.records.some(r=>r.sample===o.sample&&r.test===o.test&&r.stage===o.stage&&matches(r.answer,r.result));
+ for(let i=0;i<2;i++){
+  const [c,n]=lab.pair[i];const cGood=cs[i]===c, nGood=!guided&&ns[i]===n;
+  correct+=Number(cGood)+Number(nGood);
+  const evidenceC=guided?supported({sample:i,test:'nh',stage:2}):
+   (['al','zn'].includes(c)?supported({sample:i,test:'nh',stage:2}):flameColours[c]&&supported({sample:i,test:'flame',stage:1})||
+   ['oh','nh'].some(test=>supported({sample:i,test,stage:c==='mg'||c==='ca'?2:1})));
+  const evidenceN=n==='co'?supported({sample:i,test:'carb',stage:2}):supported({sample:i,test:n==='so'?'sulf':'hal',stage:2});
+  details.push('Sample '+alpha(i)+': '+ionText(cats,c)+(guided?'':' and '+ionText(ans,n))+'. '+(!evidenceC?'Cation evidence incomplete. ':'')+(!guided&&!evidenceN?'Anion confirmation missing.':''));
+ }
+ lab.marked=true;
+ for(let i=0;i<2;i++){pick('saltC'+i).disabled=true;pick('saltN'+i).disabled=true;}
+ const scored=lab.records.filter(o=>matches(o.answer,o.result)).length;
+ pick('saltReport').textContent=correct+'/'+(guided?2:4)+' ion identifications correct. '+scored+'/'+lab.records.length+' observations accepted. '+details.join(' ');
+ render();
+}
+pick('saltGuided').onclick=()=>{if(lab.mode!=='guided')setMode('guided');};pick('saltExam').onclick=()=>{if(lab.mode!=='exam')setMode('exam');};
+pick('saltLevel').onchange=()=>{lab.level=pick('saltLevel').value;reference();};
+for(const i of [0,1])pick('salt'+alpha(i)).onclick=()=>{if(lab.sample!==i&&!lab.marked){lab.sample=i;resetPortion();render();}};
+pick('saltTest').onchange=()=>{lab.test=pick('saltTest').value;resetPortion();render();};
+pick('saltFresh').onclick=()=>{resetPortion();render();};
+pick('saltCue').onclick=()=>{lab.cue=!lab.cue;render();};
+pick('saltRecord').onclick=()=>{
+ const answer=pick('saltObservation').value.trim();
+ if(!recordReady()||!answer)return;
+ lab.records.push({sample:lab.sample,test:lab.test,stage:lab.stage,result:lab.result,answer});
+ pick('saltObservation').value='';render();
+};
+pick('saltSubmit').onclick=submit;
+pick('saltNew').onclick=()=>setMode(lab.mode);
+setMode('guided');
+})();
+</script></html>
