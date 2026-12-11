@@ -108,6 +108,7 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 3h18M6 3v3L4 8l4 2-4 2 4 2-2 2v4m8-17v3l-2 2 4 2-4 2 2 2v6m5-17v3l-2 2 4 2-4 2 2 2v6M4 20h4m4 0h9"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Springs in series and parallel</strong><span>Compare how far equal loads stretch two spring arrangements.</span></div><button type="button" class="scene-action" data-scene="springPairs" aria-label="Springs in series and parallel" title="Springs in series and parallel"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="9" rx="2"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Trolley on a ramp</strong><span>Roll a ready-built trolley with working wheel axles.</span></div><button type="button" class="scene-action" data-scene="trolley" aria-label="Trolley on a ramp" title="Trolley on a ramp"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5v14m14-14v14M2 2h6m-3-2v4m11-2h6m-11 10h5m-2-2 2 2-2 2"/><circle cx="11" cy="6" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Charge between parallel plates</strong><span>Watch a falling positive charge bend toward the negative plate.</span></div><button type="button" class="scene-action" data-scene="chargedPlates" aria-label="Charge between parallel plates" title="Charge between parallel plates"></button></div>
+<div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><circle cx="13" cy="9" r="1"/><circle cx="17" cy="7" r="1"/><circle cx="6.5" cy="15" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="17.5" cy="14" r="1"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Gas particles</strong><span>Watch 280 particles bounce freely with gravity switched off.</span></div><button type="button" class="scene-action" data-scene="gas" aria-label="Gas particles" title="Gas particles"></button></div>
 <div class="scene-tile sandbox"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5m-7 3v7m-3-3.5h6"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Sandbox</strong><span>Start on an empty bench and build your own experiment.</span></div><button type="button" class="scene-action" data-scene="blank" aria-label="Sandbox" title="Sandbox"></button></div>
 </div><details class="extra-scenes"><summary>More scenes</summary><div class="scene-grid">
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 11l8-4m2 5 8 4M3 20h18"/><circle cx="8" cy="5" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Ramp bench</strong><span>Watch a ball roll off the ramp and land.</span></div><button type="button" class="scene-action" data-scene="ramps" aria-label="Ramp bench" title="Ramp bench"></button></div>
@@ -357,7 +358,7 @@ if(!window.Matter){document.querySelector('#hint').textContent='The physics engi
 const {Engine,Bodies,Body,Composite,Query,Constraint}=Matter;
 const $=id=>document.getElementById(id), canvas=$('board'), ctx=canvas.getContext('2d'), W=600,H=460,FLOOR=415, dt=1000/60;
 const toolButtons=[...document.querySelectorAll('[data-tool]')], storage='motion-bench:v1';
-const titles={chargedPlates:'Charge between parallel plates',incline:'Block on an inclined plane',mobile:'Three masses, two pivots',hanging:'Hanging spring',blank:'Sandbox',springPairs:'Springs in series and parallel',trolley:'Trolley on a ramp',swinging:'Swinging pendulum',ramps:'Ramp bench',bounce:'Bounce test'};
+const titles={gas:'Gas particles',chargedPlates:'Charge between parallel plates',incline:'Block on an inclined plane',mobile:'Three masses, two pivots',hanging:'Hanging spring',blank:'Sandbox',springPairs:'Springs in series and parallel',trolley:'Trolley on a ramp',swinging:'Swinging pendulum',ramps:'Ramp bench',bounce:'Bounce test'};
 function springComparison(){
  const link=(a,b,length)=>({kind:'spring',a,b,length,stiffness:40,hooke:true});
  return {parts:[
@@ -380,7 +381,26 @@ function trolleyPreset(){
   ...wheelX.map(u=>({kind:'ball',...toWorld(u,wheelY,centre,a),a,r:19,mass:.5,friction:.7,restitution:.12}))];
  return {parts,links:wheelX.map((x,i)=>({kind:'pivot',a:{i:1,x,y:wheelY},end:{i:i+2,x:0,y:0},noContact:true})),g:9.8,on:true,prompt:'Run the trolley and watch the wheels turn. Reset it to inspect the axles or change the ramp angle. Try turning on a motor at one axle.'};
 }
+function gasPreset(){
+ // A repeatable starting state makes two runs comparable. Opposite velocity
+ // pairs remove bulk drift without making the particle pattern symmetrical.
+ let state=42377;
+ const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+ const cols=20,rows=14,total=cols*rows,velocities=[];
+ for(let i=0;i<total/2;i++){
+   const angle=rand()*Math.PI*2,speed=1.0+rand()*3.4;
+   const x=Math.cos(angle)*speed,y=Math.sin(angle)*speed;
+   velocities.push({x,y},{x:-x,y:-y});
+ }
+ for(let i=velocities.length-1;i>0;i--){const j=(rand()*(i+1))|0;[velocities[i],velocities[j]]=[velocities[j],velocities[i]];}
+ const parts=Array.from({length:total},(_,i)=>({
+   kind:'ball',gas:true,x:24+(i%cols)*29+(rand()-.5)*11,y:22+Math.floor(i/cols)*28+(rand()-.5)*11,
+   a:0,r:4.7,mass:.10,friction:0,restitution:1,initialV:velocities[i]
+ }));
+ return {parts,g:9.8,on:false,airDrag:0,prompt:'Watch 280 particles move and bounce in a closed box with gravity off. Select one and turn on the tracer to follow its path. This is a 2D model: the particles collide without attraction.'};
+}
 const presets={
+ gas:gasPreset(),
  springPairs:springComparison(),trolley:trolleyPreset(),
  chargedPlates:{parts:[
   {kind:'ramp',plate:'a',x:191,y:204,w:210,h:16,a:Math.PI/2,charge:6,fixed:true},
@@ -490,7 +510,7 @@ const velocityFactor=1000/(dt*100), vectorModes={
 let vectorMode='off';try{const mode=localStorage.getItem(storage+':vectors');if(Object.hasOwn(vectorModes,mode))vectorMode=mode}catch{}
 function vectorUI(){
  $('vectors').value=vectorMode;const l=$('vectorLegend');l.hidden=vectorMode==='off';
- if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+(vectorMode==='forces'&&parts.some(chargeOf)?' · pink Fₑ: electric force':'')+'. A slash marks shortened arrows.'+build;l.dataset.mode=vectorMode}
+ if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+(vectorMode==='forces'&&parts.some(chargeOf)?' · pink Fₑ: electric force':'')+'. A slash marks shortened arrows.'+(scene==='gas'?' Select a particle to see its vector.':'')+build;l.dataset.mode=vectorMode}
 }
 const instrumentNames=['ruler','protractor'];
 const metre=100;
@@ -700,12 +720,17 @@ function rebuild(){
   const m=shape(part), v=material(part), opts={angle:part.a,friction:v.friction,frictionStatic:1,frictionAir:0,restitution:v.restitution};
   if(part.kind==='fixture')opts.collisionFilter={mask:0};
   let b;
-  if(m.ellipse){
+  if(part.gas&&!m.ellipse){b=Bodies.polygon(part.x,part.y,18,m.rx,opts);}
+  else if(m.ellipse){
     const r=Math.max(m.rx,m.ry);
     b=Bodies.circle(part.x,part.y,r,{...opts,angle:0},48);
     Body.scale(b,m.rx/r,m.ry/r);Body.setAngle(b,part.a);
   }else b=m.r?Bodies.circle(part.x,part.y,m.rx,opts):Bodies.rectangle(part.x,part.y,m.w,m.h,opts);
-  Body.setMass(b,v.mass);if(v.fixed){Body.setStatic(b,true);b.friction=v.friction;b.restitution=v.restitution}return b;
+  Body.setMass(b,v.mass);
+  if(part.gas)Body.setInertia(b,Infinity);
+  if(v.fixed){Body.setStatic(b,true);b.friction=v.friction;b.restitution=v.restitution}
+  else if(part.initialV)Body.setVelocity(b,{x:part.initialV.x/velocityFactor,y:part.initialV.y/velocityFactor});
+  return b;
  });
  Composite.add(engine.world,bodies);
  joints=(data().links||[]).map(toJoint).filter(Boolean);
@@ -798,7 +823,7 @@ function chooseConnection(value){
 }
 function syncSelectionBar(p){
  const panel=$('inspectBar'), label=$('inspectName');
- const joint=joints[activeJoint], name=p?(shape(p).ellipse?'Ellipse':spec[p.kind].name):joint?(joint.label==='Rope'?'String':joint.label==='Pivot'?(joint.bodyA?'Object-to-object pivot':'Background pivot'):joint.label):'';
+ const joint=joints[activeJoint], name=p?(shape(p).ellipse?'Ellipse':p.gas?'Gas particle':spec[p.kind].name):joint?(joint.label==='Rope'?'String':joint.label==='Pivot'?(joint.bodyA?'Object-to-object pivot':'Background pivot'):joint.label):'';
  const detail=p?(material(p).fixed?' · fixed':' · '+material(p).mass.toFixed(1)+' kg')+(chargeOf(p)?' · '+chargeText(chargeOf(p)):''):'';
  const value=name?name+' selected'+detail:'';
  panel.hidden=!name;$('inspectEdit').hidden=!name||edit||running;
@@ -876,6 +901,9 @@ function paintBody(body,p,i){
  const m=shape(p),x=body.position.x,y=body.position.y;
  ctx.save();ctx.translate(x,y);ctx.rotate(body.angle);
  const selectedHere=i>=0&&i===selected;
+ if(p.gas&&!m.ellipse&&!selectedHere&&m.rx<8){
+   ctx.fillStyle='#216870';ctx.beginPath();ctx.arc(0,0,m.rx,0,Math.PI*2);ctx.fill();ctx.restore();return;
+ }
  if(selectedHere){ctx.setLineDash([5,5]);ctx.strokeStyle='#145e7b';ctx.lineWidth=2.8;ctx.beginPath();if(m.ellipse)ctx.ellipse(0,0,m.rx+6,m.ry+6,0,0,Math.PI*2);else if(m.r)ctx.arc(0,0,m.rx+6,0,7);else ctx.rect(-m.w/2-5,-m.h/2-5,m.w+10,m.h+10);ctx.stroke();ctx.setLineDash([])}
  ctx.fillStyle=m.fill;ctx.strokeStyle='#173e33';ctx.lineWidth=2.1;
  ctx.beginPath();
@@ -938,6 +966,7 @@ const metres=n=>(n/100).toFixed(2)+' m';
 const radiusText=p=>metres(shape(p).rx);
 function pieceSize(p){
  const m=shape(p);
+ if(p.gas&&!m.ellipse)return 'Gas particle · radius '+radiusText(p);
  if(m.ellipse)return 'Ellipse · '+metres(2*m.rx)+' × '+metres(2*m.ry);
  if(p.kind==='ball')return 'Ball · radius '+radiusText(p);
  if(p.kind==='block')return 'Block · '+metres(m.w)+' × '+metres(m.h);
@@ -1056,7 +1085,7 @@ function paintVectors(){
    ctx.restore();
  }
  for(let i=0;i<bodies.length;i++){
-   const b=bodies[i];if(b.isStatic)continue;
+   const b=bodies[i];if(b.isStatic||scene==='gas'&&i!==selected)continue;
    const a=accelerations[i]||{x:0,y:0};
    if(vectorMode==='velocity'){const v=Body.getVelocity(b);arrow(b.position,v.x*velocityFactor,v.y*velocityFactor,m);}
    else if(vectorMode==='acceleration'){arrow(b.position,a.x,a.y,m);}
@@ -1285,7 +1314,7 @@ function draftPart(kind,start,end){
  position(p,p.x,p.y);return p;
 }
 function place(kind,start,end=start){
- if(parts.length>=40){$('hint').textContent='The bench is full. Remove a piece first.';draw();return}
+ if(parts.length>=(scene==='gas'?320:40)){$('hint').textContent='The bench is full. Remove a piece first.';draw();return}
  remember();parts.push(draftPart(kind,start,end));activeJoint=-1;selected=parts.length-1;tool='select';applyBuild();
 }
 function extents(p){
@@ -1657,7 +1686,7 @@ function deleteSelected(){
 function cloneSelected(){
  backToBuild();sync();draw();
  if(selected<0){$('hint').textContent='Select an object to clone.';return}
- if(parts.length>=40){$('hint').textContent='The bench is full. Delete an object first.';return}
+ if(parts.length>=(scene==='gas'?320:40)){$('hint').textContent='The bench is full. Delete an object first.';return}
  const source=parts[selected],copy=clone(source),size=extents(copy);
  const fits=()=>parts.every(other=>{
    const b=extents(other);
