@@ -356,6 +356,20 @@ function observeContactSolvers(){
  }
 }
 observeContactSolvers();
+// A wheel may overlap its chassis at the axle. Ignore only that exact pair,
+// not the wheel's contacts with the floor, other wheels, or obstacles.
+const axlePairs=new WeakMap();
+const detect=Matter.Detector.collisions;
+Matter.Detector.collisions=function(detector){
+ const collisions=detect.call(this,detector), ignore=axlePairs.get(detector);
+ if(!ignore)return collisions;
+ let n=0;
+ for(const hit of collisions){
+   if(!ignore.get(hit.parentA)?.has(hit.parentB))collisions[n++]=hit;
+ }
+ collisions.length=n;
+ return collisions;
+};
 function updateNormalForces(){
  const next=new Map();contactForces=new Map();
  const add=(body,x,y,fx,fy,point)=>{
@@ -585,6 +599,16 @@ function rebuild(){
  });
  Composite.add(engine.world,bodies);
  joints=(data().links||[]).map(toJoint).filter(Boolean);
+ const linked=new Map();
+ const ignorePair=(a,b)=>{
+   if(!linked.has(a))linked.set(a,new Set());
+   linked.get(a).add(b);
+ };
+ for(const j of joints){
+   if(j.label!=='Pivot'||!j.motorLink.noContact||!j.bodyA||!j.bodyB)continue;
+   ignorePair(j.bodyA,j.bodyB);ignorePair(j.bodyB,j.bodyA);
+ }
+ if(linked.size)axlePairs.set(engine.detector,linked);
  Composite.add(engine.world,joints);time=0;accum=0;traceTicks=0;
  velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();
  traces=bodies.map((b,i)=>!b.isStatic&&parts[i].trace?[{x:b.position.x,y:b.position.y}]:[]);
@@ -609,7 +633,7 @@ function toJoint(link){
 
 function syncSelectionBar(p){
  const panel=$('inspectBar'), label=$('inspectName');
- const joint=joints[activeJoint], name=p?spec[p.kind].name:joint?(joint.label==='Rope'?'String':joint.label):'';
+ const joint=joints[activeJoint], name=p?spec[p.kind].name:joint?(joint.label==='Rope'?'String':joint.label==='Pivot'?(joint.bodyA?'Object-to-object pivot':'Background pivot'):joint.label):'';
  const detail=p?(material(p).fixed?' · fixed':' · '+material(p).mass.toFixed(1)+' kg'):'';
  const value=name?name+' selected'+detail:'';
  panel.hidden=!name;$('inspectEdit').hidden=!name||edit||running;
@@ -638,7 +662,7 @@ function sync(){
  }
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
- $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. Pinch to resize, twist to rotate, or double-tap to pin or free.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+ $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. Pinch to resize, twist to rotate, or double-tap to pin or free.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap where two objects overlap to join them. Tap one free object to anchor it to the background.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
@@ -915,16 +939,29 @@ function position(p,x,y){
  p.x=clamp(x,w,W-w);p.y=clamp(y,h,FLOOR-h-1);
 }
 function jointTap(p){
- const hit=Query.point(bodies,p).at(-1)||bodies.find((b,i)=>parts[i].kind==='fixture'&&Math.hypot(p.x-b.position.x,p.y-b.position.y)<21),i=bodies.indexOf(hit);
- if(i<0){$('hint').textContent=tool==='pivot'?'Tap a free piece to add the pivot.':'Tap a fixture or a piece to attach the '+(tool==='rope'?'string.':'spring.');return}
- if(parts[i].kind==='fixture')p={x:hit.position.x,y:hit.position.y};
- const dx=p.x-hit.position.x,dy=p.y-hit.position.y,c=Math.cos(hit.angle),s=Math.sin(hit.angle);
- const end={i,x:dx*c+dy*s,y:-dx*s+dy*c};
+ const hits=Query.point(bodies,p);
+ const hit=hits.at(-1)||bodies.find((b,i)=>parts[i].kind==='fixture'&&Math.hypot(p.x-b.position.x,p.y-b.position.y)<21),i=bodies.indexOf(hit);
+ if(i<0){$('hint').textContent=tool==='pivot'?'Tap inside a piece, or inside the overlap of two pieces.':'Tap a fixture or a piece to attach the '+(tool==='rope'?'string.':'spring.');return}
+ const local=(b,point)=>{
+   const dx=point.x-b.position.x,dy=point.y-b.position.y,c=Math.cos(b.angle),s=Math.sin(b.angle);
+   return {i:bodies.indexOf(b),x:dx*c+dy*s,y:-dx*s+dy*c};
+ };
+ if(tool!=='pivot'&&parts[i].kind==='fixture')p={x:hit.position.x,y:hit.position.y};
+ const end=local(hit,p);
  const links=data().links||(data().links=[]);
  if(links.length>=30){$('hint').textContent='Remove a joint before adding another.';return}
  if(tool==='pivot'){
-   if(hit.isStatic){$('hint').textContent='Use a free piece, or unpin this one in Material settings.';return}
-   remember();links.push({kind:'pivot',end,anchor:p});activeJoint=links.length-1;
+   const under=hits.at(-2);
+   if(under){
+     if(under.isStatic&&hit.isStatic){$('hint').textContent='At least one of these pieces must be free to move. Double-tap to unpin it.';return}
+     const fixedOnTop=hit.isStatic;
+     const a=fixedOnTop?end:local(under,p),b=fixedOnTop?local(under,p):end;
+     remember();links.push({kind:'pivot',a,end:b,noContact:true});
+   }else{
+     if(hit.isStatic){$('hint').textContent='Use a free piece, or double-tap it to unpin it.';return}
+     remember();links.push({kind:'pivot',end,anchor:p});
+   }
+   activeJoint=links.length-1;
  }else if(!jointStart){
    jointStart={...end,world:p};sync();draw();return;
  }else{
