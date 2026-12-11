@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore orbitals and practise electron configurations for AS Chemistry."><title>Electron Configuration Lab</title><style>
+:root{color-scheme:light;--paper:#f4edce;--ink:#222820;--line:#cbc4a6;--moss:#254c3f;--pane:#f8f2da;--amber:#f2d88b}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);font:1rem/1.5 Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;border:1px solid #a49f81;border-radius:.62rem;padding:.54rem .8rem;min-height:44px;background:#f5ecc8;color:var(--ink)}button:hover:not(:disabled){border-color:var(--moss);background:#ebdfaf}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #295b87;outline-offset:2px}button:disabled{cursor:default;opacity:.55}button[aria-pressed=true],button.primary{background:var(--moss);color:white;border-color:var(--moss)}button.primary:hover,button[aria-pressed=true]:hover{background:#17392e;color:white}header{border-bottom:1px solid var(--line);background:#ede3bb}.frame{width:min(1120px,calc(100% - 2rem));margin:auto}.bar,.spread{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}.bar{min-height:62px}.wordmark{background:transparent;border:0;font-weight:800;padding-left:0}.emblem{color:var(--moss);font-size:1.3em;margin-right:.25em}.course,.tag{font-size:.875rem;font-weight:750;letter-spacing:.085em;color:var(--moss);margin:0 0 .45rem}.hero{margin-top:1.5rem;position:relative;border-radius:1.2rem;padding:clamp(1.35rem,5vw,4.2rem);background:radial-gradient(ellipse at 75% 65%,#244842,#142e2b 65%);color:#fff7d7;display:grid;grid-template-columns:1fr minmax(0,.9fr);align-items:center;overflow:hidden}.hero .tag{color:#edd894}.hero p:last-child{color:#f3e7c1}.hero canvas{width:100%;aspect-ratio:1.32;display:block}.menu{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:.85rem}.menu button{text-align:left;display:grid;gap:.2rem;padding:1.4rem;background:var(--pane)}.menu strong{font-size:1.55rem}h1{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.055em;line-height:1.04;margin:.3em 0 .26em}h2{font-size:1.32rem;line-height:1.2;margin:.12em 0 .42em}p{margin:.3em 0 .8em}section:not(#menu){padding-top:1.1rem}.intro,.note,small{color:#4d5640}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:.8rem;padding:.55rem;margin-bottom:1rem;background:#eae0b9}#table{display:grid;grid-template-columns:repeat(18,minmax(39px,1fr));gap:3px;min-width:756px}.tile{padding:.18rem;line-height:1.07;min-height:46px;background:#f8efcd;text-align:center}.tile small{display:block;font-size:.75rem;color:inherit}.tile.d{background:#dfc98c}.tile.p{background:#e6ebcb}.tile[aria-pressed=true]{background:var(--moss)}.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9rem;align-items:start}.panel{padding:clamp(.8rem,2vw,1.25rem);border:1px solid var(--line);border-radius:1rem;background:var(--pane);min-width:0}.cloud canvas{width:100%;display:block;border-radius:.7rem;margin:.5rem 0;background:#132d2c}.buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.65rem 0}.readout{display:grid;grid-template-columns:1.6fr 1fr;gap:.6rem;border-block:1px solid var(--line);padding:.65rem 0;margin:.5rem 0}.readout output{display:block;font-size:1.05rem;font-weight:bold;overflow-wrap:anywhere}.readout small{font-size:.875rem}.orbrow{display:grid;grid-template-columns:2.15rem 1fr;align-items:center;gap:.45rem;padding:.26rem 0;border-bottom:1px solid var(--line)}.orbrow:last-child{border-bottom:0}.orbrow .label{font:italic bold 1.1rem Cambria,Georgia,serif}.slots{display:flex;gap:4px;flex-wrap:nowrap}.box{min-height:44px;width:clamp(39px,12vw,58px);padding:0;position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:.38rem;border:1px solid #a29c7e;background:#fbf5db;font-size:1.42rem;letter-spacing:-.14em;padding-right:.12em;color:#203929}.box.static{pointer-events:none}.box.inspect{min-height:40px}.orbrow.s{--pop:#c07729}.orbrow.p{--pop:#427e62}.orbrow.d{--pop:#6171a6}.box.occupied{border-color:var(--pop);background:color-mix(in srgb,var(--pop) 10%,#faf3d8)}.e{display:inline-block}.e.pop{animation:pop .29s cubic-bezier(.14,.74,.25,1.36)}.e.out{animation:out .24s ease-in forwards;position:absolute;right:.4rem;top:.2rem;pointer-events:none}@keyframes pop{0%{opacity:0;transform:scale(.15) translateY(9px);filter:brightness(2)}100%{opacity:1;transform:none}}@keyframes out{to{opacity:0;transform:translateY(-11px) scale(.18)}}.note,#directions{font-size:.96rem}.actions{margin-top:1rem}#feedback{border-left:4px solid #886268;background:#f3e1cc;border-radius:.28rem;padding:.75rem;margin-top:.65rem}#feedback.good{background:#e0ebcb;border-color:#39624b}#feedback p:last-child{margin-bottom:0}#quiz,#testMenu,#summary{max-width:790px}#entry label{display:block;font-weight:bold;margin:.6rem 0}#entry input{display:block;max-width:100%;width:100%;padding:.55rem;border:1px solid #918c71;border-radius:.45rem;background:#fff8df;color:var(--ink);margin-top:.2rem}footer{padding:1.15rem 0;color:#4c5742;font-size:.89rem}a{color:#285348}@media(max-width:735px){.work{grid-template-columns:1fr}.course{display:none}}@media(max-width:510px){.hero{grid-template-columns:1fr;padding-bottom:.65rem}.hero canvas{max-height:160px;object-fit:contain}.menu{grid-template-columns:1fr}.frame{width:calc(100% - 1.1rem)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;scroll-behavior:auto!important}}
+
+.cloud #subhead{letter-spacing:.045em;margin-top:.45rem}
+.subshells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.subshells button{padding:.2rem;min-width:0;font-family:Cambria,Georgia,serif;font-weight:700}
+#orbCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem}
+#orbCards[data-count="1"]{grid-template-columns:minmax(0,10rem)}
+#orbCards[data-count="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.orbcard{display:grid;justify-items:center;gap:.15rem;min-width:0;padding:.24rem;background:#f0e5ba;border-radius:.62rem}
+.orbcard canvas{display:block;width:100%;margin:0;border-radius:.4rem;aspect-ratio:1.23}
+.orb-title{font:italic bold 1rem Cambria,Georgia,serif}
+.orb-arrows{font-size:1.08rem;line-height:1.2;min-height:1.25rem}
+.empty-slot{font-size:.875rem;color:#525545}
+#orbDetail canvas{aspect-ratio:1.35}
+#cloudNote{margin-top:.65rem}
+@media(max-width:370px){.subshells{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:735px){.work>.cloud{grid-row:1}}
+
+.atom-title{row-gap:.4rem;margin-bottom:.6rem}
+.atom-title h2,.cloud h3{margin:0}
+.view-switch{display:inline-flex;gap:.25rem}
+.view-switch button{padding:.42rem .62rem}
+#shellDiagram{background:radial-gradient(circle at center,#285248,#152e2e 84%);border-radius:.75rem;display:grid;justify-items:center}
+#shellDiagram svg{width:min(100%,18.25rem);height:auto;display:block}
+.nucleus{fill:#f6dfa5}.nucleus-label{fill:#222820;font:700 13px Arial,sans-serif}
+.shell-ring{stroke:#83afa1;stroke-width:1;fill:none}.shell-track.active .shell-ring{stroke:#efd38a;stroke-width:1.5}
+.shell-dot{fill:#bde8cf;stroke:#173832;stroke-width:1.1}.shell-track.active .shell-dot{fill:#ffe29c}
+.shell-pop{transform-box:fill-box;transform-origin:center;animation:shell-pop .22s ease-out both}
+@keyframes shell-pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.shell-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.45rem,1fr))}
+.shell-picker button{padding:.25rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+.shell-reading{padding:.6rem .7rem;background:#efe6c0;border-radius:.55rem}
+.shell-reading p{margin:0}.shell-reading .buttons{margin:.35rem 0 0}
+.shell-reading button{min-width:3.5rem;padding:.24rem .55rem;font-family:Cambria,Georgia,serif;font-weight:700}
+.shell-reading .buttons:empty{display:none}
+.shell-caption{font-size:.9rem;color:#4d5640;margin:.65rem 0 0}
+
+.guided,.guided-step{margin:.65rem 0;padding:.6rem .75rem;border:1px solid var(--line);border-radius:.55rem;background:#f4ecc9}
+.guided summary,.guided-step summary{cursor:pointer;font-weight:700;color:var(--moss);padding:.15rem 0}
+.guided p,.guided-step p{margin:.48rem 0}
+.guided-step,.guided .guided-step{background:#fbf4d8}
+.example-boxes{display:inline-flex;gap:.24rem;font-size:1.3rem}.example-boxes span{display:inline-grid;place-items:center;border:1px solid #918c71;border-radius:.25rem;width:2.35rem;height:2.2rem}
+#toolHint{margin:.4rem 0;color:#4d5640}
+#quizBoxes .box:disabled.occupied{opacity:.88}
+#guide{max-width:790px}#guideCard .tag{letter-spacing:.035em}#guideCard input{display:block;width:100%;padding:.55rem;max-width:28rem;border:1px solid #918c71;border-radius:.45rem;background:#fff8df;margin:.2rem 0 .65rem}#guideCard label{display:block;font-weight:bold}.guide-shells{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin:.7rem 0}.guide-shells span{border:1px solid var(--line);padding:.5rem;border-radius:.55rem}.guide-shells b{display:block}.guide-shells .current{background:#e0eac5;border-color:var(--moss)}.guide-choices{display:grid;gap:.45rem;margin:.65rem 0}.guide-choices button{text-align:left}.guide-feedback{margin:.75rem 0;padding:.65rem;background:#f3e1cc;border-left:4px solid #886268}.guide-feedback.good{background:#e0ebcb;border-color:var(--moss)}.menu #goGuide{grid-column:1/-1;background:#e0eac5;border-color:var(--moss)}#shellBoxes{margin:.35rem 0}@media(max-width:510px){.hero canvas{display:none}.hero{padding:1rem}}
+
+</style>
+<body><header><div class="frame bar"><button id="home" class="wordmark"><span class="emblem">◉</span> Orbital Lab</button><span class="course">AS CHEMISTRY · ATOMIC STRUCTURE</span></div></header>
+<main class="frame">
+<section id="menu"><div class="hero"><div><p class="tag">CAMBRIDGE 9701 · SECTION 1.3</p><h1>Electron<br>Configuration Lab</h1><p>Explore the atom. Then build it yourself.</p></div><canvas id="heroCanvas" width="480" height="370" aria-label="Animated p orbital probability cloud" role="img"></canvas></div>
+<div class="menu"><button id="goGuide"><span class="tag">START HERE · 4 SHORT TASKS</span><strong>Shells, boxes and notation</strong><span>Work through sulfur, then write chlorine’s outer configuration on your own.</span></button><button id="goExplore"><span class="tag">EXPLORE · PERIODIC TABLE</span><strong>Explore</strong><span>Choose an element, see its electron shells and replay how its subshells fill.</span></button><button id="goTest"><span class="tag">PRACTISE · QUESTION SETS</span><strong>Test Yourself</strong><span>Build atoms, edit ions and translate diagrams into exam notation.</span></button></div></section>
+<section id="guide" hidden><h1>Shells, boxes and notation</h1><div id="guideCard" class="panel"></div></section><section id="explore" hidden><h1>Explore the elements</h1><p class="intro">Choose a neutral atom. Swipe the periodic table sideways on a narrow screen.</p><div class="tablewrap"><div id="table" aria-label="Periodic table, hydrogen to krypton"></div></div><div class="work"><article class="panel"><div class="spread"><div><p class="tag" id="z"></p><h2 id="element"></h2></div><button id="replay" class="primary">Replay filling</button></div><div class="readout"><div><small>Configuration</small><output id="config"></output></div><div><small>Shell totals (n = 1–4)</small><output id="shells"></output></div></div><p id="exploreNote" class="note"></p><details class="guided"><summary>Show all orbital boxes</summary><div id="exploreBoxes"></div></details></article><article class="panel cloud"><div class="spread atom-title"><h2>Atom viewer</h2><div class="view-switch" role="group" aria-label="Diagram view"><button id="showShells" type="button" aria-pressed="true">Shell rings</button><button id="showOrbitals" type="button" aria-pressed="false">Orbitals</button></div></div>
+<div id="shellView">
+<div id="shellDiagram"></div>
+<div id="shellPicker" class="buttons shell-picker" role="group" aria-label="Inspect an occupied shell"></div>
+<div class="shell-reading"><p id="shellReading"></p><div id="shellBoxes"></div><div id="shellSubshells" class="buttons"></div></div>
+<p class="shell-caption">Rings group electrons by shell number. They do not show electron paths or orbital shapes.</p>
+</div><div id="orbView" hidden><div class="spread"><h3>Subshell viewer</h3><button id="motion">Pause motion</button></div>
+<p class="tag" id="subhead"></p><div id="subshells" class="buttons subshells" aria-label="Select a subshell"></div>
+<div id="orbCards" aria-label="Orbitals in the selected subshell"></div>
+<div id="orbDetail" hidden><div class="spread"><strong id="detailTitle"></strong><button id="closeDetail">All orbitals</button></div><canvas id="orbCanvas" width="460" height="340" aria-label="Enlarged orbital probability cloud" role="img"></canvas></div>
+<p id="cloudNote"></p><small>Each cloud shows the probability shape for one orbital, even if that orbital is empty. It is not an electron path. The two colours show opposite wavefunction phases, not charges.</small></div>
+</article></div></section>
+<section id="test" hidden><h1>Test yourself</h1><div id="testMenu" class="panel"><h2>Choose a practice set</h2><p>No answer cues until you check. Missed questions can be retried together.</p><div id="testModes" class="buttons"></div>
+<p><button id="guideFromTest">Start with the guided example</button></p><details class="guided"><summary>Paper practice: sketch and explain</summary><ol><li>Sketch an s orbital and a p orbital. Mark the position of the nucleus.</li><li>Explain why nitrogen’s three 2p electrons occupy separate orbitals before any pairing.</li><li>A chlorine atom has one unpaired electron. Explain why it is a free radical.</li></ol><details class="guided-step"><summary>Check your reasoning</summary><ol><li>The s orbital is spherical about the nucleus. A p orbital has two lobes on opposite sides of the nucleus.</li><li>Occupying separate orbitals of equal energy reduces electron–electron repulsion compared with pairing.</li><li>A free radical is a species with at least one unpaired electron.</li></ol></details></details></div>
+<div id="quiz" hidden><div class="spread"><p class="tag" id="tally"></p><button id="backSets">Practice sets</button></div><article class="panel">
+<p class="tag" id="kind"></p><h2 id="prompt"></h2><p id="directions"></p>
+<div id="tools" class="buttons"><button id="add" aria-pressed="true">Add electron</button><button id="remove" aria-pressed="false">Remove electron</button><button id="reset">Reset diagram</button></div>
+<div id="quizBoxes"></div><div id="entry"></div><p id="toolHint" hidden>Choose Add or Remove before tapping a box.</p>
+<div class="buttons actions"><button class="primary" id="check">Check answer</button><button id="skip">Skip</button><button class="primary" id="next" hidden>Next question</button></div><div id="feedback" role="status" hidden></div>
+</article></div><article id="summary" class="panel" hidden><h2>Round complete</h2><p id="result"></p><div class="buttons"><button class="primary" id="retry">Retry missed</button><button id="choose">Choose another set</button></div></article></section>
+<footer>Designed for the <a href="https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf#page=17">Cambridge International AS Chemistry syllabus (2025–2027)</a>. Original practice questions.</footer>
+</main><script>
+const ORB=(()=>{
+const labels=['1s','2s','2p','3s','3p','4s','3d','4p'], slots=[1,1,3,1,3,1,5,3], normal=[0,1,2,3,4,6,5,7];
+const symbols='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
+const names='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton'.split(' ');
+const blank=()=>slots.map(n=>Array(n).fill(''));
+const clone=b=>b.map(r=>r.slice());
+function counts(z,q=0){
+ const a=slots.map(()=>0); for(let i=0;i<z;i++){const j=a.findIndex((v,k)=>v<2*slots[k]);a[j]++}
+ if(z===24||z===29){a[5]--;a[6]++}
+ if(q>0){let order=z>=21?[7,5,6,4,3,2,1,0]:[7,6,5,4,3,2,1,0];for(let i=0;i<q;i++){const j=order.find(k=>a[k]); if(j===undefined)throw Error('Invalid cation');a[j]--}}
+ if(q<0){for(let i=0;i<-q;i++){const j=a.findIndex((v,k)=>v<2*slots[k]); if(j<0)throw Error('Invalid anion');a[j]++}}
+ return a
+}
+const toBoxes=a=>a.map((v,j)=>Array.from({length:slots[j]},(_,i)=>v>slots[j]+i?'↑↓':v>i?'↑':''));
+const shellTotals=a=>labels.reduce((sh,label,j)=>(sh[Number(label[0])-1]+=a[j],sh),[0,0,0,0]);
+const totals=b=>b.map(r=>r.reduce((a,v)=>a+v.length,0)), sum=a=>a.reduce((x,y)=>x+y,0), single=b=>b.flat().filter(v=>v.length===1).length;
+const sup=n=>String(n).replace(/[0-9+-]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'['0123456789+-'.indexOf(c)]);
+const full=a=>normal.filter(i=>a[i]).map(i=>labels[i]+sup(a[i])).join(' ')||'No electrons';
+const cores={he:2,ne:10,ar:18,kr:36};
+function short(a){let core=Object.keys(cores).reverse().find(k=>sum(a)>cores[k]&&counts(cores[k]).every((v,i)=>v===0||v===a[i]));if(!core)return full(a);return '['+core[0].toUpperCase()+core.slice(1)+'] '+full(a.map((v,i)=>v-counts(cores[core])[i]))}
+function parse(s){
+ s=s.toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).replace(/[\s^{}]/g,'');
+ let a=slots.map(()=>0), t=s.match(/^\[([a-z]+)\]/);
+ if(t){if(!Object.prototype.hasOwnProperty.call(cores,t[1]))return null;a=counts(cores[t[1]]);s=s.slice(t[0].length)}
+ if(!t&&!s)return null;
+ while(s){let m=s.match(/^([1-4][spd])(\d{1,2})(?=[1-4][spd]|$)/);if(!m)return null;const j=labels.indexOf(m[1]),v=Number(m[2]);if(j<0||a[j]||v<1||v>2*slots[j])return null;a[j]=v;s=s.slice(m[0].length)}
+ return a
+}
+const eq=(a,b)=>a!==null&&a.every((v,j)=>v===b[j]);
+function assess(b,a){
+ const t=totals(b),rightCount=sum(t)===sum(a),rightSub=eq(t,a);
+ const rightSpin=rightSub&&b.every((row,j)=>{const lone=row.filter(v=>v.length===1),expected=Math.min(a[j],2*slots[j]-a[j]);return lone.length===expected&&lone.every(v=>v===lone[0])&&row.every(v=>v!=='↑↑'&&v!=='↓↓')});
+ return {rightCount,rightSub,rightSpin}
+}
+const s=(z,q)=>symbols[z-1]+(q?sup((Math.abs(q)>1?Math.abs(q):'')+(q>0?'+':'-')):'');
+const build=[5,6,7,8,9,11,13,14,15,16,17,19,20,21,24,26,29,30,34,35,36].map(z=>({type:'build',z,q:0,prefix:z>18?18:z>10?10:z>2?2:0}));
+const combos=[[3,1],[8,-2],[9,-1],[11,1],[12,2],[13,3],[15,-3],[16,-2],[17,-1],[19,1],[20,2],[21,3],[22,2],[23,2],[24,3],[25,2],[26,2],[26,3],[27,2],[28,2],[29,1],[29,2],[30,2],[34,-2],[35,-1]];
+const ions=combos.flatMap(([z,q])=>[{type:'ion',z,q,from:0},{type:'ion',z,q:0,from:q}]);
+const naming=labels.flatMap((_,j)=>Array.from({length:Math.min(4,2*slots[j])},(_,i)=>({type:'name',j,n:i+1})));
+const write=[[7,0],[8,0],[11,1],[12,2],[15,-3],[16,0],[17,-1],[19,0],[20,2],[21,0],[24,0],[24,3],[26,0],[26,2],[26,3],[29,0],[29,1],[29,2],[30,2],[35,-1],[36,0]].map(([z,q])=>({type:'write',z,q}));
+return {labels,slots,normal,shellTotals,symbols,names,blank,clone,counts,toBoxes,totals,sum,single,sup,full,short,parse,eq,assess,s,build,ions,naming,write}
+})();
+if(typeof module!=='undefined')module.exports=ORB;
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id), O=ORB, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let page='menu', z=16, replayID=0, species=O.toBoxes(O.counts(z)), shape='3p', realMotion=!reduced.matches, detail=null, lastCardsShape='';
+let view='shells', activeShell=3;
+const menus=['menu','guide','explore','test'];
+function route(id){page=id;replayID++;if(page==='explore'){species=O.toBoxes(O.counts(z));detail=null}menus.forEach(m=>$(m).hidden=m!==id);if(id==='explore'){drawExplore();requestAnimationFrame(()=>{const t=$('table').querySelector('[aria-pressed=true]');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)})}else window.scrollTo(0,0);if(id==='test')testMenu();if(id==='guide'){guideStep=0;paintGuide(true)}}
+$('home').onclick=()=>route('menu');$('goExplore').onclick=()=>route('explore');$('goTest').onclick=()=>route('test');$('motion').onclick=()=>{realMotion=!realMotion;$('motion').textContent=realMotion?'Pause motion':'Play motion';paintFrames()};
+$('motion').textContent=realMotion?'Pause motion':'Play motion';
+function boxMarkup(b,mode,j,i,change){
+ const text=b[j][i], id=O.labels[j], shown=mode==='name'?'unlabelled subshell':id, target=mode==='edit'||mode==='inspect', pop=change&&change.j===j&&change.i===i;
+ const content=[...text].map((e,k)=>'<span aria-hidden="true" class="e'+(pop&&change.add&&k===text.length-1?' pop':'')+'">'+e+'</span>').join('')+(pop&&!change.add?'<span class="e out" aria-hidden="true">'+change.gone+'</span>':'');
+ const count=text.length?' '+text.length+' electron'+(text.length===2?'s':''):' empty';
+ const cls='box '+(target?mode:'static')+(text?' occupied':'');
+ const label=shown+' box '+(i+1)+','+count;
+ return target?'<button class="'+cls+'" data-j="'+j+'" data-i="'+i+'" aria-label="'+label+'">'+content+'</button>':'<span class="'+cls+'" role="img" aria-label="'+label+'">'+content+'</span>'
+}
+function rows(root,b,mode,chosen=null,change=null){
+ let indices=chosen===null?O.labels.map((_,i)=>i):Array.isArray(chosen)?chosen:[chosen];
+ root.innerHTML=indices.map(j=>'<div class="orbrow '+(mode==='name'?'':O.labels[j][1])+'"><span class="label">'+(mode==='name'?'?':O.labels[j])+'</span><div class="slots">'+b[j].map((_,i)=>boxMarkup(b,mode,j,i,change)).join('')+'</div></div>').join('');
+}
+let groups=[1,18,1,2,13,14,15,16,17,18,1,2,13,14,15,16,17,18,...Array.from({length:18},(_,i)=>i+1)];
+$('table').innerHTML=O.symbols.map((s,i)=>'<button class="tile '+(groups[i]>=3&&groups[i]<=12?'d':groups[i]>=13&&i>1?'p':'')+'" style="grid-column:'+groups[i]+';grid-row:'+(i<2?1:i<10?2:i<18?3:4)+'" data-z="'+(i+1)+'" aria-label="'+O.names[i]+' '+(i+1)+'"><small>'+ (i+1) +'</small><strong>'+s+'</strong></button>').join('');
+$('table').onclick=e=>{const t=e.target.closest('[data-z]');if(t){z=+t.dataset.z;replayID++;const a=O.counts(z);species=O.toBoxes(a);detail=null;shape=O.labels[a.map(v=>v>0).lastIndexOf(true)];activeShell=O.shellTotals(a).filter(Boolean).length;drawExplore()}};
+const axes=['s','p x','p y','p z','d xy','d xz','d yz','d x²−y²','d z²'];
+const axisMarkup=a=>axes[a].length===1?axes[a]:axes[a][0]+'<sub>'+axes[a].slice(2)+'</sub>';
+const axisList=j=> O.labels[j][1]==='s'?[0]:O.labels[j][1]==='p'?[1,2,3]:[4,5,6,7,8];
+const capacityLabel={s:'1 orbital',p:'3 orbitals',d:'5 orbitals'};
+function setView(next){
+ view=next;$('shellView').hidden=next!=='shells';$('orbView').hidden=next!=='orbitals';
+ $('showShells').setAttribute('aria-pressed',String(next==='shells'));
+ $('showOrbitals').setAttribute('aria-pressed',String(next==='orbitals'));
+ if(next==='orbitals')drawViewer();
+ paintFrames()
+}
+$('showShells').onclick=()=>setView('shells');
+$('showOrbitals').onclick=()=>setView('orbitals');
+function selectShape(j,i=null){shape=O.labels[j];detail=i;if(view!=='orbitals')setView('orbitals');else drawViewer()}
+$('shellPicker').onclick=e=>{
+ const t=e.target.closest('[data-n]');if(t){activeShell=Number(t.dataset.n);drawShells(O.totals(species));}
+};
+$('shellSubshells').onclick=e=>{
+ const t=e.target.closest('[data-shell-orb]');if(t){selectShape(Number(t.dataset.shellOrb));$('showOrbitals').focus()}
+};
+function drawShells(a,change=null){
+ const counts=O.shellTotals(a), target=O.shellTotals(O.counts(z)), totalRings=target.filter(Boolean).length;
+ const rings=target.slice(0,totalRings).map((max,i)=>{
+   const r=27+i*24,on=i+1===activeShell,n=counts[i];
+   const dots=Array.from({length:n},(_,j)=>{
+     const angle=-Math.PI/2+2*Math.PI*j/max, x=(116+r*Math.cos(angle)).toFixed(2),y=(116+r*Math.sin(angle)).toFixed(2);
+     const newest=change?.add&&Number(O.labels[change.j][0])===i+1&&j===n-1;
+     return '<circle class="shell-dot'+(newest?' shell-pop':'')+'" cx="'+x+'" cy="'+y+'" r="4.5"/>';
+   }).join('');
+   return '<g class="shell-track'+(on?' active':'')+'"><circle class="shell-ring" cx="116" cy="116" r="'+r+'"/>'+dots+'</g>';
+ }).join('');
+ $('shellDiagram').innerHTML='<svg viewBox="0 0 232 232" role="img" aria-label="'+O.names[z-1]+': '+counts.slice(0,totalRings).map((v,i)=>'shell '+(i+1)+', '+v+' electrons').join('; ')+'">'+rings+'<circle class="nucleus" cx="116" cy="116" r="14"/><text class="nucleus-label" x="116" y="116" text-anchor="middle" dominant-baseline="central">'+O.symbols[z-1]+'</text></svg>';
+ const picker=$('shellPicker');
+ if(picker.children.length!==totalRings)picker.innerHTML=target.slice(0,totalRings).map((_,i)=>'<button type="button" data-n="'+(i+1)+'"></button>').join('');
+ for(const [i,t] of Array.from(picker.children).entries()){
+   const label='n = '+(i+1)+' · '+counts[i]+' e⁻';
+   if(t.textContent!==label)t.textContent=label;
+   t.setAttribute('aria-pressed',String(i+1===activeShell));
+ }
+ const indices=O.labels.map((label,j)=>Number(label[0])===activeShell?j:-1).filter(j=>j>=0).sort((x,y)=>'spd'.indexOf(O.labels[x][1])-'spd'.indexOf(O.labels[y][1]));
+ const n=counts[activeShell-1];
+ rows($('shellBoxes'),species,'static',indices.filter(j=>a[j]>0));
+ $('shellReading').innerHTML='<strong>Shell '+activeShell+'</strong> · '+n+' electron'+(n===1?'':'s')+(n?' in the subshells below. Each box is one orbital.':' so far in this replay.');
+ const subs=indices.filter(j=>a[j]>0).map(j=>'<button type="button" data-shell-orb="'+j+'" aria-label="View '+O.labels[j]+' orbital shapes">View '+O.labels[j]+' shapes</button>').join('');
+ if($('shellSubshells').innerHTML!==subs)$('shellSubshells').innerHTML=subs;
+}
+function drawViewer(change=null){
+ const j=O.labels.indexOf(shape), avail=axisList(j), counts=O.totals(species), n=counts[j], occupied=species[j].filter(Boolean).length;
+ $('subhead').textContent=shape+O.sup(n)+' · '+capacityLabel[shape[1]];
+ if(!$('subshells').children.length){$('subshells').innerHTML=O.labels.map((l,k)=>'<button type="button" data-sub="'+k+'">'+l+'</button>').join('')}
+ for(const t of $('subshells').children)t.setAttribute('aria-pressed',String(+t.dataset.sub===j));
+ if(lastCardsShape!==shape){
+  $('orbCards').dataset.count=String(avail.length);
+  $('orbCards').innerHTML=avail.map((a,i)=>'<button type="button" class="orbcard" data-card="'+i+'" data-axis="'+a+'"><canvas width="178" height="145" aria-hidden="true"></canvas><span class="orb-title">'+axisMarkup(a)+'</span><span class="orb-arrows" aria-hidden="true"></span></button>').join('');
+  lastCardsShape=shape;
+ }
+ for(const [i,t] of Array.from($('orbCards').children).entries()){
+  const arrows=species[j][i], display=t.querySelector('.orb-arrows');
+  t.setAttribute('aria-label',shape+' '+axes[avail[i]]+' orbital, '+(arrows.length?arrows.length+' electron'+(arrows.length>1?'s':''):'empty')+'. Enlarge');
+  if(display.dataset.spin!==arrows){display.dataset.spin=arrows;const added=change&&change.j===j&&change.i===i;
+   display.innerHTML=arrows?[...arrows].map((e,k)=>'<span class="e'+(added&&k===arrows.length-1?' pop':'')+'">'+e+'</span>').join(''):'<span class="empty-slot">Empty</span>'}
+ }
+ $('orbCards').hidden=detail!==null;$('orbDetail').hidden=detail===null;
+ if(detail!==null){
+  const e=species[j][detail];
+  $('detailTitle').textContent=shape+' · '+axes[avail[detail]]+' · '+(e.length?e:'Empty');
+ }
+ const unpaired=species[j].filter(e=>e.length===1).length;
+ $('cloudNote').textContent= n+' of '+(2*O.slots[j])+' electrons · '+occupied+' occupied · '+unpaired+' unpaired. '+(detail===null?'Tap any cloud to enlarge it.':avail.length===1?'An s orbital is spherical.':avail.length===3?'A p orbital has two lobes and a nodal plane.':'Tap All orbitals to compare all five d orbitals.');
+ if(page==='explore'&&!realMotion)drawClouds(phase);
+}
+$('subshells').onclick=e=>{const t=e.target.closest('[data-sub]');if(t)selectShape(+t.dataset.sub)};
+$('orbCards').onclick=e=>{const t=e.target.closest('[data-card]');if(t){selectShape(O.labels.indexOf(shape),+t.dataset.card);$('closeDetail').focus()}};
+$('closeDetail').onclick=()=>{const prev=detail;detail=null;drawViewer();$('orbCards').querySelector('[data-card="'+prev+'"]')?.focus()};
+$('exploreBoxes').onclick=e=>{const t=e.target.closest('[data-j]');if(t){const j=+t.dataset.j;selectShape(j);$('subshells').querySelector('[data-sub="'+j+'"]')?.focus({preventScroll:true})}};
+function drawExplore(change=null){
+ for(const t of $('table').children)t.setAttribute('aria-pressed',String(+t.dataset.z===z));
+ $('z').textContent='ATOMIC NUMBER '+z;$('element').textContent=O.symbols[z-1]+' · '+O.names[z-1];
+ const a=O.totals(species), sh=O.shellTotals(a);
+ $('config').textContent=O.full(a);$('shells').textContent=sh.join(' · ');
+ $('exploreNote').textContent=O.sum(a)!==z?'Placing electrons: '+O.sum(a)+' / '+z:(z===24||z===29?'Ground-state exception: '+O.short(a)+'. The 3d and 4s subshells are close in energy.':'Ground state · '+O.single(species)+' unpaired. Select a ring’s shell number to see its subshells.');
+ rows($('exploreBoxes'),species,'inspect',null,change);drawShells(a,change);if(view==='orbitals')drawViewer(change)
+}
+$('replay').onclick=()=>{
+ const id=++replayID, end=O.counts(z), moves=[];species=O.blank();detail=null;shape='1s';activeShell=1;
+ end.forEach((n,j)=>{for(let i=0;i<n;i++)moves.push([j,i%O.slots[j],i<O.slots[j]?'↑':'↓'])});
+ drawExplore();let step=0;
+ function play(){if(id!==replayID||page!=='explore')return;if(step>=moves.length)return;let [j,i,e]=moves[step++];species[j][i]+=e;shape=O.labels[j];activeShell=Number(shape[0]);detail=null;drawExplore({j,i,add:true});if(step<moves.length)setTimeout(play,reduced.matches?20:155)}
+ play()
+};
+let seed=391;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const points=Array.from({length:880},()=>{const y=2*rand()-1,t=2*Math.PI*rand(),r=Math.sqrt(1-y*y);return [r*Math.cos(t),y,r*Math.sin(t),rand(),rand(),rand()]});
+function cloud(canvas,ax,t){
+ if(!canvas||!canvas.getContext)return;const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,k=Math.min(w,h)*.39;
+ c.clearRect(0,0,w,h);let bg=c.createRadialGradient(cx,cy,0,cx,cy,w*.52);bg.addColorStop(0,'#254e47');bg.addColorStop(1,'#132d2c');c.fillStyle=bg;c.fillRect(0,0,w,h);
+ c.strokeStyle='#a1c7a72d';c.beginPath();c.moveTo(cx-k,cy);c.lineTo(cx+k,cy);c.moveTo(cx,cy-k);c.lineTo(cx,cy+k);c.stroke();
+ const a=t*.00041+.3,co=Math.cos(a),si=Math.sin(a),m=.37;
+ for(let i=0;i<points.length;i++){
+  let [x,y,z,r,gate,op]=points[i];let wave=[1,x,y,z,2*x*y,2*x*z,2*y*z,x*x-y*y,(3*z*z-1)/2][ax];
+  if(gate>wave*wave)continue;
+  let radius=ax===0?Math.pow(r,.66):(.39+.61*Math.sqrt(Math.abs(wave)))*(.22+.78*Math.pow(r,.42));
+  x*=radius;y*=radius;z*=radius;
+  const xx=x*co+z*si,zz=z*co-x*si,yy=y*Math.cos(m)-zz*Math.sin(m),depth=y*Math.sin(m)+zz*Math.cos(m),persp=1/(1+.21*depth);
+  let alpha=(.18+.6*op)*(realMotion?.85+.15*Math.sin(t*.0015+op*8):1);
+  c.fillStyle=wave<0?'rgba(248,180,100,'+alpha+')':'rgba(145,229,195,'+alpha+')';
+  let sz=(.8+1.6*op)*persp;c.beginPath();c.arc(cx+k*xx*persp,cy-k*yy*persp,sz,0,Math.PI*2);c.fill();
+ }
+ c.fillStyle='#fff0b4';c.beginPath();c.arc(cx,cy,3.5,0,Math.PI*2);c.fill();
+}
+let phase=0,last=0,anim=0;
+function drawClouds(t){
+ if(page==='menu'){cloud($('heroCanvas'),1,t);return}
+ if(page!=='explore'||view!=='orbitals')return;
+ if(detail!==null){cloud($('orbCanvas'),axisList(O.labels.indexOf(shape))[detail],t);return}
+ for(const card of $('orbCards').children)cloud(card.querySelector('canvas'),+card.dataset.axis,t);
+}
+function paintFrames(){cancelAnimationFrame(anim);last=0;
+ function frame(t){
+  if(!last||t-last>=25||!realMotion){if(last)phase+=Math.min(t-last,60);last=t;drawClouds(phase)}
+  if(realMotion&&(page==='menu'||(page==='explore'&&view==='orbitals')))anim=requestAnimationFrame(frame)
+ }
+ frame(performance.now())
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(anim);else paintFrames()});reduced.addEventListener('change',e=>{if(e.matches){realMotion=false;$('motion').textContent='Play motion';paintFrames()}});
+const banks={'Mixed round':null,'Build atoms':O.build,'Edit ions':O.ions,'Name orbitals':O.naming,'Type configurations':O.write};
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function mixed(){const preferred=[O.build.find(q=>q.z===15),O.ions.find(q=>q.z===26&&q.q===2),O.ions.find(q=>q.z===16&&q.q===0),O.naming.find(q=>q.j===4&&q.n===4)];return [...preferred,...shuffle(O.build.filter(q=>q.z!==15)).slice(0,1),...shuffle(O.ions.filter(q=>![16,26].includes(q.z))).slice(0,3),...shuffle(O.naming.filter(q=>q.j!==4||q.n!==4)).slice(0,2),...shuffle(O.write).slice(0,2)]}
+$('testModes').innerHTML=Object.keys(banks).map((k,i)=>'<button '+(!i?'class="primary" ':'')+'data-pack="'+k+'">'+k+'</button>').join('');
+$('testModes').onclick=e=>{let m=e.target.closest('[data-pack]')?.dataset.pack;if(m)start(banks[m]?shuffle(banks[m]).slice(0,12):mixed())};
+let qs=[], idx=0,missed=[],correct=0,answered=false,mode='add',work=O.blank();
+const current=()=>qs[idx];
+function testMenu(){$('testMenu').hidden=false;$('quiz').hidden=$('summary').hidden=true}
+$('backSets').onclick=$('choose').onclick=testMenu;
+function start(arr){qs=arr;idx=0;missed=[];correct=0;$('quiz').hidden=false;$('testMenu').hidden=$('summary').hidden=true;question()}
+function initial(q){return O.toBoxes(O.counts(q.type==='ion'?q.z:q.prefix||0,q.type==='ion'?q.from:0))}
+function updateTally(){$('tally').textContent=(idx+1)+' / '+qs.length+' · '+correct+' correct · '+missed.length+' to review'}
+function pickMode(v){mode=v;$('toolHint').hidden=v!==null;$('add').setAttribute('aria-pressed',String(v==='add'));$('remove').setAttribute('aria-pressed',String(v==='remove'))}
+function editable(){return ['build','ion'].includes(current().type)}
+function field(id,label,placeholder,extra=''){return '<label for="'+id+'">'+label+'<input id="'+id+'" placeholder="'+placeholder+'" autocomplete="off" '+extra+'></label>'}
+function question(){
+ const q=current();answered=false;$('check').hidden=$('skip').hidden=false;$('next').hidden=$('feedback').hidden=true;$('quizBoxes').innerHTML=$('entry').innerHTML='';$('tools').hidden=!editable();$('toolHint').hidden=true;updateTally();
+ $('kind').textContent={build:'BUILD AN ATOM',ion:'EDIT THE ELECTRON CONFIGURATION',write:'EXAM TRANSFER',name:'READ THE ORBITAL BOXES'}[q.type];
+ if(editable()){
+   work=initial(q);pickMode(q.type==='ion'?null:'add');
+   $('prompt').textContent=q.type==='ion'?'Change '+O.s(q.z,q.from)+' into '+O.s(q.z,q.q)+'.':'Build the ground-state configuration of '+O.names[q.z-1]+'.';
+   $('directions').textContent='Atomic number '+q.z+'. '+(q.type==='build'?'The inner electrons are already placed where applicable. ':'')+'Tap a box with Add or Remove selected. Add pairs with opposite spins automatically.';
+   rows($('quizBoxes'),work,'edit');
+ }else if(q.type==='name'){
+   let a=O.slots.map(()=>0);a[q.j]=q.n;const n=+O.labels[q.j][0];
+   $('prompt').textContent='Identify this subshell in shell '+n+'.';
+   $('directions').textContent='Use the number of boxes and arrows. An empty box is still an orbital.';
+   rows($('quizBoxes'),O.toBoxes(a),'name',q.j);
+   $('entry').innerHTML=field('nameAnswer','Name the subshell (letter or full label)','')+field('notation','Write the subshell configuration','')+field('unpaired','Number of unpaired electrons','', 'inputmode="numeric"');
+ }else{
+   $('prompt').textContent='Write the ground-state configuration of '+O.s(q.z,q.q)+'.';
+   $('directions').textContent='Atomic number '+q.z+'. Use full or noble-gas notation. Plain digits are fine (e.g. 1s2 2s2).';
+   $('entry').innerHTML=field('written','Electronic configuration','Type your answer','spellcheck="false"');
+ }
+ $('prompt').tabIndex=-1;$('prompt').focus({preventScroll:true});window.scrollTo(0,0)
+}
+$('add').onclick=()=>pickMode('add');$('remove').onclick=()=>pickMode('remove');
+$('reset').onclick=()=>{if(!answered){work=initial(current());rows($('quizBoxes'),work,'edit')}};
+$('quizBoxes').onclick=e=>{
+ const t=e.target.closest('[data-j]');if(!t||answered||!editable()||mode===null)return;let j=+t.dataset.j,i=+t.dataset.i,s=work[j][i],gone=s.slice(-1);
+ if(mode==='add'&&s.length<2)work[j][i]=s+(s?'↓':'↑');else if(mode==='remove'&&s)work[j][i]=s.slice(0,-1);else return;
+ const wrapper=document.createElement('div');wrapper.innerHTML=boxMarkup(work,'edit',j,i,{j,i,add:mode==='add',gone});const active=wrapper.firstElementChild;t.replaceWith(active);active.focus({preventScroll:true});
+};
+function check(skip=false){
+ if(answered)return;const q=current();let good=false,comparison=null,lines=[],target=q.type!=='name'?O.counts(q.z,q.q):null;
+ if(editable()){
+   const a=O.assess(work,target);good=a.rightSpin;
+   if(!skip){lines.push(a.rightCount?'Electron count: correct.':'Electron count: you placed '+O.sum(O.totals(work))+'; the target has '+O.sum(target)+'.');
+   if(!a.rightSub){lines.push('Orbital arrangement: check which subshells should hold those electrons.');
+      if(q.type==='ion'&&q.z>=21&&q.z<=30&&q.q>q.from)lines.push('For this transition-metal cation, remove any 4s electrons before removing 3d electrons.');
+      else if(q.type==='ion'&&q.q<q.from&&q.q===0&&q.z>=21&&q.z<=30)lines.push('Work towards the neutral ground state, not simply the first vacant box.');
+      else if(q.z===24||q.z===29)lines.push('This neutral atom is an exception to the simple filling pattern.');
+   }else if(!a.rightSpin){lines.push('Right subshells, but occupy each equal-energy orbital singly before pairing.')}
+   else lines.push('Orbital arrangement: correct.')}
+   lines.push('Target configuration: '+O.full(target)+'.');
+   if(!good){
+     if(!skip)lines=lines.filter(line=>!line.startsWith('Target configuration:'));
+     comparison=document.createElement('details');comparison.className='guided-step';
+     const title=document.createElement('summary');title.textContent='Show correct diagram';
+     const notation=document.createElement('p');notation.textContent=O.full(target);
+     const ref=document.createElement('div');ref.setAttribute('aria-label','Correct diagram');
+     comparison.append(title,notation,ref);rows(ref,O.toBoxes(target),'static')
+   }
+ }else if(q.type==='name'){
+   const name=O.labels[q.j],notation=name+O.sup(q.n),u=Math.min(q.n,2*O.slots[q.j]-q.n),v=$('notation').value.trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).replace(/[\s^{}]/g,'').toLowerCase();
+   const a=[name,name[1]].includes($('nameAnswer').value.trim().toLowerCase()),b=v===name+q.n,c=$('unpaired').value.trim()===String(u);good=a&&b&&c;
+   lines.push('Subshell: '+name+(a?' ✓':'. '+O.slots[q.j]+' boxes represent its orbitals.'),'Configuration: '+notation+(b?' ✓':'. The superscript counts electrons in the whole subshell.'),'Unpaired: '+u+(c?' ✓':'. Count only the boxes that contain one electron.'));
+ }else{
+   good=O.eq(O.parse($('written').value),target);lines.push('Full: '+O.full(target)+'.');if(O.short(target)!==O.full(target))lines.push('Shorthand: '+O.short(target)+'.');
+ }
+ answered=true;if(good&&!skip)correct++;else missed.push(q);updateTally();
+ $('feedback').className=good&&!skip?'good':'';$('feedback').replaceChildren();
+ const heading=document.createElement('strong');heading.textContent=skip?'Solution':good?'Correct':'Not quite';$('feedback').append(heading);
+ for(const line of lines){const el=document.createElement('p');el.textContent=line;$('feedback').append(el)}
+ if(comparison)$('feedback').append(comparison);
+ $('feedback').hidden=false;$('check').hidden=$('skip').hidden=true;$('next').hidden=false;
+ [...$('entry').querySelectorAll('input'),...$('quizBoxes').querySelectorAll('button'),...$('tools').querySelectorAll('button')].forEach(x=>x.disabled=true);
+ $('toolHint').hidden=true;
+ $('next').textContent=idx===qs.length-1?'See results':'Next question';$('feedback').tabIndex=-1;$('feedback').focus({preventScroll:true});$('feedback').scrollIntoView({block:'nearest'})
+}
+$('check').onclick=()=>check();$('skip').onclick=()=>check(true);$('entry').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
+$('next').onclick=()=>{idx++;if(idx<qs.length){$('tools').querySelectorAll('button').forEach(x=>x.disabled=false);question()}else{$('quiz').hidden=true;$('summary').hidden=false;$('result').textContent=correct+' of '+qs.length+' correct. '+(missed.length?missed.length+' to review.':'All clear.');$('retry').hidden=!missed.length;window.scrollTo(0,0)}};
+$('retry').onclick=()=>start(missed.slice());
+const baseStart=start;start=function(arr){$('tools').querySelectorAll('button').forEach(x=>x.disabled=false);baseStart(arr)};
+let guideStep=0, guideBoxes=['','',''], guideHistory=[];
+const guideLabels=['Read the shell','Fill the orbital boxes','Write the notation','Try it on your own'];
+const guidePrompt=[
+ 'How are sulfur’s six outer electrons split?',
+ 'Place four electrons in the 3p boxes.',
+ 'Write sulfur’s shell 3 configuration.',
+ 'Write chlorine’s shell 3 configuration.'
+];
+$('goGuide').onclick=$('guideFromTest').onclick=()=>route('guide');
+function paintGuide(focus=false){
+ const g=$('guideCard'), n=guideStep;
+ if(n===4){
+   g.innerHTML='<h2 tabindex="-1" id="guidePrompt">Bridge complete</h2><p>In a configuration, the leading number names the shell. The letter names the subshell. The superscript counts electrons across its boxes.</p><div class="buttons"><button class="primary" id="guidePractice">Practise ions</button><button id="guideReplay">Start again</button></div>';
+   $('guidePractice').onclick=()=>{route('test');start([O.ions.find(q=>q.z===16&&q.q===-2),O.ions.find(q=>q.z===26&&q.q===2),O.write.find(q=>q.z===26&&q.q===2)])};
+   $('guideReplay').onclick=()=>route('guide');
+ }else{
+   let body='';
+   if(n===0)body='<p>Sulfur has 16 electrons. Read the shell totals below. In shell 3, 3s fills before 3p.</p><div class="guide-shells" aria-label="Shell 1: 2; shell 2: 8; shell 3: 6 electrons"><span>Shell 1 <b>2 e⁻</b></span><span>Shell 2 <b>8 e⁻</b></span><span class="current">Shell 3 <b>6 e⁻</b></span></div><div class="guide-choices">'+['3s: 2, 3p: 4','3s: 0, 3p: 6','3s: 4, 3p: 2'].map((s,i)=>'<button type="button" data-split="'+i+'">'+s+'</button>').join('')+'</div>';
+   if(n===1){guideBoxes=['','',''];guideHistory=[];body='<p>3s already holds two electrons. Tap the 3p boxes to place the remaining four. Each box can hold at most two.</p><div id="guideOrbitals"></div><p id="guideCount"></p><div class="buttons"><button class="primary" id="guideCheck">Check boxes</button><button id="guideUndo">Undo last electron</button></div>';}
+   if(n===2)body='<p>Count the arrows in each subshell. Enter the configuration for shell 3 only.</p><div id="guideNotationBoxes"></div>'+guideFields(false);
+   if(n===3)body='<p>Chlorine has atomic number 17. Work it out without the model. You may sketch the boxes on paper first.</p>'+guideFields(true);
+   g.innerHTML='<p class="tag">'+(n+1)+' / 4 · '+guideLabels[n]+'</p><h2 tabindex="-1" id="guidePrompt">'+guidePrompt[n]+'</h2>'+body+'<div class="guide-feedback" id="guideFeedback" role="status" hidden></div><div class="buttons"><button class="primary" id="guideNext" hidden>'+(n===3?'Finish':'Continue')+'</button></div>';
+   $('guideNext').onclick=()=>{guideStep++;paintGuide(true)};
+   if(n===0)g.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>guideFeedback(b.dataset.split==='0',b.dataset.split==='0'?'Correct. Two electrons fill 3s; four remain for 3p.':'3s contains just one orbital, so it holds at most two electrons. Fill it first.'));
+   if(n===1){
+     writeGuideBoxes();$('guideOrbitals').onclick=e=>{const tile=e.target.closest('[data-i]');if(!tile||guideHistory.length===4||!$('guideNext').hidden)return;const i=+tile.dataset.i;if(guideBoxes[i].length===2)return;guideBoxes[i]+=guideBoxes[i]?'↓':'↑';guideHistory.push(i);writeGuideBoxes(i)};
+     $('guideUndo').onclick=()=>{if(guideHistory.length){const i=guideHistory.pop();guideBoxes[i]=guideBoxes[i].slice(0,-1);writeGuideBoxes()}};
+     $('guideCheck').onclick=()=>{const full=guideHistory.length===4, good=full&&guideBoxes.every(Boolean);guideFeedback(good,good?'Correct. One pair and two singles: each 3p orbital gets one electron before any pairing.':full?'You placed all four, but left an orbital empty. Undo the last placement if needed and fill each orbital singly before pairing.':'Place all four 3p electrons before checking.');};
+   }
+   if(n===2||n===3){
+     if(n===2){const b=O.toBoxes(O.counts(16));b[4]=guideBoxes.slice();rows($('guideNotationBoxes'),b,'static',[3,4])}
+     $('guideForm').onsubmit=e=>{e.preventDefault();const target=O.counts(n===2?16:17).map((v,j)=>O.labels[j][0]==='3'?v:0), p=O.parse($('guideWritten').value);const notation=O.eq(p,target),singles=n===2||$('guideUnpaired').value.trim()==='1';
+     if(notation&&singles)guideFeedback(true,n===2?'Correct: 3s² 3p⁴. The superscripts add to six.':'Correct: 3s² 3p⁵. Three p orbitals hold two pairs and one single electron.');
+     else guideFeedback(false,!notation?(n===3?'Check that you entered only shell 3. The first two shells account for 10 electrons.':'Use the labels on the two rows and count the arrows in each. Enter only shell 3.'):'Configuration is right. Sketch the three p boxes, then count just the boxes with a single arrow.');};
+   }
+ }
+ if(focus){$('guidePrompt').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function guideFields(transfer){return '<form id="guideForm">'+field('guideWritten','Shell 3 configuration','Use plain digits or superscripts','spellcheck="false" required')+(transfer?field('guideUnpaired','Number of unpaired electrons','', 'inputmode="numeric" required'):'')+'<button class="primary">Check answer</button></form>'}
+function writeGuideBoxes(focus=null){
+ const b=O.toBoxes(O.counts(16));b[4]=guideBoxes.slice();rows($('guideOrbitals'),b,'edit',4,focus===null?null:{j:4,i:focus,add:true});$('guideCount').textContent=guideHistory.length+' of 4 placed';$('guideUndo').disabled=!guideHistory.length;$('guideFeedback').hidden=true;if(focus!==null)$('guideOrbitals').querySelector('[data-i="'+focus+'"]')?.focus({preventScroll:true});
+}
+function guideFeedback(ok,message){
+ const f=$('guideFeedback');f.textContent=message;f.classList.toggle('good',ok);f.hidden=false;$('guideNext').hidden=!ok;
+ if(ok){$('guideCard').querySelectorAll('button:not(#guideNext),input').forEach(x=>x.disabled=true);$('guideNext').focus({preventScroll:true});}
+ f.scrollIntoView({block:'nearest'});
+}
+paintFrames();const oldRoute=route;route=function(id){oldRoute(id);paintFrames()};
+
+</script></body></html>
