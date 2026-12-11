@@ -179,15 +179,18 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
  <div class="spring-setting material-row" id="springSetting" hidden><label for="stiffness">Spring stiffness</label><output id="stiffnessValue" for="stiffness"></output><input id="stiffness" type="range" min="1" max="100" step="1" value="25"><span>Soft</span><span>Stiff</span></div><div class="gravity-controls"><label class="check"><input id="gravityOn" type="checkbox" checked> Gravity</label><div class="field-strength"><div><label for="gravity">Field strength, <i>g</i></label><output id="fieldValue" for="gravity">9.8 N/kg</output></div><input id="gravity" type="range" min="0" max="20" value="9.8" step="0.1"></div></div>
  <div class="material-row air-setting"><label for="airDrag">Air resistance</label><output id="airDragValue" for="airDrag">Off</output><input id="airDrag" type="range" min="0" max="1" step="0.01" value="0" aria-describedby="airDragHint"><small id="airDragHint">Drag opposes motion. Its strength increases with speed squared.</small></div>
  <details id="material" hidden><summary>Material settings</summary>
+ <div id="mechanicalMaterial">
  <label class="check fixed"><input type="checkbox" id="pin"> Fixed in place</label>
  <p class="hint" id="materialHint">Set the selected object’s properties.</p>
- 
  <div class="material-row"><label for="friction">Friction</label><output id="frictionValue" for="friction"></output><input id="friction" type="range" min="0" max="1" step="0.01"></div>
  <div class="material-row"><label for="restitution">Restitution (bounce)</label><output id="restitutionValue" for="restitution"></output><input id="restitution" type="range" min="0" max="1" step="0.01"></div>
+ </div>
+ <div class="material-row"><label for="charge">Electric charge</label><output id="chargeValue" for="charge">0 μC</output><input id="charge" type="range" min="-50" max="50" step="1" value="0" aria-describedby="chargeHelp"></div>
+ <p id="chargeHelp" class="hint">Like charges repel; unlike charges attract. Charges are modelled at object centres. Below 0.20 m the interaction is softened, and the force per pair is capped at 30 N for stability.</p>
  </details>
 </section>
 <p class="prompt" id="prompt">Try this: rotate the ramp. How does its angle change where the ball lands?</p>
-<footer>Prototype · Rigid bodies · No air resistance</footer></div>
+<footer>Prototype · Rigid-body simulation</footer></div>
 <noscript>This simulator needs JavaScript.</noscript>
 </main><script>/*
 The MIT License (MIT)
@@ -410,7 +413,7 @@ let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null, pinch=nul
 const pinchPointers=new Set();
 let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMeasure=true;
 let watchOpen=false, watchOn=false, watchTime=0;
-let traces=[],traceTicks=0,traceStarts=[], tracePanelOpen=false, velocityHistory=[], accelerations=[],airForces=new Map();
+let traces=[],traceTicks=0,traceStarts=[], tracePanelOpen=false, velocityHistory=[], accelerations=[],airForces=new Map(),electricForces=new Map();
 let solvingContacts=null, normalSamples=new Map(), contactForces=new Map();
 const normalInk='#18589b', frictionInk='#7b286f';
 // Matter applies contact impulses by adjusting positionPrev. Measure both the normal
@@ -481,7 +484,7 @@ const velocityFactor=1000/(dt*100), vectorModes={
 let vectorMode='off';try{const mode=localStorage.getItem(storage+':vectors');if(Object.hasOwn(vectorModes,mode))vectorMode=mode}catch{}
 function vectorUI(){
  $('vectors').value=vectorMode;const l=$('vectorLegend');l.hidden=vectorMode==='off';
- if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+'. Double tip = capped.'+build;l.dataset.mode=vectorMode}
+ if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+(vectorMode==='forces'&&parts.some(chargeOf)?' · pink Fₑ: electric force':'')+'. Double tip = capped.'+build;l.dataset.mode=vectorMode}
 }
 const instrumentNames=['ruler','protractor'];
 const metre=100;
@@ -643,11 +646,17 @@ function applyMotor(j){
  const torque=clamp((target-current)*rel*.27/(dt*dt),-limit,limit);
  b.torque+=torque;if(a&&!a.isStatic)a.torque-=torque;
 }
+const chargeOf=p=>clamp(Number(p?.charge)||0,-50,50);
+const chargeText=q=>(q>0?'+'+q:q<0?'−'+Math.abs(q):'0')+' μC';
 const material=p=>({...defaults[p.kind],...p});
 function syncMaterial(){
- const p=parts[selected], panel=$('material');panel.hidden=!edit||!p||p.kind==='fixture';
+ const p=parts[selected], panel=$('material');panel.hidden=!edit||!p;
  $('massSetting').hidden=!edit||!p||material(p).fixed;
- if(!p||!edit||p.kind==='fixture'){panel.open=false;return}
+ if(!p||!edit){panel.open=false;return}
+ const q=chargeOf(p);
+ $('charge').value=q;$('chargeValue').textContent=chargeText(q);
+ $('charge').setAttribute('aria-valuetext',(q>0?'positive '+q:q<0?'negative '+Math.abs(q):'zero')+' microcoulombs');
+ $('mechanicalMaterial').hidden=p.kind==='fixture';
  const values=material(p);
  $('pin').checked=values.fixed;
  $('materialHint').textContent=values.fixed?'Unpin this object to adjust its mass. Friction and bounce still affect contacts.':'Set the selected object’s properties.';
@@ -705,7 +714,7 @@ function rebuild(){
  }
  if(linked.size)axlePairs.set(engine.detector,linked);
  Composite.add(engine.world,joints);time=0;accum=0;traceTicks=0;
- velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();airForces=new Map();
+ velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();airForces=new Map();electricForces=new Map();
  traceStarts=bodies.map(()=>0);
  traces=bodies.map((b,i)=>!b.isStatic&&parts[i].trace?[{x:b.position.x,y:b.position.y,t:time}]:[]);
 }
@@ -784,7 +793,7 @@ function chooseConnection(value){
 function syncSelectionBar(p){
  const panel=$('inspectBar'), label=$('inspectName');
  const joint=joints[activeJoint], name=p?(shape(p).ellipse?'Ellipse':spec[p.kind].name):joint?(joint.label==='Rope'?'String':joint.label==='Pivot'?(joint.bodyA?'Object-to-object pivot':'Background pivot'):joint.label):'';
- const detail=p?(material(p).fixed?' · fixed':' · '+material(p).mass.toFixed(1)+' kg'):'';
+ const detail=p?(material(p).fixed?' · fixed':' · '+material(p).mass.toFixed(1)+' kg')+(chargeOf(p)?' · '+chargeText(chargeOf(p)):''):'';
  const value=name?name+' selected'+detail:'';
  panel.hidden=!name;$('inspectEdit').hidden=!name||edit||running;
  if(label.textContent!==value)label.textContent=value;
@@ -881,6 +890,16 @@ function paintBody(body,p,i){
    ctx.fillStyle='#153a3a';ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.fillText(material(p).mass+' kg',0,4);
  }
  ctx.restore();
+}
+function paintCharge(b,p){
+ const q=chargeOf(p);if(!q)return;
+ const text=q>0?'+':'−',ink=q>0?'#a22b32':'#18589b';
+ const x=clamp(b.bounds.max.x+8,10,W-10);
+ const y=clamp(b.bounds.min.y-7,10,FLOOR-10);
+ ctx.save();ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);
+ ctx.fillStyle='#fffdfa';ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle=ink;ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(text,x,y+.5);ctx.restore();
 }
 function dot(p){
  ctx.beginPath();ctx.fillStyle='#f5dd9c';ctx.strokeStyle='#423b20';ctx.lineWidth=1.75;ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();ctx.stroke();
@@ -1022,6 +1041,11 @@ function paintVectors(){
        const speed=Math.hypot(d.x,d.y),shift=speed?9/speed:0;
        arrow({x:b.position.x-d.y*shift,y:b.position.y+d.x*shift},d.x,d.y,{...m,ink:'#267035'},true,'D');
       }
+      const e=electricForces.get(b);
+      if(e){
+       const n=Math.hypot(e.x,e.y),offset=n?10/n:0;
+       arrow({x:b.position.x+e.y*offset,y:b.position.y-e.x*offset},e.x,e.y,{...m,ink:'#a72865'},true,'Fₑ');
+      }
       for(const n of contactForces.get(b)||[]){
        arrow(n.point,n.x,n.y,{...m,ink:normalInk},false,'N');
        arrow(n.point,n.fx,n.fy,{...m,ink:frictionInk},false,'f');
@@ -1091,6 +1115,7 @@ function draw(){
      ctx.fillStyle='#fff8e6';ctx.fill();ctx.strokeStyle='#804d25';ctx.lineWidth=1.5;ctx.stroke();
    }
  });
+ parts.forEach((p,i)=>paintCharge(bodies[i],p));
  paintVectors();joints.forEach((j,i)=>{if(j.label!=='Hanger')markerFor(j,i);if(j.label==='Spring'||j.label==='Rope')dot(Constraint.pointBWorld(j))});
  if(jointStart){const b=bodies[jointStart.i],p=jointStart;if(b){const c=Math.cos(b.angle),s=Math.sin(b.angle);dot({x:b.position.x+c*p.x-s*p.y,y:b.position.y+s*p.x+c*p.y})}}
  if(drag?.kind){
@@ -1114,6 +1139,31 @@ function applyAirDrag(){
    Body.applyForce(b,b.position,{x:x*metre/1e6,y:y*metre/1e6});
  }
 }
+function coulombPair(a,b,qa,qb){
+ // Positions are metres here, charges are in microcoulombs.
+ const dx=b.x-a.x,dy=b.y-a.y,r=Math.hypot(dx,dy);
+ if(!qa||!qb||r<1e-12)return {x:0,y:0};
+ const softerR=Math.max(.20,r);
+ const magnitude=Math.min(30,8.9875517923e-3*Math.abs(qa*qb)*r/softerR**3);
+ const factor=-Math.sign(qa*qb)*magnitude/r;
+ return {x:dx*factor,y:dy*factor};
+}
+function applyElectricForces(){
+ electricForces.clear();
+ const charged=parts.map((p,i)=>({b:bodies[i],q:chargeOf(p)})).filter(p=>p.q);
+ if(charged.length<2)return;
+ const add=(b,x,y)=>{
+  const prev=electricForces.get(b)||{x:0,y:0};
+  electricForces.set(b,{x:prev.x+x,y:prev.y+y});
+ };
+ for(let i=0;i<charged.length;i++)for(let j=i+1;j<charged.length;j++){
+  const {b:a,q:qa}=charged[i],{b,q:qb}=charged[j];
+  if(a.isStatic&&b.isStatic)continue;
+  const f=coulombPair({x:a.position.x/metre,y:a.position.y/metre},{x:b.position.x/metre,y:b.position.y/metre},qa,qb);
+  add(a,f.x,f.y);add(b,-f.x,-f.y);
+ }
+ for(const [b,{x,y}] of electricForces)if(!b.isStatic)Body.applyForce(b,b.position,{x:x*metre/1e6,y:y*metre/1e6});
+}
 function tick(){
  for(const j of joints)if(j.label==='Rope'){
    const a=Constraint.pointAWorld(j),b=Constraint.pointBWorld(j);
@@ -1121,7 +1171,7 @@ function tick(){
    j.stiffness=taut?.95:0;j.damping=taut?.025:0;
  }
  for(const j of joints){if(j.label==='Pivot')applyMotor(j);else if(j.hooke)applyHooke(j);}
- applyAirDrag();
+ applyAirDrag();applyElectricForces();
  solvingContacts=new Map();
  try{Engine.update(engine,dt);updateNormalForces();}finally{solvingContacts=null;}
  bodies.forEach((b,i)=>{
@@ -1585,6 +1635,7 @@ trackSlider('traceInterval',v=>{data().traceInterval=v;store();});
 trackSlider('airDrag',v=>{data().airDrag=v;if(!v)airForces.clear();store()});
 trackSlider('jointLength',v=>{const l=adjustableLength();if(l){l.length=v*100;joints[activeJoint].length=l.length;store();}});
 trackSlider('stiffness',v=>{const l=springLink();if(l){l.stiffness=v;if(!l.hooke)joints[activeJoint].stiffness=springK(v);store()}});
+trackSlider('charge',v=>{if(edit&&parts[selected]){parts[selected].charge=clamp(v,-50,50);store();}});
 for(const key of attributes)trackSlider(key,v=>{if(edit&&parts[selected]){parts[selected][key]=v;data().parts=parts;store();rebuild()}});
 instrumentNames.forEach(id=>$(id).onclick=()=>chooseMeasurement(id));
 $('measureClear').onclick=()=>{measurePoints=[];measureCursor=null;refreshMeasure();draw()};

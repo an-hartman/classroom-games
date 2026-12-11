@@ -185,9 +185,9 @@ const D=Math.PI/180;
 const emitterBox={back:-29,front:25,halfHeight:16};
 function makePart(kind,x,y){
  const glass=kind==='prism'?'nf2':'bk7';
- return {kind,x,y,angle:0,nm:540,f:kind==='thin concave'?-100:100,a:62,r:-150,mf:85,glass,n:Optics.glassIndex(glass,1.52,0,550),disp:.0042,r1:140,r2:-140,th:42,R:75};
+ return {kind,x,y,angle:0,size:100,nm:540,f:kind==='thin concave'?-100:100,a:62,r:-150,mf:85,glass,n:Optics.glassIndex(glass,1.52,0,550),disp:.0042,r1:140,r2:-140,th:42,R:75};
 }
-let parts=[],selected=-1,placing=false,dragPart=null,buildView=null;
+let parts=[],selected=-1,placing=false,dragPart=null,buildView=null,buildGesture=null;const buildPointers=new Map();
 function resetBuilder(scene='lens'){
  if(scene==='prism'){
   const source=makePart('white',-265,-73);source.angle=19;
@@ -203,10 +203,67 @@ function resetBuilder(scene='lens'){
   parts=[...[-52,0,52].map(y=>makePart('laser',-230,y)),mirror];
  }else if(scene==='empty')parts=[];
  else parts=[makePart('laser',-245,26),makePart('thin',26,0)];
- selected=parts.length?0:-1;placing=false;dragPart=null;
+ selected=parts.length?0:-1;placing=false;clearBuildGesture();
 }
 resetBuilder();
-function prismPoints(part){return part.kind==='block'?[[-42,-66],[42,-66],[42,66],[-42,66]]:[[-70,-48],[70,-48],[0,-48+70*Math.sqrt(3)]];}
+const partScale=p=>(p.size??100)/100;
+function prismPoints(part){
+ const pts=part.kind==='block'?[[-42,-66],[42,-66],[42,66],[-42,66]]:[[-70,-48],[70,-48],[0,-48+70*Math.sqrt(3)]];
+ return pts.map(([x,y])=>[x*partScale(part),y*partScale(part)]);
+}
+function emitterDimensions(p){const k=partScale(p);return {back:emitterBox.back*k,front:emitterBox.front*k,halfHeight:emitterBox.halfHeight*k};}
+function dimensions(p){
+ if(isSource(p)||['prism','block'].includes(p.kind))return [['size',45,220]];
+ if(p.kind==='semi')return [['R',36,130]];
+ if(p.kind==='sphere')return [['a',12,115],['r1',0,500],['r2',0,500],['th',8,150]];
+ if(p.kind==='curved mirror')return [['a',12,115],['r',0,500]];
+ if(p.kind==='parabolic mirror')return [['a',12,115],['mf',25,330]];
+ if(Optics.isThin(p.kind))return [['a',12,115],['f',5,330]];
+ return [['a',12,115]];
+}
+function scaleFromPart(start,wanted){
+ const ranges=dimensions(start);let lo=0,hi=Infinity;
+ for(const [k,min,max] of ranges){
+   const v=Math.abs(start[k]??100);if(!v)continue;
+   lo=Math.max(lo,min/v);hi=Math.min(hi,max/v);
+ }
+ const factor=Math.min(Math.max(1,hi),Math.max(Math.min(1,lo),wanted));
+ return Object.fromEntries(ranges.map(([k])=>[k,(start[k]??100)*factor]));
+}
+const hasCurvature=p=>!!p&&(Optics.isThin(p.kind)||['sphere','curved mirror','parabolic mirror'].includes(p.kind));
+function curvatureKeys(p){
+ if(Optics.isThin(p.kind))return ['f'];
+ if(p.kind==='sphere')return ['r1','r2'];
+ if(p.kind==='parabolic mirror')return ['mf'];
+ if(p.kind==='curved mirror')return ['r'];
+ return [];
+}
+function bendFromPart(start,pull){
+ const keep=(v,l,h)=>Math.max(l,Math.min(h,v));
+ const factor=Math.exp(-pull/80);
+ if(Optics.isThin(start.kind))return {f:Math.sign(start.f)*keep(Math.abs(start.f)*factor,5,330)};
+ if(start.kind==='parabolic mirror')return {mf:keep(start.mf*factor,25,330)};
+ if(start.kind==='curved mirror'){
+  if(!start.r&&Math.abs(pull)<1e-6)return {r:0};
+  return {r:(Math.sign(start.r)||-Math.sign(pull))*keep((Math.abs(start.r)||500)*(start.r?factor:Math.exp(-Math.abs(pull)/80)),start.a+1,500)};
+ }
+ if(start.kind!=='sphere')return {};
+ const make=ratio=>{
+  const radius=(r,sign)=>r?Math.sign(r)*keep(Math.abs(r)*ratio,start.a+1,500):sign*keep(500*ratio,start.a+1,500);
+  const flat=!start.r1&&!start.r2;
+  if(flat&&Math.abs(pull)<1e-6)return {r1:0,r2:0};
+  return {r1:!flat&&!start.r1?0:radius(start.r1,Math.sign(pull)),r2:!flat&&!start.r2?0:radius(start.r2,-Math.sign(pull))};
+ };
+ const change=start.r1||start.r2?factor:Math.exp(-Math.abs(pull)/80),target=make(change);
+ if(!geometryIssue({...start,...target})||geometryIssue(start))return target;
+ let lo=0,hi=1;
+ for(let i=0;i<18;i++){
+  const mid=(lo+hi)/2,r=make(1+(change-1)*mid);
+  if(geometryIssue({...start,...r}))hi=mid;else lo=mid;
+ }
+ return lo>1e-5?make(1+(change-1)*lo):{r1:start.r1,r2:start.r2};
+}
+function clearBuildGesture(){dragPart=null;buildGesture=null;buildPointers.clear();}
 function isGlass(p){return ['sphere','prism','block','semi'].includes(p.kind);}
 function geometryIssue(p){
  if(p.kind==='sphere')return Optics.lensIssue(p);
@@ -217,7 +274,7 @@ function geometryIssue(p){
 function isSource(p){return p.kind==='laser'||p.kind==='white';}
 function localOf(v,p){return Optics.rot([v[0]-p.x,v[1]-p.y],-p.angle*D);}
 function toWorld(v,p){const [x,y]=Optics.rot(v,p.angle*D);return [x+p.x,y+p.y];}
-function emitterOrigin(p){return toWorld([emitterBox.front,0],p);}
+function emitterOrigin(p){return toWorld([emitterDimensions(p).front,0],p);}
 function insidePart(q,p){
  const [x,y]=localOf(q,p);
  if(p.kind==='semi')return x<0&&x*x+y*y<p.R*p.R;
@@ -278,7 +335,7 @@ function traceSetup(origin,d,nm,items){
  }
  return {line,pathEvents,escaped:line.length===pathEvents.length+2};
 }
-if(typeof module!=='undefined')module.exports={makePart,traceSetup,partHit,toWorld,emitterOrigin,emitterBox};
+if(typeof module!=='undefined')module.exports={makePart,traceSetup,partHit,toWorld,emitterOrigin,emitterBox,scaleFromPart,bendFromPart,geometryIssue,prismPoints};
 function handleMark(x,y,col,label){
  G.beginPath();G.arc(x,y,7,0,2*Math.PI);G.fillStyle='#102439';G.fill();G.strokeStyle=col;G.lineWidth=2;G.stroke();
  if(label){G.font='12px Arial';G.fillStyle=col;const lx=x+11+G.measureText(label).width<C.clientWidth-5?x+11:x-11-G.measureText(label).width;G.fillText(label,lx,y+4);}
@@ -289,7 +346,7 @@ function builderSetup(){
  $('heading').textContent='Build a setup';
  $('sub').classList.add('build-caption');
  const sub=$('sub');
- sub.textContent=placing?(['laser','white'].includes($('buildChoice')?.value)?'Tap to place, or drag from the source to aim it.':'Tap the grid to place the component.'):'Drag a component to move it. Use its amber handle to turn it.';
+ sub.textContent=placing?(['laser','white'].includes($('buildChoice')?.value)?'Tap to place, or drag from the source to aim it.':'Tap the grid to place the component.'):(hasCurvature(parts[selected])?'Drag to move; pinch to resize. Move the amber dot around to turn, or pull it in or out to change curvature.':'Drag to move; pinch to resize. Move the amber dot around to turn.');
  if(!$('sceneLoad').onclick)$('sceneLoad').onclick=()=>{resetBuilder($('sceneChoice').value);builderSetup();draw();};
  if(!tools.children.length){
   const choices=document.createElement('select');choices.id='buildChoice';choices.setAttribute('aria-label','Component to place');
@@ -307,18 +364,19 @@ function builderSetup(){
  control(p,'x','Horizontal position',-303,303,1,'mm');
  control(p,'y','Vertical position',-200,200,1,'mm');
  control(p,'angle',isSource(p)?'Beam direction':'Rotation',-180,180,1,'°');
+ if(isSource(p)||['prism','block'].includes(p.kind))control(p,'size','Size',45,220,1,'%');
  if(isSource(p)){
   select({beamKind:p.kind},'beamKind','Light source',[['laser','Monochromatic laser'],['white','White light']]);
   if(p.kind==='laser')control(p,'nm','Wavelength',400,700,1,'nm');
  }
- if(Optics.isThin(p.kind))control(p,'f','Focal length',5,250,5,'mm',p.kind==='thin concave'?-1:0);
- if(p.kind==='sphere'||Optics.isThin(p.kind)||p.kind.includes('mirror'))control(p,'a','Aperture radius',12,85,1,'mm');
- if(p.kind==='curved mirror')control(p,'r','Radius (− concave, + convex)',-300,300,5,'mm');
- if(p.kind==='parabolic mirror')control(p,'mf','Focal length (shorter = deeper curve)',25,250,1,'mm');
+ if(Optics.isThin(p.kind))control(p,'f','Focal length',5,330,1,'mm',p.kind==='thin concave'?-1:0);
+ if(p.kind==='sphere'||Optics.isThin(p.kind)||p.kind.includes('mirror'))control(p,'a','Aperture radius',12,115,1,'mm');
+ if(p.kind==='curved mirror')control(p,'r','Radius (− concave, + convex)',-500,500,1,'mm');
+ if(p.kind==='parabolic mirror')control(p,'mf','Focal length (shorter = deeper curve)',25,330,1,'mm');
  if(p.kind==='sphere'){
-  control(p,'r1','Front signed radius (0 = plane)',-300,300,5,'mm');control(p,'r2','Back signed radius (0 = plane)',-300,300,5,'mm');control(p,'th','Centre thickness',8,110,1,'mm');
+  control(p,'r1','Front signed radius (0 = plane)',-500,500,1,'mm');control(p,'r2','Back signed radius (0 = plane)',-500,500,1,'mm');control(p,'th','Centre thickness',8,150,1,'mm');
  }
- if(p.kind==='semi')control(p,'R','Block radius',36,94,1,'mm');
+ if(p.kind==='semi')control(p,'R','Block radius',36,130,1,'mm');
  if(parts.length>1){
   const source=document.createElement('label'),options=document.createElement('select');
   source.append('Select component',options);parts.forEach((item,i)=>{
@@ -370,12 +428,12 @@ function drawBuilder(W,H){
   if(white&&paths.every(v=>v.escaped&&v.pathEvents.length===2&&v.pathEvents.every(k=>k==='prism')))outputPaths=paths.map(v=>({...v,hits:v.pathEvents}));
  }
  for(const p of parts.filter(isSource)){
-  const {back,front,halfHeight:h}=emitterBox;
+  const {back,front,halfHeight:h}=emitterDimensions(p), k=partScale(p);
   const mark=(coords,fill,stroke,width)=>path(coords.map(v=>toWorld(v,p)),fill,stroke,width);
   mark([[back,-h],[front,-h],[front,h],[back,h]],'#243c52','#abc3d9',1.6);
-  mark([[back+5,h-4],[front-8,h-4]],null,'#698398',1);
-  mark([[front-9,-h],[front-9,h]],null,'#8aa6ba',1.15);
-  mark([[front,-5.5],[front,5.5]],null,p.kind==='white'?'#fff6d9':color(p.nm),2.7);
+  mark([[back+5*k,h-4*k],[front-8*k,h-4*k]],null,'#698398',1);
+  mark([[front-9*k,-h],[front-9*k,h]],null,'#8aa6ba',1.15);
+  mark([[front,-5.5*k],[front,5.5*k]],null,p.kind==='white'?'#fff6d9':color(p.nm),2.7);
  }
  if(parts[selected]){
   const p=parts[selected],end=toWorld([75,0],p);
@@ -389,7 +447,7 @@ function drawBuilder(W,H){
  }
  $('spectrum').hidden=true;if(outputPaths&&sourceCount===1)showSpectrum(outputPaths,1);
  const issue=parts[selected]&&geometryIssue(parts[selected]);
- $('results').textContent=issue?'Not traced: '+issue:placing?'Tap or click where you want it, or choose Centre.':parts.length?parts.length+' component'+(parts.length===1?'':'s')+' · '+sourceCount+' light source'+(sourceCount===1?'':'s')+'. Amber handle turns the selected component.':'Choose a component, then tap Place.';
+ $('results').textContent=issue?'Not traced: '+issue:placing?'Tap or click where you want it, or choose Centre.':parts.length?parts.length+' component'+(parts.length===1?'':'s')+' · '+sourceCount+' light source'+(sourceCount===1?'':'s')+'. Pinch to resize. Amber dot turns'+(hasCurvature(parts[selected])?' or bends':'')+' the selected component.':'Choose a component, then tap Place.';
 }
 function placePart(x,y){
  if(parts.length>=12)return;
@@ -399,33 +457,88 @@ function placePart(x,y){
 function builderPointer(type,e,[x,y]){
  if(!buildView)return false;
  const {s,W,H}=buildView,wx=(x-W/2)/s,wy=(H/2-y)/s;
- const p=parts[selected],clamp=(v,min,max)=>Math.round(Math.max(min,Math.min(max,v)));
+ const p=parts[selected],id=e.pointerId,touch=e.pointerType==='touch',clamp=(v,min,max)=>Math.round(Math.max(min,Math.min(max,v)));
+ const angle=a=>((a+180)%360+360)%360-180;
+ const gap=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ if(type==='down'&&touch&&buildPointers.size){
+  if(buildPointers.size!==1||buildGesture||!p||buildPointers.has(id))return false;
+  const [first]=buildPointers.values(), size=gap(first,[x,y]);
+  if(size<8)return false;
+  buildPointers.set(id,[x,y]);buildGesture={gap:size,start:{...p},part:p};dragPart=null;
+  return true;
+ }
+ if(touch&&buildPointers.has(id)){
+  if(type==='move'){
+   buildPointers.set(id,[x,y]);
+   if(buildGesture){
+    const g=buildGesture, current=gap(...buildPointers.values());
+    Object.assign(g.part,scaleFromPart(g.start,current/g.gap));
+    dimensions(g.part).forEach(([k])=>syncControl(g.part,k));draw();
+    return true;
+   }
+   if(!dragPart)return true;
+  }else if(type!=='down'){
+   buildPointers.delete(id);
+   if(buildGesture&&type==='cancel'){
+    const g=buildGesture;Object.assign(g.part,g.start);
+    ['angle',...dimensions(g.part).map(([k])=>k)].forEach(k=>syncControl(g.part,k));draw();
+   }
+   if(!buildGesture&&type==='cancel'&&dragPart?.start){
+    Object.assign(p,dragPart.start);['angle',...curvatureKeys(p)].forEach(k=>syncControl(p,k));draw();
+   }
+   buildGesture=null;dragPart=null;return true;
+  }
+ }
  if(type==='down'){
+  if(e.isPrimary===false||dragPart)return false;
+  const track=()=>{if(touch)buildPointers.set(id,[x,y]);};
   if(placing){
-   placePart(clamp(wx,-303,303),clamp(wy,-200,200));
-   if(parts[selected]&&isSource(parts[selected]))dragPart={id:e.pointerId,rotate:true,aimOnPlace:true,origin:[x,y],offset:0};
+   placePart(clamp(wx,-303,303),clamp(wy,-200,200));track();
+   if(parts[selected]&&isSource(parts[selected]))dragPart={id,rotate:true,aimOnPlace:true,origin:[x,y],offset:0};
    builderSetup();draw();return true;
   }
   const end=p?toWorld([75,0],p):null;
   if(end&&Math.hypot(end[0]-wx,end[1]-wy)*s<18){
-   dragPart={id:e.pointerId,rotate:true,offset:p.angle-Math.atan2(wy-p.y,wx-p.x)/D};return true;
+   track();
+   dragPart={id,rotate:true,offset:p.angle-Math.atan2(wy-p.y,wx-p.x)/D};
+   if(hasCurvature(p)){
+    const axis=Optics.rot([1,0],p.angle*D);
+    Object.assign(dragPart,{action:null,start:{...p},axis,down:[wx,wy]});
+   }
+   return true;
   }
   const i=parts.map((q,j)=>{
-   const [lx,ly]=localOf([wx,wy],q);
-   return {j,d:Math.min(Math.hypot(lx,ly)*s,isSource(q)&&lx>=emitterBox.back&&lx<=emitterBox.front&&Math.abs(ly)<=emitterBox.halfHeight?5:Infinity,isGlass(q)&&insidePart([wx,wy],q)?12:Infinity,
+   const [lx,ly]=localOf([wx,wy],q), box=emitterDimensions(q);
+   return {j,d:Math.min(Math.hypot(lx,ly)*s,isSource(q)&&lx>=box.back&&lx<=box.front&&Math.abs(ly)<=box.halfHeight?5:Infinity,isGlass(q)&&insidePart([wx,wy],q)?12:Infinity,
    (Optics.isThin(q.kind)||q.kind.includes('mirror'))&&Math.abs(ly)<q.a?Math.hypot(lx-(q.kind.includes('mirror')&&!geometryIssue(q)?Optics.mirrorX(q,ly):0),ly*.22)*s:Infinity)};
-  }).sort((a,b)=>a.d-b.d)[0];if(!i||i.d>21)return false;
-  selected=i.j;const q=parts[selected];dragPart={id:e.pointerId,dx:wx-q.x,dy:wy-q.y};builderSetup();draw();return true;
+  }).sort((a,b)=>a.d-b.d)[0];
+  if(!i||i.d>21){if(touch&&p){track();return true;}return false;}
+  track();selected=i.j;const q=parts[selected];dragPart={id,dx:wx-q.x,dy:wy-q.y};builderSetup();draw();return true;
  }
- if(!dragPart||e.pointerId!==dragPart.id||!p)return false;
+ if(!dragPart||id!==dragPart.id||!p)return false;
  if(type==='move'){
   if(dragPart.rotate){
    if(dragPart.aimOnPlace&&Math.hypot(x-dragPart.origin[0],y-dragPart.origin[1])<5)return true;
-   const a=Math.atan2(wy-p.y,wx-p.x)/D+dragPart.offset;p.angle=Math.round(((a+180)%360+360)%360-180);syncControl(p,'angle');
+   if(dragPart.start){
+    const d=dragPart,dx=wx-d.down[0],dy=wy-d.down[1];
+    const radial=dx*d.axis[0]+dy*d.axis[1],tangent=-dx*d.axis[1]+dy*d.axis[0];
+    if(!d.action){
+     if(Math.hypot(dx,dy)*s<5)return true;
+     d.action=Math.abs(radial)>1.15*Math.abs(tangent)?'bend':'turn';
+    }
+    if(d.action==='bend'){
+     Object.assign(p,bendFromPart(d.start,radial));
+     curvatureKeys(p).forEach(k=>syncControl(p,k));draw();return true;
+    }
+   }
+   const a=Math.atan2(wy-p.y,wx-p.x)/D+dragPart.offset;p.angle=Math.round(angle(a));syncControl(p,'angle');
   }else{
    p.x=clamp(wx-dragPart.dx,-303,303);p.y=clamp(wy-dragPart.dy,-200,200);syncControl(p,'x');syncControl(p,'y');
   }
- }else dragPart=null;
+ }else{
+  if(type==='cancel'&&dragPart.start){Object.assign(p,dragPart.start);['angle',...curvatureKeys(p)].forEach(k=>syncControl(p,k));}
+  dragPart=null;
+ }
  draw();return true;
 }
 
@@ -781,6 +894,6 @@ const dispatchOptics=(type,e)=>{
  if(handler?.(type,e,xy)){if(type==='down')C.setPointerCapture(e.pointerId);if(e.cancelable)e.preventDefault();}
 };
 for(const [event,type] of [['pointerdown','down'],['pointermove','move'],['pointerup','up'],['pointercancel','cancel'],['lostpointercapture','cancel']])C.addEventListener(event,e=>dispatchOptics(type,e));
-$('buildTab').onclick=()=>{mode='build';setup();};$('rayTab').onclick=()=>{if(mode==='ray')return;mode='ray';if(!$('demoPicker').options.length)loadExperiment('thin');else setup();};$('reset').onclick=()=>{diagramFrame=null;if(mode==='ray'){if(!diagramOnly){loadExperiment(r.kind);return;}r={...rayDefault,...(diagramOnly?{kind:'diagram'}:{})};custom=structuredClone(prisms.trapezoid);}else resetBuilder($('sceneChoice').value);setup();};new ResizeObserver(draw).observe(C);setup();
+$('buildTab').onclick=()=>{mode='build';setup();};$('rayTab').onclick=()=>{if(mode==='ray')return;clearBuildGesture();mode='ray';if(!$('demoPicker').options.length)loadExperiment('thin');else setup();};$('reset').onclick=()=>{diagramFrame=null;if(mode==='ray'){if(!diagramOnly){loadExperiment(r.kind);return;}r={...rayDefault,...(diagramOnly?{kind:'diagram'}:{})};custom=structuredClone(prisms.trapezoid);}else resetBuilder($('sceneChoice').value);setup();};new ResizeObserver(draw).observe(C);setup();
 
 </script></body></html>
