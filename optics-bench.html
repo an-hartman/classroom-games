@@ -1,0 +1,786 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Optics Bench</title><style>
+:root{color-scheme:dark;--text:#eef5fa;--sub:#b3c7d5;--line:#afdaff39;--mint:#83e8da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 10%,#1a4e61,transparent 55%),radial-gradient(ellipse at 80% 80%,#3b3965,transparent 55%),#101d30;color:var(--text);font:15px Arial,sans-serif}main{max-width:1160px;margin:auto;padding:clamp(14px,4vw,44px);min-height:100vh}header,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{color:var(--mint);letter-spacing:.18em;font-size:11px;font-weight:bold}h1{font-size:clamp(30px,6vw,51px);margin:0 0 14px}h2{font-size:19px;margin:0 0 5px}p{margin:0;color:var(--sub);line-height:1.45}.pill{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--sub)}nav{display:flex;gap:8px;margin-bottom:14px}button,select{background:#142a40e0;border:1px solid #78a2be80;border-radius:10px;color:var(--text);padding:10px 12px;min-height:44px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#b8f8eb;color:#133738;border-color:#c9fff6;font-weight:bold}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,285px);gap:12px}article,aside,details{background:#d3ecff17;backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}canvas{display:block;width:100%;height:clamp(245px,43vw,410px);border:1px solid var(--line);border-radius:11px;background:#07121e;margin:12px 0}label{display:block;margin-top:10px}label span{display:flex;justify-content:space-between;gap:8px}label output{color:var(--mint);text-align:right;white-space:nowrap}input[type=range]{width:100%;height:30px;accent-color:var(--mint);cursor:pointer}select{margin-top:6px;width:100%}#results{line-height:1.45;color:var(--sub)}#results b{color:var(--text)}details{margin-top:12px;color:var(--sub)}summary{cursor:pointer;color:var(--text)}#notes{margin-top:8px;line-height:1.5}@media(max-width:690px){.layout{grid-template-columns:1fr}.title{align-items:flex-start}button{font-size:14px}aside{padding:13px}header{margin-bottom:6px}}
+@media(max-width:690px) and (min-height:620px){.layout article{position:sticky;top:0;z-index:2;align-self:start;background:#152a42ed}canvas{height:clamp(190px,31svh,245px)}}
+[hidden]{display:none!important}
+canvas.interactive{touch-action:none;cursor:grab}
+canvas.interactive:active{cursor:grabbing}
+#buildTools{display:flex;align-items:center;gap:8px;margin-top:10px}
+#buildTools select{flex:1;width:0;min-width:0;margin:0}
+.build-caption{min-height:2.9em}
+#controls .remove-part{margin-top:14px}
+nav button{white-space:nowrap;padding-inline:clamp(7px,2vw,12px)}
+@media(max-width:690px){.layout article.construction{position:relative;top:auto}article.construction canvas{height:clamp(220px,34svh,300px)}}
+#spectrum{font-size:12px;padding-top:6px;color:#daeaf3;line-height:1.4}
+.spectrum-band{height:8px;border-radius:20px;margin:4px 0}
+.spectrum-labels{display:flex;justify-content:space-between;gap:8px;color:#d2dfe9}
+.reset-prism{margin-top:9px}
+#notes a{color:var(--mint)}
+#sceneTools{display:flex;align-items:center;gap:8px;margin-top:10px}
+#sceneTools select{flex:1;width:0;min-width:0;margin:0}
+.inspector:has(#objectControlsToggle:not([hidden])){align-self:start}
+#objectControlsToggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;color:var(--text);background:#142a4073}
+#objectControlsToggle small{display:block;color:var(--sub);font:12px Arial;margin-top:3px}
+#inspectorVerb{color:var(--mint);font-size:13px;white-space:nowrap}
+.inspector #controls h3{margin:.85rem 0 .25rem;font-size:1rem}
+.spectrum-title{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:bold;font-size:14px}
+.spectrum-title span{font-size:11px;font-weight:normal;color:var(--sub);padding-top:2px}
+.spectrum-band{height:13px;margin:6px 0}
+.spectrum-labels span{font-size:11px}
+.spectrum-body{display:grid;grid-template-columns:minmax(81px,30%) minmax(0,1fr);align-items:center;gap:8px}
+.spectrum-fan{display:block;width:100%;height:auto}
+#demoChooser label{font-size:12px;font-weight:bold;color:#b9d8ec;margin:7px 0 0}
+#demoPicker{margin-top:4px}
+.demo-question{background:#8be2c915;border-left:3px solid var(--mint);border-radius:5px;padding:8px 10px;margin-top:10px;color:#f1fbf8;font-size:14px;font-weight:bold;line-height:1.3}
+#demoLab{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+#demoPrimary label{margin:4px 0}
+#demoComparisons{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+#demoComparisons button{min-height:40px;padding:7px 10px;font-size:13px}
+.demo-observe{font-size:13px;margin-top:7px}
+#demoAdvancedToggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#142a4073}
+#demoAdvancedVerb{color:var(--mint);font-size:13px}
+.inspector:has(#demoAdvancedToggle:not([hidden])){align-self:start}
+@media(max-width:690px){.layout article.demonstration{position:relative;top:auto}.demonstration .title p:empty{display:none}.demonstration canvas{height:clamp(205px,31svh,245px)}}
+#demoPrimary:has(#objectH){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:690px){#demoPrimary:has(#objectH){grid-template-columns:1fr;gap:0}}
+#demoPrimary:has(#mirrorY){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:690px){#demoPrimary:has(#mirrorY){grid-template-columns:1fr;gap:0}}
+
+</style>
+<body><main><header><div><p class="eyebrow">PHYSICS WORKSHOP</p><h1>Optics Bench</h1></div><span class="pill">Prototype</span></header>
+<nav aria-label="Workbench"><button id="buildTab" aria-pressed="true">Sandbox</button><button id="rayTab" aria-pressed="false">Demonstrations</button></nav>
+<section class="layout"><article><div class="title"><div><h2 id="heading"></h2><p id="sub"></p></div><button id="reset">Reset bench</button></div><div id="demoChooser" hidden><label for="demoPicker">Choose a demonstration</label><select id="demoPicker"></select></div><p id="demoQuestion" class="demo-question" hidden></p><div id="sceneTools" hidden><select id="sceneChoice" aria-label="Starter setup"><option value="lens">Laser and convex lens</option><option value="diverge">Laser and concave lens</option><option value="mirror">Parabolic mirror focus</option><option value="prism">White light and prism</option><option value="slab">Laser and glass slab</option><option value="empty">Empty bench</option></select><button id="sceneLoad">Load</button></div><div id="buildTools" hidden></div><canvas id="canvas" role="img"></canvas><div id="results" aria-live="off"></div><div id="spectrum" hidden></div><div id="demoLab" hidden><div id="demoPrimary"></div><div id="demoComparisons" aria-label="Quick comparisons"></div><p id="demoObserve" class="demo-observe"></p></div></article><aside class="inspector"><h2 id="controlsHeading">Controls</h2><button type="button" id="demoAdvancedToggle" aria-expanded="false" aria-controls="controls" hidden><span>Advanced controls</span><span id="demoAdvancedVerb" aria-hidden="true">Show ▾</span></button><button type="button" id="objectControlsToggle" aria-expanded="false" aria-controls="controls" hidden><span><strong>Object controls</strong><small id="inspectorObject">Laser</small></span><span id="inspectorVerb" aria-hidden="true">Show ▾</span></button><div id="controls"></div></aside></section>
+<details><summary>What this model assumes</summary><div id="notes"></div></details></main><script>
+(function(O){
+const eps=1e-7, add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,s)=>[a[0]*s,a[1]*s], dot=(a,b)=>a[0]*b[0]+a[1]*b[1], norm=a=>mul(a,1/Math.hypot(...a)), rot=(a,t)=>[a[0]*Math.cos(t)-a[1]*Math.sin(t),a[0]*Math.sin(t)+a[1]*Math.cos(t)];
+const ref=(d,n)=>add(d,mul(n,-2*dot(d,n)));
+function snell(d,n,na,nb){if(dot(d,n)>0)n=mul(n,-1);const u=na/nb,c=-dot(d,n),k=1-u*u*(1-c*c);return k<0?null:norm(add(mul(d,u),mul(n,u*c-Math.sqrt(k))));}
+function sag(r,y){if(!r)return 0;return Math.sign(r)*y*y/(Math.abs(r)+Math.sqrt(r*r-y*y));}
+function shell(p,d,x,r,a){
+ if(!r){const t=(x-p[0])/d[0], y=p[1]+d[1]*t;return t>eps&&Math.abs(y)<=a?{p:[x,y],n:[1,0],t}:null;}
+ const c=[x+r,0], q=add(p,mul(c,-1)), b=dot(q,d), z=b*b-dot(q,q)+r*r;if(z<0)return null;
+ for(const t of [-b-Math.sqrt(z),-b+Math.sqrt(z)]){if(t<=eps)continue;const w=add(p,mul(d,t));if(Math.abs(w[1])<=a&&Math.abs(w[0]-x-sag(r,w[1]))<1e-4)return {p:w,n:norm(add(w,mul(c,-1))),t};}
+ return null;
+}
+const parabolicX=(f,y)=>-y*y/(4*f);
+function parabolaHit(p,d,f,a){
+ const A=d[1]*d[1],B=2*p[1]*d[1]+4*f*d[0],C=p[1]*p[1]+4*f*p[0];
+ const disc=B*B-4*A*C;
+ let roots=[];
+ if(A<1e-14){if(Math.abs(B)>1e-10)roots=[-C/B];}
+ else if(disc>=0){
+   const q=-(B+(B<0?-1:1)*Math.sqrt(disc))/2;
+   roots=q?[q/A,C/q]:[-B/(2*A)];
+ }
+ for(const t of roots.sort((u,v)=>u-v)){
+  const hit=add(p,mul(d,t));
+  if(t>eps&&Math.abs(hit[1])<=a)return {t,p:hit,n:norm([1,hit[1]/(2*f)])};
+ }
+ return null;
+}
+function mirrorHit(p,d,s){
+ if(s.kind==='parabolic mirror')return parabolaHit(p,d,s.mf,s.a);
+ return shell(p,d,0,s.kind==='plane mirror'?0:s.r,s.a);
+}
+function mirrorX(s,y){return s.kind==='parabolic mirror'?parabolicX(s.mf,y):s.kind==='plane mirror'?0:sag(s.r,y);}
+function lensIssue(s){
+ const {r1,r2,a,th}=s;
+ if([r1,r2].some(r=>r!==0&&Math.abs(r)<=a))return 'The aperture must be smaller than each non-zero curvature radius.';
+ for(let i=0;i<=24;i++){
+  const y=a*i/24;
+  if(-th/2+sag(r1,y)>=th/2+sag(r2,y))return 'The lens surfaces cross. Increase thickness or use gentler curvature.';
+ }
+ return '';
+}
+function thinOutline(f,a){
+ const half=Math.max(4,Math.min(22,a*a/(2*Math.abs(f)+2*a)));
+ const levels=Array.from({length:41},(_,i)=>a*(i/20-1));
+ const width=y=>3+half*(f>0?1-(y/a)**2:f<0?(y/a)**2:0);
+ return [...levels.map(y=>[-width(y),y]),...levels.reverse().map(y=>[width(y),y])];
+}
+const isThin=k=>k==='thin'||k==='thin concave';
+function trace(p,d,s){d=norm(d);const line=[p], finish=()=>{line.push(add(p,mul(d,2000)));return line;};
+ if(isThin(s.kind)){const h=shell(p,d,0,0,s.a);if(!h)return finish();line.push(p=h.p);d=norm([1,d[1]/d[0]-p[1]/s.f]);return finish();}
+ if(s.kind.includes('mirror')){const t=(s.tilt||0)*Math.PI/180, h=mirrorHit(rot(p,-t),rot(d,-t),s);if(!h)return finish();line.push(p=rot(h.p,t));d=ref(d,rot(h.n,t));return finish();}
+ let medium=1;const faces=[[-s.th/2,s.r1],[s.th/2,s.r2]];
+ for(let i=0;i<12;i++){const hits=faces.map(([x,r])=>shell(p,d,x,r,s.a)).filter(Boolean).sort((a,b)=>a.t-b.t);
+ if(medium!==1&&Math.abs(d[1])>eps){const y=Math.sign(d[1])*s.a,t=(y-p[1])/d[1],j=p[0]+d[0]*t;if(t>eps&&j>=faces[0][0]+sag(s.r1,y)&&j<=faces[1][0]+sag(s.r2,y))hits.push({t,p:[j,y],n:[0,1]});hits.sort((a,b)=>a.t-b.t);}
+ const h=hits[0];if(!h)return finish();line.push(p=h.p);const next=medium===1?s.n:1,v=snell(d,h.n,medium,next);if(v){medium=next;d=v;}else d=ref(d,h.n);}
+ return line;
+}
+const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(x)/x;
+function intensity(y,L,lambda,width,spacing,N){const s=y/Math.hypot(y,L), a=Math.PI*width*s/lambda, b=Math.PI*spacing*s/lambda, w=Math.sin(b), v=Math.abs(w)<1e-10?1:Math.sin(N*b)/(N*w);return (sinc(a)*v)**2;}
+function order(m,L,lambda,spacing){const s=m*lambda/spacing;return Math.abs(s)<1?L*Math.tan(Math.asin(s)):null;}
+const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+function validPolygon(v){
+ if(v.length<3)return false;
+ const sign=Math.sign(cross(add(v[1],mul(v[0],-1)),add(v[2],mul(v[1],-1))));if(!sign)return false;
+ return v.every((p,i)=>{const e=add(v[(i+1)%v.length],mul(p,-1));return v.every((q,j)=>j===i||j===(i+1)%v.length||cross(e,add(q,mul(p,-1)))*sign>eps);});
+}
+function polygon(p,d,v,n,inside){
+ const line=[p], hits=[]; d=norm(d); let medium=inside?n:1;
+ for(let i=0;i<12;i++){
+ const h=v.map((a,j)=>{const b=v[(j+1)%v.length],e=add(b,mul(a,-1)),z=cross(d,e),q=add(a,mul(p,-1));if(Math.abs(z)<eps)return null;const t=cross(q,e)/z,u=cross(q,d)/z;return t>eps&&u>=0&&u<=1?{t,n:norm([-e[1],e[0]])}:null;}).filter(Boolean).sort((a,b)=>a.t-b.t)[0];
+ if(!h){line.push(add(p,mul(d,2000)));break;}
+ line.push(p=add(p,mul(d,h.t)));const next=medium===1?n:1,v2=snell(d,h.n,medium,next);
+ hits.push({inside:medium!==1,angle:Math.acos(Math.min(1,Math.abs(dot(d,h.n))))*180/Math.PI,tir:!v2});
+ if(v2){d=v2;medium=next;}else d=ref(d,h.n);
+ }
+ return {line,hits,escaped:line.length===hits.length+2};
+}
+function indexAt(n,b,nm){return n+b*(1/(nm/1000)**2-1/.55**2);}
+
+// SCHOTT Optical Glass data sheets. Wavelength and C terms use micrometres.
+const glassData={
+ bk7:[[1.03961212,.231792344,1.01046945],[.00600069867,.0200179144,103.560653]],
+ nf2:[[1.39757037,.159201403,1.26865430],[.00995906143,.0546931752,119.248346]]
+};
+function glassIndex(glass,n,b,nm){
+ const data=glassData[glass];if(!data)return indexAt(n,b,nm);
+ const [B,C]=data,z=(nm/1000)**2;
+ return Math.sqrt(1+B.reduce((a,c,i)=>a+c*z/(z-C[i]),0));
+}
+// The slider sets the index at 550 nm; a named material supplies the spectral
+// profile. Scale the contrast to air so n=1 matches air at every wavelength.
+function benchIndex(s,nm){
+ const ref=glassIndex(s.glass,s.n,s.disp,550), n=s.n??ref;
+ if(s.glass==='bk7'||s.glass==='nf2'){
+  return 1+(n-1)*(glassIndex(s.glass,s.n,s.disp,nm)-1)/(ref-1);
+ }
+ return indexAt(n,(s.disp??0)*Math.min(1,Math.max(0,(n-1)/.1)),nm);
+}
+function exitAngle(line){if(line.length<2)return null;const a=line.at(-2),b=line.at(-1);return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;}
+
+function semicircle(p,d,R,n,inside=false){
+ const line=[p],hits=[];d=norm(d);let medium=inside?n:1;
+ for(let i=0;i<12;i++){
+ const h=[];
+ if(Math.abs(d[0])>eps){const t=-p[0]/d[0];if(t>eps&&Math.abs(p[1]+t*d[1])<=R)h.push({t,n:[1,0]});}
+ const b=dot(p,d), z=b*b-dot(p,p)+R*R;
+ if(z>=0)for(const t of [-b-Math.sqrt(z),-b+Math.sqrt(z)])if(t>eps&&p[0]+t*d[0]<-eps)h.push({t,n:norm(add(p,mul(d,t)))});
+ const first=h.sort((a,b)=>a.t-b.t)[0];
+ if(!first){line.push(add(p,mul(d,2000)));break;}
+ line.push(p=add(p,mul(d,first.t)));const next=medium===1?n:1,v=snell(d,first.n,medium,next);
+ hits.push({inside:medium!==1,angle:Math.acos(Math.min(1,Math.abs(dot(d,first.n))))*180/Math.PI,tir:!v});
+ if(v){d=v;medium=next;}else d=ref(d,first.n);
+ }
+ return {line,hits,escaped:line.length===hits.length+2};
+}
+function planeImage(distance,base,height){
+ return {x:distance,base,tip:base+height};
+}
+function thinImage(f,u,h){
+ const d=1/f-1/u;
+ if(Math.abs(d)<eps)return null;
+ const x=1/d;return {x,y:-x*h/u};
+}
+O.Optics={parabolaHit,mirrorHit,mirrorX,lensIssue,thinOutline,isThin,benchIndex,glassIndex,exitAngle,planeImage,shell,norm,ref,add,mul,dot,cross,semicircle,thinImage,trace,snell,sag,intensity,order,rot,polygon,validPolygon,indexAt};
+if(typeof module!=='undefined')module.exports=O.Optics;
+})(globalThis);
+
+</script><script>
+/* Scene tracing and pointer tools for the interactive workbench. */
+const partNames={laser:'Laser',white:'White-light source',thin:'Convex thin lens','thin concave':'Concave thin lens',sphere:'Spherical lens','plane mirror':'Plane mirror','curved mirror':'Spherical mirror','parabolic mirror':'Parabolic mirror',prism:'Triangular prism',block:'Glass slab',semi:'Semicircular block'};
+const spectrum=[420,445,470,490,515,540,565,580,600,625,650,680];
+const D=Math.PI/180;
+const emitterBox={back:-29,front:25,halfHeight:16};
+function makePart(kind,x,y){
+ const glass=kind==='prism'?'nf2':'bk7';
+ return {kind,x,y,angle:0,nm:540,f:kind==='thin concave'?-100:100,a:62,r:-150,mf:85,glass,n:Optics.glassIndex(glass,1.52,0,550),disp:.0042,r1:140,r2:-140,th:42,R:75};
+}
+let parts=[],selected=-1,placing=false,dragPart=null,buildView=null;
+function resetBuilder(scene='lens'){
+ if(scene==='prism'){
+  const source=makePart('white',-265,-73);source.angle=19;
+  parts=[source,makePart('prism',0,0)];
+ }else if(scene==='slab'){
+  const source=makePart('laser',-235,-65);source.angle=18;
+  parts=[source,makePart('block',0,0)];
+ }else if(scene==='diverge'){
+  const lens=makePart('thin concave',26,0);
+  parts=[makePart('laser',-245,26),lens];
+ }else if(scene==='mirror'){
+  const mirror=makePart('parabolic mirror',100,0);mirror.a=80;
+  parts=[...[-52,0,52].map(y=>makePart('laser',-230,y)),mirror];
+ }else if(scene==='empty')parts=[];
+ else parts=[makePart('laser',-245,26),makePart('thin',26,0)];
+ selected=parts.length?0:-1;placing=false;dragPart=null;
+}
+resetBuilder();
+function prismPoints(part){return part.kind==='block'?[[-42,-66],[42,-66],[42,66],[-42,66]]:[[-70,-48],[70,-48],[0,-48+70*Math.sqrt(3)]];}
+function isGlass(p){return ['sphere','prism','block','semi'].includes(p.kind);}
+function geometryIssue(p){
+ if(p.kind==='sphere')return Optics.lensIssue(p);
+ if(p.kind==='curved mirror'&&p.r!==0&&Math.abs(p.r)<=p.a)return 'Reduce the aperture or increase the magnitude of the mirror radius.';
+ if(Optics.isThin(p.kind)&&!p.f)return 'Set a non-zero focal length for this thin lens.';
+ return '';
+}
+function isSource(p){return p.kind==='laser'||p.kind==='white';}
+function localOf(v,p){return Optics.rot([v[0]-p.x,v[1]-p.y],-p.angle*D);}
+function toWorld(v,p){const [x,y]=Optics.rot(v,p.angle*D);return [x+p.x,y+p.y];}
+function emitterOrigin(p){return toWorld([emitterBox.front,0],p);}
+function insidePart(q,p){
+ const [x,y]=localOf(q,p);
+ if(p.kind==='semi')return x<0&&x*x+y*y<p.R*p.R;
+ if(p.kind==='prism'||p.kind==='block'){
+  const v=prismPoints(p);return v.every((a,i)=>{const b=v[(i+1)%v.length];return (b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0])>0;});
+ }
+ if(p.kind==='sphere'&&Math.abs(y)<p.a)return x>Optics.sag(p.r1,y)-p.th/2&&x<Optics.sag(p.r2,y)+p.th/2;
+ return false;
+}
+function partHit(origin,dir,p){
+ const F=Optics;
+ if(isSource(p)||geometryIssue(p))return null;
+ const P=localOf(origin,p),d=F.rot(dir,-D*p.angle),hit=[];
+ const add=(t,n)=>{if(t>1e-5)hit.push({t,n:F.rot(n,p.angle*D),part:p});};
+ const edge=(v,u)=>{
+  const e=[u[0]-v[0],u[1]-v[1]],q=[v[0]-P[0],v[1]-P[1]],z=F.cross(d,e);
+  if(Math.abs(z)<1e-9)return;
+  const t=F.cross(q,e)/z,k=F.cross(q,d)/z;
+  if(k>=0&&k<=1)add(t,F.norm([-e[1],e[0]]));
+ };
+ const shell=(x,r,a)=>{const h=F.shell(P,d,x,r,a);if(h)add(h.t,h.n);};
+ if(Optics.isThin(p.kind)&&p.f) shell(0,0,p.a);
+ if(p.kind.includes('mirror')){const h=F.mirrorHit(P,d,p);if(h)add(h.t,h.n);}
+ if(p.kind==='sphere'){
+  shell(-p.th/2,p.r1,p.a);shell(p.th/2,p.r2,p.a);
+  for(const y of [-p.a,p.a])edge([-p.th/2+F.sag(p.r1,y),y],[p.th/2+F.sag(p.r2,y),y]);
+ }
+ if(p.kind==='prism'||p.kind==='block'){
+  const v=prismPoints(p);v.forEach((a,i)=>edge(a,v[(i+1)%v.length]));
+ }
+ if(p.kind==='semi'){
+  edge([0,-p.R],[0,p.R]);const b=F.dot(P,d),disc=b*b-F.dot(P,P)+p.R*p.R;
+  if(disc>=0)for(const t of [-b-Math.sqrt(disc),-b+Math.sqrt(disc)]){
+   const q=F.add(P,F.mul(d,t));if(q[0]<-1e-6)add(t,F.norm(q));
+  }
+ }
+ return hit.sort((a,b)=>a.t-b.t)[0];
+}
+function traceSetup(origin,d,nm,items){
+ const F=Optics,line=[origin],pathEvents=[];
+ let p=origin,medium=items.find(q=>isGlass(q)&&!geometryIssue(q)&&insidePart(origin,q))||null;
+ d=F.norm(d);
+ for(let i=0;i<24;i++){
+  const h=items.map(q=>partHit(p,d,q)).filter(Boolean).sort((a,b)=>a.t-b.t)[0];
+  if(!h){line.push(F.add(p,F.mul(d,1700)));break;}
+  const q=h.part;line.push(p=F.add(p,F.mul(d,h.t)));pathEvents.push(q.kind);
+  if(Optics.isThin(q.kind)){
+   const v=F.rot(d,-q.angle*D), y=localOf(p,q)[1],sign=Math.sign(v[0]);
+   d=F.rot(F.norm([sign,v[1]/Math.abs(v[0])-y/q.f]),q.angle*D);
+  }else if(q.kind.includes('mirror')){
+   d=F.ref(d,h.n);
+  }else{
+   const n=F.benchIndex(q,nm),current=medium?F.benchIndex(medium,nm):1;
+   const v=F.snell(d,h.n,current,medium===q?1:n);
+   if(v){d=v;medium=medium===q?null:q;}else d=F.ref(d,h.n);
+  }
+  p=F.add(p,F.mul(d,3e-6));
+ }
+ return {line,pathEvents,escaped:line.length===pathEvents.length+2};
+}
+if(typeof module!=='undefined')module.exports={makePart,traceSetup,partHit,toWorld,emitterOrigin,emitterBox};
+function handleMark(x,y,col,label){
+ G.beginPath();G.arc(x,y,7,0,2*Math.PI);G.fillStyle='#102439';G.fill();G.strokeStyle=col;G.lineWidth=2;G.stroke();
+ if(label){G.font='12px Arial';G.fillStyle=col;const lx=x+11+G.measureText(label).width<C.clientWidth-5?x+11:x-11-G.measureText(label).width;G.fillText(label,lx,y+4);}
+}
+function builderSetup(){
+ syncInspector();
+ const tools=$('buildTools'),side=$('controls');$('sceneTools').hidden=false;
+ $('heading').textContent='Build a setup';
+ $('sub').classList.add('build-caption');
+ const sub=$('sub');
+ sub.textContent=placing?(['laser','white'].includes($('buildChoice')?.value)?'Tap to place, or drag from the source to aim it.':'Tap the grid to place the component.'):'Drag a component to move it. Use its amber handle to turn it.';
+ if(!$('sceneLoad').onclick)$('sceneLoad').onclick=()=>{resetBuilder($('sceneChoice').value);builderSetup();draw();};
+ if(!tools.children.length){
+  const choices=document.createElement('select');choices.id='buildChoice';choices.setAttribute('aria-label','Component to place');
+  for(const [v,t] of Object.entries(partNames)){const o=document.createElement('option');o.value=v;o.textContent=t;choices.append(o);}
+  const add=document.createElement('button');add.id='addPart';add.onclick=()=>{placing=!placing;builderSetup();draw();};
+  const centre=document.createElement('button');centre.id='placeCentre';centre.textContent='Centre';centre.setAttribute('aria-label','Place component in the middle without tapping the canvas');centre.onclick=()=>{placePart(0,0);builderSetup();draw();};tools.append(choices,add,centre);
+ }
+ $('addPart').textContent=placing?'Cancel':'Place';$('addPart').setAttribute('aria-pressed',placing);
+ $('addPart').disabled=parts.length>=12&&!placing;$('placeCentre').hidden=!placing;
+ $('notes').textContent='2D geometric optics. Components must not overlap. The index slider sets n at 550 nm. Glass presets start from measured values and keep their wavelength profiles; Custom uses an approximate dispersion curve. The main transmitted ray or total internal reflection is traced, not weak reflected branches. Thin-lens outlines show converging or diverging shape, but these ideal lenses bend rays at the centre plane. For physical surface curvature and chromatic aberration, use a spherical lens.';
+ side.textContent='';
+ const p=parts[selected];if(!p){side.textContent='Select a component on the grid to adjust it.';return;}
+ const h=document.createElement('h3');h.textContent=partNames[p.kind];side.append(h);
+ if(isGlass(p))glassControls(p,true);
+ control(p,'x','Horizontal position',-303,303,1,'mm');
+ control(p,'y','Vertical position',-200,200,1,'mm');
+ control(p,'angle',isSource(p)?'Beam direction':'Rotation',-180,180,1,'°');
+ if(isSource(p)){
+  select({beamKind:p.kind},'beamKind','Light source',[['laser','Monochromatic laser'],['white','White light']]);
+  if(p.kind==='laser')control(p,'nm','Wavelength',400,700,1,'nm');
+ }
+ if(Optics.isThin(p.kind))control(p,'f','Focal length',5,250,5,'mm',p.kind==='thin concave'?-1:0);
+ if(p.kind==='sphere'||Optics.isThin(p.kind)||p.kind.includes('mirror'))control(p,'a','Aperture radius',12,85,1,'mm');
+ if(p.kind==='curved mirror')control(p,'r','Radius (− concave, + convex)',-300,300,5,'mm');
+ if(p.kind==='parabolic mirror')control(p,'mf','Focal length (shorter = deeper curve)',25,250,1,'mm');
+ if(p.kind==='sphere'){
+  control(p,'r1','Front signed radius (0 = plane)',-300,300,5,'mm');control(p,'r2','Back signed radius (0 = plane)',-300,300,5,'mm');control(p,'th','Centre thickness',8,110,1,'mm');
+ }
+ if(p.kind==='semi')control(p,'R','Block radius',36,94,1,'mm');
+ if(parts.length>1){
+  const source=document.createElement('label'),options=document.createElement('select');
+  source.append('Select component',options);parts.forEach((item,i)=>{
+   const row=document.createElement('option');row.value=i;row.textContent=(i+1)+'. '+partNames[item.kind];options.append(row);
+  });options.value=selected;options.onchange=()=>{selected=+options.value;builderSetup();draw();};side.append(source);
+ }
+ const del=document.createElement('button');del.className='remove-part';del.textContent='Delete component';
+ del.onclick=()=>{parts.splice(selected,1);selected=Math.min(selected,parts.length-1);builderSetup();draw();};side.append(del);
+}
+function beamPaths(paths,white,path,scale){
+ if(!white){const v=paths[0];path(v.line,null,color(v.nm),1.7);return;}
+ const baseline=paths[Math.floor(paths.length/2)].line;
+ let common=1;
+ while(common<baseline.length&&paths.every(({line})=>line[common]&&Math.hypot(line[common][0]-baseline[common][0],line[common][1]-baseline[common][1])*scale<.45))common++;
+ if(common>=2)path(baseline.slice(0,common),null,'#f5faff',2);
+ if(paths.every(v=>v.line.length<=common))return;
+ G.save();G.globalCompositeOperation='lighter';G.globalAlpha=.19;
+ for(const v of paths)path(v.line.slice(common-1),null,color(v.nm),1.45);
+ G.restore();
+}
+function drawBuilder(W,H){
+ const sourceCount=parts.filter(isSource).length;
+ const s=Math.min(W/650,H/430), X=x=>W/2+x*s,Y=y=>H/2-y*s,plot=([x,y])=>[X(x),Y(y)];
+ buildView={s,W,H};
+ for(let i=-600;i<=600;i+=25){ln(X(i),0,X(i),H,'#8bb2cf29');ln(0,Y(i),W,Y(i),'#8bb2cf29');}
+ ln(0,Y(0),W,Y(0),'#a2b5c855');
+ function path(pts,fill,col,width=1.7){
+  G.beginPath();pts.forEach((v,i)=>G[i?'lineTo':'moveTo'](...plot(v)));
+  if(fill){G.closePath();G.fillStyle=fill;G.fill();}
+  G.strokeStyle=col;G.lineWidth=width;G.stroke();
+ }
+ for(const p of parts.filter(p=>!isSource(p))){
+  const ys=Array.from({length:41},(_,i)=>p.a*(i/20-1));
+  let points,fill=null;
+  if(p.kind==='prism'||p.kind==='block'){points=prismPoints(p);fill='#49cfff35';}
+  if(p.kind==='semi'){points=Array.from({length:81},(_,i)=>{const t=Math.PI/2+i*Math.PI/80;return [p.R*Math.cos(t),p.R*Math.sin(t)];});fill='#49cfff35';}
+  const issue=geometryIssue(p);
+  if(issue){path([[0,-p.a],[0,p.a]].map(v=>toWorld(v,p)),null,'#ff9d9e',2);continue;}
+  if(Optics.isThin(p.kind)){points=Optics.thinOutline(p.f,p.a);fill='#4ed2f343';}
+  if(p.kind.includes('mirror'))points=ys.map(y=>[Optics.mirrorX(p,y),y]);
+  if(p.kind==='sphere'){points=[...ys.map(y=>[-p.th/2+Optics.sag(p.r1,y),y]),...[...ys].reverse().map(y=>[p.th/2+Optics.sag(p.r2,y),y])];fill='#49cfff35';}
+  path(points.map(v=>toWorld(v,p)),fill,p.kind.includes('mirror')?'#f5fff9':'#aeeaff',p.kind.includes('mirror')?4:2);
+ }
+ let outputPaths=null;
+ for(const p of parts.filter(isSource)){
+  const d=Optics.rot([1,0],p.angle*D), origin=emitterOrigin(p), white=p.kind==='white';
+  const paths=(white?spectrum:[p.nm]).map(nm=>({nm,...traceSetup(origin,d,nm,parts)}));
+  beamPaths(paths,white,path,s);
+  if(white&&paths.every(v=>v.escaped&&v.pathEvents.length===2&&v.pathEvents.every(k=>k==='prism')))outputPaths=paths.map(v=>({...v,hits:v.pathEvents}));
+ }
+ for(const p of parts.filter(isSource)){
+  const {back,front,halfHeight:h}=emitterBox;
+  const mark=(coords,fill,stroke,width)=>path(coords.map(v=>toWorld(v,p)),fill,stroke,width);
+  mark([[back,-h],[front,-h],[front,h],[back,h]],'#243c52','#abc3d9',1.6);
+  mark([[back+5,h-4],[front-8,h-4]],null,'#698398',1);
+  mark([[front-9,-h],[front-9,h]],null,'#8aa6ba',1.15);
+  mark([[front,-5.5],[front,5.5]],null,p.kind==='white'?'#fff6d9':color(p.nm),2.7);
+ }
+ if(parts[selected]){
+  const p=parts[selected],end=toWorld([75,0],p);
+  if(p.kind==='parabolic mirror'||(p.kind==='curved mirror'&&p.r&& !geometryIssue(p))){
+   const [fx,fy]=plot(toWorld([p.kind==='parabolic mirror'?-p.mf:p.r/2,0],p));
+   ln(fx-3,fy,fx+3,fy,'#ffd797');ln(fx,fy-3,fx,fy+3,'#ffd797');txt('F',fx-4,fy-7);
+  }
+  if(!isSource(p))path([[p.x,p.y],end],null,'#96dbcda0',1.2);
+  handleMark(...plot([p.x,p.y]),'#96dbcd','');
+  handleMark(...plot(end),'#ffc981','');
+ }
+ $('spectrum').hidden=true;if(outputPaths&&sourceCount===1)showSpectrum(outputPaths,1);
+ const issue=parts[selected]&&geometryIssue(parts[selected]);
+ $('results').textContent=issue?'Not traced: '+issue:placing?'Tap or click where you want it, or choose Centre.':parts.length?parts.length+' component'+(parts.length===1?'':'s')+' · '+sourceCount+' light source'+(sourceCount===1?'':'s')+'. Amber handle turns the selected component.':'Choose a component, then tap Place.';
+}
+function placePart(x,y){
+ if(parts.length>=12)return;
+ const kind=$('buildChoice').value;
+ parts.push(makePart(kind,Math.round(x),Math.round(y)));selected=parts.length-1;placing=false;
+}
+function builderPointer(type,e,[x,y]){
+ if(!buildView)return false;
+ const {s,W,H}=buildView,wx=(x-W/2)/s,wy=(H/2-y)/s;
+ const p=parts[selected],clamp=(v,min,max)=>Math.round(Math.max(min,Math.min(max,v)));
+ if(type==='down'){
+  if(placing){
+   placePart(clamp(wx,-303,303),clamp(wy,-200,200));
+   if(parts[selected]&&isSource(parts[selected]))dragPart={id:e.pointerId,rotate:true,aimOnPlace:true,origin:[x,y],offset:0};
+   builderSetup();draw();return true;
+  }
+  const end=p?toWorld([75,0],p):null;
+  if(end&&Math.hypot(end[0]-wx,end[1]-wy)*s<18){
+   dragPart={id:e.pointerId,rotate:true,offset:p.angle-Math.atan2(wy-p.y,wx-p.x)/D};return true;
+  }
+  const i=parts.map((q,j)=>{
+   const [lx,ly]=localOf([wx,wy],q);
+   return {j,d:Math.min(Math.hypot(lx,ly)*s,isSource(q)&&lx>=emitterBox.back&&lx<=emitterBox.front&&Math.abs(ly)<=emitterBox.halfHeight?5:Infinity,isGlass(q)&&insidePart([wx,wy],q)?12:Infinity,
+   (Optics.isThin(q.kind)||q.kind.includes('mirror'))&&Math.abs(ly)<q.a?Math.hypot(lx-(q.kind.includes('mirror')&&!geometryIssue(q)?Optics.mirrorX(q,ly):0),ly*.22)*s:Infinity)};
+  }).sort((a,b)=>a.d-b.d)[0];if(!i||i.d>21)return false;
+  selected=i.j;const q=parts[selected];dragPart={id:e.pointerId,dx:wx-q.x,dy:wy-q.y};builderSetup();draw();return true;
+ }
+ if(!dragPart||e.pointerId!==dragPart.id||!p)return false;
+ if(type==='move'){
+  if(dragPart.rotate){
+   if(dragPart.aimOnPlace&&Math.hypot(x-dragPart.origin[0],y-dragPart.origin[1])<5)return true;
+   const a=Math.atan2(wy-p.y,wx-p.x)/D+dragPart.offset;p.angle=Math.round(((a+180)%360+360)%360-180);syncControl(p,'angle');
+  }else{
+   p.x=clamp(wx-dragPart.dx,-303,303);p.y=clamp(wy-dragPart.dy,-200,200);syncControl(p,'x');syncControl(p,'y');
+  }
+ }else dragPart=null;
+ draw();return true;
+}
+
+</script><script>
+const $=i=>document.getElementById(i), C=$('canvas'), G=C.getContext('2d'), F=Optics;
+const rayDefault={kind:'thin',nm:540,div:0,height:0,count:7,a:45,f:125,concaveF:125,th:34,r1:130,r2:-130,n:F.glassIndex('bk7',1.52,0,550),glass:'bk7',tilt:0,r:-175,mf:85,source:'laser',disp:.0042,prism:'triangle',vertex:0,tirAngle:50,R:95,diagramF:65,diagramLens:'convex',lensX:0,u:150,objectH:32,mirrorU:102,mirrorY:-18,mirrorH:42,tirShape:'rectangle'};
+const prisms={triangle:[[-100,-65],[100,-65],[0,-65+100*Math.sqrt(3)]],right:[[-85,-80],[100,-80],[-85,90]],trapezoid:[[-100,-80],[100,-80],[65,75],[-65,75]],rectangle:[[-103,-100],[103,-100],[103,100],[-103,100]]};
+const diagramOnly=document.body.dataset.app==='diagram';
+let mode=diagramOnly?'ray':'build', r={...rayDefault,...(diagramOnly?{kind:'diagram'}:{})}, custom=structuredClone(prisms.trapezoid);
+const glassOptions=[['bk7','N-BK7 crown glass'],['nf2','N-F2 flint glass'],['custom','Custom index and dispersion']];
+const glassPreset=glass=>({glass,n:F.glassIndex(glass,1.52,0,550)});
+const prismDemo={prism:'triangle',source:'white',...glassPreset('nf2'),count:1,div:19,height:21};
+const imagePresets={
+ outside:{diagramLens:'convex',diagramF:60,lensX:0,u:144,objectH:36},
+ inside:{diagramLens:'convex',diagramF:60,lensX:0,u:36,objectH:30},
+ concave:{diagramLens:'concave',diagramF:-60,lensX:0,u:48,objectH:36}
+};
+const experiments={
+ 'thin':{title:'Convex lens: bring rays together', question:'What happens to the focus if you shorten the focal length?', primary:'f', initial:{count:5,a:60,f:100}, choices:[['Shorter',()=>({f:55})],['Longer',()=>({f:150})]], observe:'Look for where the parallel rays meet and whether that point follows F.'},
+ 'thin concave':{title:'Concave lens: spread rays apart',question:'Where would the spreading rays appear to come from?',primary:'concaveF',initial:{count:5,a:60,concaveF:100},choices:[['Shorter',()=>({concaveF:55})],['Longer',()=>({concaveF:150})]],observe:'Trace the outgoing rays backwards towards the dotted lines. The focus is virtual: no light meets there.'},
+ 'diagram':{title:'Lens images: compare three cases',question:'Predict the side, orientation and size of the image. Then change the object distance or height.',primary:['u','objectH'],initial:imagePresets.outside,choices:[['Convex · beyond F',()=>imagePresets.outside,'outside'],['Convex · inside F',()=>imagePresets.inside,'inside'],['Concave · inside F',()=>imagePresets.concave,'concave']],observe:'For convex, move through 2F to compare smaller, same-size and larger real images. Dashed rays are backward extensions, not light travelling on the object side.'},
+ 'plane mirror':{title:'Plane mirror: measure reflection',question:'Does the angle of reflection stay equal to the angle of incidence as you tilt the mirror?',primary:'tilt',initial:{count:1,a:65,tilt:30},choices:[['30° tilt',()=>({tilt:30})],['55° tilt',()=>({tilt:55})]],observe:'Read both angles from the dashed normal, not from the mirror surface.'},
+ 'plane image':{title:'Plane mirror: form an image',question:'What stays the same when you move the object nearer, farther, up or down?',primary:['mirrorU','mirrorY'],initial:{mirrorU:102,mirrorY:-18,mirrorH:42},choices:[['Nearer',()=>({mirrorU:55})],['Farther',()=>({mirrorU:165})]],observe:'Drag the solid arrow to move the object. The dashed lines show where the reflected rays appear to come from.'},
+ 'curved mirror':{title:'Spherical mirror: compare the rays',question:'Do rays near the edge cross at the same point as rays near the middle?',primary:'r',initial:{count:9,a:65,r:-120},choices:[['Tighter curve',()=>({r:-85})],['Gentler curve',()=>({r:-155})]],observe:'The F marker gives the approximate focus for rays close to the axis. Compare the outer rays.'},
+ 'parabolic mirror':{title:'Parabolic mirror: test the focus',question:'Do parallel rays still meet at one point after you change the curvature?',primary:'mf',initial:{count:9,a:65,mf:60},choices:[['Deeper curve',()=>({mf:45})],['Shallower curve',()=>({mf:105})]],observe:'Compare with the spherical mirror. For a fair comparison, leave the tilt and beam direction at 0°.'},
+ 'prism':{title:'White light: split a spectrum',question:'Which glass spreads violet and red farther apart?',primary:'n',initial:prismDemo,choices:[['Crown glass',()=>glassPreset('bk7')],['Flint glass',()=>glassPreset('nf2')]],observe:'Read the angular spread under the diagram. The inset enlarges the angle for visibility; the main rays are drawn to scale.'},
+ 'tir':{title:'Total internal reflection: find the threshold',question:'What changes as the incidence angle passes the critical angle?',primary:'tirAngle',initial:{tirShape:'semicircle',tirAngle:37},choices:[['Below critical',()=>({tirAngle:aroundCritical(-7)})],['Above critical',()=>({tirAngle:aroundCritical(7)})]],observe:'The ray enters the semicircular block along a radius, so it does not bend on entry. Watch what happens at the flat face.'}
+};
+function dispersionPreset(){Object.assign(r,prismDemo,{kind:'prism'});}
+function aroundCritical(offset){
+ const nm=r.source==='white'?550:r.nm, critical=Math.asin(1/F.benchIndex(r,nm))*180/Math.PI;
+ return Math.max(0,Math.min(85,Math.round(critical+offset)));
+}
+let demoAdvancedOpen=false;
+function loadExperiment(kind){
+ if(!experiments[kind])return;
+ diagramFrame=null;r={...rayDefault,...experiments[kind].initial,kind};custom=structuredClone(prisms.trapezoid);setup();
+}
+function refreshDemo(){
+ const picker=$('demoPicker');if(!picker)return;
+ const showing=mode==='ray'&&!diagramOnly, toggle=$('demoAdvancedToggle');$('reset').textContent=showing?'Reset demo':'Reset bench';
+ ['demoChooser','demoQuestion','demoLab','demoAdvancedToggle'].forEach(i=>$(i).hidden=!showing);
+ C.closest('article').classList.toggle('demonstration',showing);
+ if(!showing)return;
+ const e=experiments[r.kind];if(!e)return;
+ if(!picker.options.length){
+   for(const [id,entry] of Object.entries(experiments)){
+    const opt=document.createElement('option');opt.value=id;opt.textContent=entry.title;picker.append(opt);
+   }
+   picker.onchange=()=>loadExperiment(picker.value);
+ }
+ picker.value=r.kind;$('controlsHeading').hidden=true;
+ $('heading').textContent='Demonstrations';$('sub').textContent='';
+ $('demoQuestion').textContent=e.question;$('demoObserve').textContent=e.observe;
+ $('demoPrimary').replaceChildren();
+ for(const key of [].concat(e.primary)){const label=$(key)?.closest('label');if(label)$('demoPrimary').append(label);}
+ const quick=$('demoComparisons');quick.replaceChildren();
+ for(const [text,apply,imageCase] of e.choices){
+   const b=document.createElement('button');b.type='button';b.textContent=text;if(imageCase){b.dataset.imageCase=imageCase;b.setAttribute('aria-pressed','false');}if(text==='Above critical')b.id='aboveCritical';
+   b.onclick=()=>{
+    const changes=apply();
+    const rebuild=changes.diagramLens&&changes.diagramLens!==r.diagramLens||changes.glass&&r.glass==='custom';
+    Object.assign(r,changes);
+    if(imageCase)diagramFrame=null;
+    if(rebuild){setup();if(imageCase)$('demoComparisons').querySelector('[data-image-case="'+imageCase+'"]')?.focus({preventScroll:true});return;}
+    for(const k of Object.keys(changes))syncControl(r,k);
+    const glass=$('controls').querySelector('select[data-key="glass"]');if(glass&&changes.glass)glass.value=r.glass;
+    draw();
+   };
+   quick.append(b);
+ }
+ const panelState=()=>{toggle.setAttribute('aria-expanded',String(demoAdvancedOpen));$('demoAdvancedVerb').textContent=demoAdvancedOpen?'Hide ▴':'Show ▾';$('controls').hidden=!demoAdvancedOpen;};
+ toggle.onclick=()=>{demoAdvancedOpen=!demoAdvancedOpen;panelState();};panelState();
+}
+function replaceVertex(){custom[r.vertex]=[r.vx,r.vy];}
+
+const fmt=(n,p=1)=>n.toFixed(p).replace(/\.0+$/,'');
+function color(n){const stops=[[380,[130,88,255]],[445,[85,90,255]],[490,[60,220,255]],[520,[62,255,131]],[575,[253,250,100]],[600,[255,179,70]],[700,[255,73,92]]];for(let i=1;i<stops.length;i++){const [x,b]=stops[i];if(n<=x){const [y,a]=stops[i-1],p=(n-y)/(x-y);return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*p)).join(',')+')';}}return '#ff495c';}
+function control(state,key,name,min,max,step,unit,sign=0){const l=document.createElement('label'), row=document.createElement('span'), o=document.createElement('output'), inp=document.createElement('input');row.append(name,o);l.append(row,inp);inp.type='range';inp.id=key;inp.min=min;inp.max=max;inp.step=step;inp.value=state[key];inp.setAttribute('aria-label',name);o.htmlFor=key;o.id=key+'Value';
+inp.dataset.unit=unit;if(sign)inp.dataset.magnitude='true';const change=()=>{state[key]=(sign||1)*+inp.value;syncControl(state,key);};inp.oninput=()=>{change();if(key==='vx'||key==='vy')replaceVertex();diagramFrame=null;draw();};$('controls').append(l);syncControl(state,key);}
+function syncControl(state,key){const inp=$(key),o=$(key+'Value');if(!inp||!o)return;const step=+inp.step;const value=inp.dataset.magnitude?Math.abs(state[key]):state[key];inp.value=value;o.textContent=fmt(value,step<0.01?3:step<0.1?2:1)+' '+inp.dataset.unit;}
+function select(state,key,name,options){const l=document.createElement('label'), s=document.createElement('select');l.append(name,s);s.dataset.key=key;for(const [v,t] of options){const opt=document.createElement('option');opt.value=v;opt.textContent=t;s.append(opt);}s.value=state[key];s.onchange=()=>{state[key]=key==='vertex'?+s.value:s.value;if(key==='glass'&&s.value!=='custom')state.n=F.glassIndex(s.value,state.n,state.disp,550);if(key==='diagramLens'){state.diagramF=(s.value==='concave'?-1:1)*Math.abs(state.diagramF);diagramFrame=null;}if(key==='beamKind'&&parts[selected])parts[selected].kind=s.value;if(state===r&&key==='kind'){diagramFrame=null;if(s.value==='prism')dispersionPreset();}setup();};$('controls').append(l);}
+const inspectorKey='optics-bench:object-controls';
+let inspectorPreference=null;
+try{const value=localStorage.getItem(inspectorKey);if(value==='open'||value==='closed')inspectorPreference=value==='open';}catch{}
+const inspectorIsOpen=()=>inspectorPreference??!matchMedia('(max-width: 690px)').matches;
+function syncInspector(){
+ const toggle=$('objectControlsToggle');if(!toggle)return;
+ const onBench=mode==='build',open=inspectorIsOpen();
+ toggle.hidden=!onBench;$('controlsHeading').hidden=onBench;
+ $('controls').hidden=onBench&&!open;
+ toggle.setAttribute('aria-expanded',String(onBench&&open));
+ $('inspectorVerb').textContent=open?'Hide ▴':'Show ▾';
+ if(onBench)$('inspectorObject').textContent=parts[selected]?partNames[parts[selected].kind]:'No object selected';
+}
+if($('objectControlsToggle')){
+ $('objectControlsToggle').onclick=()=>{
+  inspectorPreference=!inspectorIsOpen();
+  try{localStorage.setItem(inspectorKey,inspectorPreference?'open':'closed');}catch{}
+  syncInspector();
+ };
+ matchMedia('(max-width: 690px)').addEventListener('change',syncInspector);
+}
+function glassControls(p,showDisp){
+ select(p,'glass','Glass material',glassOptions);
+ control(p,'n','Refractive index at 550 nm',1,2,.001,'');
+ if(p.glass==='custom'&&showDisp)control(p,'disp','Dispersion coefficient',0,.025,.001,'μm²');
+}
+function setup(){syncInspector();if($('demoPrimary'))$('demoPrimary').replaceChildren();const k=r.kind,R=(...args)=>control(r,...args);$('controls').textContent='';$('rayTab').setAttribute('aria-pressed',mode==='ray');$('spectrum').hidden=true;
+$('buildTab').setAttribute('aria-pressed',mode==='build');$('buildTools').hidden=mode!=='build';$('sceneTools').hidden=mode!=='build';C.classList.toggle('interactive',mode==='build'||(mode==='ray'&&['diagram','plane image'].includes(k)));C.closest('article').classList.toggle('construction',mode==='build');
+if(mode==='build'){refreshDemo();builderSetup();draw();return;}
+if(mode==='ray'){$('heading').textContent='Ray bench';$('sub').classList.remove('build-caption');$('sub').textContent='Send a beam through a lens or towards a mirror.';
+if(k==='plane image'){R('mirrorU','Object distance',30,205,1,'mm');R('mirrorY','Object vertical position',-68,68,1,'mm');R('mirrorH','Object height',10,66,1,'mm');}else if(k==='diagram'){$('heading').textContent='Object and image';$('sub').textContent='Drag the object arrow, lens or F marker. Use the sliders for exact values.';select(r,'diagramLens','Lens type',[['convex','Convex (converging)'],['concave','Concave (diverging)']]);R('diagramF','Focal length',5,110,1,'mm',r.diagramLens==='concave'?-1:1);R('lensX','Lens position',-100,100,1,'mm');R('u','Object distance',20,280,1,'mm');R('objectH','Object height',5,70,1,'mm');}else{if(['sphere','prism','tir'].includes(k))glassControls(r,r.source==='white');select(r,'source','Light source',[['laser','Monochromatic laser'],['white','White light (spectrum)']]);if(r.source==='laser')R('nm','Wavelength',400,700,1,'nm');if(k!=='tir'){R('count','Number of rays',1,13,1,'');R('div','Beam direction',-50,50,1,'°');R('height','Beam height',-65,65,1,'mm');if(k!=='prism')R('a','Aperture radius',8,70,1,'mm');}
+if(F.isThin(k))R(k==='thin concave'?'concaveF':'f','Focal length',5,280,5,'mm');
+if(k==='sphere'){R('r1','Front signed radius',-300,300,5,'mm');R('r2','Back signed radius',-300,300,5,'mm');R('th','Centre thickness',5,80,1,'mm');}
+
+if(k==='prism'){const b=document.createElement('button');b.textContent='Reset to prism demonstration';b.className='reset-prism';b.onclick=()=>{dispersionPreset();setup();};$('controls').append(b);select(r,'prism','Prism shape',[['triangle','Triangle'],['right','Right triangle'],['trapezoid','Trapezoid'],['rectangle','Rectangle'],['semicircle','Semicircular glass block'],['custom','Custom convex polygon']]);if(r.prism==='custom'){const add=document.createElement('button'), remove=document.createElement('button');add.textContent='Add vertex';remove.textContent='Remove vertex';add.disabled=custom.length>=8;remove.disabled=custom.length<=3;add.onclick=()=>{const i=+r.vertex,j=(i+1)%custom.length,A=custom[i],B=custom[j],dx=B[0]-A[0],dy=B[1]-A[1],m=Math.hypot(dx,dy)||1;custom.splice(i+1,0,[Math.round((A[0]+B[0])/2+dy/m*12),Math.round((A[1]+B[1])/2-dx/m*12)]);r.vertex=i+1;setup();};remove.onclick=()=>{custom.splice(r.vertex,1);r.vertex=Math.min(r.vertex,custom.length-1);setup();};select(r,'vertex','Vertex to adjust',custom.map((v,i)=>[i,'Vertex '+(i+1)]));[r.vx,r.vy]=custom[r.vertex];R('vx','Vertex x',-180,180,1,'mm');R('vy','Vertex y',-125,125,1,'mm');$('controls').append(add,remove);}}
+if(k==='prism'&&r.prism==='semicircle')R('R','Block radius',50,120,1,'mm');
+if(k==='tir'){select(r,'tirShape','Glass block',[['rectangle','Rectangular'],['semicircle','Semicircular']]);R('tirAngle','Incidence angle',0,85,1,'°');}
+if(k==='curved mirror')R('r','Radius (− concave, + convex)',-300,300,5,'mm');if(k==='parabolic mirror')R('mf','Focal length (shorter = deeper curve)',25,250,1,'mm');if(k.includes('mirror'))R('tilt','Mirror tilt',-65,65,1,'°');}
+$('notes').innerHTML='Geometry is in millimetres. N-BK7 and N-F2 use <a href="https://www.schott.com/en-us/products/optical-glass" target="_blank" rel="noopener">SCHOTT</a> Sellmeier coefficients for their defaults. The refractive-index slider adjusts the index at 550 nm while retaining the material’s wavelength profile. At 1.000 the glass is optically matched to air. Custom glass uses a two-term Cauchy approximation. The spectrum panel magnifies measured output angles, not the geometry. Thick lenses and prisms use Snell’s law and total internal reflection; weak partial-reflection branches are omitted. Ideal thin lenses and mirrors are achromatic. Thin lenses are paraxial models. Positive radii put the centre of curvature to the right; zero radius means plane.';
+}
+refreshDemo();draw();}
+function ln(a,b,c,d,col,width=1){G.strokeStyle=col;G.lineWidth=width;G.beginPath();G.moveTo(a,b);G.lineTo(c,d);G.stroke();}
+function txt(t,x,y){G.fillStyle='#b9cedb';G.font='12px Arial';G.fillText(t,x,y);}
+let diagramTargets=[],diagramView=null,diagramDrag=null,diagramFrame=null;
+function diagramPointer(type,e,[x,y]){
+ if(type==='down'){
+  const hit=diagramTargets.map(a=>({...a,d:Math.hypot(x-a.x,y-a.y)})).sort((a,b)=>a.d-b.d)[0];
+  if(!hit||hit.d>24)return false;
+  diagramDrag={id:hit.id,view:diagramView,x,y,world:{u:r.u,h:r.objectH,lens:r.lensX,f:r.diagramF},pid:e.pointerId};
+  return true;
+ }
+ const m=diagramDrag;if(!m||e.pointerId!==m.pid)return false;
+ if(type==='move'){
+  const dx=(x-m.x)/m.view.s,dy=(m.y-y)/m.view.s, clamp=(a,b,c)=>Math.round(Math.max(b,Math.min(c,a)));
+  if(m.id==='lens'){
+   const obj=m.world.lens-m.world.u;
+   const lo=Math.max(-100,obj+20,(-m.view.W/2+17)/m.view.s);
+   const hi=Math.min(100,obj+280,(m.view.W/2-17)/m.view.s);
+   r.lensX=clamp(m.world.lens+dx,lo,hi);r.u=r.lensX-obj;syncControl(r,'lensX');syncControl(r,'u');
+  }
+  if(m.id==='focus'){r.diagramF=Math.sign(m.world.f)*clamp(Math.abs(m.world.f)+dx,5,Math.min(110,Math.max(Math.abs(m.world.f),(m.view.W/2-15)/m.view.s-m.world.lens)));syncControl(r,'diagramF');}
+  if(m.id==='object'){
+   r.u=clamp(m.world.u-dx,20,Math.min(280,Math.max(m.world.u,(m.view.W/2-15)/m.view.s+m.world.lens)));
+   r.objectH=clamp(m.world.h+dy,5,70);syncControl(r,'u');syncControl(r,'objectH');
+  }
+ }else {diagramFrame=m.view;diagramDrag=null;}
+ draw();return true;
+}
+function diagram(W,H){
+ const f=r.diagramF,u=r.u,h=r.objectH, im=f?F.thinImage(f,u,h):null;
+ if(!diagramOnly){
+  const region=f>0?(u>f?'outside':u<f?'inside':''):(u<Math.abs(f)?'concave':'');
+  $('demoComparisons').querySelectorAll('[data-image-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.imageCase===region)));
+ }
+ const limit=Math.max(2*Math.abs(f)+20,u+20, Math.min(335,(im?Math.abs(im.x):0)+18),150);
+ const view=diagramDrag?.view??((diagramFrame?.W===W&&diagramFrame?.H===H)?diagramFrame:null)??{s:(W/2-18)/(limit+Math.abs(r.lensX)),W,H};
+ const s=view.s, sv=s, X=x=>view.W/2+(x+r.lensX)*s, Y=y=>view.H*.52-y*sv, yy=Y(0);
+ diagramView=view; diagramTargets=[];
+ const handle=(id,x,y,col,label)=>{diagramTargets.push({id,x,y});handleMark(x,y,col,label);};
+ const Q=(p,q,col,width=1,dash=[])=>{G.setLineDash(dash);ln(X(p[0]),Y(p[1]),X(q[0]),Y(q[1]),col,width);G.setLineDash([]);};
+ const rayTip=(a,b,fraction,ink)=>{
+   const p=[X(a[0]),Y(a[1])],q=[X(b[0]),Y(b[1])],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);
+   if(l<32)return;
+   const x=p[0]+dx*fraction,y=p[1]+dy*fraction;if(x<9||x>W-9||y<9||y>H-9)return;
+   const ex=dx/l,ey=dy/l;ln(x-ex*7+ey*3,y-ey*7-ex*3,x,y,ink,1.2);ln(x-ex*7-ey*3,y-ey*7+ex*3,x,y,ink,1.2);
+ };
+ const arrow=(x,y,col,label)=>{const v=Math.sign(y),tipY=Y(y),tipX=X(x);ln(tipX,yy,tipX,tipY,col,2.6);ln(tipX-4,tipY+v*7,tipX,tipY,col,2);ln(tipX+4,tipY+v*7,tipX,tipY,col,2);txt(label,Math.min(W-44,Math.max(5,tipX-16)),Math.max(12,Math.min(H-8,tipY-(v>0?7:-17))));};
+ ln(8,yy,W-8,yy,'#a2b5c8');txt('Principal axis',7,yy+17);
+ ln(X(0),H*.14,X(0),H*.86,'#bceaff',2.4);
+ if(!f){handle('lens',X(0),yy+54,'#9ed9ff','Lens');$('results').textContent='Choose a non-zero focal length: positive for a converging lens, negative for a diverging lens.';return;}
+ const p=Math.abs(f);
+ for(const [x,m] of [[-2*p,'2F'],[-p,'F'],[p,'F'],[2*p,'2F']]){ln(X(x),yy-5,X(x),yy+5,'#d9ecff',1.5);txt(m,X(x)-7,yy+33);}
+ for(const [height,slope,col] of [[h,0,'#8bf0d1'],[0,-h/u,'#fac682'],...(Math.abs(u-f)>1e-7?[[h*f/(f-u),-h/(u-f),'#9dcaff']]:[])]){
+ const back=slope-height/f;
+ const start=[-u,h],lens=[0,height],edge=[limit,height+back*limit];
+ Q(start,lens,col,1.65);Q(lens,edge,col,1.65);rayTip(start,lens,.58,col);rayTip(lens,edge,.24,col);
+ if(im&&im.x<0){const x=Math.max(-limit,im.x);Q([0,height],[x,height+back*x],col,1.25,[5,4]);}
+ }
+ arrow(-u,h,'#f1f8ff','Object');
+ handle('lens',X(0),yy+54,'#9ed9ff','Lens');
+ handle('focus',X(p),yy,'#fac682','');
+ handle('object',X(-u),Y(h),'#f1f8ff','');
+ if(im&&Math.abs(im.x)<=limit&&Math.abs(im.y)*s<H*.42)arrow(im.x,im.y,im.x<0?'#f0c0ff':'#d6ff9b','Image');
+ if(!im){$('results').innerHTML='<b>Object at F.</b> Emergent rays are parallel; no finite image forms.';return;}
+ const mag=Math.abs(im.x/u), relative=Math.abs(mag-1)<1e-6?'same size':mag>1?'enlarged':'diminished';
+ $('results').innerHTML='<b>'+(im.x<0?'Virtual, upright':'Real, inverted')+' image · '+relative+'</b> · '+fmt(Math.abs(im.x),2)+' mm '+(im.x<0?'on the object side':'beyond the lens')+' · magnification '+fmt(mag,2)+'×'+((Math.abs(im.x)>limit||Math.abs(im.y)*s>=H*.42)?' · Image outside the displayed field.':'')+(im.x<0&&diagramOnly?' · Dashed lines are backward extensions.':'');
+}
+let mirrorLayout=null,mirrorDrag=null;
+function mirrorPointer(type,e,[x,y]){
+ const g=mirrorLayout;if(!g)return false;
+ if(type==='down'){
+  if(Math.abs(x-g.objectX)>25||y<g.top-18||y>g.base+18)return false;
+  mirrorDrag={pid:e.pointerId,x,y,u:r.mirrorU,position:r.mirrorY,s:g.s};
+  return true;
+ }
+ const m=mirrorDrag;if(!m||m.pid!==e.pointerId)return false;
+ if(type==='move'){
+  const clamp=(a,b,c)=>Math.max(b,Math.min(c,Math.round(a)));
+  r.mirrorU=clamp(m.u-(x-m.x)/m.s,30,205);
+  r.mirrorY=clamp(m.position-(y-m.y)/m.s,-68,68);
+  syncControl(r,'mirrorU');syncControl(r,'mirrorY');
+ }else mirrorDrag=null;
+ draw();return true;
+}
+function planeMirrorDiagram(W,H){
+ const {mirrorU:u,mirrorY:y,mirrorH:h}=r,s=Math.min((W-26)/455,(H-22)/280);
+ const X=x=>W/2+s*x,Y=y=>H/2-s*y;
+ const P=([x,y])=>[X(x),Y(y)];
+ const im=F.planeImage(u,y,h), object=[-u,y+h], virtual=[im.x,im.tip];
+ mirrorLayout={s,objectX:X(-u),top:Y(y+h),base:Y(y)};
+ const line=(a,b,c,w=1)=>ln(...P(a),...P(b),c,w);
+ for(let n=-225;n<=225;n+=25){ln(X(n),0,X(n),H,'#8bb2cf1c');ln(0,Y(n),W,Y(n),'#8bb2cf1c');}
+ ln(X(0),18,X(0),H-12,'#caf1fe',3);
+ for(let t=20;t<H-12;t+=11)ln(X(0)+2,t,X(0)+8,t-5,'#83c3d3a0');
+ txt('Mirror',Math.min(W-42,X(0)+9),15);
+ G.setLineDash([3,4]);line([-u,y],[u,y],'#8eb6c374',1.2);G.setLineDash([]);
+ function rayLine(a,b,ink,tipAt=.55){
+  const p=P(a),q=P(b);ln(...p,...q,ink,1.6);
+  const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);
+  const xx=p[0]+tipAt*dx,yy=p[1]+tipAt*dy;if(l<21||xx<8||xx>W-8||yy<8||yy>H-8)return;
+  ln(xx-6*dx/l+3*dy/l,yy-6*dy/l-3*dx/l,xx,yy,ink,1.3);
+  ln(xx-6*dx/l-3*dy/l,yy-6*dy/l+3*dx/l,xx,yy,ink,1.3);
+ }
+ const edge=-Math.min(224,(W/2-9)/s);
+ for(const [dy,ink] of [[-25,'#8bf0d1'],[20,'#ffd397']]){
+   const hit=[0,Math.max(-110,Math.min(110,object[1]+dy))];
+   const reflection=[edge,hit[1]+(object[1]-hit[1])*edge/u];
+   rayLine(object,hit,ink);rayLine(hit,reflection,ink,.33);
+   G.setLineDash([4,4]);line(hit,virtual,ink,1.25);G.setLineDash([]);
+ }
+ function imageArrow(x,base,tip,word,ink,virtualLine){
+  if(virtualLine)G.setLineDash([4,3]);line([x,base],[x,tip],ink,2.8);G.setLineDash([]);
+  const bx=X(x),by=Y(tip);ln(bx-4,by+7,bx,by,ink,1.9);ln(bx+4,by+7,bx,by,ink,1.9);
+  txt(word,Math.min(W-48,Math.max(6,bx-16)),Math.min(H-7,Math.max(27,by-12)));
+ }
+ imageArrow(-u,y,y+h,'Object','#f7fcff',false);
+ imageArrow(im.x,im.base,im.tip,'Image','#f2c5ff',true);
+ handleMark(X(-u),Y(y),'#b7eaff','');
+ $('results').innerHTML='<b>Virtual, upright, same-size image</b><br>Object: '+u+' mm in front · Image: '+u+' mm behind.';
+}
+function ray(W,H){if(r.kind==='diagram'){diagram(W,H);return;}if(r.kind==='plane image'){planeMirrorDiagram(W,H);return;}const s=Math.min(W/650,H/270), ox=W*.5, oy=H*.51,X=x=>ox+x*s,Y=y=>oy-y*s, point=p=>[X(p[0]),Y(p[1])], k=r.kind,focal=k==='thin concave'?-r.concaveF:r.f,col=color(r.nm), r1=r.r1,r2=r.r2,a=r.a;
+for(let v=-400;v<=400;v+=25){ln(X(v),0,X(v),H,'#8bb2cf20');ln(0,Y(v),W,Y(v),'#8bb2cf20');}ln(0,oy,W,oy,'#a2b5c87d');txt('Optical axis',8,oy-6);
+function path(ps,fill,stroke='#b4e4ff',width=2){G.beginPath();ps.forEach((p,i)=>G[i?'lineTo':'moveTo'](...point(p)));if(fill){G.closePath();G.fillStyle=fill;G.fill();}G.strokeStyle=stroke;G.lineWidth=width;G.stroke();}
+const vs=Array.from({length:81},(_,i)=>a*(i/40-1)), tilt=r.tilt*Math.PI/180, radius=r.r;
+const semi=(k==='prism'&&r.prism==='semicircle')||(k==='tir'&&r.tirShape==='semicircle');
+const prism=semi?null:k==='prism'?(r.prism==='custom'?custom:prisms[r.prism]):k==='tir'?prisms.rectangle:null;
+if(semi){const R=r.R;path(Array.from({length:101},(_,i)=>{const t=Math.PI/2+i*Math.PI/100;return [R*Math.cos(t),R*Math.sin(t)];}),'#57d0ff37');}
+if(prism){
+ path(prism,'#57d0ff37');
+ if(k==='prism'&&r.prism==='custom')prism.forEach((p,i)=>txt(i+1,X(p[0])+5,Y(p[1])-5));
+ if(!F.validPolygon(prism)){$('results').textContent='This shape crosses itself or is not strictly convex. Adjust the numbered vertices until the outline is convex.';return;}
+}
+
+const issue=geometryIssue(r);if(issue){$('results').textContent=issue;return;}
+if(F.isThin(k)){path(F.thinOutline(focal,a),'#57d0ff42');for(const fx of [-focal,focal]){if(X(fx)<10||X(fx)>W-10)continue;ln(X(fx),oy-4,X(fx),oy+4,'#d9ecff',2);txt('F',X(fx)-3,oy+17);}}
+if(k==='sphere')path([...vs.map(y=>[-r.th/2+F.sag(r1,y),y]),...[...vs].reverse().map(y=>[r.th/2+F.sag(r2,y),y])],'#57d0ff42');
+if(k.includes('mirror')){
+ path(vs.map(y=>F.rot([F.mirrorX(r,y),y],tilt)),null,'#deedff',4);
+ if(k==='parabolic mirror'||(k==='curved mirror'&&radius)){
+  const [fx,fy]=point(F.rot([k==='parabolic mirror'?-r.mf:radius/2,0],tilt));
+  ln(fx-4,fy,fx+4,fy,'#ffd797');ln(fx,fy-4,fx,fy+4,'#ffd797');txt('F',fx-4,fy-8);
+ }
+}
+const dispersive=['sphere','prism','tir'].includes(k),white=r.source==='white';
+const waves=white&&dispersive?spectrum:white?[550]:[r.nm];
+const t=(k==='tir'?r.tirAngle:r.div)*D,d=[Math.cos(t),Math.sin(t)];
+let centrePaths=[];
+const count=k==='tir'?1:r.count;
+for(let i=0;i<count;i++){
+ const q=count===1?0:(i/(count-1)-.5)*(prism?80:r.a*1.6);
+ const y=r.height+q, p=k==='tir'?[ (semi?0:103)- (semi?r.R+18:95)*Math.cos(t),-(semi?r.R+18:95)*Math.sin(t)]:[-330,y-330*Math.tan(t)];
+ const paths=waves.map(nm=>{
+ const index=F.benchIndex(r,nm),tr=semi?F.semicircle(p,d,r.R,index):prism?F.polygon(p,d,prism,index,k==='tir'):null;
+ return {nm,...(tr||{line:F.trace(p,d,{...r,n:index,f:focal})})};
+ });
+ if(white&&!dispersive)path(paths[0].line,null,'#f5faff',1.8);else beamPaths(paths,white,path,s);
+ if(i===Math.floor((count-1)/2))centrePaths=paths;
+}
+if(k==='thin concave'&&Math.abs(r.div)<1e-7){
+ G.setLineDash([4,4]);
+ for(let i=0;i<r.count;i++){
+  const y=r.height+(r.count===1?0:(i/(r.count-1)-.5)*r.a*1.6);
+  if(Math.abs(y)>r.a||Math.abs(y)<.1)continue;
+  ln(X(0),Y(y),X(focal),Y(0),'#acd6eb85',1.3);
+ }
+ G.setLineDash([]);
+}
+if(k==='plane mirror'&&centrePaths[0]?.line.length>=3){
+ const [p,h,q]=centrePaths[0].line, unit=(a,b)=>F.norm([b[0]-a[0],b[1]-a[1]]), toSource=unit(h,p), reflected=unit(h,q);
+ let normal=[Math.cos(tilt),Math.sin(tilt)];if(F.dot(toSource,normal)<0)normal=F.mul(normal,-1);
+ const i=Math.acos(Math.min(1,F.dot(toSource,normal)))/D, j=Math.acos(Math.min(1,F.dot(reflected,normal)))/D;
+ const before=F.add(h,F.mul(normal,78)),behind=F.add(h,F.mul(normal,-48));
+ G.setLineDash([5,4]);ln(...point(before),...point(behind),'#d5e5ef',1.2);G.setLineDash([]);
+ const ang=v=>Math.atan2(-v[1],v[0]), a0=ang(normal);
+ for(const [v,col,rad] of [[toSource,'#8ad9fa',24],[reflected,'#ffc98d',36]]){
+   const dif=((ang(v)-a0+3*Math.PI)%(2*Math.PI))-Math.PI;
+   if(Math.abs(dif)<.01)continue;G.beginPath();G.arc(...point(h),rad,a0,a0+dif,dif<0);G.strokeStyle=col;G.lineWidth=1.5;G.stroke();
+ }
+ $('results').innerHTML='<b>Incidence '+fmt(i,1)+'°</b> · reflection '+fmt(j,1)+'°';
+ return;
+}
+if(k==='tir'){
+ const refNm=r.source==='white'?550:r.nm, index=F.benchIndex(r,refNm), critical=Math.asin(1/index)*180/Math.PI;
+ const above=$('aboveCritical');if(above){above.disabled=critical>=85;above.title=above.disabled?'The current glass does not reach total internal reflection within the slider range.':'';}
+ const N=semi?0:103;ln(X(N)-18,Y(0),X(N)+24,Y(0),'#d9ecffb0');
+ $('results').innerHTML='<b>Incidence '+fmt(r.tirAngle)+'°</b> · critical angle '+fmt(critical,2)+'° at '+refNm+' nm · '+(r.tirAngle>critical?'total internal reflection':'transmission')+' at the first boundary for this wavelength.'+(r.source==='white'?'<br>Other colours can cross the threshold at different angles.':'');return;
+}
+if(k==='prism'){
+ $('results').innerHTML=(semi?'<b>Semicircular glass block</b>':'<b>'+prism.length+' faces</b>')+' · '+(white?'Watch where the spectrum lands.':'Choose white light to compare wavelengths.');
+ if(white)showSpectrum(centrePaths,count);
+ return;
+}
+
+$('results').innerHTML=F.isThin(k)?'<b>'+ (focal>0?'Converging':'Diverging')+'</b> · focal length '+Math.abs(focal)+' mm.':k==='sphere'?'<b>Spherical surfaces</b> · n = '+F.benchIndex(r,550).toFixed(3)+' · centre thickness '+r.th+' mm.':k==='parabolic mirror'?'<b>Parabolic mirror</b> · focus '+r.mf+' mm from the vertex. Parallel rays along the mirror axis meet at F.':k==='curved mirror'&&radius?'<b>'+ (radius<0?'Concave':'Convex')+' mirror</b> · paraxial focal distance '+Math.abs(radius/2)+' mm.':'<b>Plane mirror</b> · angle of incidence equals angle of reflection.';
+}
+function showSpectrum(paths){
+ const el=$('spectrum'), angles=paths.map(p=>({...p,angle:p.escaped&&p.hits.length>=2?F.exitAngle(p.line):null}));
+ el.hidden=false;
+ const note=(text)=>{el.textContent=text;};
+ if(angles.some(p=>p.angle===null)){note('Aim through the prism so all wavelengths can emerge.');return;}
+ if(angles.some(p=>p.hits.length!==angles[0].hits.length)){
+  note('The colours take different paths. Try the prism demonstration for a clean spectrum.');return;
+ }
+ const base=angles[0].angle;for(const p of angles)p.angle=base+((p.angle-base+540)%360)-180;
+ angles.sort((a,b)=>a.angle-b.angle);
+ const lo=angles[0].angle,hi=angles.at(-1).angle,spread=hi-lo;
+ if(spread<.02){note('No measurable angular spread: the emerging rays are parallel.');return;}
+ if(spread>30){note('The colours leave in widely different directions. Try the prism demonstration for a clean spectrum.');return;}
+ const label=document.createElement('div');label.className='spectrum-title';label.textContent='Angle spread: '+fmt(spread,2)+'°';const magnified=document.createElement('span');magnified.textContent='Magnified view';label.append(magnified);
+ const band=document.createElement('div');band.className='spectrum-band';band.style.background='linear-gradient(90deg,'+angles.map(p=>color(p.nm)+' '+((p.angle-lo)/(hi-lo)*100).toFixed(1)+'%').join(',')+')';
+ band.setAttribute('role','img');band.setAttribute('aria-label','Approximate colours arranged by measured exit angle');
+ const labels=document.createElement('div');labels.className='spectrum-labels';
+ for(const e of [angles[0],angles.at(-1)]){const span=document.createElement('span');span.textContent=(e.nm<=430?'Violet':e.nm>=660?'Red':e.nm+' nm')+' · '+fmt(Math.abs(e.angle),1)+'° '+(e.angle<0?'below':'above')+' axis';labels.append(span);}
+ const fan=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ fan.setAttribute('viewBox','0 0 155 52');fan.setAttribute('class','spectrum-fan');fan.setAttribute('aria-hidden','true');
+ const degrees=Math.max(9,Math.min(21,spread*4.5)),angle=degrees*Math.PI/180;
+ const xy=(radius,sgn)=>[12+radius*Math.cos(angle),26-sgn*radius*Math.sin(angle)];
+ function line(name,attrs){const item=document.createElementNS(fan.namespaceURI,name);for(const [key,val] of Object.entries(attrs))item.setAttribute(key,String(val));fan.append(item);}
+ const [rx,ry]=xy(72,1),[vx,vy]=xy(72,-1),[ax,ay]=xy(28,1),[bx,by]=xy(28,-1);
+ line('path',{d:'M'+ax+' '+ay+' A28 28 0 0 1 '+bx+' '+by,fill:'none',stroke:'#b9cedb','stroke-width':1.4});
+ line('line',{x1:12,y1:26,x2:rx,y2:ry,stroke:color(angles.at(-1).nm),'stroke-width':2.5,'stroke-linecap':'round'});
+ line('line',{x1:12,y1:26,x2:vx,y2:vy,stroke:color(angles[0].nm),'stroke-width':2.5,'stroke-linecap':'round'});
+ line('text',{x:88,y:30,fill:'#eef5fa','font-family':'Arial','font-size':13});
+ fan.lastElementChild.textContent=fmt(spread,2)+'°';
+ const body=document.createElement('div');body.className='spectrum-body';const colours=document.createElement('div');colours.append(band,labels);body.append(fan,colours);el.replaceChildren(label,body);
+}
+function draw(){const W=C.clientWidth,H=C.clientHeight;if(!W||!H)return;const dpr=Math.min(window.devicePixelRatio||1,2);C.width=W*dpr;C.height=H*dpr;G.setTransform(dpr,0,0,dpr,0,0);C.setAttribute('aria-label','Optics workspace: use the canvas handles or the adjustment controls');(mode==='build'?drawBuilder:ray)(W,H);}
+const dispatchOptics=(type,e)=>{
+ const b=C.getBoundingClientRect(),xy=[e.clientX-b.left-C.clientLeft,e.clientY-b.top-C.clientTop];
+ const handler=mode==='build'?builderPointer:r.kind==='diagram'&&mode==='ray'?diagramPointer:r.kind==='plane image'&&mode==='ray'?mirrorPointer:null;
+ if(handler?.(type,e,xy)){if(type==='down')C.setPointerCapture(e.pointerId);if(e.cancelable)e.preventDefault();}
+};
+for(const [event,type] of [['pointerdown','down'],['pointermove','move'],['pointerup','up'],['pointercancel','cancel'],['lostpointercapture','cancel']])C.addEventListener(event,e=>dispatchOptics(type,e));
+$('buildTab').onclick=()=>{mode='build';setup();};$('rayTab').onclick=()=>{if(mode==='ray')return;mode='ray';if(!$('demoPicker').options.length)loadExperiment('thin');else setup();};$('reset').onclick=()=>{diagramFrame=null;if(mode==='ray'){if(!diagramOnly){loadExperiment(r.kind);return;}r={...rayDefault,...(diagramOnly?{kind:'diagram'}:{})};custom=structuredClone(prisms.trapezoid);}else resetBuilder($('sceneChoice').value);setup();};new ResizeObserver(draw).observe(C);setup();
+
+</script></body></html>
