@@ -68,6 +68,8 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 .icon-key ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px;padding:0 4px;margin:2px 0 10px}
 .icon-key li{display:flex;gap:6px;align-items:center;font-size:.83rem}
 .icon-key .tool-icon{width:19px;height:19px}
+.air-setting{margin:8px 0 2px;padding-top:8px;border-top:1px solid #9cb2bc6b}
+.air-setting small{grid-column:1/-1;color:#34535b}
 </style></head>
 <body><main>
 <header><div class="brand"><span class="mark" aria-hidden="true">◫</span><div><h1>Motion Bench</h1><p>Build it. Run it. Change one thing.</p></div></div><button id="scenes" class="scenes-back" hidden aria-label="All scenes" type="button" title="All scenes"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></header>
@@ -135,7 +137,9 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
   <div class="material-row"><label for="motorTorque">Maximum torque</label><output id="motorTorqueValue" for="motorTorque"></output><input type="range" id="motorTorque" min="0.1" max="20" step="0.1" value="8"></div>
   <p class="hint">Negative speed turns anticlockwise. The motor can slow or stall under load. At 0 rpm it brakes.</p>
  </div></div>
- <div class="spring-setting material-row" id="springSetting" hidden><label for="stiffness">Spring stiffness</label><output id="stiffnessValue" for="stiffness"></output><input id="stiffness" type="range" min="1" max="100" step="1" value="25"><span>Soft</span><span>Stiff</span></div><div class="gravity-controls"><label class="check"><input id="gravityOn" type="checkbox" checked> Gravity</label><div class="field-strength"><div><label for="gravity">Field strength, <i>g</i></label><output id="fieldValue" for="gravity">9.8 N/kg</output></div><input id="gravity" type="range" min="0" max="20" value="9.8" step="0.1"></div></div><details id="material" hidden><summary>Material settings</summary>
+ <div class="spring-setting material-row" id="springSetting" hidden><label for="stiffness">Spring stiffness</label><output id="stiffnessValue" for="stiffness"></output><input id="stiffness" type="range" min="1" max="100" step="1" value="25"><span>Soft</span><span>Stiff</span></div><div class="gravity-controls"><label class="check"><input id="gravityOn" type="checkbox" checked> Gravity</label><div class="field-strength"><div><label for="gravity">Field strength, <i>g</i></label><output id="fieldValue" for="gravity">9.8 N/kg</output></div><input id="gravity" type="range" min="0" max="20" value="9.8" step="0.1"></div></div>
+ <div class="material-row air-setting"><label for="airDrag">Air resistance</label><output id="airDragValue" for="airDrag">Off</output><input id="airDrag" type="range" min="0" max="1" step="0.01" value="0" aria-describedby="airDragHint"><small id="airDragHint">Drag opposes motion. Its strength increases with speed squared.</small></div>
+ <details id="material" hidden><summary>Material settings</summary>
  <label class="check fixed"><input type="checkbox" id="pin"> Fixed in place</label>
  <p class="hint" id="materialHint">Set the selected object’s properties.</p>
  
@@ -367,7 +371,7 @@ let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null, pinch=nul
 const pinchPointers=new Set();
 let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMeasure=true;
 let watchOpen=false, watchOn=false, watchTime=0;
-let traces=[],traceTicks=0, velocityHistory=[], accelerations=[];
+let traces=[],traceTicks=0, velocityHistory=[], accelerations=[],airForces=new Map();
 let solvingContacts=null, normalSamples=new Map(), contactForces=new Map();
 const normalInk='#18589b', frictionInk='#7b286f';
 // Matter applies contact impulses by adjusting positionPrev. Measure both the normal
@@ -438,7 +442,7 @@ const velocityFactor=1000/(dt*100), vectorModes={
 let vectorMode='off';try{const mode=localStorage.getItem(storage+':vectors');if(Object.hasOwn(vectorModes,mode))vectorMode=mode}catch{}
 function vectorUI(){
  $('vectors').value=vectorMode;const l=$('vectorLegend');l.hidden=vectorMode==='off';
- if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+'. Double tip = capped.'+build;l.dataset.mode=vectorMode}
+ if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+'. Double tip = capped.'+build;l.dataset.mode=vectorMode}
 }
 const instrumentNames=['ruler','protractor'];
 const metre=100;
@@ -620,6 +624,7 @@ function shape(part){
  const r=part.r||base.r, rx=part.rx||r, ry=part.ry||r;
  return {...base,r,rx,ry,ellipse:Math.abs(rx-ry)>.01};
 }
+const dragCoefficient=()=>clamp(Number(data().airDrag)||0,0,1);
 function field(){engine.gravity.y=data().on?data().g:0;engine.gravity.scale=0.0001}
 function fieldUI(){
  $('gravityOn').checked=!!data().on;
@@ -627,6 +632,9 @@ function fieldUI(){
  const value=Number(data().g).toFixed(1)+' N/kg';
  $('fieldValue').textContent=data().on?value:value+' · off';
  $('gravity').setAttribute('aria-valuetext',value);
+ const drag=dragCoefficient(),dragText=drag?drag.toFixed(2)+' kg/m':'Off';
+ $('airDrag').value=drag;$('airDragValue').textContent=dragText;
+ $('airDrag').setAttribute('aria-valuetext',drag?drag.toFixed(2)+' kilograms per metre':'Off');
 }
 function rebuild(){
  stopTug();
@@ -658,7 +666,7 @@ function rebuild(){
  }
  if(linked.size)axlePairs.set(engine.detector,linked);
  Composite.add(engine.world,joints);time=0;accum=0;traceTicks=0;
- velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();
+ velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();airForces=new Map();
  traces=bodies.map((b,i)=>!b.isStatic&&parts[i].trace?[{x:b.position.x,y:b.position.y}]:[]);
 }
 function toJoint(link){
@@ -896,6 +904,11 @@ function paintVectors(){
      if(weight>0&&!coincident)arrow(b.position,0,weight,{...m,ink:'#185b67'},true,'W');
      if(!edit){
       if(Math.hypot(dx,dy)>=.1)arrow(b.position,dx,dy,m,false,'ΣF');
+      const d=airForces.get(b);
+      if(d){
+       const speed=Math.hypot(d.x,d.y),shift=speed?9/speed:0;
+       arrow({x:b.position.x-d.y*shift,y:b.position.y+d.x*shift},d.x,d.y,{...m,ink:'#267035'},true,'D');
+      }
       for(const n of contactForces.get(b)||[]){
        arrow(n.point,n.x,n.y,{...m,ink:normalInk},false,'N');
        arrow(n.point,n.fx,n.fy,{...m,ink:frictionInk},false,'f');
@@ -964,6 +977,19 @@ function draw(){
  paintResizeHandles();
  drawInstruments();watchRead();$('time').textContent=time.toFixed(2)+' s';
 }
+function applyAirDrag(){
+ airForces.clear();
+ const k=dragCoefficient();if(!k)return;
+ for(const b of bodies){
+   if(b.isStatic)continue;
+   const vel=Body.getVelocity(b),vx=vel.x*velocityFactor,vy=vel.y*velocityFactor,speed=Math.hypot(vx,vy);
+   if(speed<1e-8)continue;
+   // Limit a single integration step to prevent drag alone reversing velocity.
+   const rate=Math.min(k*speed,b.mass/(dt/1000)),x=-rate*vx,y=-rate*vy;
+   airForces.set(b,{x,y});
+   Body.applyForce(b,b.position,{x:x*metre/1e6,y:y*metre/1e6});
+ }
+}
 function tick(){
  for(const j of joints)if(j.label==='Rope'){
    const a=Constraint.pointAWorld(j),b=Constraint.pointBWorld(j);
@@ -971,6 +997,7 @@ function tick(){
    j.stiffness=taut?.95:0;j.damping=taut?.025:0;
  }
  for(const j of joints){if(j.label==='Pivot')applyMotor(j);else if(j.hooke)applyHooke(j);}
+ applyAirDrag();
  solvingContacts=new Map();
  try{Engine.update(engine,dt);updateNormalForces();}finally{solvingContacts=null;}
  bodies.forEach((b,i)=>{
@@ -1405,6 +1432,7 @@ trackSlider('motorTorque',v=>{const l=edit?pivotLink():null;if(l){l.motorTorque=
 $('gravityOn').onchange=e=>{remember();data().on=e.target.checked;field();store();sync()};
 trackSlider('angle',v=>setRotation(v*Math.PI/180));
 trackSlider('gravity',v=>{data().g=v;field();store()});
+trackSlider('airDrag',v=>{data().airDrag=v;if(!v)airForces.clear();store()});
 trackSlider('stiffness',v=>{const l=springLink();if(l){l.stiffness=v;if(!l.hooke)joints[activeJoint].stiffness=springK(v);store()}});
 for(const key of attributes)trackSlider(key,v=>{if(edit&&parts[selected]){parts[selected][key]=v;data().parts=parts;store();rebuild()}});
 instrumentNames.forEach(id=>$(id).onclick=()=>chooseMeasurement(id));
