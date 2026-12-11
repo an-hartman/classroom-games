@@ -93,6 +93,9 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 .trace-settings .material-row label{font-size:.83rem}
 .instruments{grid-template-columns:repeat(6,minmax(44px,1fr))}
 @media(max-width:336px){.instruments{grid-template-columns:repeat(3,minmax(44px,1fr))}}
+.instruments{grid-template-columns:repeat(5,minmax(44px,1fr))}
+.trace-settings .trace-enable{grid-column:1/-1;font-size:.88rem;min-height:36px}
+#trace[data-active=true]{background:#abe0d8;border-color:#428588}
 </style></head>
 <body><main>
 <header><div class="brand"><span class="mark" aria-hidden="true">◫</span><div><h1>Motion Bench</h1><p>Build it. Run it. Change one thing.</p></div></div><button id="scenes" class="scenes-back" hidden aria-label="All scenes" type="button" title="All scenes"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></header>
@@ -131,10 +134,11 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
  <div class="instruments" role="group" aria-label="Measurements">
   <button type="button" id="ruler" aria-pressed="false" aria-label="Ruler" title="Ruler"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 14 14 3l7 7-11 11zM8 10l3 3m0-6 2 2m1-5 3 3"/></svg></button>
   <button type="button" id="protractor" aria-pressed="false" aria-label="Protractor" title="Protractor"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0H3Zm9-9v3m-6-1 2 2m10-2-2 2m-4 5 5-5"/></svg></button>
-  <button type="button" id="stopwatch" aria-pressed="false" aria-label="Stopwatch" title="Stopwatch"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 0v3m6 2 2-2m-8 3v5l3 2"/></svg></button><button type="button" id="trace" aria-describedby="traceTip" aria-pressed="false" aria-label="Trace centre of mass" disabled title="Trace centre of mass"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m18 4 2 1-1 2M4 18h.01m4-5h.01m5-3h.01m5 0h.01"/><circle cx="20" cy="5" r="2"/></svg></button><button type="button" id="traceFader" aria-label="Tracer fade and tick settings" title="Tracer fade and tick settings" aria-expanded="false" aria-controls="traceSettings"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7 3v4m0 4v10M17 3v10m0 4v4M3 7h8v4H3zm10 6h8v4h-8z"/></svg></button><button type="button" id="results" aria-expanded="false" aria-controls="resultsPanel" aria-label="Results" title="Results"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 2 4-6"/><circle cx="8" cy="9" r=".5"/><circle cx="17" cy="15" r=".5"/></svg></button>
+  <button type="button" id="stopwatch" aria-pressed="false" aria-label="Stopwatch" title="Stopwatch"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 0v3m6 2 2-2m-8 3v5l3 2"/></svg></button><button type="button" id="trace" aria-describedby="traceTip" aria-expanded="false" aria-controls="traceSettings" aria-label="Trace centre of mass" title="Trace centre of mass"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m18 4 2 1-1 2M4 18h.01m4-5h.01m5-3h.01m5 0h.01"/><circle cx="20" cy="5" r="2"/></svg></button><button type="button" id="results" aria-expanded="false" aria-controls="resultsPanel" aria-label="Results" title="Results"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 2 4-6"/><circle cx="8" cy="9" r=".5"/><circle cx="17" cy="15" r=".5"/></svg></button>
  </div>
  <p class="trace-tip" id="traceTip">Select a free object to trace its path.</p>
  <div id="traceSettings" class="trace-settings" hidden>
+  <label class="check trace-enable"><input type="checkbox" id="traceToggle"> Trace centre of mass</label>
   <div class="material-row"><label for="traceFade">Trail fade</label><output id="traceFadeValue" for="traceFade">No fade</output><input id="traceFade" type="range" min="0.5" max="16" step="0.5" value="16"></div>
   <div class="material-row"><label for="traceInterval">Tick interval</label><output id="traceIntervalValue" for="traceInterval">0.10 s</output><input id="traceInterval" type="range" min="0.05" max="1" step="0.05" value="0.1"></div>
  </div>
@@ -829,15 +833,15 @@ function trailAlpha(t){
 function syncTracer(){
  const i=tracerTarget(),p=parts[i],tracing=!!p?.trace;
  const name=scene==='swinging'&&p?.kind==='ball'?'bob':p?(shape(p).ellipse?'ellipse':spec[p.kind].name.toLowerCase()):'';
- $('trace').disabled=i<0;$('trace').setAttribute('aria-pressed',String(tracing));
+ $('trace').dataset.active=String(tracing);$('traceToggle').disabled=i<0;$('traceToggle').checked=tracing;
  const ticks=traceIntervalTicks(),interval=ticks*dt/1000,fade=traceFadeTime();
  const tickLabel=interval.toFixed(2)+' s', fadeLabel=Number.isFinite(fade)?fade.toFixed(1)+' s':'No fade';
- $('traceSettings').hidden=!tracePanelOpen;$('traceFader').setAttribute('aria-expanded',String(tracePanelOpen));
+ $('traceSettings').hidden=!tracePanelOpen;$('trace').setAttribute('aria-expanded',String(tracePanelOpen));
  $('traceFade').value=Number.isFinite(fade)?fade:16;$('traceFadeValue').textContent=fadeLabel;
  $('traceFade').setAttribute('aria-valuetext',fadeLabel);
  $('traceInterval').value=interval.toFixed(2);$('traceIntervalValue').textContent=tickLabel;
  $('traceInterval').setAttribute('aria-valuetext',tickLabel);
- const tip=i<0?'Select a free object to trace its path.':tracing?'Tracing the '+name+' · a dot every '+tickLabel+'.':'Tap the dotted-path icon to trace the '+name+'.';
+ const tip=i<0?'Select a free object to trace its path.':tracing?'Tracing the '+name+' · a dot every '+tickLabel+'.':'Tap the dotted-path icon for tracer controls.';
  if($('traceTip').textContent!==tip)$('traceTip').textContent=tip;
 }
 function toggleTracer(){
@@ -1592,8 +1596,8 @@ $('measureSnap').onchange=e=>{
 $('stopwatch').onclick=()=>{watchOpen=!watchOpen;watchUI()};
 $('watchToggle').onclick=()=>{watchOn=!watchOn;watchUI()};
 $('watchZero').onclick=()=>{watchTime=0;watchOn=false;watchUI()};
-$('trace').onclick=toggleTracer;
-$('traceFader').onclick=()=>{tracePanelOpen=!tracePanelOpen;syncTracer();};
+$('traceToggle').onchange=toggleTracer;
+$('trace').onclick=()=>{tracePanelOpen=!tracePanelOpen;syncTracer();};
 $('pin').onchange=e=>{if(edit&&parts[selected]){remember();parts[selected].fixed=e.target.checked;applyBuild()}};
 document.addEventListener('keydown',e=>{
  if(!entered||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;
