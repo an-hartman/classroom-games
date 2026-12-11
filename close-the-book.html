@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Practise recalling what you just studied, check one gap, and try it again tomorrow."><title>Close the Book</title><style>
+:root{font-family:Arial,sans-serif;color:#211e16;background:#f2eac9;--ink:#211e16;--muted:#605744;--line:#d8cc9f;--paper:#fcf6df;--mark:#e6d493;color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #805f08;outline-offset:3px}input:focus,textarea:focus{outline:2px solid #805f08;outline-offset:1px}button:disabled{opacity:.48;cursor:not-allowed}.wrap{width:min(100% - 36px,634px);margin:30px auto 20px}.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.08rem;letter-spacing:-.02em}.brand svg{color:#5f4a16}nav{margin:24px 0 17px}ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0;margin:0}li{border-top:3px solid var(--line);padding-top:8px;font-weight:600;color:var(--muted);font-size:.875rem}li[aria-current]{border-color:#262116;color:var(--ink)}li.done{border-color:#96834e}.sheet{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 28px #4b3a1110}h1{margin:0 0 9px;font-size:clamp(1.68rem,6vw,2.24rem);line-height:1.12;letter-spacing:-.04em}h2{margin:0 0 8px;font-size:1.22rem}p{line-height:1.45;margin:0 0 16px}.lead,.help,.notice,.quiet{color:var(--muted)}.help,.notice{font-size:.875rem}.help{margin:-3px 0 9px}.notice{text-align:center;margin:13px 0 0}footer{text-align:center;min-height:44px}label,.label,legend{display:block;font-weight:700;font-size:.95rem;margin:0 0 7px}.label{color:var(--ink)}textarea,input:not([type=radio]){width:100%;border:1px solid #b9aa7a;border-radius:10px;background:#fffaf0;padding:11px 12px;line-height:1.4}textarea{resize:vertical;min-height:114px;display:block}input:not([type=radio]){min-height:46px}.field{margin:14px 0}.choices,.actions{display:flex;gap:9px;flex-wrap:wrap}.primary,.second,.link{min-height:44px;border-radius:10px;padding:9px 13px;font-weight:650;border:1px solid transparent}.primary{background:#262117;color:#fff8df}.second{background:#f1e6bd;border-color:#ccbd8c}.link{background:transparent;padding:7px 2px;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}.full{width:100%;margin-top:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.row .label{margin:0}.row .link{min-height:44px}.examples{border-top:1px solid var(--line);margin-top:14px;padding-top:9px}.examples summary{cursor:pointer;min-height:44px;display:list-item;padding-block:12px;color:var(--muted);font-weight:600;font-size:.9rem}.choice{min-height:46px;flex:1}.choice[aria-pressed=true]{border-color:#292319;background:var(--mark);box-shadow:inset 0 0 0 1px #292319}fieldset{border:0;margin:15px 0 0;padding:0;min-inline-size:0}.boxed{border:1px solid var(--line);background:#f6edcb;border-radius:10px;padding:12px;margin:12px 0}.boxed p:last-child{margin-bottom:0}.answer{white-space:pre-wrap;overflow-wrap:anywhere}.question{font-size:1.12rem;font-weight:700;overflow-wrap:anywhere}.meta{font-size:.875rem;color:var(--muted)}.sketch{display:block;width:100%;height:156px;border:1px solid #b9aa7a;border-radius:10px;background:#fffaf0;touch-action:none}.sketch.read{height:120px;touch-action:auto}.soft{font-size:.9rem;margin-top:9px}.error{color:#8c2016;font-size:.9rem}.error:empty{display:none}dialog{max-width:min(400px,calc(100% - 40px));border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px;color:var(--ink)}dialog::backdrop{background:#211e166e}@media(max-width:480px){.wrap{margin-top:16px;width:calc(100% - 24px)}nav{margin:15px 0 11px}.sheet{border-radius:14px}textarea{min-height:104px}.choices{gap:6px}.choice{padding-inline:6px;font-size:.91rem}}
+.sketch,.sketch.read{height:auto;aspect-ratio:500/180;min-height:110px}
+.starters{margin-top:11px}.starters .help{margin:0 0 4px}.starter{font-size:.875rem;max-width:100%;text-align:left}
+.sketch-saved{margin:8px 0 0}.sketch.read{display:block;width:100%;max-height:220px;min-height:0;background:#fffcf0}
+.sketch-dialog{width:min(920px,calc(100% - 28px));height:min(850px,calc(100dvh - 28px));max-width:none;max-height:none;padding:0;overflow:hidden}
+.sketch-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px}
+.sketch-head h2{margin:0 0 3px}.sketch-head p{margin:0;color:var(--muted);font-size:.875rem}
+.drawing-board{display:block;width:100%;height:100%;min-height:0;outline:1px solid #c4b683;border-radius:10px;background:#fffcf0;touch-action:none;cursor:crosshair;user-select:none}
+.drawing-board.view-only{touch-action:auto;cursor:default}
+.sketch-bar{display:grid;grid-template-columns:minmax(88px,1fr) minmax(100px,2fr);gap:10px;margin:0}
+.sketch-bar button[hidden]+button{grid-column:1/-1}
+@media(max-width:650px),(max-height:500px){.sketch-dialog{width:100%;height:100%;height:100dvh;margin:0;inset:0;border:0;border-radius:0}.sketch-shell{padding:max(10px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));gap:8px}}
+.sketch-bar{grid-template-columns:auto minmax(55px,1fr) minmax(60px,1.35fr);gap:6px;align-items:center}
+.sketch-bar>.primary,.sketch-bar>.second{padding-inline:8px}
+.sketch-palette{display:grid;grid-template-columns:repeat(4,44px);align-items:center}
+.ink-swatch{padding:0;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent}
+.ink-swatch span{display:block;width:21px;height:21px;border-radius:50%;background:var(--ink-swatch)}
+.ink-swatch[aria-pressed=true] span{box-shadow:0 0 0 3px var(--paper),0 0 0 5px #645846}
+.ink-swatch[data-ink=black]{--ink-swatch:#211e16}.ink-swatch[data-ink=red]{--ink-swatch:#b42029}.ink-swatch[data-ink=blue]{--ink-swatch:#1855b2}.ink-swatch[data-ink=green]{--ink-swatch:#1a7038}
+@media(max-width:320px){.sketch-palette:not([hidden]){grid-column:1/-1;justify-self:center}.sketch-bar{grid-template-columns:1fr 1.35fr}}
+.starter-fill{display:grid;gap:7px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#f6edcb}
+.starter-fill label,.starter-fill .label{margin:0}
+.starter[aria-pressed=true]{background:var(--mark);border-color:var(--ink)}
+.recall-title{margin:0 0 7px}.recall-topic{font-weight:700;margin-bottom:5px;overflow-wrap:anywhere}
+.recall-sketch{margin:12px 0 0}.recall-sketch figcaption{margin-top:5px}
+.session-nav{margin-left:auto;font-size:.9rem}
+.session-home{margin-top:20px}.session-home .lead{margin-bottom:17px}
+.session-list{display:grid;gap:8px}
+.session-card{width:100%;text-align:left;display:flex;align-items:center;gap:11px;min-height:56px;background:#f1e7c4;border:1px solid #cbbd90;border-radius:11px;padding:7px 11px;color:var(--ink)}
+.session-card.empty{background:#fff8e4;border-style:dashed}
+.slot-n{flex:0 0 27px;height:27px;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:50%;font-size:.8125rem}
+.slot-main{display:grid;gap:2px;min-width:0}.slot-title{font-weight:700;overflow-wrap:anywhere}.slot-status{color:var(--muted);font-size:.875rem}.slot-status.due{font-weight:700;color:#27572d}
+
+</style></head>
+<body><main class="wrap"><header class="brand"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M6 5h13a3 3 0 0 1 3 3v15H8a3 3 0 0 1 0-6h14M9 5v12m3-7h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Close the Book</span><button class="link session-nav" id="sessionsBack" type="button" hidden>All sessions</button></header>
+<nav aria-label="Study steps" hidden><ol id="steps"><li>Recall</li><li>Check</li><li>Retry</li></ol></nav>
+<section class="sheet" id="screen" aria-labelledby="heading"></section>
+<p class="notice" id="status" role="status">Saved in this browser only. No upload or sync.</p>
+<footer><button class="link quiet" id="reset" type="button" hidden>Delete session</button></footer>
+<dialog id="resetDialog" aria-labelledby="deleteTitle"><form method="dialog"><h2 id="deleteTitle">Delete this session?</h2><p>Your recall, sketch and retry question for this session will be lost. Other sessions stay saved.</p><div class="actions"><button type="submit" value="cancel" class="second" autofocus>Keep it</button><button type="submit" value="reset" class="primary">Delete session</button></div></form></dialog>
+<dialog id="sketchDialog" class="sketch-dialog" aria-labelledby="sketchTitle">
+<div class="sketch-shell">
+ <header class="sketch-head"><h2 id="sketchTitle">Sketch from memory</h2><p id="sketchHelp">Draw with your finger or a stylus.</p></header>
+ <canvas id="drawingBoard" class="drawing-board" role="img" aria-label="Your sketch. You can also write a recall on the previous screen."></canvas>
+ <form method="dialog" class="sketch-bar"><div id="sketchPalette" class="sketch-palette" role="group" aria-label="Ink colour"><button type="button" class="ink-swatch" data-ink="black" aria-label="Black" aria-pressed="true"><span aria-hidden="true"></span></button><button type="button" class="ink-swatch" data-ink="red" aria-label="Red" aria-pressed="false"><span aria-hidden="true"></span></button><button type="button" class="ink-swatch" data-ink="blue" aria-label="Blue" aria-pressed="false"><span aria-hidden="true"></span></button><button type="button" class="ink-swatch" data-ink="green" aria-label="Green" aria-pressed="false"><span aria-hidden="true"></span></button></div><button type="button" class="second" id="sketchUndo">Undo</button><button type="submit" class="primary" value="done" autofocus>Done</button></form>
+</div></dialog>
+</main><script>
+'use strict';
+const key='close-the-book:sessions-v1', legacyKey='close-the-book:v1', slotCount=5;
+const initial=()=>({phase:'recall',topic:'',answer:'',strokes:[],inks:[],ink:'black',sketchSpace:null,confidence:'',gap:'',question:'',questionMode:'own',explainDraft:'',compareFirst:'',compareSecond:'',due:'',retry:'',rating:'',early:false,tag:''});
+let stored=true, current=-1, s=initial(), slots=Array(slotCount).fill(null);
+const isSession=v=>v&&['recall','check','waiting','retry','finish','done'].includes(v.phase);
+function readSlots(){
+ const data=JSON.parse(localStorage.getItem(key));
+ return Array.isArray(data)?Array.from({length:slotCount},(_,i)=>isSession(data[i])?data[i]:null):null;
+}
+try{
+ const saved=readSlots();
+ if(saved)slots=saved;
+ else{
+   const old=JSON.parse(localStorage.getItem(legacyKey));
+   if(isSession(old)&&(old.phase!=='recall'||old.topic||old.answer||old.confidence||old.strokes?.length))slots[0]=old;
+   localStorage.setItem(key,JSON.stringify(slots));
+ }
+}catch{stored=false}
+const $=(id)=>document.getElementById(id), screen=$('screen');
+const form=(id)=>$(id);
+const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return localDay(d)}
+function dueLabel(due=s.due){const [y,m,d]=due.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'})}
+function showStatus(){
+ const msg=stored?'Saved in this browser only. No upload or sync.':'Browser storage is unavailable. Keep this tab open to retain your work.';
+ if($('status').textContent!==msg)$('status').textContent=msg;
+}
+function writeSlot(i,value){
+ slots[i]=value;
+ try{
+   const latest=readSlots();
+   if(latest){latest[i]=value;slots=latest}
+   localStorage.setItem(key,JSON.stringify(slots));stored=true;
+ }catch{stored=false}
+ showStatus();
+}
+function save(){if(current!==-1)writeSlot(current,s)}
+function focusHeading(){window.scrollTo(0,0);$('heading').focus({preventScroll:true})}
+function summary(v){
+ if(!v)return 'Start a session';
+ if(v.phase==='done')return 'Complete';
+ if(v.phase==='waiting'||v.early)return v.due&&localDay()>=v.due?'Ready to retry':v.due?'Retry '+dueLabel(v.due):'Retry';
+ if(v.phase==='retry'||v.phase==='finish')return v.retry?'Retry in progress':'Ready to retry';
+ return v.phase==='check'?'Check your recall':'Recall draft';
+}
+function renderLanding(focus=false){
+ $('steps').parentElement.hidden=true;$('sessionsBack').hidden=true;$('reset').hidden=true;
+ screen.classList.add('session-home');
+ screen.innerHTML=head('Your study sessions','Start a recall or pick up where you left off. You can keep up to five sessions.')+
+ '<div class="session-list" role="group" aria-label="Study sessions">'+slots.map((v,i)=>{
+   const tag=summary(v),title=v?.topic?.trim()||'Session '+(i+1);
+   return '<button type="button" class="session-card '+(!v?'empty':'')+'" data-slot="'+i+'"><span class="slot-n" aria-hidden="true">'+(i+1)+'</span><span class="slot-main"><span class="slot-title">'+esc(title)+'</span><span class="slot-status '+(tag==='Ready to retry'?'due':'')+'">'+esc(tag)+'</span></span></button>';
+ }).join('')+'</div>';
+ screen.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>openSlot(Number(b.dataset.slot)));
+ showStatus();if(focus)focusHeading();
+}
+function openSlot(i){
+ if(!Number.isInteger(i)||i<0||i>=slotCount)return;
+ current=i;s={...initial(),...(slots[i]||{})};render(true);
+}
+function home(focus=true){
+ if(current!==-1)save();
+ current=-1;renderLanding(focus);
+}
+function render(focus=false){
+ if(current===-1){renderLanding(focus);return}
+ $('steps').parentElement.hidden=false;$('sessionsBack').hidden=false;$('reset').hidden=false;screen.classList.remove('session-home');
+ if((s.phase==='waiting'||s.early)&&s.due&&localDay()>=s.due){s.early=false;s.retry='';s.phase='retry'}
+ const idx=s.phase==='recall'?0:s.phase==='check'?1:2;
+ Array.from($('steps').children).forEach((li,i)=>{li.classList.toggle('done',i<idx);li.toggleAttribute('aria-current',i===idx);if(i===idx)li.setAttribute('aria-current','step')});
+ ( {recall,check,waiting,retry,finish,done}[s.phase] )();
+ if(focus)focusHeading();
+ save();
+}
+const head=(title,lead)=>'<h1 id="heading" tabindex="-1">'+title+'</h1><p class="lead">'+lead+'</p>';
+const button=(label,cl='primary full',type='submit',id='')=>'<button type="'+type+'" class="'+cl+'"'+(id?' id="'+id+'"':'')+'>'+label+'</button>';
+function setPhase(p){s.phase=p;render(true)}
+function bind(id,k,refresh){const el=$(id);el.value=s[k];el.addEventListener('input',()=>{s[k]=el.value;save();if(refresh)refresh()})}
+function err(id,msg){$(id).textContent=msg}
+function recall(){
+ screen.innerHTML=head('Close your notes.','Think about the section you just studied. Write or sketch what you remember without looking.')+
+ '<form id="recallForm" novalidate><div class="field recall-title"><label for="topic">Topic title <span class="meta">(optional)</span></label><input id="topic" maxlength="140" placeholder="e.g. The water cycle"></div><div class="row"><label class="label" for="answer">What can you recall?</label>'+button(s.strokes.length?'Edit sketch':'Add a sketch','link','button','sketchToggle')+'</div>'+
+ '<textarea id="answer" maxlength="3000" placeholder="Start with one idea…"></textarea><figure id="recallSketch" class="recall-sketch" hidden><canvas id="recallPreview" class="sketch read" role="img" aria-label="Your saved sketch"></canvas><figcaption class="meta">Sketch saved</figcaption></figure>'+
+ '<fieldset><legend>How sure are you?</legend><p class="help">Choose before opening your notes.</p><div class="choices" id="confidence"></div></fieldset><p class="error" id="recallError" role="alert"></p>'+button('Check my notes')+'</form>'+
+ '<details class="examples" id="topicOptions"><summary>Try an example</summary><p class="soft">'+button('Try a waves prompt','second','button','example')+'</p></details>';
+ bind('answer','answer');bind('topic','topic');
+ $('example').onclick=()=>{s.topic='Explain why a standing wave has nodes.';$('topic').value=s.topic;save();$('topicOptions').open=false;$('answer').focus()};
+ const choices=['Guessing','Somewhat sure','Confident'];
+ $('confidence').innerHTML=choices.map((v,i)=>'<button type="button" class="second choice" data-i="'+i+'" aria-pressed="'+(s.confidence===v)+'">'+v+'</button>').join('');
+ $('confidence').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.confidence=choices[+b.dataset.i];$('confidence').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));err('recallError','');save()};
+ $('sketchToggle').onclick=()=>openSketch(false);syncRecallSketch();
+ form('recallForm').onsubmit=e=>{e.preventDefault();if(!s.answer.trim()&&!s.strokes.length){err('recallError','Write or sketch at least one idea first.');$('answer').focus();return}if(!s.confidence){err('recallError','Choose how sure you are before opening your notes.');$('confidence').firstElementChild.focus();return}setPhase('check')};
+}
+function boardFrame(rect){
+ const [width,height]=s.sketchSpace||[500,145];
+ const scale=Math.min(rect.width/width,rect.height/height);
+ return {width,height,scale,x:(rect.width-width*scale)/2,y:(rect.height-height*scale)/2};
+}
+const inkHex=new Map([['black','#211e16'],['red','#b42029'],['blue','#1855b2'],['green','#1a7038']]);
+function draw(canvas){
+ const rect=canvas.getBoundingClientRect(), w=rect.width,h=rect.height, d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ const ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ const frame=boardFrame(rect);
+ if(canvas===$('drawingBoard')&&s.sketchSpace){
+   ctx.fillStyle='#f0ead7';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fffcf0';
+   ctx.fillRect(frame.x,frame.y,frame.width*frame.scale,frame.height*frame.scale);
+ }
+ ctx.lineWidth=Math.max(1.2,2.5*frame.scale);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const map=p=>[frame.x+p[0]*frame.scale,frame.y+p[1]*frame.scale];
+ for(const [i,line] of s.strokes.entries()){
+   if(!line.length)continue;
+   ctx.strokeStyle=ctx.fillStyle=inkHex.get(s.inks[i])||inkHex.get('black');
+   const [x,y]=map(line[0]);ctx.beginPath();
+   if(line.length===1){ctx.arc(x,y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill()}
+   else{ctx.moveTo(x,y);line.slice(1).forEach(p=>ctx.lineTo(...map(p)));ctx.stroke()}
+ }
+}
+function paintThumbnail(canvas){
+ const [w,h]=s.sketchSpace||[500,145];
+ canvas.style.aspectRatio=w+'/'+h;
+ draw(canvas);
+}
+function syncRecallSketch(){
+ const figure=$('recallSketch');
+ if(!figure)return;
+ figure.hidden=!s.strokes.length;
+ if(s.strokes.length)paintThumbnail($('recallPreview'));
+}
+const sketchDialog=$('sketchDialog'), drawingBoard=$('drawingBoard'), sketchUndo=$('sketchUndo'), palette=$('sketchPalette');
+let activeStroke=null, sketchReadOnly=false;
+function sizeNewBoard(){
+ const rect=drawingBoard.getBoundingClientRect(), w=Math.round(rect.width),h=Math.round(rect.height);
+ if(w<1||h<1)return;
+ if(s.strokes.length&&!s.sketchSpace){
+   // Fit older in-page sketches onto the enlarged board without cropping.
+   const pts=s.strokes.flat(), xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+   const x0=Math.min(0,...xs),y0=Math.min(0,...ys),x1=Math.max(500,...xs),y1=Math.max(145,...ys);
+   const k=Math.min(w*.92/(x1-x0),h*.9/(y1-y0));
+   const ox=(w-(x1-x0)*k)/2,oy=(h-(y1-y0)*k)/2;
+   s.strokes=s.strokes.map(line=>line.map(([x,y])=>[ox+(x-x0)*k,oy+(y-y0)*k]));
+ }
+ s.sketchSpace=[w,h];
+}
+function openSketch(readOnly){
+ sketchReadOnly=readOnly;
+ $('sketchTitle').textContent=readOnly?'Your original sketch':'Sketch from memory';
+ $('sketchHelp').textContent=readOnly?'Compare your sketch with your notes.':'Draw with your finger or a stylus.';
+ sketchUndo.hidden=readOnly;
+ palette.hidden=readOnly;
+ syncPalette();
+ drawingBoard.classList.toggle('view-only',readOnly);
+ sketchDialog.showModal();
+ if(!readOnly&&(!s.sketchSpace||!s.strokes.length))sizeNewBoard();
+ paintSketch();
+}
+function paintSketch(){draw(drawingBoard);sketchUndo.disabled=!s.strokes.length}
+function boardPoint(e,rect,frame){
+ const x=(e.clientX-rect.left-frame.x)/frame.scale,y=(e.clientY-rect.top-frame.y)/frame.scale;
+ return [Math.round(Math.max(0,Math.min(frame.width,x))),Math.round(Math.max(0,Math.min(frame.height,y)))];
+}
+drawingBoard.onpointerdown=e=>{
+ if(sketchReadOnly||activeStroke||s.strokes.length>=220||e.button!==0)return;
+ const rect=drawingBoard.getBoundingClientRect(), frame=boardFrame(rect);
+ const x=e.clientX-rect.left-frame.x,y=e.clientY-rect.top-frame.y;
+ if(x<0||y<0||x>frame.width*frame.scale||y>frame.height*frame.scale)return;
+ const line=[boardPoint(e,rect,frame)];
+ activeStroke={id:e.pointerId,line};drawingBoard.setPointerCapture(e.pointerId);
+ s.inks[s.strokes.length]=s.ink;
+ s.strokes.push(line);paintSketch();
+};
+drawingBoard.onpointermove=e=>{
+ if(activeStroke?.id!==e.pointerId||activeStroke.line.length>=1000)return;
+ const rect=drawingBoard.getBoundingClientRect(), frame=boardFrame(rect),line=activeStroke.line;
+ const next=boardPoint(e,rect,frame),last=line.at(-1);
+ if(next[0]===last[0]&&next[1]===last[1])return;
+ line.push(next);draw(drawingBoard);
+};
+drawingBoard.onpointerup=drawingBoard.onpointercancel=drawingBoard.onlostpointercapture=e=>{
+ if(activeStroke?.id===e.pointerId){activeStroke=null;save()}
+};
+function syncPalette(){
+ palette.querySelectorAll('button[data-ink]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ink===s.ink)));
+}
+palette.onclick=e=>{
+ const choice=e.target.closest('button[data-ink]');
+ if(sketchReadOnly||!choice||!inkHex.has(choice.dataset.ink))return;
+ s.ink=choice.dataset.ink;syncPalette();save();
+};
+sketchUndo.onclick=()=>{if(!sketchReadOnly){s.strokes.pop();s.inks.length=Math.min(s.inks.length,s.strokes.length);paintSketch();save()}};
+sketchDialog.onclose=()=>{
+ activeStroke=null;
+ if($('sketchToggle'))$('sketchToggle').textContent=s.strokes.length?'Edit sketch':'Add a sketch';
+ syncRecallSketch();
+ save();
+};
+function questionEditor(){
+ const editor=$('questionEditor');
+ let mode=['explain','compare'].includes(s.questionMode)?s.questionMode:'own';
+ // Restore unfinished drafts from the older editable starter.
+ if(mode==='own'&&s.question.includes('___')){
+   const old=s.question;
+   if(old.startsWith('Explain why ')){mode='explain';s.explainDraft=old.slice(12).replace(/___/g,'').trim()}
+   else{const m=old.match(/^What is the difference between (.*?) and (.*?)\??$/);
+     if(m){mode='compare';s.compareFirst=m[1].replace(/___/g,'').trim();s.compareSecond=m[2].replace(/___/g,'').trim()}}
+   if(mode!=='own')s.question='';
+ }
+ const choice=(label,type)=>'<button type="button" class="second starter" data-mode="'+type+'" aria-pressed="'+(mode===type)+'">'+label+'</button>';
+ function paint(focus=false){
+   s.questionMode=mode;
+   $('questionStarters').innerHTML=choice('Explain why…','explain')+choice('Compare two things','compare')+(mode==='own'?'':choice('Write my own','own'));
+   editor.innerHTML=mode==='own'
+     ? '<input id="question" maxlength="260" placeholder="Write your own question" aria-label="Your retry question">'
+     : mode==='explain'
+       ? '<div class="starter-fill"><label for="whyBlank">Explain why</label><input id="whyBlank" maxlength="230" placeholder="e.g. a node forms" enterkeyhint="done"></div>'
+       : '<div class="starter-fill"><p class="label">What is the difference between</p><input id="firstBlank" maxlength="100" placeholder="First thing to compare" aria-label="First thing to compare" enterkeyhint="next"><label for="secondBlank">and</label><input id="secondBlank" maxlength="100" placeholder="Second thing to compare" aria-label="Second thing to compare" enterkeyhint="done"></div>';
+   const clearError=()=>err('checkError','');
+   if(mode==='own')bind('question','question',clearError);
+   if(mode==='explain')bind('whyBlank','explainDraft',clearError);
+   if(mode==='compare'){
+     bind('firstBlank','compareFirst',clearError);bind('secondBlank','compareSecond',clearError);
+     $('firstBlank').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('secondBlank').focus()}};
+   }
+   if(focus){editor.querySelector('input').focus();clearError();save()}
+ }
+ $('questionStarters').onclick=e=>{
+   const btn=e.target.closest('button[data-mode]');
+   if(btn&&btn.dataset.mode!==mode){mode=btn.dataset.mode;paint(true)}
+ };
+ paint();
+ const clean=v=>v.trim().replace(/[?.!]+$/,'').trim();
+ return ()=>{
+   if(mode==='explain')return clean(s.explainDraft)?{value:'Explain why '+clean(s.explainDraft)+'.'}:{field:'whyBlank',error:'Fill in what you want to explain.'};
+   if(mode==='compare'){
+     if(!clean(s.compareFirst))return {field:'firstBlank',error:'Add the first thing to compare.'};
+     if(!clean(s.compareSecond))return {field:'secondBlank',error:'Add the second thing to compare.'};
+     return {value:'What is the difference between '+clean(s.compareFirst)+' and '+clean(s.compareSecond)+'?'};
+   }
+   return s.question.trim()?{value:s.question.trim()}:{field:'question',error:'Write a question or choose a starter.'};
+ };
+}
+function check(){
+ screen.innerHTML=head('Check against your notes.','Open your notes and compare. If you found a gap, jot it down. If not, pick one key idea to test tomorrow.')+
+ '<div class="boxed"><span class="label">Your recall</span>'+(s.topic.trim()?'<p class="recall-topic">'+esc(s.topic.trim())+'</p>':'')+'<p class="answer">'+esc(s.answer||'Your sketch is below.')+'</p>'+(s.strokes.length?'<canvas id="originalSketch" class="sketch read" role="img" aria-label="Your original sketch"></canvas>'+button('View full sketch','link','button','viewSketch'):'')+'<p class="meta">Confidence before checking: '+esc(s.confidence)+'</p></div>'+
+ '<form id="checkForm" novalidate><div class="field"><label for="gap">What would you add or fix? <span class="meta">(optional)</span></label><textarea id="gap" maxlength="1200" placeholder="Leave blank if there’s nothing to change."></textarea></div>'+
+ '<fieldset class="field"><legend>What question should you try tomorrow?</legend><div id="questionEditor"></div><div class="starters"><p class="help">Need a starting point?</p><div class="choices" id="questionStarters"></div></div></fieldset><p class="error" id="checkError" role="alert"></p>'+button('Save for tomorrow')+'</form>';
+ if(s.strokes.length){
+   paintThumbnail($('originalSketch'));$('viewSketch').onclick=()=>openSketch(true);
+ }
+ bind('gap','gap');
+ const readQuestion=questionEditor();
+ form('checkForm').onsubmit=e=>{
+   e.preventDefault();
+   const result=readQuestion();
+   if(!result.value){err('checkError',result.error);$(result.field).focus();return}
+   s.question=result.value;s.gap=s.gap.trim();s.due=tomorrow();
+   s.tag=s.gap&&s.confidence==='Confident'?'Focus on this one: you felt confident before checking.':'';
+   setPhase('waiting');
+ };
+}
+function waiting(){
+ screen.innerHTML=head('Ready for tomorrow.','Open Close the Book in the same browser tomorrow and choose this session.')+
+ '<div class="boxed"><p class="meta">Due '+esc(dueLabel())+'</p><p class="question">'+esc(s.question)+'</p>'+(s.tag?'<p class="meta">'+esc(s.tag)+'</p>':'')+'</div>'+
+ button('Try the retry screen now','link','button','early')+'<p class="help">For a quick preview. It won’t clear tomorrow’s retry.</p>';
+ $('early').onclick=()=>{s.early=true;s.retry='';setPhase('retry')};
+}
+function retry(){
+ if(s.early&&localDay()>=s.due)s.early=false;
+ screen.innerHTML=head(s.early?'Retry preview':'Try it again.',s.early?'Answer without notes. Tomorrow’s retry stays scheduled.':'Keep your notes closed until you’ve answered.')+
+ '<p class="question">'+esc(s.question)+'</p><form id="retryForm" novalidate><label for="retryAnswer">Your answer</label><textarea id="retryAnswer" maxlength="3000" placeholder="Write what you remember…"></textarea><p class="error" id="retryError" role="alert"></p>'+button('Compare my answer')+'</form>'+
+ (s.early?button('Back to tomorrow','link','button','back'):'');
+ bind('retryAnswer','retry');
+ if(s.early)$('back').onclick=()=>{s.early=false;s.retry='';setPhase('waiting')};
+ form('retryForm').onsubmit=e=>{e.preventDefault();if(!s.retry.trim()){err('retryError','Write what you remember before comparing.');$('retryAnswer').focus();return}setPhase('finish')};
+}
+function finish(){
+ screen.innerHTML=head('How did it go?',s.gap?'Compare your answer with the point you wanted to remember.':'Open your notes and check your answer.')+
+ '<div class="boxed"><span class="label">Your answer</span><p class="answer">'+esc(s.retry)+'</p></div>'+(s.gap?'<div class="boxed"><span class="label">The point to remember</span><p class="answer">'+esc(s.gap)+'</p></div>':'')+
+ '<div class="actions">'+button('Got it','primary choice','button','got')+button('Still fuzzy','second choice','button','fuzzy')+'</div>';
+ const rate=(value)=>{if(s.early){s.early=false;s.retry='';setPhase('waiting');return}
+ s.rating=value;if(value==='fuzzy'){s.due=tomorrow();s.retry='';setPhase('waiting')}else setPhase('done')};
+ $('got').onclick=()=>rate('got');$('fuzzy').onclick=()=>rate('fuzzy');
+}
+function done(){
+ screen.innerHTML=head('You remembered it.','You marked this point as remembered.')+'<div class="boxed"><p class="question">'+esc(s.question)+'</p></div>'+button('Back to sessions','primary full','button','new');
+ $('new').onclick=()=>home();
+}
+$('sessionsBack').onclick=()=>home();
+$('reset').onclick=()=>{const dialog=$('resetDialog');dialog.returnValue='';dialog.showModal()};
+$('resetDialog').onclose=()=>{
+ if(current!==-1&&$('resetDialog').returnValue==='reset'){writeSlot(current,null);current=-1;s=initial();renderLanding(true)}
+};
+function recheck(){if(current===-1){renderLanding();return}if((s.phase==='waiting'||s.early)&&s.due&&localDay()>=s.due){s.early=false;s.retry='';setPhase('retry')}}
+addEventListener('resize',()=>{if(sketchDialog.open){if(!sketchReadOnly&&!s.strokes.length)sizeNewBoard();draw(drawingBoard)}syncRecallSketch();if($('originalSketch'))draw($('originalSketch'))});
+addEventListener('pageshow',recheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck()});
+addEventListener('storage',e=>{if(e.key===key&&current===-1){try{slots=readSlots()||slots;renderLanding()}catch{}}});
+render();
+
+</script></body></html>
