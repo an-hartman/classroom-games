@@ -49,6 +49,7 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 #vectorLegend{flex-basis:100%;line-height:1.36}
 #vectorLegend[data-mode=velocity]{color:#164f97}#vectorLegend[data-mode=acceleration]{color:#762656}#vectorLegend[data-mode=forces]{color:#7f3517}
 .motor-settings{background:#e9f3f3a6;border:1px solid #a4bdc1;border-radius:12px;margin:8px 0;padding:0 9px 5px}
+#forceReadout{display:block;flex-basis:100%;margin-top:1px;color:#334750;font-weight:bold;line-height:1.35}
 
 </style></head>
 <body><main>
@@ -69,7 +70,7 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 <section class="bench" aria-label="Physics workbench">
  <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span></div>
  <canvas id="board" width="600" height="460" tabindex="0" aria-label="Physics scene. In build mode, drag to draw, tap to place a default piece, or press Enter to place one in the centre."></canvas>
- <div class="vector-controls"><label for="vectors">Vector arrows</label><select id="vectors"><option value="off">Off</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="forces">Forces: weight, normal and resultant</option></select><span id="vectorLegend" hidden></span></div>
+ <div class="vector-controls"><label for="vectors">Vector arrows</label><select id="vectors"><option value="off">Off</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="forces">Forces</option></select><span id="vectorLegend" hidden></span><output id="forceReadout" hidden></output></div>
  <div class="run"><button id="play" class="primary">Run</button><button id="step">Step</button><button id="reset">Reset run</button></div>
  <div class="instruments" role="group" aria-label="Measurements">
   <button type="button" id="ruler" aria-pressed="false">Ruler</button>
@@ -319,9 +320,9 @@ let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMe
 let watchOpen=false, watchOn=false, watchTime=0;
 let traces=[],traceTicks=0, velocityHistory=[], accelerations=[];
 let solvingContacts=null, normalSamples=new Map(), contactForces=new Map();
-const normalInk='#18589b';
-// Matter applies contact impulses by adjusting positionPrev. Measure the normal
-// component for each pair, including warm-start corrections and bounce impulses.
+const normalInk='#18589b', frictionInk='#7b286f';
+// Matter applies contact impulses by adjusting positionPrev. Measure both the normal
+// and tangential components, including warm-start corrections and impacts.
 function observeContactSolvers(){
  const resolver=Matter.Resolver;
  for(const name of ['preSolveVelocity','solveVelocity']){
@@ -330,14 +331,15 @@ function observeContactSolvers(){
    if(!solvingContacts)return solve.call(this,pairs,...args);
    for(const pair of pairs){
     if(!pair.isActive||pair.isSensor||!pair.contactCount)continue;
-    const {parentA:a,parentB:b,normal}=pair.collision;
+    const {parentA:a,parentB:b,normal,tangent}=pair.collision;
     const useA=!a.isStatic&&!a.isSleeping, sample=useA?a:b;
     const {x,y}=sample.positionPrev;
     solve.call(this,[pair],...args);
     if(sample.isStatic||sample.isSleeping)continue;
     const sign=useA?1:-1;
-    const impulse=sign*sample.mass*((x-sample.positionPrev.x)*normal.x+(y-sample.positionPrev.y)*normal.y);
-    solvingContacts.set(pair,(solvingContacts.get(pair)||0)+impulse);
+    const dx=sign*sample.mass*(x-sample.positionPrev.x),dy=sign*sample.mass*(y-sample.positionPrev.y);
+    const accum=solvingContacts.get(pair)||{normal:0,tangent:0};
+    accum.normal+=dx*normal.x+dy*normal.y;accum.tangent+=dx*tangent.x+dy*tangent.y;solvingContacts.set(pair,accum);
    }
   };
  }
@@ -345,30 +347,30 @@ function observeContactSolvers(){
 observeContactSolvers();
 function updateNormalForces(){
  const next=new Map();contactForces=new Map();
- const add=(body,x,y,point)=>{
+ const add=(body,x,y,fx,fy,point)=>{
    if(body.isStatic)return;
-   const list=contactForces.get(body)||[];list.push({x,y,point});contactForces.set(body,list);
+   const list=contactForces.get(body)||[];list.push({x,y,fx,fy,point});contactForces.set(body,list);
  };
  for(const [pair,impulse] of solvingContacts){
    if(!pair.isActive)continue;
-   const {normal,parentA:a,parentB:b}=pair.collision;
+   const {normal,tangent,parentA:a,parentB:b}=pair.collision;
    const samples=normalSamples.get(pair)||[];
-   samples.push(Math.max(0,impulse)*velocityFactor/(dt/1000));
+   const si=velocityFactor/(dt/1000);samples.push({normal:Math.max(0,impulse.normal)*si,tangent:impulse.tangent*si});
    if(samples.length>6)samples.shift();
    next.set(pair,samples);
-   const force=samples.reduce((n,m)=>n+m,0)/samples.length;
-   if(force<.035)continue;
+   const force=samples.reduce((n,m)=>n+m.normal,0)/samples.length, friction=samples.reduce((n,m)=>n+m.tangent,0)/samples.length;
+   if(force<.035&&Math.abs(friction)<.035)continue;
    let px=0,py=0;
    for(let i=0;i<pair.contactCount;i++){const {vertex}=pair.contacts[i];px+=vertex.x;py+=vertex.y;}
    const point={x:px/pair.contactCount,y:py/pair.contactCount};
-   add(a,normal.x*force,normal.y*force,point);add(b,-normal.x*force,-normal.y*force,point);
+   add(a,normal.x*force,normal.y*force,tangent.x*friction,tangent.y*friction,point);add(b,-normal.x*force,-normal.y*force,-tangent.x*friction,-tangent.y*friction,point);
  }
  normalSamples=next;
 }
 const velocityFactor=1000/(dt*100), vectorModes={
  velocity:{scale:17,max:78,ink:'#164f97',u:'m/s',label:'Velocity · same scale on every object'},
  acceleration:{scale:7,max:78,ink:'#8e316a',u:'m/s²',label:'Acceleration · averaged over up to 0.10 s'},
- forces:{scale:3,max:78,ink:'#a44015',u:'N',label:'Blue N: normal contact force · dashed: weight · orange: resultant'}
+ forces:{scale:3,max:78,ink:'#a44015',u:'N',label:'Dashed W: weight · blue N: normal · purple f: friction · orange ΣF: resultant'}
 };
 let vectorMode='off';try{const mode=localStorage.getItem(storage+':vectors');if(Object.hasOwn(vectorModes,mode))vectorMode=mode}catch{}
 function vectorUI(){
@@ -716,11 +718,12 @@ function drawInstruments(){
  ctx.restore();
 }
 function paintVectors(){
- const m=vectorModes[vectorMode];if(!m)return;
+ const readout=$('forceReadout');
+ const m=vectorModes[vectorMode];if(!m){readout.hidden=true;return;}
  function arrow(p,x,y,spec,dashed=false,label=''){
    const mag=Math.hypot(x,y);if(!Number.isFinite(mag)||mag<.035)return;
    const ux=x/mag,uy=y/mag,desired=mag*spec.scale;
-   const edge=Math.min(ux>0?(W-8-p.x)/ux:ux<0?(8-p.x)/ux:Infinity,uy>0?(FLOOR-8-p.y)/uy:uy<0?(8-p.y)/uy:Infinity);
+   const edge=Math.min(ux>0?(W-8-p.x)/ux:ux<0?(8-p.x)/ux:Infinity,uy>0?((label==='N'||label==='f'?H-10:FLOOR-8)-p.y)/uy:uy<0?(8-p.y)/uy:Infinity);
    const len=Math.min(desired,spec.max,edge);if(len<3)return;
    const head=Math.min(10,len*.52), capped=len<desired-1;
    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(y,x));
@@ -748,13 +751,26 @@ function paintVectors(){
    else{
      const weight=data().on?data().g*b.mass:0;
      const dx=b.mass*a.x,dy=b.mass*a.y, coincident=Math.hypot(dx,dy-weight)<Math.max(.05,weight*.025);
-     if(weight>0&&!coincident)arrow(b.position,0,weight,{...m,ink:'#185b67'},true);
+     if(weight>0&&!coincident)arrow(b.position,0,weight,{...m,ink:'#185b67'},true,'W');
      if(!edit){
-      arrow(b.position,dx,dy,m);
-      for(const n of contactForces.get(b)||[])arrow(n.point,n.x,n.y,{...m,ink:normalInk},false,'N');
+      if(Math.hypot(dx,dy)>=.1)arrow(b.position,dx,dy,m,false,'ΣF');
+      for(const n of contactForces.get(b)||[]){
+       arrow(n.point,n.x,n.y,{...m,ink:normalInk},false,'N');
+       arrow(n.point,n.fx,n.fy,{...m,ink:frictionInk},false,'f');
+      }
      }
    }
  }
+ if(vectorMode==='forces'&&!edit){
+   const free=bodies.filter(b=>!b.isStatic), chosen=bodies[selected];
+   const b=chosen&&!chosen.isStatic?chosen:free.length===1?free[0]:null;
+   if(b){
+    const a=accelerations[bodies.indexOf(b)], magnitude=a?b.mass*Math.hypot(a.x,a.y):0;
+    const result=magnitude<.1?'≈ 0 N · forces balance':'= '+magnitude.toFixed(1)+' N';
+    const text='Resultant ΣF '+result;
+    readout.hidden=false;if(readout.textContent!==text)readout.textContent=text;
+   }else readout.hidden=true;
+ }else readout.hidden=true;
 }
 function markerFor(j,i){
  const p=Constraint.pointAWorld(j);dot(p);
