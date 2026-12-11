@@ -1,5 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Build, run and reset a 2D physics experiment."><title>Motion Bench</title><style>
-:root{font-family:Arial,sans-serif;color:#182825;background:#edf0e8;color-scheme:light;--line:#bccbc1;--accent:#0a5649;--paper:#fafbf4}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{width:min(100% - 24px,730px);margin:24px auto}header{display:flex;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}.brand{display:flex;align-items:center;gap:11px}.mark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#cde0ce;font-size:26px;color:#175347;flex:none}h1{font-size:clamp(1.55rem,5vw,2.25rem);letter-spacing:-.045em;margin:0}.brand p{font-size:.875rem;margin:3px 0 0;color:#435a50}.scene-label{font-size:.875rem;color:#40534d;font-weight:700;display:grid;gap:3px}.bench,.controls{border:1px solid var(--line);border-radius:15px;background:var(--paper);overflow:hidden}.board-top{height:33px;display:flex;align-items:center;gap:14px;padding:0 11px;font-size:.875rem;color:#2e5046;background:#e5eee2;font-variant-numeric:tabular-nums}.board-top span:first-child{font-weight:800;letter-spacing:.07em}.board-top span:last-child{margin-left:auto}canvas{width:100%;aspect-ratio:600/460;height:auto;display:block;background:#f9fbf2;touch-action:none;overscroll-behavior:contain}.run{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px;padding:8px;background:var(--paper)}button,select{border:1px solid #a8bbb1;border-radius:9px;background:#f3f7ed;color:#182825;min-height:44px;font:700 .9375rem Arial,sans-serif;padding:7px 10px;touch-action:manipulation}button,select,summary{cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button[aria-pressed=true]{background:#d1e6d7;border-color:#245f51;box-shadow:inset 0 0 0 1px #245f51}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #a34b02;outline-offset:1px}.controls{padding:9px;margin-top:10px}.tool-group{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hint{margin:8px 2px 3px;font-size:.9rem;color:#435a50;min-height:18px}.edit{padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem}.edit div{display:flex;gap:5px}.edit button{padding-inline:8px}.edit #selection{font-weight:700}details{border-top:1px solid #d8e2d9;margin-top:9px;padding-top:4px}summary{font-weight:700;font-size:.9rem;padding:9px 2px}details label{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 4px 0;font-size:.9rem}.prompt{padding:10px 12px;border-left:3px solid #538775;background:#e5ede0;font-size:.95rem;line-height:1.38}footer{color:#435a50;font-size:.875rem;margin-bottom:14px}@media(max-width:480px){main{margin-top:13px}.brand .mark{display:none}.scene-label select{max-width:136px;padding-inline:6px}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Build, run and reset a 2D physics experiment."><title>Motion Bench</title><style>:root{font-family:Arial,sans-serif;color:#182825;background:#edf0e8;color-scheme:light;--line:#bccbc1;--accent:#0a5649;--paper:#fafbf4}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{width:min(100% - 24px,730px);margin:24px auto}header{display:flex;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}.brand{display:flex;align-items:center;gap:11px}.mark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#cde0ce;font-size:26px;color:#175347;flex:none}h1{font-size:clamp(1.55rem,5vw,2.25rem);letter-spacing:-.045em;margin:0}.brand p{font-size:.875rem;margin:3px 0 0;color:#435a50}.scene-label{font-size:.875rem;color:#40534d;font-weight:700;display:grid;gap:3px}.bench,.controls{border:1px solid var(--line);border-radius:15px;background:var(--paper);overflow:hidden}.board-top{height:33px;display:flex;align-items:center;gap:14px;padding:0 11px;font-size:.875rem;color:#2e5046;background:#e5eee2;font-variant-numeric:tabular-nums}.board-top span:first-child{font-weight:800;letter-spacing:.07em}.board-top span:last-child{margin-left:auto}canvas{width:100%;aspect-ratio:600/460;height:auto;display:block;background:#f9fbf2;touch-action:none;overscroll-behavior:contain}.run{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px;padding:8px;background:var(--paper)}button,select{border:1px solid #a8bbb1;border-radius:9px;background:#f3f7ed;color:#182825;min-height:44px;font:700 .9375rem Arial,sans-serif;padding:7px 10px;touch-action:manipulation}button,select,summary{cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button[aria-pressed=true]{background:#d1e6d7;border-color:#245f51;box-shadow:inset 0 0 0 1px #245f51}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #a34b02;outline-offset:1px}.controls{padding:9px;margin-top:10px}.tool-group{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hint{margin:8px 2px 3px;font-size:.9rem;color:#435a50;min-height:18px}.edit{padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem}.edit div{display:flex;gap:5px}.edit button{padding-inline:8px}.edit #selection{font-weight:700}details{border-top:1px solid #d8e2d9;margin-top:9px;padding-top:4px}summary{font-weight:700;font-size:.9rem;padding:9px 2px}details label{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 4px 0;font-size:.9rem}.prompt{padding:10px 12px;border-left:3px solid #538775;background:#e5ede0;font-size:.95rem;line-height:1.38}footer{color:#435a50;font-size:.875rem;margin-bottom:14px}@media(max-width:480px){main{margin-top:13px}.brand .mark{display:none}.scene-label select{max-width:136px;padding-inline:6px}}
 .gravity-controls{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:8px 0 0;padding:8px 0 0;border-top:1px solid #d8e2d9;font-size:.9rem}.check{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}.check input{width:21px;height:21px;accent-color:#0a5649}.field-strength div{display:flex;justify-content:space-between;gap:7px}.field-strength output{color:#405b50;font-variant-numeric:tabular-nums}.field-strength input{width:100%;margin:0;min-height:30px;accent-color:#0a5649}
 /* Frosted window chrome; keep the experiment grid opaque for contrast. */
 :root{--line:rgba(255,255,255,.74);--accent:#124e54;--ink:#152e35}
@@ -52,7 +51,6 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 #forceReadout{display:block;flex-basis:100%;margin-top:1px;color:#334750;font-weight:bold;line-height:1.35}
 .inspect-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;margin:6px 0 3px;border-radius:9px;background:#eaf7fa;border:1px solid #a2c5cc;color:#174a5d;font-size:.88rem;font-weight:bold}
 .inspect-bar button{min-height:40px;padding:4px 9px;font-size:.83rem}
-
 </style></head>
 <body><main>
 <header><div class="brand"><span class="mark" aria-hidden="true">◫</span><div><h1>Motion Bench</h1><p>Build it. Run it. Change one thing.</p></div></div><button id="scenes" class="scenes-back" hidden>All scenes</button></header>
@@ -124,7 +122,8 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 <p class="prompt" id="prompt">Try this: rotate the ramp. How does its angle change where the ball lands?</p>
 <footer>Prototype · Rigid bodies · No air resistance</footer></div>
 <noscript>This simulator needs JavaScript.</noscript>
-</main><!-- The MIT License (MIT)
+</main><script>/*
+The MIT License (MIT)
 
 Copyright (c) Liam Brummitt and contributors.
 
@@ -144,8 +143,8 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE. -->
-<script>
+THE SOFTWARE.
+*/
 /*!
  * matter-js 0.20.0 by @liabru
  * http://brm.io/matter-js/
@@ -318,7 +317,8 @@ const defaults={
  ramp:{mass:8,friction:.48,restitution:.10,fixed:true}
 };
 const attributes=['mass','friction','restitution'];
-let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null;
+let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null, pinch=null;
+const pinchPointers=new Set();
 let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMeasure=true;
 let watchOpen=false, watchOn=false, watchTime=0;
 let traces=[],traceTicks=0, velocityHistory=[], accelerations=[];
@@ -503,6 +503,7 @@ function remember(before=clone(data())){
  const h=history();h.past.push(before);if(h.past.length>60)h.past.shift();h.future=[];
 }
 function restore(direction){
+ finishPinch();
  const h=history(), from=direction==='undo'?h.past:h.future, to=direction==='undo'?h.future:h.past;
  if(!from.length)return;
  to.push(clone(data()));builds[scene]=from.pop();load();
@@ -627,11 +628,11 @@ function sync(){
  }
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
- $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?'Drag the selected piece or use the controls below.':(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+ $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. On touch, pinch with two fingers to resize.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
- closeMeasurement();watchOn=false;watchTime=0;activeJoint=(data().links||[]).findIndex(x=>x.kind==='spring');slideEdit=null;pointerBefore=null;parts=clone(data().parts).map(p=>({...p,restitution:p.restitution??(scene==='bounce'&&p.kind==='ball'?.86:defaults[p.kind].restitution)}));data().parts=parts;selected=-1;jointStart=null;running=false;edit=true;tool='select';drag=null;
+ closeMeasurement();pinch=null;pinchPointers.clear();watchOn=false;watchTime=0;activeJoint=(data().links||[]).findIndex(x=>x.kind==='spring');slideEdit=null;pointerBefore=null;parts=clone(data().parts).map(p=>({...p,restitution:p.restitution??(scene==='bounce'&&p.kind==='ball'?.86:defaults[p.kind].restitution)}));data().parts=parts;selected=-1;jointStart=null;running=false;edit=true;tool='select';drag=null;
  store();rebuild();sync();draw()
 }
 function paintBody(body,p,i){
@@ -964,7 +965,68 @@ function stopTug(){
  runTouch=null;
  if(tug){Composite.remove(engine.world,tug.joint);tug=null}
 }
+function startPinch(e){
+ if(!edit||running||measuring||tool!=='select'||e.pointerType!=='touch'||!drag?.touch||e.pointerId===drag.id||pinch||pinchPointers.size)return false;
+ const p=parts[selected];
+ if(!p||p.kind==='fixture')return false;
+ const first=drag.touch, second={x:e.clientX,y:e.clientY};
+ const gap=distance(first,second);
+ if(gap<8)return false;
+ const m=shape(p), edges=extents(p);
+ const limits=p.kind==='ball'?[12/m.r,110/m.r]:p.kind==='ramp'?[40/m.w,390/m.w]:[Math.max(22/m.w,22/m.h),Math.min(240/m.w,200/m.h)];
+ const links=clone(data().links||[]);
+ pinch={
+  i:selected, original:clone(p), shape:m, links, before:pointerBefore||clone(data()),
+  gap, scale:1, points:new Map([[drag.id,first],[e.pointerId,second]]),
+  lo:Math.min(1,limits[0]),hi:Math.min(Math.max(1,limits[1]), W/2/edges.w,(FLOOR-1)/2/edges.h)
+ };
+ pinchPointers.add(drag.id);pinchPointers.add(e.pointerId);
+ canvas.setPointerCapture(e.pointerId);drag=null;pointerBefore=null;
+ return true;
+}
+function movePinch(e){
+ if(!pinch?.points.has(e.pointerId))return;
+ pinch.points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const {i,original,shape:m,links}=pinch;
+ const scale=clamp(distance(...pinch.points.values())/pinch.gap,pinch.lo,pinch.hi);
+ if(Math.abs(scale-pinch.scale)<.001)return;
+ pinch.scale=scale;
+ const p={...original};
+ if(Math.abs(scale-1)>.001){
+   if(m.r)p.r=m.r*scale;
+   else{p.w=m.w*scale;p.h=m.h*scale;}
+ }
+ const next=clone(links);
+ let fixedPivot;
+ for(const l of next){
+   for(const end of [l.a,l.b,l.end]){
+     if(end?.i!==i)continue;
+     end.x*=scale;end.y*=scale;
+     if(l.kind==='pivot'&&l.end===end&&!l.a&&l.anchor)fixedPivot??=l;
+   }
+   if(l.a?.i===i&&l.support){l.support.x*=scale;l.support.y*=scale;}
+ }
+ const a=fixedPivot?.anchor,t=fixedPivot?.end,c=Math.cos(p.a),z=Math.sin(p.a);
+ position(p,a?a.x-c*t.x+z*t.y:p.x,a?a.y-z*t.x-c*t.y:p.y);
+ parts[i]=p;
+ if(data().links)data().links=next;
+ rebuild();sync();draw();
+ $('hint').textContent='Size: '+Math.round(scale*100)+'% of starting size · mass unchanged';
+}
+function finishPinch(cancelled=false){
+ if(!pinch)return;
+ const {before}=pinch;pinch=null;
+ if(cancelled){
+   const snapshot=clone(before);
+   builds[scene]=snapshot;parts=snapshot.parts;
+ }else if(JSON.stringify(before.parts)!==JSON.stringify(parts)||JSON.stringify(before.links)!==JSON.stringify(data().links)){
+   remember(before);
+ }
+ applyBuild();
+}
 canvas.onpointerdown=e=>{
+ if(startPinch(e))return;
+ if(pinchPointers.size&&e.pointerType==='touch')return;
  if((e.pointerType!=='touch'&&e.button!==0)||e.isPrimary===false||drag||tug||runTouch||measureDrag)return;
  const p=point(e);
  if(measuring){measureDown(e,p);return}
@@ -980,15 +1042,19 @@ canvas.onpointerdown=e=>{
  if(tool==='spring'||tool==='rope'||tool==='pivot'){jointTap(p);return}
  if(tool==='fixture'){place(tool,p);return}
  if(tool!=='select'){drag={id:e.pointerId,kind:tool,start:p,end:p};canvas.setPointerCapture(e.pointerId);draw();return}
+ const beforeSelect=selected;
  selectAt(p,e);
+ const nearSelected=selected<0&&activeJoint<0&&e.pointerType==='touch'&&parts[beforeSelect]?.kind&&parts[beforeSelect].kind!=='fixture';
+ if(nearSelected)selected=beforeSelect;
  if(selected>=0){
    const d=parts[selected];pointerBefore=clone(data());
-   drag={id:e.pointerId,x:p.x-d.x,y:p.y-d.y,sx:e.clientX,sy:e.clientY,moved:false};
+   drag={id:e.pointerId,x:p.x-d.x,y:p.y-d.y,sx:e.clientX,sy:e.clientY,moved:false,background:nearSelected,touch:e.pointerType==='touch'?{x:e.clientX,y:e.clientY}:null};
    canvas.setPointerCapture(e.pointerId);
  }
  sync();draw();
 };
 canvas.onpointermove=e=>{
+ if(pinchPointers.has(e.pointerId)){movePinch(e);return}
  if(measuring){measureMove(e,point(e));return}
  if(runTouch?.id===e.pointerId){
   const a=runTouch;if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<5)return;
@@ -999,22 +1065,26 @@ canvas.onpointermove=e=>{
  if(tug?.id===e.pointerId){const p=point(e);tug.joint.pointA.x=clamp(p.x,0,W);tug.joint.pointA.y=clamp(p.y,0,FLOOR);return}
  if(!drag||drag.id!==e.pointerId)return;const p=point(e);
  if(drag.kind){drag.end=p;draw();return}
+ if(drag.touch)drag.touch={x:e.clientX,y:e.clientY};
+ if(drag.background)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;drag.moved=true;
  const part=parts[selected];position(part,p.x-drag.x,p.y-drag.y);Body.setPosition(bodies[selected],part);draw();
 };
 canvas.onpointerup=e=>{
+ if(pinchPointers.delete(e.pointerId)){finishPinch();return}
  if(measureDrag?.id===e.pointerId){measureDrag=null;return}
  if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
  if(drag?.id!==e.pointerId)return;
  const p=drag;drag=null;
- if(p.kind)place(p.kind,p.start,point(e));else finishMove();
+ if(p.kind)place(p.kind,p.start,point(e));else{if(p.background)selected=-1;finishMove();draw()}
 };
 function finishMove(){
  if(pointerBefore&&JSON.stringify(pointerBefore.parts)!==JSON.stringify(parts))remember(pointerBefore);
  pointerBefore=null;store();sync();
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ if(pinchPointers.delete(e.pointerId)){finishPinch(true);return}
  if(measureDrag?.id===e.pointerId){measureDrag=null;return}
  if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
@@ -1044,7 +1114,7 @@ function rotate(n){
  if(edit&&p&&p.kind!=='fixture'){remember();setRotation(normalAngle(p.a+n*Math.PI/12))}
 }
 function backToBuild(){
- closeMeasurement();
+ finishPinch();closeMeasurement();
  if(edit)return;running=false;edit=true;drag=null;rebuild();
 }
 toolButtons.forEach(b=>b.onclick=()=>{
@@ -1085,13 +1155,13 @@ function showScene(which){
  $('sceneTitle').focus({preventScroll:true});window.scrollTo(0,0);
 }
 document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>showScene(b.dataset.scene));
-$('scenes').onclick=()=>{
+$('scenes').onclick=()=>{finishPinch();
  closeMeasurement();watchOn=false;running=false;entered=false;stopTug();$('workspace').hidden=true;$('scenes').hidden=true;$('menu').hidden=false;window.scrollTo(0,0);$('menu').querySelector('button').focus();
 };
-$('play').onclick=()=>{closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
-$('step').onclick=()=>{drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
+$('play').onclick=()=>{finishPinch();closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
+$('step').onclick=()=>{finishPinch();drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
 $('inspectEdit').onclick=()=>{tool='select';$('reset').click();};
-$('reset').onclick=()=>{closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
+$('reset').onclick=()=>{finishPinch();closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
 function trackSlider(id,apply){
  const el=$(id);
  el.oninput=e=>{if(slideEdit!==id){remember();slideEdit=id}apply(+e.target.value);sync();draw()};
@@ -1126,6 +1196,5 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;stopTug();sync();draw()}});
 requestAnimationFrame(frame);
-
 </script>
 </body></html>
