@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electricity Bench</title><meta name="description" content="Build and measure circuits on a snap-to-grid bench for Cambridge IGCSE and AS Physics."><style>
+:root{font:16px Arial,sans-serif;color:#132d36;background:#edf4f1;--accent:#165e66;--line:#b3ccca;--paper:#fafbf4;--deep:#123941}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#c1e5e4 0,transparent 55%),radial-gradient(ellipse at 100% 10%,#e3e2f6 0,transparent 50%)}main{max-width:1260px;margin:auto;padding:20px 16px 64px}[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}h1{font-size:clamp(1.85rem,5vw,2.8rem);letter-spacing:-.045em;margin:0}.kicker{font-size:.69rem;letter-spacing:.16em;font-weight:800;color:#256168;margin:2px 0 4px}.byline{margin:4px 0 0;color:#36565b}.level{white-space:nowrap;color:#20585d;background:#ffffff8f;padding:8px 12px;border-radius:40px;font-size:.8rem;font-weight:bold}
+button,select,input{font:inherit}button,select{color:inherit}button,select{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#f6fffc;padding:6px 9px;font-size:.88rem;font-weight:bold;cursor:pointer}button:disabled{opacity:.42;cursor:default}button[aria-pressed=true]{background:#cee8e4;color:#10434b;border-color:#4c9695}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid #7d4a16;outline-offset:2px}a{color:#175b63}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar label{font-weight:bold;font-size:.86rem}.experiment{font-size:.95rem;color:#294a51;margin:8px 0 12px}
+.bench{display:grid;grid-template-columns:200px minmax(0,1fr) 207px;gap:8px;align-items:stretch}.tray,.work,.inspector,.readout-box,.guide{border:1px solid #9fbebe;border-radius:13px;background:#ffffffa9;box-shadow:0 4px 15px #11434a13;min-width:0}.tray{overflow:hidden}.tray-title{padding:11px;font-size:.82rem;font-weight:800;border-bottom:1px solid #d7e5e2}.tray nav{max-height:510px;overflow:auto;overscroll-behavior:contain;padding:3px 7px 8px}.tray nav h3{font-size:.75rem;color:#375a60;margin:10px 4px 5px}.tray button{display:flex;align-items:center;gap:6px;text-align:left;width:100%;min-width:0;margin-bottom:4px;min-height:44px;line-height:1.08}.tray svg{width:49px;height:28px;flex:none}.work{overflow:hidden}.toolbar{display:flex;align-items:center;gap:4px;padding:5px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#e6f3f2}.toolbar button{min-width:39px}.toolbar #run{margin-inline-start:auto}.board-wrap{background:#f4f4e6}#board{display:block;width:100%;aspect-ratio:32/22;touch-action:none;user-select:none;overflow:hidden}.board-footer{padding:7px 9px;display:flex;justify-content:space-between;gap:6px;min-height:48px;border-top:1px solid #bdccbe;font-size:.81rem}.board-footer p{margin:0}.board-footer span{color:#406066;white-space:nowrap}.board-footer .warning{color:#9c3519;font-weight:bold}
+.inspector{padding:10px}.inspector h2,.readout-box h2{margin:0 0 8px;font-size:.98rem}.inspector h3{margin:6px 0 2px;font-size:1.04rem}.inspector p{font-size:.86rem;line-height:1.37;margin:5px 0 12px}.inspector p:last-child{margin-bottom:0}.control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 5px;margin:9px 0;font-size:.81rem}.control label{font-weight:bold}.control input{grid-column:1/-1;width:100%;min-height:24px;accent-color:var(--accent)}.control output{font-variant-numeric:tabular-nums}.part-action{width:100%;margin-top:6px}.readout-box{margin-top:10px;padding:10px}.meters{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}.meter-tile{min-width:130px;flex:1 1 150px;border:1px solid #9abeba;border-radius:10px;background:#f2fbf9;padding:7px 9px;max-width:300px}.meter-tile small{display:block;color:#335960}.meter-tile strong{font:700 1.1rem ui-monospace,monospace;display:block;color:#12434a;margin-top:3px}.meter-tile .bad{color:#a13622}.meter-tile progress{display:block;width:100%;height:8px;margin:4px auto 0;accent-color:#31746e}.readout-box p{font-size:.86rem;margin:1px 0}.guide{margin-top:9px;padding:8px 11px;font-size:.9rem;line-height:1.42}.guide summary{cursor:pointer;font-weight:bold}.guide ul{padding-left:19px}.guide li{margin:5px 0}
+.c-symbol{fill:none;stroke:#1c3636;stroke-width:.075;stroke-linecap:round;stroke-linejoin:round}.c-symbol text{stroke:none;fill:#132e33;font:700 .54px Arial,sans-serif;text-anchor:middle}.c-symbol .filled-dot{fill:#172f36}.c-symbol .symbol-dash{stroke-dasharray:.10 .11}.c-symbol .energised{fill:#ffd961;stroke:#7f4811}.board-grid{pointer-events:none}.wireline{fill:none;stroke:#233f3e;stroke-width:.089;stroke-linecap:round;stroke-linejoin:round}.wireline.selected{stroke:#176f86;stroke-width:.15}.wireline.preview{stroke:#147881;stroke-dasharray:.22 .15}.wire-target{fill:none;stroke:transparent;stroke-width:.72;pointer-events:stroke;cursor:pointer}.part-hit{fill:transparent;stroke:none;cursor:pointer}.part-content{pointer-events:none}.part-focus{fill:#c8ebe3;fill-opacity:.62;stroke:#288879;stroke-dasharray:.16 .12;stroke-width:.07}.terminal{fill:#fefef6;stroke:#1b686f;stroke-width:.067;pointer-events:none}.terminal.connected{fill:#1c696e}.terminal.pending{fill:#ffcf5b;stroke:#925817;stroke-width:.10}.terminal-target{fill:transparent;stroke:none;cursor:crosshair}.terminal-label,.part-id,.meter-label{pointer-events:none;stroke:none;text-anchor:middle;fill:#325353;font:700 .48px Arial}.terminal-label{font:.4px Arial}.meter-label{font:700 .47px ui-monospace,monospace;fill:#164b53}.junction{fill:#233d3d;pointer-events:none}.keyboard{fill:none;stroke:#9a5817;stroke-width:.1;stroke-dasharray:.2 .13;pointer-events:none}
+@media(max-width:980px){.bench{grid-template-columns:160px minmax(0,1fr)}.inspector{grid-column:1/-1}.tray nav{max-height:400px}}
+@media(max-width:600px){main{padding:11px 7px 45px}.bench{grid-template-columns:55px minmax(0,1fr);gap:4px}.tray nav{max-height:310px;padding:3px}.tray-title{font-size:.53rem;padding:8px 2px;text-align:center}.tray nav h3{font-size:.55rem;margin:6px 1px 4px}.tray button{justify-content:center;padding:1px;min-height:39px}.tray svg{width:43px}.tray .part-name{display:none}.toolbar{gap:3px;padding:4px}.toolbar button{font-size:.72rem;min-width:32px;padding:4px;min-height:40px}.experiment{font-size:.86rem}.board-footer{font-size:.72rem;min-height:54px;padding:6px;flex-direction:column;gap:3px}#board{aspect-ratio:32/25}.level{padding:6px 8px}}
+.precise{grid-column:1/-1;width:100%;max-width:110px;color:#153941;border:1px solid #a9c2c2;border-radius:6px;background:#fbfdf6;padding:4px 6px;font-size:.82rem}
+@media(max-width:600px){.bench{grid-template-columns:69px minmax(0,1fr)}.tray button{flex-direction:column;gap:0;min-height:53px;text-align:center}.tray .part-name{display:block;font-size:.56rem;overflow-wrap:anywhere;padding:0 1px 2px}.tray svg{width:45px;height:25px}.c-symbol text{font-size:.70px}#board{aspect-ratio:32/22}}
+.socket-halo{fill:#d8efdf;stroke:#398e80;stroke-width:.075;pointer-events:none}
+.socket-halo.hot{fill:#8edbd1;stroke:#176e71;stroke-width:.12}
+.socket-halo.wire-start{fill:#ffe4a5;stroke:#925817}
+.wire-preview-halo{fill:none;stroke:#f8fff1;stroke-width:.35;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.wireline.preview{stroke-width:.16;pointer-events:none}
+.coil-tabs{display:flex;gap:4px}.coil-tabs button{flex:1;font-size:.77rem}
+.coil-highlight{fill:#98ddd4;fill-opacity:.83;stroke:#238476;stroke-width:.08;pointer-events:none}
+.inspector .winding-reading{font-weight:bold;color:#215f63;font-variant-numeric:tabular-nums}
+
+</style></head>
+<body>
+<main>
+<header><div><p class="kicker">PHYSICS WORKSHOP</p><h1>Electricity Bench</h1><p class="byline">Build a circuit. Predict a reading. Test it.</p></div><span class="level">IGCSE / AS</span></header>
+<div class="bar"><label for="scene">Starter circuit</label><select id="scene"><option value="series">Lamp and switch</option><option value="parallel">Parallel lamps</option><option value="divider">Potential divider</option><option value="bridge">Null bridge</option><option value="ohm">Measure resistance</option><option value="relay">Relay</option><option value="transformer">Transformer</option><option value="blank">Empty grid</option></select><button id="loadScene">Load</button></div>
+<p class="experiment" id="question"></p>
+<div class="bench">
+<aside class="tray" aria-label="Component tray"><div class="tray-title">Components</div><nav id="catalog" aria-label="Place a component"></nav></aside>
+<section class="work" aria-label="Circuit workspace">
+<div class="toolbar" role="group" aria-label="Circuit tools">
+<button id="move" aria-pressed="true" title="Select and move">Move</button><button id="wire" aria-pressed="false">Wire</button><button id="rotate" aria-label="Rotate selected component" title="Rotate 90°">↻</button><button id="remove" aria-label="Delete selection" title="Delete">⌫</button><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button><button id="run" aria-pressed="true" title="Switch simulation power on or off">Power on</button>
+</div>
+<div class="board-wrap"><svg id="board" viewBox="0 0 32 22" role="group" aria-label="Circuit grid" tabindex="0"></svg></div>
+<div class="board-footer"><p id="status" role="status"></p><span id="count"></span></div>
+</section>
+<aside id="inspector" class="inspector" aria-label="Selected component"><h2>Inspector</h2><div id="properties"></div></aside>
+</div>
+<section class="readout-box" aria-labelledby="meter-title"><h2 id="meter-title">Meters</h2><div id="meters" class="meters"></div></section>
+<details class="guide"><summary>Using the bench</summary><ul>
+<li>Pick a component from the side tray, then tap the grid to place it. Tap its symbol to select it. Drag to move, or use ↻ to rotate 90°. Tap a switch to open or close it.</li>
+<li>Drag between terminals, or tap the two terminals in turn. Snap targets highlight as you approach. Tap an empty grid point to add a bend, then finish on a terminal or wire. A filled junction dot is a connection; a crossing with no dot is not. Escape or Move cancels an unfinished wire.</li>
+<li>Put a voltmeter across two points and an ammeter in series. Reverse the meter connections to reverse the sign. A galvanometer helps find the null in a bridge.</li>
+<li>Turn power off before measuring resistance. The ohmmeter measures the resistance of the available paths, which may include more than one component.</li>
+</ul></details>
+<details class="guide"><summary>Model and syllabus notes</summary><p>This is a low-voltage teaching model, not a mains wiring guide. Wires and nodes are ideal. Meters have finite input resistance; sensor and filament curves are illustrative. LEDs and diodes have modelled forward thresholds. Motors, bells, speakers and buzzers show electrical loading, not sound or mechanical motion. The transformer is an ideal ratio model for an a.c. experiment; it does not show switching transients. A.c. readings are instantaneous; source voltage is peak. A fuse opens when its modelled rating is exceeded. Hold Shift while using arrow keys on the board to move a selected part; Enter places the chosen component at the keyboard cursor.</p><p>Symbol references: <a href="https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=49">Cambridge IGCSE 0625</a> and <a href="https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=61">Cambridge AS 9702</a>.</p></details>
+</main>
+<script>
+'use strict';
+const Circuit=(()=>{
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const cross={xy:[[-2,0],[2,0]],branch:[[-2,0],[2,0],[0,-2]],earth:[[0,-2]],quad:[[-2,-1],[-2,1],[2,-1],[2,1]],vertical:[[-1,2],[1,2]],speaker:[[-2,-1],[-2,1]],mic:[[2,-1],[2,1]],relay:[[-2,1],[0,1],[-2,-1],[2,-1]]};
+const item=(name,group,geom='xy',d={},fields=[])=>({name,group,geom,d,fields});
+const definitions={
+ cell:item('Cell','Sources','xy',{v:1.5,r:.05},['v','r']),battery:item('Battery','Sources','xy',{v:6,r:.10},['v','r']),
+ supply:item('Power supply','Sources','xy',{v:6,r:.05},['v','r']),dc:item('d.c. supply','Sources','xy',{v:6,r:.05},['v','r']),
+ ac:item('a.c. supply','Sources','xy',{v:6,r:.05,f:1},['v','r','f']),generator:item('Generator','Sources','xy',{v:6,r:1,f:1},['v','r','f']),
+ resistor:item('Fixed resistor','Resistors','xy',{r:10},['r']),variable:item('Variable resistor','Resistors','xy',{r:10},['r']),
+ thermistor:item('Thermistor (NTC)','Resistors','xy',{temp:20},['temp']),ldr:item('Light-dependent resistor','Resistors','xy',{light:50},['light']),
+ heater:item('Heater','Resistors','xy',{r:15},['r']),pot:item('Potential divider','Resistors','branch',{r:100,w:50},['r','w']),
+ sw:item('Switch','Control','xy',{on:false}),fuse:item('Fuse','Control','xy',{limit:1},['limit']),relay:item('Relay','Control','relay',{r:60,limit:.06},['r','limit']),
+ coil:item('Magnetising coil','Control','xy',{r:12},['r']),transformer:item('Transformer','Control','quad',{np:100,ns:200},['np','ns']),
+ diode:item('Diode','Control','xy'),led:item('LED','Control','xy'),earth:item('Earth / ground','Control','earth'),
+ lamp:item('Filament lamp','Loads','xy',{r:12},['r']),motor:item('Motor','Loads','xy',{r:15},['r']),
+ bell:item('Electric bell','Loads','vertical',{r:15},['r']),buzzer:item('Buzzer','Loads','vertical',{r:40},['r']),
+ mic:item('Microphone','Loads','mic',{v:.06,f:2,r:20},['v','f','r']),speaker:item('Loudspeaker','Loads','speaker',{r:8},['r']),
+ amp:item('Digital ammeter','Meters','xy'),volt:item('Digital voltmeter','Meters','xy'),galv:item('Galvanometer','Meters','xy'),ohm:item('Ohmmeter','Meters','xy')
+};
+const E=new Set(['cell','battery','supply','dc','ac','generator','mic']);
+const wave=new Set(['ac','generator','mic']);
+const key=([x,y])=>x+','+y;
+function ports(p){return cross[definitions[p.type].geom].map(([x,y])=>{
+ for(let i=0;i<(p.rot||0)%4;i++){[x,y]=[-y,x]}
+ return [p.x+x,p.y+y];
+});}
+function transformerTurns(p){
+ const np=clamp(Math.round(Number(p.np??100)||100),10,1000);
+ const ns=clamp(Math.round(Number(p.ns??np*(p.ratio??2))||200),10,1000);
+ return {np,ns,ratio:ns/np};
+}
+function create(type,id,x,y,props){return {type,id,x,y,rot:0,...definitions[type].d,...props}}
+function topology(parts,wires){
+ const parent=new Map();
+ function find(x){
+  if(!parent.has(x))parent.set(x,x);
+  let q=x;while(parent.get(q)!==q)q=parent.get(q);
+  while(parent.get(x)!==x){const n=parent.get(x);parent.set(x,q);x=n;}return q;
+ }
+ function join(a,b){const x=find(a),y=find(b);if(x!==y)parent.set(x,y);}
+ parts.forEach(p=>ports(p).forEach(v=>find(key(v))));
+ wires.forEach(w=>{const end=w.p;join(key(end[0]),key(end.at(-1)))});
+ parts.filter(p=>p.type==='earth').forEach(p=>join('earth',key(ports(p)[0])));
+ const nets=[...new Set([...parent.keys()].map(find))];
+ return {nets,nodes:p=>ports(p).map(v=>nets.indexOf(find(key(v))))};
+}
+function lin(A,b){
+ const n=b.length;
+ for(let r=0;r<n;r++){
+  let p=r;for(let i=r+1;i<n;i++)if(Math.abs(A[i][r])>Math.abs(A[p][r]))p=i;
+  if(Math.abs(A[p][r])<1e-12)return null;
+  if(p!==r){[A[p],A[r]]=[A[r],A[p]];[b[p],b[r]]=[b[r],b[p]]}
+  const q=A[r][r];
+  for(let i=r+1;i<n;i++){
+    if(!A[i][r])continue; const k=A[i][r]/q;A[i][r]=0;
+    for(let j=r+1;j<n;j++)A[i][j]-=k*A[r][j];b[i]-=k*b[r];
+  }
+ }
+ for(let i=n-1;i>=0;i--){ for(let j=i+1;j<n;j++)b[i]-=A[i][j]*b[j];b[i]/=A[i][i];}
+ return b;
+}
+function solve(parts,wires,t=0,state={}){
+ const {nets,nodes}=topology(parts,wires),N=nets.length,items=parts.map(p=>[p,nodes(p)]);
+ const connected=new Map(),live=[],res={},flags={};
+ // Determine whether each primary belongs to an AC circuit without relying
+ // on another, electrically separate AC source elsewhere on the board.
+ const acGraph=new Map();
+ const acLink=(a,b)=>{if(a===b)return;if(!acGraph.has(a))acGraph.set(a,[]);if(!acGraph.has(b))acGraph.set(b,[]);acGraph.get(a).push(b);acGraph.get(b).push(a);};
+ for(const [p,n] of items){
+  const [a,b,c,d]=n;
+  if(['earth','transformer','volt','ohm'].includes(p.type)||p.type==='sw'&&!p.on||p.type==='fuse'&&state[p.id]?.blown||E.has(p.type)&&state.power===false)continue;
+  acLink(a,b);
+  if(p.type==='pot')acLink(a,c);
+  if(p.type==='relay'&&state[p.id]?.on)acLink(c,d);
+ }
+ const acOn=new Set();
+ const push=(n,stack)=>{if(!acOn.has(n)){acOn.add(n);stack.push(n);}};
+ if(state.power!==false){
+  const queue=[];for(const [p,n] of items)if(wave.has(p.type)&&p.v>0)for(const a of n)push(a,queue);
+  while(queue.length){const a=queue.pop();for(const b of acGraph.get(a)||[])push(b,queue);}
+ }
+ function link(a,b){if(!connected.has(a))connected.set(a,new Set());if(!connected.has(b))connected.set(b,new Set());connected.get(a).add(b);connected.get(b).add(a);}
+ function analyse(probe=null){
+  let last=Array(N).fill(0),conduct={},branches=[],X=last;
+  let stable=false;
+  for(let pass=0;pass<30;pass++){
+   const stamps=[],extras=[];
+   const add=(a,b,r,e=0)=>{if(a!==b)stamps.push({a,b,g:1/Math.max(r,.00002),e});return {a,b,r,e}};
+   items.forEach(([p,n])=>{
+    const [a,b,c,d]=n;
+    if(probe&&p.id===probe.id)return;
+    const row={a,b};
+    const vr=p.r??10,prev=(last[a]||0)-(last[b]||0);
+    switch(p.type){
+     case 'cell':case 'battery':case 'supply':case 'dc':case 'ac':case 'generator':case 'mic':{
+      if(state.power===false)break;
+      const volts=wave.has(p.type)?p.v*Math.sin(2*Math.PI*p.f*t):p.v;
+      row.branch=add(a,b,Math.max(.005,vr),volts);break;
+     }
+     case 'sw':if(p.on)row.branch=add(a,b,.002);break;
+     case 'fuse':if(!state[p.id]?.blown)row.branch=add(a,b,.01);break;
+     case 'volt':row.branch=add(a,b,1e7);break;
+     case 'amp':row.branch=add(a,b,.01);break;
+     case 'galv':row.branch=add(a,b,40);break;
+     case 'pot':row.branch=add(a,c,vr*(1-clamp(p.w/100,.001,.999)));row.branch2=add(c,b,vr*clamp(p.w/100,.001,.999));break;
+     case 'thermistor':row.branch=add(a,b,100*Math.exp(3200*(1/(273.15+p.temp)-1/293.15)));break;
+     case 'ldr':row.branch=add(a,b,12+1250*Math.exp(-p.light/16));break;
+     case 'lamp':row.branch=add(a,b,vr*(.18+.82*Math.sqrt(Math.min(1,Math.abs(prev)/6))));break;
+     case 'diode':case 'led':{
+       const drop=p.type==='led'?1.8:.65, rr=p.type==='led'?5:1;
+       const ideal=(prev-drop)/rr;
+       // Smooth the hard knee by 15 mV to avoid oscillating Newton steps.
+       const w=clamp((prev-drop+.015)/.03,0,1),g=1e-8+w/rr;
+       const i=1e-8*prev+(prev<=drop-.015?0:prev<drop+.015?(prev-drop+.015)**2/(.06*rr):ideal);
+       row.branch=add(a,b,1/g,prev-i/g);break;
+     }
+     case 'relay':row.branch=add(a,b,vr);if(state[p.id]?.on)row.branch2=add(c,d,.01);break;
+     case 'transformer':{
+       const ac=acOn.has(a)&&acOn.has(b);
+       const ratio=transformerTurns(p).ratio;
+       if(ac&&(a!==b||c!==d))extras.push({id:p.id, coefficients:[[a,-ratio],[b,ratio],[c,1],[d,-1]],loss:.00002});
+       else {row.branch=add(a,b,2);row.branch2=add(c,d,2);}
+       break;
+     }
+     case 'earth':case 'ohm':break;
+     default:row.branch=add(a,b,vr);
+    }
+    conduct[p.id]=row;
+   });
+   const S=N+extras.length,A=Array.from({length:S},()=>new Float64Array(S)),B=new Float64Array(S);
+   for(let i=0;i<N;i++)A[i][i]=1e-11;
+   for(const {a,b,g,e} of stamps){A[a][a]+=g;A[b][b]+=g;A[a][b]-=g;A[b][a]-=g;B[a]+=g*e;B[b]-=g*e;}
+   extras.forEach(({coefficients,loss},j)=>{const s=N+j;for(const [i,k] of coefficients){A[i][s]+=k;A[s][i]+=k;}A[s][s]-=loss});
+   if(probe){B[probe.a]+=1e-3;B[probe.b]-=1e-3;}
+   X=lin(A,B)||new Float64Array(S);branches=stamps;
+   const gap=X.slice(0,N).reduce((m,v,i)=>Math.max(m,Math.abs(v-last[i])),0);
+   if(gap<1e-6){stable=true;break}
+   last=Array.from(X.slice(0,N),(v,i)=>.7*v+.3*last[i]);
+  }
+  return {X,conduct,branches,stable};
+ }
+ const {X,conduct,branches,stable}=analyse();
+ for(const {a,b,r} of branches){if(r<1e5)link(a,b);}
+ for(const [p,n] of items)if(state.power!==false&&E.has(p.type)&&Math.abs(p.v)>1e-8)live.push(...n);
+ const powered=new Set(live),stack=[...powered];while(stack.length){const a=stack.pop();for(const b of connected.get(a)||[])if(!powered.has(b)){powered.add(b);stack.push(b);}}
+ const value=({a,b,r,e})=>(X[a]-X[b]-e)/r;
+ for(const [p,n] of items){
+  const [a,b]=n,row=conduct[p.id]||{},v=n.length>1?(X[a]||0)-(X[b]||0):0,i=row.branch?value(row.branch):0,result={v,i};
+  if(state.power!==false&&E.has(p.type)&&a===b)flags[p.id]='Short circuit: a wire directly joins the source terminals.';
+  if(state.power!==false&&p.type==='amp'&&a!==b&&items.some(([q,[u,v]])=>E.has(q.type)&&q.v>0&&((u===a&&v===b)||(u===b&&v===a))))flags[p.id]='The ammeter is across a source. Put it in series with a component.';
+  if(p.type==='pot')result.out=(X[n[2]]||0)-(X[b]||0);
+  if(p.type==='transformer')result.secondary=(X[n[2]]||0)-(X[n[3]]||0);
+  if(p.type==='relay'){result.on=!!state[p.id]?.on;result.trip=Math.abs(i)>=p.limit;}
+  if(p.type==='fuse'){result.blown=!!state[p.id]?.blown;result.trip=Math.abs(i)>p.limit;}
+  if(p.type==='volt')result.floating=!!(connected.get(a)?.size||connected.get(b)?.size)&&(!powered.has(a)||!powered.has(b))&&a!==b;
+  if(p.type==='ohm'){
+   result.power=powered.has(a)||powered.has(b);
+   if(!result.power){
+    if(a===b)result.ohm=0;
+    else{const q=analyse({id:p.id,a,b}).X;result.ohm=(q[a]-q[b])/1e-3;}
+   }
+  }
+  res[p.id]=result;
+ }
+ return {res,flags,stable};
+}
+return {definitions,ports,create,topology,solve,wave,key,transformerTurns};
+})();
+if(typeof module!=='undefined')module.exports=Circuit;
+
+</script><script>
+'use strict';
+const Symbols=(()=>{
+const P=d=>'<path d="'+d+'"/>',R=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>',C=(x,y,r,css='')=>'<circle class="'+css+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>',T=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+const horiz=(a=-.9,b=.9)=>P('M-2 0H'+a+'M'+b+' 0H2');
+const rect=()=>horiz()+R(-.9,-.33,1.8,.66);
+const arrow=(x,y,u,v)=>{const dx=u-x,dy=v-y,d=Math.hypot(dx,dy),a=dx/d,b=dy/d;return P('M'+x+' '+y+'L'+u+' '+v)+P('M'+(u-a*.22-b*.10)+' '+(v-b*.22+a*.10)+'L'+u+' '+v+'L'+(u-a*.22+b*.10)+' '+(v-b*.22-a*.10))};
+const meter=l=>horiz(-.64,.64)+C(0,0,.64)+T(0,.21,l);
+const diode=()=>P('M-2 0H-.48M.48 0H2M-.48-.48V.48L.48 0ZM.48-.49V.49');
+const contact=(x,y)=>C(x,y,.095,'filled-dot');
+const sw=(on,y=0)=>P('M-2 '+y+'H-.67M.67 '+y+'H2M-.67 '+y+'L.67 '+(y+(on?0:-.47)))+contact(-.67,y)+contact(.67,y);
+const rail=(label='')=>horiz(-.62,.62)+C(-.53,0,.09)+C(.53,0,.09)+label;
+function markup(type,p={},q={}){
+ const i=Math.abs(q.i||0), hot=i>.012?' energised':'';
+ switch(type){
+  case 'cell':return horiz(-.17,.17)+P('M-.17-.68V.68M.17-.37V.37');
+  case 'battery':return horiz(-.61,.61)+P('M-.61-.68V.68M-.39-.37V.37M-.11-.68V.68M.11-.37V.37M.39-.68V.68M.61-.37V.37');
+  case 'supply':return rail();
+  case 'dc':return rail(T(-.53,-.27,'+')+T(.53,-.27,'−'));
+  case 'ac':return rail(P('M-.31 .02c.12-.28.22-.28.33 0s.22.28.33 0'));
+  case 'generator':return horiz(-.63,.63)+R(-.63,-.56,1.26,1.12)+T(0,.21,'G');
+  case 'resistor':return rect();
+  case 'variable':return rect()+arrow(-.48,.77,.62,-.76);
+  case 'thermistor':return rect()+P('M-.99 .76h.42L.61-.77');
+  case 'ldr':return rect()+arrow(-1.07,-.94,-.69,-.53)+arrow(-.65,-1.03,-.27,-.61);
+  case 'heater':return rect()+P('M-.45-.31v.62M0-.31v.62M.45-.31v.62');
+  case 'pot':return rect()+arrow(0,-2,0,-.36);
+  case 'sw':return sw(p.on);
+  case 'fuse':return R(-.8,-.28,1.6,.56)+(q.blown?P('M-2 0H-.22M.22 0H2')+P('M-.22-.11l.44.22'):P('M-2 0H2'));
+  case 'coil':return P('M-2 0h.91q.22-.76.54 0q.24-.76.54 0q.24-.76.54 0q.24-.76.54 0H2');
+  case 'transformer':return P('M-2-1h.87v.10q.85.19 0 .44q.85.19 0 .44q.85.19 0 .44q.85.19 0 .44v.14H-2M2-1h-.87v.10q-.85.19 0 .44q-.85.19 0 .44q-.85.19 0 .44q-.85.19 0 .44v.14H2M-.15-1.05v2.1M.15-1.05v2.1');
+  case 'relay':return sw(q.on,-1)+P('M-2 1H0')+R(-1.4,.75,.8,.5)+ '<path class="symbol-dash" d="M-1 .69v-.59l1-.52v-.3"/>';
+  case 'diode':return diode();
+  case 'led':return '<g class="'+hot+'">'+diode()+arrow(.42,-.61,.87,-1.04)+arrow(.74,-.51,1.19,-.94)+'</g>';
+  case 'earth':return P('M0-2v2.22M-.67 .22H.67M-.46 .44H.46M-.23 .66H.23');
+  case 'lamp':return horiz(-.64,.64)+C(0,0,.64,hot)+P('M-.45-.45l.9.9m0-.9-.9.9');
+  case 'motor':return meter('M')+P('M-.35 .31h.15l.11.1.13-.1.13.1.12-.1h.08');
+  case 'bell':return P('M-1 2v-1H-.37v-.72M1 2v-1H.37v-.72M-.68 .28a.68.68 0 0 1 1.36 0z');
+  case 'buzzer':return P('M-1 2v-1H-.37V.52M1 2v-1H.37V.52M-.68-.08a.68.68 0 0 0 1.36 0z');
+  case 'mic':return P('M2-1H.4v.64H0M2 1H.4V.36H0M-.67-.51V.51')+C(-.18,0,.49);
+  case 'speaker':return R(-.65,-.53,.96,1.06)+P('M-2-1h.62v.64h.73M-2 1h.62V.36h.73M.31-.53l.68-.51v2.08L.31.53');
+  case 'amp':return meter('A');
+  case 'volt':return meter('V');
+  case 'galv':return horiz(-.64,.64)+C(0,0,.64)+arrow(0,.39,0,-.39);
+  case 'ohm':return meter('Ω');
+  default:return rect();
+ }
+}
+return {markup};
+})();
+
+</script><script>
+'use strict';
+const {definitions:defs,ports,create,topology,solve,wave,key,transformerTurns}=Circuit;
+const $=id=>document.getElementById(id), board=$('board'), storage='electricity-bench:v1', clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const same=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
+const clone=x=>JSON.parse(JSON.stringify(x));
+let serial=1,model={parts:[],wires:[],scene:'series',power:true},selection=null,mode='move',placing=null,route=null,routeAnchor=null,cursor=[16,11],hover=null,hoverTarget=null,drag=null,history=[],future=[],runtime={},time=0,lastResult={res:{},flags:{}},t0=performance.now(),fieldEditing=false;
+function make(type,x,y,opts){return create(type,serial++,x,y,opts);}
+const wirePath=(...xy)=>({id:serial++,p:xy});
+const trim=xy=>xy.filter((q,i)=>!i||!same(q,xy[i-1]));
+const orth=(a,b)=>trim([a,[b[0],a[1]],b]);
+const seg=(q,a,b)=>(a[0]===b[0]&&q[0]===a[0]&&q[1]>=Math.min(a[1],b[1])&&q[1]<=Math.max(a[1],b[1]))||(a[1]===b[1]&&q[1]===a[1]&&q[0]>=Math.min(a[0],b[0])&&q[0]<=Math.max(a[0],b[0]));
+const starter={
+ series:['Will the lamp light before you close the switch?',()=>{
+  const parts=[make('battery',9,5,{v:6}),make('sw',16,5),make('lamp',24,5),make('amp',24,15),make('volt',16,11)];
+  const wires=[wirePath([7,5],[5,5],[5,15],[22,15]),wirePath([11,5],[14,5]),wirePath([18,5],[22,5]),wirePath([26,5],[28,5],[28,15],[26,15]),wirePath([14,11],[14,8],[20,8],[20,5]),wirePath([18,11],[28,11])];
+  return {parts,wires};
+ }],
+ parallel:['Open one branch. Predict which lamp goes out and where the current changes.',()=>{
+  const parts=[make('battery',15,4,{v:6}),make('sw',12,10,{on:true}),make('lamp',21,10),make('lamp',21,16),make('amp',15,19)];
+  const wires=[wirePath([13,4],[5,4],[5,16]),wirePath([17,4],[29,4],[29,19],[17,19]),wirePath([10,10],[5,10]),wirePath([14,10],[19,10]),wirePath([23,10],[27,10]),wirePath([19,16],[5,16]),wirePath([23,16],[27,16]),wirePath([13,19],[11,19],[11,21],[27,21],[27,16]),wirePath([27,10],[27,16])];
+  return {parts,wires};
+ }],
+ divider:['Move the potential-divider wiper. Compare the output voltage to the supply.',()=>{
+  const parts=[make('battery',10,15,{v:6}),make('pot',17,7,{r:100,w:50}),make('volt',23,3)];
+  return {parts,wires:[wirePath([8,15],[6,15],[6,7],[15,7]),wirePath([12,15],[27,15],[27,7],[19,7]),wirePath([17,5],[17,3],[21,3]),wirePath([25,3],[27,3],[27,7])]};
+ }],
+ bridge:['Adjust the variable resistor until the galvanometer reads zero. What does that tell you about the two junctions?',()=>{
+  const parts=[make('battery',16,4,{v:6,r:.01}),make('resistor',11,8,{r:100,rot:1}),make('resistor',21,8,{r:100,rot:1}),make('resistor',11,16,{r:100,rot:1}),make('variable',21,16,{r:60,rot:1}),make('galv',16,12)];
+  return {parts,wires:[wirePath([14,4],[7,4],[7,6],[11,6]),wirePath([20,4],[25,4],[25,18],[21,18]),wirePath([18,4],[20,4]),wirePath([7,6],[21,6]),wirePath([11,10],[11,14]),wirePath([21,10],[21,14]),wirePath([11,18],[21,18]),wirePath([14,12],[11,12]),wirePath([18,12],[21,12])]};
+ }],
+ ohm:['With no live source, measure the equivalent resistance of two 20 Ω resistors in parallel.',()=>{
+  const parts=[make('resistor',15,7,{r:20}),make('resistor',15,12,{r:20}),make('ohm',15,17)];
+  return {parts,wires:[wirePath([13,7],[8,7],[8,17],[13,17]),wirePath([17,7],[22,7],[22,17],[17,17]),wirePath([13,12],[8,12]),wirePath([17,12],[22,12])]};
+ }],
+ relay:['Close the switch. Watch how a small coil current operates a separate lamp circuit.',()=>{
+  const parts=[make('battery',9,5,{v:6}),make('sw',9,10),make('relay',19,11),make('battery',23,6,{v:6}),make('lamp',24,15)];
+  return {parts,wires:[wirePath([7,5],[5,5],[5,10],[7,10]),wirePath([11,10],[13,10],[13,12],[17,12]),wirePath([19,12],[19,18],[15,18],[15,5],[11,5]),wirePath([21,6],[17,6],[17,10]),wirePath([21,10],[21,15],[22,15]),wirePath([26,15],[28,15],[28,6],[25,6])]};
+ }],
+ transformer:['Compare the two instantaneous voltmeter readings. Tap either coil and change its number of turns.',()=>{
+  const parts=[make('ac',6,9,{v:4,f:.45,rot:1}),make('transformer',16,10,{np:100,ns:200}),make('volt',10,9,{rot:1}),make('volt',25,9,{rot:1})];
+  return {parts,wires:[wirePath([6,7],[6,5],[14,5],[14,9]),wirePath([6,11],[6,13],[14,13],[14,11]),wirePath([10,7],[10,5]),wirePath([10,11],[10,13]),wirePath([18,9],[18,5],[25,5],[25,7]),wirePath([18,11],[18,13],[25,13],[25,11])]};
+ }],
+ blank:['Place a component from the side tray, or choose a starter circuit.',()=>({parts:[],wires:[]})]
+};
+function splitAt(q){
+ for(let j=model.wires.length-1;j>=0;j--){
+  const w=model.wires[j],path=w.p;
+  if(same(q,path[0])||same(q,path.at(-1)))continue;
+  for(let i=1;i<path.length;i++)if(seg(q,path[i-1],path[i])){
+   const a=trim([...path.slice(0,i),q]), b=trim([q,...path.slice(i)]);
+   if(a.length>1&&b.length>1){model.wires.splice(j,1,{id:w.id,p:a},{id:serial++,p:b});break;}
+  }
+ }
+}
+function loadScene(scene){
+ const [question,fn]=starter[scene];const m=fn();model={...m,scene,power:true};history=[];future=[];runtime={};selection=null;time=0;t0=performance.now();mode='move';placing=null;route=null;routeAnchor=null;hoverTarget=null;
+ const endpoints=model.wires.flatMap(w=>[w.p[0],w.p.at(-1)]);for(const q of endpoints)splitAt(q);
+ update(true);
+}
+function save(){try{localStorage.setItem(storage,JSON.stringify({model,serial}));}catch{}}
+function remember(){history.push(clone(model));if(history.length>50)history.shift();future.length=0;}
+function restore(from,to){if(!from.length)return;to.push(clone(model));model=from.pop();runtime={};route=null;routeAnchor=null;hoverTarget=null;selection=null;update(true);}
+function part(id){return model.parts.find(p=>p.id===id)}
+function setMode(m){mode=m;placing=null;route=null;routeAnchor=null;hoverTarget=null;selection=null;update(false)}
+function chooseType(k){placing=k;mode='place';route=null;update(false);$('status').textContent='Tap the grid to place '+defs[k].name.toLowerCase()+'.';}
+function display(q){
+ return Math.abs(q)<.00005?'0.00':Math.abs(q)>=1000?(q/1000).toFixed(2)+'k':q.toFixed(Math.abs(q)<.1?3:2);
+}
+function read(p,r){
+ if(!r)return '—';
+ switch(p.type){
+  case 'volt':return r.floating?'— · floating':display(r.v)+' V';
+  case 'amp':return display(r.i)+' A';
+  case 'galv':return (Math.abs(r.i)<.00002?'0.00':(r.i*1000).toFixed(2))+' mA';
+  case 'ohm':return r.power?'Power present':r.ohm>1e7?'OL · open':display(Math.max(0,r.ohm))+' Ω';
+  default:return display(r.v)+' V · '+display(r.i)+' A';
+ }
+}
+function tick(t){
+ let r=solve(model.parts,model.wires,t,{...runtime,power:model.power});
+ let changed=false;
+ if(model.power)for(const p of model.parts){
+  const q=r.res[p.id];
+  if(p.type==='fuse'&&q.trip&&!q.blown){runtime[p.id]={blown:true};changed=true;}
+  if(p.type==='relay'&&q.trip!==q.on){runtime[p.id]={on:q.trip};changed=true;}
+ }
+ if(changed)r=solve(model.parts,model.wires,t,{...runtime,power:model.power});
+ return r;
+}
+const group=['Sources','Resistors','Control','Loads','Meters'];
+$('catalog').innerHTML=group.map(g=>'<h3>'+g+'</h3>'+Object.entries(defs).filter(([,p])=>p.group===g).map(([type,p])=>'<button type="button" data-part="'+type+'" aria-label="'+p.name+'" title="'+p.name+'" aria-pressed="false"><svg class="c-symbol" viewBox="-2.35 -1.38 4.7 2.76" aria-hidden="true">'+Symbols.markup(type)+'</svg><span class="part-name">'+p.name+'</span></button>').join('')).join('');
+$('catalog').addEventListener('click',e=>{const d=e.target.closest('[data-part]');if(d)chooseType(d.dataset.part)});
+function isMeter(p){return defs[p.type].group==='Meters';}
+const pad=[-1.15,-1.0,2.3,2.0];
+function drawBoard(){
+ const linked=new Map(),term=new Map();
+ for(const p of model.parts)for(const q of ports(p)){const k=key(q);term.set(k,(term.get(k)||0)+1)}
+ for(const w of model.wires)for(const q of [w.p[0],w.p.at(-1)]){const k=key(q);linked.set(k,(linked.get(k)||0)+1);}
+ let html='<defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#bfcdbd" stroke-width=".045"/></pattern></defs><rect class="board-grid" width="32" height="22" fill="url(#grid)"/>';
+ const poly=p=>p.map(v=>v.join(',')).join(' ');
+ for(const w of model.wires){const pts=poly(w.p),sel=selection?.wire===w.id?' selected':'';html+='<polyline class="wireline'+sel+'" points="'+pts+'"/><polyline class="wire-target" data-wire="'+w.id+'" points="'+pts+'"/>'}
+ if(route){
+  const near=hoverTarget?.q||hover||cursor;
+  const track=trim([...route,...planWire(route.at(-1),near,route.length===1?routeAnchor:null,hoverTarget).slice(1)]);
+  if(track.length>1)html+='<polyline class="wire-preview-halo" points="'+poly(track)+'"/><polyline class="wireline preview" points="'+poly(track)+'"/>';
+ }
+ for(const p of model.parts){
+  const sel=selection?.part===p.id, readings=lastResult.res[p.id], special=['relay','transformer'].includes(p.type), wide=special?[-1.48,-1.4,2.95,2.77]:pad;
+  html+='<g transform="translate('+p.x+' '+p.y+')"><g transform="rotate('+(90*(p.rot||0))+')">';
+  if(sel)html+='<rect class="part-focus" x="'+wide[0]+'" y="'+wide[1]+'" width="'+wide[2]+'" height="'+wide[3]+'" rx=".24"/>';
+  if(p.type==='transformer'){
+    const coil=selection?.coil||'primary';
+    if(sel)html+='<rect class="coil-highlight" x="'+(coil==='secondary'?.12:-1.53)+'" y="-1.28" width="1.40" height="2.56" rx=".16"/>';
+  }
+  html+='<g class="c-symbol part-content">'+Symbols.markup(p.type,p,readings)+'</g><rect class="part-hit" data-id="'+p.id+'" x="'+wide[0]+'" y="'+wide[1]+'" width="'+wide[2]+'" height="'+wide[3]+'" rx=".16"/>';
+  if(p.type==='transformer')html+='<rect class="part-hit" data-id="'+p.id+'" data-coil="primary" x="-1.51" y="-1.42" width="1.51" height="2.84" rx=".15"/><rect class="part-hit" data-id="'+p.id+'" data-coil="secondary" x="0" y="-1.42" width="1.51" height="2.84" rx=".15"/><text class="part-id" x="-.84" y="-1.43">P</text><text class="part-id" x=".84" y="-1.43">S</text>';
+  html+='</g>';
+  if(isMeter(p))html+='<text class="meter-label" x="0" y="1.36">'+(read(p,readings).replace(' · floating',''))+'</text>';
+  else if(sel)html+='<text class="part-id" x="0" y="1.36">'+defs[p.type].name+'</text>';
+  html+='</g>';
+ }
+ for(const [k,count] of linked)if(count>=3||count+Number(term.get(k)||0)>=3){const [x,y]=k.split(',');html+='<circle class="junction" cx="'+x+'" cy="'+y+'" r=".14"/>'}
+ for(const p of model.parts)ports(p).forEach((q,i)=>{
+  const k=key(q),isConnected=linked.has(k)||term.get(k)>1, pending=route&&same(route[0],q);
+  const wiring=mode==='wire'||!!route, hot=wiring&&same(hoverTarget?.q,q);
+  if(wiring||pending)html+='<circle class="socket-halo'+(hot?' hot':'')+(pending?' wire-start':'')+'" cx="'+q[0]+'" cy="'+q[1]+'" r="'+(hot||pending?.43:.33)+'"/>';
+  html+='<circle class="terminal'+(isConnected?' connected':'')+(pending?' pending':'')+'" cx="'+q[0]+'" cy="'+q[1]+'" r="'+(wiring?.19:.15)+'"/>';
+  html+='<circle class="terminal-target" data-port="'+p.id+':'+i+'" cx="'+q[0]+'" cy="'+q[1]+'" r=".76"/>';
+ });
+ if((mode==='wire'||route)&&hoverTarget?.wire!==undefined&&!hoverTarget.anchor){
+  const [x,y]=hoverTarget.q;html+='<circle class="socket-halo hot" cx="'+x+'" cy="'+y+'" r=".42"/>';
+ }
+ if(placing&&hover)html+='<g transform="translate('+hover.join(' ')+')" opacity=".42" class="c-symbol part-content">'+Symbols.markup(placing)+'</g>';
+ if(document.activeElement===board&&!drag)html+='<circle class="keyboard" cx="'+cursor[0]+'" cy="'+cursor[1]+'" r=".24"/>';
+ board.innerHTML=html;
+}
+const fields={
+ v:['Voltage / V',0,24,.05],r:['Resistance / Ω',.01,10000,.01],f:['Frequency / Hz',.05,5,.05],temp:['Temperature / °C',-10,100,1],light:['Light level / %',0,100,1],w:['Wiper position / %',0,100,1],limit:['Trip current / A',.01,10,.01],np:['Primary turns',10,1000,1],ns:['Secondary turns',10,1000,1]
+};
+const explanation={
+ pot:'Three terminals. The arrow is the adjustable output; the ends stay connected across the supply.',
+ galv:'Put this centre-zero meter between two points to search for a null reading.',
+ ohm:'Switch bench power off. Keep the probes across the component or network you want to measure.',
+ volt:'Connect across two points. Positive reading means the left reference terminal is at higher potential.',
+ amp:'Place in series. Connecting it across a source can cause a short circuit.',
+ transformer:'Tap P (primary) or S (secondary) on the circuit, or choose a coil above. Feed a.c. into the primary.',
+ sw:'Tap the switch on the grid to open or close it.',
+ relay:'The lower terminals feed the coil. The upper terminals are the separate switched contact.',
+ supply:'Adjust the source’s e.m.f. and its internal resistance.',
+ earth:'Points marked with earth share the same electrical reference.',
+};
+function fieldInfo(p,k){
+ const range=fields[k].slice();
+ if(k==='r'&&['cell','battery','dc','supply','ac','generator','mic'].includes(p.type))return ['Internal resistance / Ω',.01,25,.01];
+ if(k==='v'&&wave.has(p.type))range[0]='Peak voltage / V';
+ if(k==='r'&&p.type==='lamp')range[0]='Hot filament resistance / Ω';
+ if(k==='r'&&p.type==='relay')range[0]='Coil resistance / Ω';
+ return range;
+}
+function inspect(){
+ const p=selection?.part&&part(selection.part);
+ const box=$('properties');
+ if(!p){box.innerHTML='<p>'+ (selection?.wire?'Wire selected. Use the delete icon to remove it.':'Select a component to inspect its settings.')+'</p>';return;}
+ const coil=p.type==='transformer'?(selection.coil||'primary'):null;
+ const activeFields=coil?[coil==='primary'?'np':'ns']:defs[p.type].fields;
+ const turns=coil?transformerTurns(p):null;
+ const controls=coil?'<div class="coil-tabs" role="group" aria-label="Select transformer coil"><button type="button" data-select-coil="primary" aria-pressed="'+(coil==='primary')+'">Primary</button><button type="button" data-select-coil="secondary" aria-pressed="'+(coil==='secondary')+'">Secondary</button></div><p class="winding-reading" id="windingReading"></p>':'';
+ box.innerHTML='<h3>'+defs[p.type].name+'</h3><p id="partReading"></p>'+controls+activeFields.map(k=>{
+   const raw=turns?.[k]??p[k];
+   const [label,min,max,step]=fieldInfo(p,k),effectiveMax=Math.max(max,raw);
+   // Below the full resistor range use a non-linear slider, plus a precise numeric entry.
+   const logarithm=k==='r'&&max>=10000;
+   return '<div class="control"><label for="range-'+k+'">'+label+'</label><output id="read-'+k+'">'+raw+'</output><input type="range" id="range-'+k+'" data-field="'+k+'" '+(logarithm?'data-log="yes" min="0" max="6" step="0.005" value="'+(Math.log10(raw)+2)+'"':'min="'+min+'" max="'+effectiveMax+'" step="'+step+'" value="'+raw+'"')+' aria-describedby="read-'+k+'"><input class="precise" type="number" data-number="'+k+'" min="'+min+'" max="'+effectiveMax+'" step="'+step+'" value="'+raw+'" aria-label="Set '+label+' precisely"></div>';
+ }).join('')+(p.type==='fuse'?'<button class="part-action" id="replaceFuse">Replace fuse</button>':'')+(explanation[p.type]?'<p>'+explanation[p.type]+'</p>':'');
+ for(const button of box.querySelectorAll('[data-select-coil]'))button.onclick=()=>selectCoil(p,button.dataset.selectCoil,true);
+ if(p.type==='fuse')$('replaceFuse').onclick=()=>{delete runtime[p.id];update(false)};
+ const after=(e,k,v)=>{if(!fieldEditing){remember();fieldEditing=true;}if(p.type==='transformer'){const prior=transformerTurns(p);p.np=prior.np;p.ns=prior.ns;}
+ p[k]=v;const out=$('read-'+k);if(out)out.textContent=v;update(false);};
+ for(const input of box.querySelectorAll('input')){
+  input.addEventListener('input',()=>{const k=input.dataset.field;if(!k)return;const v=input.dataset.log?Number((10**(+input.value-2)).toPrecision(3)):+input.value;const n=box.querySelector('[data-number="'+k+'"]');if(n)n.value=v;after(input,k,v)});
+  input.addEventListener('change',()=>{const k=input.dataset.number;if(k&&input.value!==''){const [label,min,max]=fieldInfo(p,k);const v=clamp(+input.value,min,max);input.value=v;const control=$('range-'+k);if(control)control.value=control.dataset.log?Math.log10(v)+2:v;after(input,k,v);}fieldEditing=false;});
+  input.addEventListener('blur',()=>fieldEditing=false);
+ }
+}
+function renderMeters(){
+ const ms=model.parts.filter(isMeter);
+ $('meters').innerHTML=ms.length?ms.map(p=>{const r=lastResult.res[p.id],x=read(p,r),needle=50+clamp((r?.i||0)*30000,-50,50);return '<div class="meter-tile"><small>'+defs[p.type].name+' '+p.id+'</small><strong class="'+(r?.power?'bad':'')+'">'+x+'</strong>'+(p.type==='galv'?'<progress value="'+needle+'" max="100" aria-label="Galvanometer deflection"></progress>':'')+'</div>';}).join(''):'<p>Add a meter from the side tray to see its reading here.</p>';
+ const p=selection?.part&&part(selection.part),q=p&&lastResult.res[p.id];
+ const wind=$('windingReading');
+ if(wind&&p?.type==='transformer'){const q=transformerTurns(p);wind.textContent='Nₚ '+q.np+'  ·  Nₛ '+q.ns+'  ·  Nₛ/Nₚ '+q.ratio.toFixed(2);}
+ const out=$('partReading');if(out&&p){out.textContent=p.type==='earth'?'Shared reference node':p.type==='sw'?(p.on?'Closed':'Open'):p.type==='pot'?read(p,q)+' · output '+display(q?.out||0)+' V':p.type==='transformer'?'Primary '+display(q?.v||0)+' V · secondary '+display(q?.secondary||0)+' V':p.type==='fuse'&&q?.blown?'Fuse blown':p.type==='relay'?(q?.on?'Contact closed · ':'Contact open · ')+display(q?.i||0)+' A':read(p,q);}
+}
+function update(refresh=false){
+ lastResult=tick(time);drawBoard();if(refresh)inspect();renderMeters();save();
+ $('scene').value=model.scene;$('question').textContent=starter[model.scene][0];
+ for(const k of ['move','wire'])$(k).setAttribute('aria-pressed',String(mode===k));
+ $('run').setAttribute('aria-pressed',String(model.power));$('run').textContent=model.power?'Power on':'Power off';
+ $('rotate').disabled=!!route||!selection?.part;$('remove').disabled=!!route||!selection;
+ $('undo').disabled=!history.length;$('redo').disabled=!future.length;
+ $('count').textContent=model.parts.length+' parts · '+model.wires.length+' wires';
+ const warn=Object.values(lastResult.flags)[0]||'', short=!!warn;
+ const s=$('status');s.classList.toggle('warning',short);
+ s.textContent=warn||(route?'Finish on a highlighted terminal or wire. Tap empty grid to add a bend.':mode==='wire'?'Drag from one terminal to another, or tap them in turn.':placing?'Tap the grid to place '+defs[placing].name.toLowerCase()+'.':'Drag between terminals to wire them, or tap them in turn.');
+ $('catalog').querySelectorAll('[data-part]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.part===placing)));
+}
+function rawPoint(e){
+ const m=board.getScreenCTM();
+ if(!m)return cursor;
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+ return [p.x,p.y];
+}
+const snapGrid=q=>[clamp(Math.round(q[0]),1,31),clamp(Math.round(q[1]),1,21)];
+function nearSegment(a,b,q,round=true){
+ const t=round?Math.round:x=>x;
+ return a[0]===b[0]?[a[0],clamp(t(q[1]),Math.min(a[1],b[1]),Math.max(a[1],b[1]))]:[clamp(t(q[0]),Math.min(a[0],b[0]),Math.max(a[0],b[0])),a[1]];
+}
+function nearWire(id,q){
+ const w=model.wires.find(w=>w.id===id);
+ let best=q,d=Infinity;
+ if(w)for(let i=1;i<w.p.length;i++){
+   const t=nearSegment(w.p[i-1],w.p[i],q),score=Math.hypot(t[0]-q[0],t[1]-q[1]);
+   if(score<d){d=score;best=t;}
+ }
+ return best;
+}
+function magnetic(q, touch, unit, allowWire=true, skip=null){
+ const pixels=touch?19:11, max=clamp(pixels/Math.max(unit,1),.55,2.15);
+ let closest=max, result=null;
+ for(const p of model.parts)ports(p).forEach((at,i)=>{
+   if(same(at,skip))return;
+   const score=Math.hypot(at[0]-q[0],at[1]-q[1]);
+   if(score<=closest){closest=score;result={q:at,p,port:i,anchor:{p,i},terminal:true};}
+ });
+ if(result||!allowWire)return result;
+ closest=Math.min(max,(touch?14:8)/Math.max(unit,1));
+ for(const w of model.wires)for(let i=1;i<w.p.length;i++){
+   const a=w.p[i-1],b=w.p[i],t=nearSegment(a,b,q,false),at=nearSegment(a,b,q);
+   if(same(at,skip))continue;
+   const score=Math.hypot(t[0]-q[0],t[1]-q[1]);
+   if(score<=closest){closest=score;result={q:at,wire:w.id,terminal:true};}
+ }
+ return result;
+}
+function locate(e, wiring=mode==='wire'||!!route){
+ const target=e.target.closest?.('[data-port],[data-id],[data-wire]'), raw=rawPoint(e),q=snapGrid(raw);
+ if(placing)return {q};
+ if(target?.dataset.port){
+   const [id,i]=target.dataset.port.split(':').map(Number),p=part(id);if(p)return {p,port:i,q:ports(p)[i],anchor:{p,i},terminal:true};
+ }
+ if(target?.dataset.id&&!wiring)return {p:part(+target.dataset.id),q,coil:target.dataset.coil||null};
+ const found=magnetic(raw,e.pointerType==='touch',board.getBoundingClientRect().width/32,wiring,route?.at(-1));
+ if(found)return found;
+ if(target?.dataset.wire)return {wire:+target.dataset.wire,q:nearWire(+target.dataset.wire,q),terminal:true};
+ return {q};
+}
+function routeLead(q,anch){
+ if(!anch?.p)return q;
+ const dx=q[0]-anch.p.x,dy=q[1]-anch.p.y,vertical=Math.abs(dy)>Math.abs(dx);
+ return [clamp(q[0]+(vertical?0:Math.sign(dx)),1,31),clamp(q[1]+(vertical?Math.sign(dy):0),1,21)];
+}
+function compressWire(points){
+ return trim(points).filter((q,i,a)=>{
+  if(i===0||i===a.length-1)return true;
+  const u=a[i-1],v=a[i+1],x=q[0],y=q[1];
+  return !((u[0]===x&&v[0]===x&&(y-u[1])*(v[1]-y)>0)||(u[1]===y&&v[1]===y&&(x-u[0])*(v[0]-x)>0));
+ });
+}
+function planWire(start,end,startAt,endAt){
+ if(same(start,end))return [start];
+ const a=routeLead(start,startAt),b=routeLead(end,endAt?.anchor), candidates=[orth(a,b),[a,[a[0],b[1]],b]];
+ for(let x=1;x<=31;x++)candidates.push([a,[x,a[1]],[x,b[1]],b]);
+ for(let y=1;y<=21;y++)candidates.push([a,[a[0],y],[b[0],y],b]);
+ let best, score=Infinity;
+ for(const c of candidates){
+  const path=compressWire([start,...c,end]);let weight=path.length*.85;
+  for(let i=1;i<path.length;i++){
+    const u=path[i-1],v=path[i],d=Math.abs(v[0]-u[0])+Math.abs(v[1]-u[1]);
+    weight+=d;
+    for(let j=1;j<d;j++){
+      const x=u[0]+(v[0]-u[0])*j/d,y=u[1]+(v[1]-u[1])*j/d;
+      if(model.parts.some(p=>Math.abs(p.x-x)<=1&&Math.abs(p.y-y)<=1))weight+=40;
+    }
+  }
+  if(weight<score){best=path;score=weight;}
+ }
+ return best;
+}
+function placeAt(q){
+ if(!placing||model.parts.length>=60)return;
+ if(model.parts.some(p=>Math.abs(p.x-q[0])<2&&Math.abs(p.y-q[1])<2)){$('status').textContent='Move one grid square away from that component.';return;}
+ remember();const p=make(placing,clamp(q[0],3,29),clamp(q[1],3,19));model.parts.push(p);
+ for(const k of ports(p))splitAt(k);
+ selection={part:p.id};placing=null;mode='move';update(true);
+}
+function routeAt(at,terminate,target=null){
+ if(!route){route=[at];routeAnchor=target?.anchor||null;hover=at;hoverTarget=target;mode='wire';placing=null;update(false);return;}
+ const from=route.at(-1);
+ if(same(from,at)){if(same(route[0],at)&&route.length===1){route=null;routeAnchor=null;hoverTarget=null;mode='move';update(false);}return;}
+ const path=trim([...route,...planWire(from,at,route.length===1?routeAnchor:null,target).slice(1)]);
+ if(!terminate){route=path;hover=at;hoverTarget=null;update(false);return;}
+ remember();splitAt(route[0]);splitAt(at);const newWire=wirePath(...path);model.wires.push(newWire);selection={wire:newWire.id};
+ route=null;routeAnchor=null;hoverTarget=null;mode='move';update(true);
+}
+function reconnect(oldPorts,newPorts){
+ const changes=new Map(oldPorts.map((q,i)=>[key(q),newPorts[i]]));
+ for(const w of model.wires){
+  const a=w.p[0],b=w.p.at(-1), aa=changes.get(key(a)),bb=changes.get(key(b));
+  if(aa)w.p=trim([...orth(aa,w.p[1]),...w.p.slice(2)]);
+  if(bb)w.p=trim([...w.p.slice(0,-2),...orth(w.p.at(-2)||a,bb)]);
+ }
+ model.wires=model.wires.filter(w=>w.p.length>1);
+}
+function movePart(p,next,rotate=false){
+ const prev=ports(p);p.x=clamp(next[0],3,29);p.y=clamp(next[1],3,19);
+ if(rotate)p.rot=((p.rot||0)+1)%4;
+ reconnect(prev,ports(p));
+}
+function selectCoil(p,coil,focus=false){
+ selection={part:p.id,coil};
+ update(true);
+ if(focus)$('inspector').querySelector('[data-select-coil="'+coil+'"]')?.focus();
+}
+function rotateSelected(){const p=selection?.part&&part(selection.part);if(!p)return;remember();movePart(p,[p.x,p.y],true);update(true);}
+function removeSelected(){
+ if(!selection)return;
+ remember();
+ if(selection.part){const p=part(selection.part);model.parts=model.parts.filter(q=>q!==p);delete runtime[selection.part];}
+ if(selection.wire)model.wires=model.wires.filter(w=>w.id!==selection.wire);
+ selection=null;update(true);
+}
+board.addEventListener('pointerdown',e=>{
+ if(e.isPrimary===false||e.button!==0&&e.pointerType!=='touch')return;
+ const hit=locate(e);cursor=hit.q;hover=hit.q;hoverTarget=hit.terminal?hit:null;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,hit,done:false,wireDrag:false,origin:hit.p?[hit.p.x,hit.p.y]:null};
+ board.setPointerCapture(e.pointerId);
+});
+board.addEventListener('pointermove',e=>{
+ if(e.isPrimary===false)return;
+ const raw=rawPoint(e),point=snapGrid(raw);
+ hover=point;
+ const moved=drag?.id===e.pointerId&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5;
+ if(moved&&!placing&&!drag.done&&(route||drag.hit.port!==undefined||mode==='wire'&&drag.hit.terminal)){
+   if(!drag.wireDrag){drag.wireDrag=true;if(!route)routeAt(drag.hit.q,true,drag.hit);}
+   const snap=magnetic(raw,e.pointerType==='touch',board.getBoundingClientRect().width/32,true,route?.at(-1));
+   hoverTarget=snap;drawBoard();return;
+ }
+ if(moved&&mode==='move'&&drag.hit.p&&drag.hit.port===undefined&&!route){
+   if(!drag.done){remember();drag.done=true;selection={part:drag.hit.p.id,coil:drag.hit.coil};}
+   const [x,y]=drag.origin,[u,v]=drag.hit.q,next=[x+point[0]-u,y+point[1]-v];
+   if(!model.parts.some(p=>p!==drag.hit.p&&Math.abs(p.x-next[0])<2&&Math.abs(p.y-next[1])<2))movePart(drag.hit.p,next);
+   update(false);return;
+ }
+ if(mode==='wire'||route)hoverTarget=magnetic(raw,e.pointerType==='touch',board.getBoundingClientRect().width/32,true,route?.at(-1));
+ if(route||placing||mode==='wire')drawBoard();
+});
+board.addEventListener('pointerup',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const {done,hit,wireDrag}=drag;drag=null;
+ const {p,port,wire,q,coil}=hit;
+ if(done){update(true);return;}
+ if(placing){placeAt(q);return;}
+ if(wireDrag){
+   const raw=rawPoint(e),snap=magnetic(raw,e.pointerType==='touch',board.getBoundingClientRect().width/32,true,route?.at(-1));
+   if(snap){routeAt(snap.q,true,snap);return;}
+   hover=snapGrid(raw);hoverTarget=null;update(false);return;
+ }
+ if(port!==undefined){routeAt(q,true,hit);return;}
+ if(route||mode==='wire'){routeAt(q,wire!==undefined,hit);return;}
+ if(p){if(coil){selectCoil(p,coil);return;}selection={part:p.id};if(p.type==='sw'){remember();p.on=!p.on;}update(true);return;}
+ selection=wire?{wire}:null;update(true);
+});
+board.addEventListener('pointercancel',()=>{const cancelled=drag?.wireDrag;drag=null;if(cancelled){route=null;routeAnchor=null;hoverTarget=null;mode='move';}update(true);});
+board.addEventListener('pointerleave',()=>{hover=null;hoverTarget=null;if(!drag)drawBoard();});
+board.addEventListener('keydown',e=>{
+ const k=e.key,delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];
+ if(delta){e.preventDefault();
+  const p=selection?.part&&part(selection.part);
+  if(e.shiftKey&&p){remember();movePart(p,[p.x+delta[0],p.y+delta[1]]);update(true);}
+  else{cursor=[clamp(cursor[0]+delta[0],1,31),clamp(cursor[1]+delta[1],1,21)];hover=cursor;drawBoard();}
+ }
+ if(k==='Escape')setMode('move');
+ if(k==='Enter'){e.preventDefault();if(placing){placeAt(cursor);return;} if(mode==='wire'||route){const snap=magnetic(cursor,false,20,true,route?.at(-1));routeAt(snap?.q||cursor,!!snap,snap);return;} const p=model.parts.find(p=>Math.abs(p.x-cursor[0])<1.1&&Math.abs(p.y-cursor[1])<1.1);if(p){selection={part:p.id};if(p.type==='sw'){remember();p.on=!p.on;}update(true);}}
+ if(k==='Delete')removeSelected();
+ if(k.toLowerCase()==='r')rotateSelected();
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();e.shiftKey?restore(future,history):restore(history,future);}
+});
+$('move').onclick=()=>setMode('move');$('wire').onclick=()=>setMode('wire');
+$('rotate').onclick=rotateSelected;$('remove').onclick=removeSelected;
+$('undo').onclick=()=>restore(history,future);$('redo').onclick=()=>restore(future,history);
+$('run').onclick=()=>{remember();model.power=!model.power;runtime={};time=0;t0=performance.now();update(false);};
+$('loadScene').onclick=()=>loadScene($('scene').value);
+try{
+ const q=JSON.parse(localStorage.getItem(storage));
+ if(q?.model?.parts?.every(p=>defs[p.type])&&q?.model?.wires&&starter[q.model.scene]){model=q.model;serial=q.serial||100;update(true);}else loadScene('series');
+}catch{loadScene('series');}
+setInterval(()=>{
+ if(document.hidden||!model.power||!model.parts.some(p=>wave.has(p.type)))return;
+ time=(performance.now()-t0)/1000;lastResult=tick(time);drawBoard();renderMeters();
+},100);
+
+</script>
+</body></html>
