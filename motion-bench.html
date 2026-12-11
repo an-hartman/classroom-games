@@ -451,8 +451,8 @@ function snapPoint(p,ignore=-1){
    offer(o,feature,3*worldPerPx,name+' centre',i);
    if(part.kind==='fixture')return;
    if(geom.r){
-     const d=distance(p,o);
-     if(d>.01)offer({x:o.x+(p.x-o.x)*geom.r/d,y:o.y+(p.y-o.y)*geom.r/d},edge,0,name+' rim',i);
+     const l=toLocal(p,o,b.angle), n=Math.hypot(l.x/geom.rx,l.y/geom.ry);
+     if(n>.0001)offer(toWorld(l.x/n,l.y/n,o,b.angle),edge,0,name+' rim',i);
    }else{
      b.vertices.forEach((a,j)=>{
        const z=b.vertices[(j+1)%b.vertices.length];
@@ -542,7 +542,7 @@ function remember(before=clone(data())){
  const h=history();h.past.push(before);if(h.past.length>60)h.past.shift();h.future=[];
 }
 function restore(direction){
- finishPinch();
+ if(drag?.resize)finishResize();finishPinch();
  const h=history(), from=direction==='undo'?h.past:h.future, to=direction==='undo'?h.future:h.past;
  if(!from.length)return;
  to.push(clone(data()));builds[scene]=from.pop();load();
@@ -592,7 +592,10 @@ function syncMaterial(){
  }
 }
 function shape(part){
- const base=spec[part.kind];return base.r?{...base,r:part.r||base.r}:{...base,w:part.w||base.w,h:part.h||base.h};
+ const base=spec[part.kind];
+ if(!base.r)return {...base,w:part.w||base.w,h:part.h||base.h};
+ const r=part.r||base.r, rx=part.rx||r, ry=part.ry||r;
+ return {...base,r,rx,ry,ellipse:Math.abs(rx-ry)>.01};
 }
 function field(){engine.gravity.y=data().on?data().g:0;engine.gravity.scale=0.0001}
 function fieldUI(){
@@ -611,7 +614,12 @@ function rebuild(){
  bodies=parts.map(part=>{
   const m=shape(part), v=material(part), opts={angle:part.a,friction:v.friction,frictionStatic:1,frictionAir:0,restitution:v.restitution};
   if(part.kind==='fixture')opts.collisionFilter={mask:0};
-  const b=m.r?Bodies.circle(part.x,part.y,m.r,opts):Bodies.rectangle(part.x,part.y,m.w,m.h,opts);
+  let b;
+  if(m.ellipse){
+    const r=Math.max(m.rx,m.ry);
+    b=Bodies.circle(part.x,part.y,r,{...opts,angle:0},48);
+    Body.scale(b,m.rx/r,m.ry/r);Body.setAngle(b,part.a);
+  }else b=m.r?Bodies.circle(part.x,part.y,m.rx,opts):Bodies.rectangle(part.x,part.y,m.w,m.h,opts);
   Body.setMass(b,v.mass);if(v.fixed){Body.setStatic(b,true);b.friction=v.friction;b.restitution=v.restitution}return b;
  });
  Composite.add(engine.world,bodies);
@@ -650,7 +658,7 @@ function toJoint(link){
 
 function syncSelectionBar(p){
  const panel=$('inspectBar'), label=$('inspectName');
- const joint=joints[activeJoint], name=p?spec[p.kind].name:joint?(joint.label==='Rope'?'String':joint.label==='Pivot'?(joint.bodyA?'Object-to-object pivot':'Background pivot'):joint.label):'';
+ const joint=joints[activeJoint], name=p?(shape(p).ellipse?'Ellipse':spec[p.kind].name):joint?(joint.label==='Rope'?'String':joint.label==='Pivot'?(joint.bodyA?'Object-to-object pivot':'Background pivot'):joint.label):'';
  const detail=p?(material(p).fixed?' · fixed':' · '+material(p).mass.toFixed(1)+' kg'):'';
  const value=name?name+' selected'+detail:'';
  panel.hidden=!name;$('inspectEdit').hidden=!name||edit||running;
@@ -674,14 +682,14 @@ function sync(){
  const traceTip=!edit?'Trace dots mark the centre of mass every 0.10 s.':!free?'Select a free object in Build to trace its path.':tracing?'Tracer on · one dot every 0.10 s.':'Tap the dotted-path icon to trace this object.';
  if($('traceTip').textContent!==traceTip)$('traceTip').textContent=traceTip;
  $('left').hidden=$('right').hidden=!rotation;
- if(p)$('selection').textContent=spec[p.kind].name+(p.kind==='ball'?' · radius '+radiusText(p):' selected');
+ if(p)$('selection').textContent=pieceSize(p);
  if(rotation){
    const deg=Math.round(normalAngle(p.a)*180/Math.PI);
    $('angle').value=deg;$('angleValue').textContent=deg+'°';$('angle').setAttribute('aria-valuetext',deg+' degrees');
  }
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
- $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. Pinch to resize, twist to rotate, or double-tap to pin or free.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap where two objects overlap to join them. Tap one free object to anchor it to the background.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+ $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':(p.kind==='ball'||p.kind==='block'?'Drag white dots to stretch. Pinch to resize, twist to rotate, double-tap to pin or free.':'Drag to move. Pinch to resize, twist to rotate, or double-tap to pin or free.')):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap where two objects overlap to join them. Tap one free object to anchor it to the background.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
@@ -692,17 +700,18 @@ function paintBody(body,p,i){
  const m=shape(p),x=body.position.x,y=body.position.y;
  ctx.save();ctx.translate(x,y);ctx.rotate(body.angle);
  const selectedHere=i>=0&&i===selected;
- if(selectedHere){ctx.setLineDash([5,5]);ctx.strokeStyle='#145e7b';ctx.lineWidth=2.8;ctx.beginPath();if(m.r)ctx.arc(0,0,m.r+6,0,7);else ctx.rect(-m.w/2-5,-m.h/2-5,m.w+10,m.h+10);ctx.stroke();ctx.setLineDash([])}
+ if(selectedHere){ctx.setLineDash([5,5]);ctx.strokeStyle='#145e7b';ctx.lineWidth=2.8;ctx.beginPath();if(m.ellipse)ctx.ellipse(0,0,m.rx+6,m.ry+6,0,0,Math.PI*2);else if(m.r)ctx.arc(0,0,m.rx+6,0,7);else ctx.rect(-m.w/2-5,-m.h/2-5,m.w+10,m.h+10);ctx.stroke();ctx.setLineDash([])}
  ctx.fillStyle=m.fill;ctx.strokeStyle='#173e33';ctx.lineWidth=2.1;
  ctx.beginPath();
- if(m.r)ctx.arc(0,0,m.r,0,Math.PI*2);
+ if(m.ellipse)ctx.ellipse(0,0,m.rx,m.ry,0,0,Math.PI*2);
+ else if(m.r)ctx.arc(0,0,m.rx,0,Math.PI*2);
  else {ctx.roundRect(-m.w/2,-m.h/2,m.w,m.h,p.kind==='ramp'?3:6)}
  ctx.fill();ctx.stroke();
  if(p.kind==='fixture'){ctx.fillStyle='#f5dd9c';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill()}
  else if(m.r){
    if(!edit||selectedHere){
-     const marker=clamp(m.r*.11,2.1,4.2),rim=m.r-marker-3;
-     ctx.beginPath();ctx.arc(rim*Math.cos(-.7),rim*Math.sin(-.7),marker,0,Math.PI*2);
+     const marker=clamp(Math.min(m.rx,m.ry)*.11,2.1,4.2);
+     ctx.beginPath();ctx.arc((m.rx-marker-3)*Math.cos(-.7),(m.ry-marker-3)*Math.sin(-.7),marker,0,Math.PI*2);
      ctx.fillStyle='#fff1dc';ctx.fill();
    }
  }
@@ -739,9 +748,17 @@ function paintJoint(j){
  for(let i=1;i<16;i++){const t=i/16,off=(i%2?1:-1)*amp;ctx.lineTo(a.x+t*dx-v*off,a.y+t*dy+u*off)}
  ctx.lineTo(b.x,b.y);ctx.stroke();
 }
-const radiusText=p=>(shape(p).r/100).toFixed(2)+' m';
+const metres=n=>(n/100).toFixed(2)+' m';
+const radiusText=p=>metres(shape(p).rx);
+function pieceSize(p){
+ const m=shape(p);
+ if(m.ellipse)return 'Ellipse · '+metres(2*m.rx)+' × '+metres(2*m.ry);
+ if(p.kind==='ball')return 'Ball · radius '+radiusText(p);
+ if(p.kind==='block')return 'Block · '+metres(m.w)+' × '+metres(m.h);
+ return spec[p.kind].name+' selected';
+}
 function paintRadius(p,angle=-.52){
- const r=shape(p).r,x=p.x,y=p.y;
+ const r=shape(p).rx,x=p.x,y=p.y;
  const ex=x+r*Math.cos(angle),ey=y+r*Math.sin(angle);
  ctx.save();ctx.beginPath();ctx.strokeStyle='#203f4c';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);
  ctx.beginPath();ctx.fillStyle='#203f4c';ctx.arc(x,y,3,0,7);ctx.fill();
@@ -899,7 +916,8 @@ function draw(){
    const p=draftPart(drag.kind,drag.start,drag.end);
    ctx.globalAlpha=.45;paintBody({position:p,angle:p.a},p,-2);ctx.globalAlpha=1;
    if(p.kind==='ball')paintRadius(p,Math.atan2(drag.end.y-drag.start.y,drag.end.x-drag.start.x));
- }else if(edit&&parts[selected]?.kind==='ball')paintRadius(parts[selected]);
+ }else if(edit&&parts[selected]?.kind==='ball'&&!shape(parts[selected]).ellipse&&!measuring)paintRadius(parts[selected]);
+ paintResizeHandles();
  drawInstruments();watchRead();$('time').textContent=time.toFixed(2)+' s';
 }
 function tick(){
@@ -951,7 +969,7 @@ function place(kind,start,end=start){
 }
 function extents(p){
  const v=shape(p),c=Math.abs(Math.cos(p.a)),s=Math.abs(Math.sin(p.a));
- return {w:v.r||((c*v.w+s*v.h)/2),h:v.r||((s*v.w+c*v.h)/2)};
+ return v.r?{w:Math.hypot(c*v.rx,s*v.ry),h:Math.hypot(s*v.rx,c*v.ry)}:{w:(c*v.w+s*v.h)/2,h:(s*v.w+c*v.h)/2};
 }
 function position(p,x,y){
  const {w,h}=extents(p);
@@ -1010,7 +1028,7 @@ function pickBody(p,touch){
  for(let i=bodies.length-1;i>=0;i--){
   const b=bodies[i],m=shape(parts[i]),dx=p.x-b.position.x,dy=p.y-b.position.y;
   const c=Math.cos(b.angle),s=Math.sin(b.angle),x=c*dx+s*dy,y=c*dy-s*dx;
-  const d=m.r?Math.max(0,Math.hypot(x,y)-m.r):Math.hypot(Math.max(0,Math.abs(x)-m.w/2),Math.max(0,Math.abs(y)-m.h/2));
+  const d=m.r?Math.max(0,(Math.hypot(x/m.rx,y/m.ry)-1)*Math.min(m.rx,m.ry)):Math.hypot(Math.max(0,Math.abs(x)-m.w/2),Math.max(0,Math.abs(y)-m.h/2));
   if(d<nearest){nearest=d;found=b;}
  }
  return found;
@@ -1031,6 +1049,84 @@ function stopTug(){
  runTouch=null;
  if(tug){Composite.remove(engine.world,tug.joint);tug=null}
 }
+function toLocal(q,origin,angle){
+ const dx=q.x-origin.x,dy=q.y-origin.y,c=Math.cos(angle),s=Math.sin(angle);
+ return {x:c*dx+s*dy,y:-s*dx+c*dy};
+}
+function toWorld(x,y,origin,angle){
+ const c=Math.cos(angle),s=Math.sin(angle);
+ return {x:origin.x+c*x-s*y,y:origin.y+s*x+c*y};
+}
+function resizeHandles(){
+ const p=parts[selected];
+ if(!edit||tool!=='select'||measuring||!p||!['ball','block'].includes(p.kind))return [];
+ const m=shape(p);
+ const axes=p.kind==='ball'?[[1,0],[-1,0],[0,1],[0,-1]]:[[-1,-1],[1,-1],[1,1],[-1,1]];
+ return axes.map(([sx,sy])=>{
+   const u=sx*(m.r?m.rx:m.w/2),v=sy*(m.r?m.ry:m.h/2);
+   return {sx,sy,u,v,...toWorld(u,v,p,p.a)};
+ });
+}
+function paintResizeHandles(){
+ const handles=resizeHandles();if(!handles.length)return;
+ const modelPerCss=W/Math.max(1,canvas.getBoundingClientRect().width);
+ const r=clamp(4*modelPerCss,4.5,9);
+ ctx.save();ctx.fillStyle='#fff';ctx.strokeStyle='#145e7b';ctx.lineWidth=2;
+ for(const h of handles){ctx.beginPath();ctx.arc(h.x,h.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();}
+ ctx.restore();
+}
+function pickResize(p,touch){
+ const modelPerCss=W/Math.max(1,canvas.getBoundingClientRect().width);
+ const m=parts[selected]&&shape(parts[selected]);if(!m)return null;
+ let max=Math.min((touch?13:8)*modelPerCss,(m.r?Math.min(m.rx,m.ry):Math.min(m.w,m.h)/2)*.85),found=null;
+ for(const h of resizeHandles()){
+   const d=distance(h,p);if(d<=max){max=d;found=h;}
+ }
+ return found;
+}
+function beginResize(e,q,h){
+ const p=parts[selected];pointerBefore=clone(data());
+ const l=toLocal(q,p,p.a);
+ drag={id:e.pointerId,h,resize:true,i:selected,original:clone(p),links:clone(data().links||[]),offX:l.x-h.u,offY:l.y-h.v,t:e.timeStamp,sx:e.clientX,sy:e.clientY,moved:false,touch:e.pointerType==='touch'?{x:e.clientX,y:e.clientY}:null};
+ canvas.setPointerCapture(e.pointerId);
+}
+function reshapeBody(q){
+ const {i,original,h,links,offX,offY}=drag;
+ const {sx,sy}=h, m=shape(original), l=toLocal(q,original,original.a);
+ const u=l.x-offX,v=l.y-offY, p={...original};
+ let axisX,axisY, centre={x:p.x,y:p.y};
+ if(m.r){
+   const rx=sx?clamp(sx*u,12,110):m.rx,ry=sy?clamp(sy*v,12,110):m.ry;
+   if(Math.abs(rx-ry)<.01){p.r=rx;delete p.rx;delete p.ry;}else{p.rx=rx;p.ry=ry;}
+   axisX=rx/m.rx;axisY=ry/m.ry;
+ }else{
+   const w=clamp(sx*u+m.w/2,22,240),ht=clamp(sy*v+m.h/2,22,200);
+   // Opposite corner stays put unless the resized block would leave the canvas.
+   centre=toWorld(sx*(w-m.w)/2,sy*(ht-m.h)/2,original,original.a);
+   p.w=w;p.h=ht;axisX=w/m.w;axisY=ht/m.h;
+ }
+ const next=clone(links);let pivot;
+ for(const j of next){
+   for(const end of [j.a,j.b,j.end]){
+     if(end?.i!==i)continue;
+     end.x*=axisX;end.y*=axisY;
+     if(j.kind==='pivot'&&j.end===end&&!j.a&&j.anchor)pivot??=j;
+   }
+   if(j.a?.i===i&&j.support){j.support.x*=axisX;j.support.y*=axisY;}
+ }
+ if(pivot)centre=toWorld(-pivot.end.x,-pivot.end.y,pivot.anchor,p.a);
+ position(p,centre.x,centre.y);
+ parts[i]=p;if(data().links)data().links=next;
+ rebuild();sync();draw();
+}
+function finishResize(cancel=false){
+ const old=pointerBefore;drag=null;pointerBefore=null;lastTap=null;
+ if(!old)return;
+ if(cancel){
+   const snapshot=clone(old);builds[scene]=snapshot;parts=snapshot.parts;
+ }else if(JSON.stringify(old.parts)!==JSON.stringify(parts)||JSON.stringify(old.links)!==JSON.stringify(data().links))remember(old);
+ applyBuild();
+}
 function startPinch(e){
  if(!edit||running||measuring||tool!=='select'||e.pointerType!=='touch'||!drag?.touch||e.pointerId===drag.id||pinch||pinchPointers.size)return false;
  const p=parts[selected];
@@ -1038,11 +1134,15 @@ function startPinch(e){
  const first=drag.touch, second={x:e.clientX,y:e.clientY};
  const gap=distance(first,second);
  if(gap<8)return false;
- const m=shape(p);
- const limits=p.kind==='ball'?[12/m.r,110/m.r]:p.kind==='ramp'?[40/m.w,390/m.w]:[Math.max(22/m.w,22/m.h),Math.min(240/m.w,200/m.h)];
+ // A second finger may land on a handle during an intended pinch.
+ if(drag.resize&&drag.moved){
+   const snapshot=clone(pointerBefore);builds[scene]=snapshot;parts=snapshot.parts;
+ }
+ const original=parts[selected],m=shape(original);
+ const limits=p.kind==='ball'?[12/Math.min(m.rx,m.ry),110/Math.max(m.rx,m.ry)]:p.kind==='ramp'?[40/m.w,390/m.w]:[Math.max(22/m.w,22/m.h),Math.min(240/m.w,200/m.h)];
  const links=clone(data().links||[]);
  pinch={
-  i:selected, original:clone(p), shape:m, links, before:pointerBefore||clone(data()),
+  i:selected, original:clone(original), shape:m, links, before:pointerBefore||clone(data()),
   gap, scale:1, bearing:Math.atan2(second.y-first.y,second.x-first.x), turn:0, turning:false, points:new Map([[drag.id,first],[e.pointerId,second]]),
   lo:Math.min(1,limits[0]),hi:Math.max(1,limits[1])
  };
@@ -1064,7 +1164,7 @@ function movePinch(e){
  if(Math.abs(scale-pinch.scale)<.001&&Math.abs(normalAngle(turn-pinch.turn))<.002)return;
  pinch.scale=scale;pinch.turn=turn;
  if(Math.abs(scale-1)>.001){
-   if(m.r)p.r=m.r*scale;
+   if(m.r){if(m.ellipse){p.rx=m.rx*scale;p.ry=m.ry*scale;}else{p.r=m.rx*scale;delete p.rx;delete p.ry;}}
    else{p.w=m.w*scale;p.h=m.h*scale;}
  }
  const next=clone(links);
@@ -1125,6 +1225,8 @@ canvas.onpointerdown=e=>{
  if(tool==='spring'||tool==='rope'||tool==='pivot'){jointTap(p);return}
  if(tool==='fixture'){place(tool,p);return}
  if(tool!=='select'){drag={id:e.pointerId,kind:tool,start:p,end:p};canvas.setPointerCapture(e.pointerId);draw();return}
+ const handle=pickResize(p,e.pointerType==='touch');
+ if(handle){beginResize(e,p,handle);return;}
  const beforeSelect=selected;
  selectAt(p,e);
  const nearSelected=selected<0&&activeJoint<0&&e.pointerType==='touch'&&parts[beforeSelect]?.kind&&parts[beforeSelect].kind!=='fixture';
@@ -1149,6 +1251,7 @@ canvas.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return;const p=point(e);
  if(drag.kind){drag.end=p;draw();return}
  if(drag.touch)drag.touch={x:e.clientX,y:e.clientY};
+ if(drag.resize){if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<3)return;drag.moved=true;reshapeBody(p);return;}
  if(drag.background)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;drag.moved=true;
  const part=parts[selected];position(part,p.x-drag.x,p.y-drag.y);Body.setPosition(bodies[selected],part);draw();
@@ -1159,6 +1262,7 @@ canvas.onpointerup=e=>{
  if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
  if(drag?.id!==e.pointerId)return;
+ if(drag.resize){if(drag.moved)finishResize();else{const pressed=drag;drag=null;pointerBefore=null;checkDoubleTap(pressed,e);}return;}
  const p=drag;drag=null;
  if(p.kind)place(p.kind,p.start,point(e));else{if(p.background)selected=-1;finishMove();checkDoubleTap(p,e);draw()}
 };
@@ -1171,7 +1275,7 @@ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  if(measureDrag?.id===e.pointerId){measureDrag=null;return}
  if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
- if(drag?.id===e.pointerId){lastTap=null;const drawing=!!drag.kind;drag=null;if(!drawing)finishMove();draw()}
+ if(drag?.id===e.pointerId){if(drag.resize){finishResize(true);return;}lastTap=null;const drawing=!!drag.kind;drag=null;if(!drawing)finishMove();draw()}
 };
 canvas.onkeydown=e=>{
  if(measuring){measureKeys(e);return}
@@ -1197,7 +1301,7 @@ function rotate(n){
  if(edit&&p&&p.kind!=='fixture'){remember();setRotation(normalAngle(p.a+n*Math.PI/12))}
 }
 function backToBuild(){
- finishPinch();lastTap=null;closeMeasurement();
+ if(drag?.resize)finishResize();finishPinch();lastTap=null;closeMeasurement();
  if(edit)return;running=false;edit=true;drag=null;rebuild();
 }
 toolButtons.forEach(b=>b.onclick=()=>{
@@ -1238,13 +1342,13 @@ function showScene(which){
  $('sceneTitle').focus({preventScroll:true});window.scrollTo(0,0);
 }
 document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>showScene(b.dataset.scene));
-$('scenes').onclick=()=>{finishPinch();
+$('scenes').onclick=()=>{if(drag?.resize)finishResize();finishPinch();
  closeMeasurement();watchOn=false;running=false;entered=false;stopTug();$('workspace').hidden=true;$('scenes').hidden=true;$('menu').hidden=false;window.scrollTo(0,0);$('menu').querySelector('button').focus();
 };
-$('play').onclick=()=>{finishPinch();lastTap=null;closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
-$('step').onclick=()=>{finishPinch();lastTap=null;drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
+$('play').onclick=()=>{if(drag?.resize)finishResize();finishPinch();lastTap=null;closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
+$('step').onclick=()=>{if(drag?.resize)finishResize();finishPinch();lastTap=null;drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
 $('inspectEdit').onclick=()=>{tool='select';$('reset').click();};
-$('reset').onclick=()=>{finishPinch();lastTap=null;closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
+$('reset').onclick=()=>{if(drag?.resize)finishResize();finishPinch();lastTap=null;closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
 function trackSlider(id,apply){
  const el=$(id);
  el.oninput=e=>{if(slideEdit!==id){remember();slideEdit=id}apply(+e.target.value);sync();draw()};
