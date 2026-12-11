@@ -628,7 +628,7 @@ function sync(){
  }
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
- $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. On touch, pinch with two fingers to resize.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+ $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. Use two fingers: pinch to resize, twist to rotate.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
@@ -647,7 +647,7 @@ function paintBody(body,p,i){
  ctx.fill();ctx.stroke();
  if(p.kind==='fixture'){ctx.fillStyle='#f5dd9c';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill()}
  else if(m.r){
-   if(!edit){
+   if(!edit||selectedHere){
      const marker=clamp(m.r*.11,2.1,4.2),rim=m.r-marker-3;
      ctx.beginPath();ctx.arc(rim*Math.cos(-.7),rim*Math.sin(-.7),marker,0,Math.PI*2);
      ctx.fillStyle='#fff1dc';ctx.fill();
@@ -972,13 +972,13 @@ function startPinch(e){
  const first=drag.touch, second={x:e.clientX,y:e.clientY};
  const gap=distance(first,second);
  if(gap<8)return false;
- const m=shape(p), edges=extents(p);
+ const m=shape(p);
  const limits=p.kind==='ball'?[12/m.r,110/m.r]:p.kind==='ramp'?[40/m.w,390/m.w]:[Math.max(22/m.w,22/m.h),Math.min(240/m.w,200/m.h)];
  const links=clone(data().links||[]);
  pinch={
   i:selected, original:clone(p), shape:m, links, before:pointerBefore||clone(data()),
-  gap, scale:1, points:new Map([[drag.id,first],[e.pointerId,second]]),
-  lo:Math.min(1,limits[0]),hi:Math.min(Math.max(1,limits[1]), W/2/edges.w,(FLOOR-1)/2/edges.h)
+  gap, scale:1, bearing:Math.atan2(second.y-first.y,second.x-first.x), turn:0, turning:false, points:new Map([[drag.id,first],[e.pointerId,second]]),
+  lo:Math.min(1,limits[0]),hi:Math.max(1,limits[1])
  };
  pinchPointers.add(drag.id);pinchPointers.add(e.pointerId);
  canvas.setPointerCapture(e.pointerId);drag=null;pointerBefore=null;
@@ -988,10 +988,15 @@ function movePinch(e){
  if(!pinch?.points.has(e.pointerId))return;
  pinch.points.set(e.pointerId,{x:e.clientX,y:e.clientY});
  const {i,original,shape:m,links}=pinch;
- const scale=clamp(distance(...pinch.points.values())/pinch.gap,pinch.lo,pinch.hi);
- if(Math.abs(scale-pinch.scale)<.001)return;
- pinch.scale=scale;
- const p={...original};
+ const [first,second]=pinch.points.values(), gap=distance(first,second);
+ const raw=gap<8?pinch.turn:normalAngle(Math.atan2(second.y-first.y,second.x-first.x)-pinch.bearing);
+ if(Math.abs(raw)>=Math.PI/60)pinch.turning=true;
+ const turn=pinch.turning?raw:0;
+ const p={...original,a:turn?normalAngle(original.a+turn):original.a};
+ const edge=extents(p), max=Math.min(pinch.hi,W/2/edge.w,(FLOOR-1)/2/edge.h);
+ const scale=clamp(gap/pinch.gap,Math.min(pinch.lo,max),max);
+ if(Math.abs(scale-pinch.scale)<.001&&Math.abs(normalAngle(turn-pinch.turn))<.002)return;
+ pinch.scale=scale;pinch.turn=turn;
  if(Math.abs(scale-1)>.001){
    if(m.r)p.r=m.r*scale;
    else{p.w=m.w*scale;p.h=m.h*scale;}
@@ -1011,7 +1016,7 @@ function movePinch(e){
  parts[i]=p;
  if(data().links)data().links=next;
  rebuild();sync();draw();
- $('hint').textContent='Size: '+Math.round(scale*100)+'% of starting size · mass unchanged';
+ $('hint').textContent='Size: '+Math.round(scale*100)+'% · Angle: '+Math.round(p.a*180/Math.PI)+'° · mass unchanged';
 }
 function finishPinch(cancelled=false){
  if(!pinch)return;
