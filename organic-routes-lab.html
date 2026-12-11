@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf3d8"><title>Organic Routes Lab · AS Chemistry</title><style>
+:root{color-scheme:light;--paper:#faf3d8;--surf:#fff9e7;--ink:#20231d;--sub:#4e5449;--border:#d1c7a6;--green:#285548;--lime:#e5edd2;--error:#8e2723;font:16px/1.55 Arial,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{touch-action:manipulation}header,main,footer{width:min(1060px,calc(100% - 36px));margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;color:var(--sub)}header{border-bottom:1px solid var(--border)}footer{border-top:1px solid var(--border);margin-top:36px;font-size:.88rem}a{color:var(--green)}#home{border:none;background:none;padding:7px 0;font-weight:bold;color:var(--ink)}main{min-height:72vh;padding:23px 0 10px}.eyebrow,.tag{font-size:.88rem;font-weight:bold;color:var(--green);letter-spacing:.035em}.lead{max-width:65ch;color:var(--sub)}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.05;letter-spacing:-.035em;margin:8px 0 14px}h2{font-size:1.32rem}small{font-size:.88rem}.menu,.split,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.menu{margin:25px 0}.tile,.panel{border:1px solid var(--border);background:var(--surf);border-radius:16px;padding:18px;min-width:0}.tile{text-align:left;display:grid;gap:6px;align-content:start;color:var(--ink)}.tile strong{font-size:1.28rem}.tile:hover{border-color:var(--green);background:#fbf4d0}.tile span:last-child{color:var(--sub)}button{cursor:pointer}button:not(.tile),select,input{min-height:44px;border:1px solid var(--border);background:var(--surf);border-radius:9px;padding:8px 12px;color:var(--ink)}button.primary{background:var(--green);border-color:var(--green);color:white;font-weight:bold}button:disabled{opacity:.55;cursor:default}button[aria-pressed=true]{background:var(--lime);border-color:var(--green);font-weight:bold}:focus-visible{outline:3px solid #557bae;outline-offset:3px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}.bar label{font-weight:bold}select{max-width:100%}.tasks{margin:12px 0;display:grid;gap:8px}.tasks button{text-align:left}.formula{font-size:clamp(1.05rem,3.5vw,1.40rem);font-weight:bold;overflow-wrap:anywhere}.model{display:block;width:100%;height:auto;max-height:330px;background:radial-gradient(ellipse at 50% 42%,#fffbea,#f3ebca);border:1px solid var(--border);border-radius:13px;touch-action:pan-y;user-select:none}.pair .model{max-height:244px}.pair figure{margin:0;min-width:0}figcaption{margin:4px 0}.feedback{padding:11px 14px;border-radius:9px;border:1px solid #b5cbab;background:#e9f2db;margin:12px 0 2px}.feedback.wrong{background:#f9e3da;border-color:#e3ac9c;color:#722824}.checks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.step{border-left:3px solid var(--green);padding:6px 10px;margin:8px 0}.muted{color:var(--sub)}details{background:var(--surf);border:1px solid var(--border);padding:12px;border-radius:12px;margin-top:16px}summary{cursor:pointer;font-weight:bold}.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;margin-top:10px}td,th{border-bottom:1px solid var(--border);text-align:left;padding:9px;vertical-align:top}input{width:min(100%,280px)}.counter{margin-left:auto}.scene{margin-bottom:7px}@media(max-width:730px){.split{grid-template-columns:1fr}}@media(max-width:530px){header,main,footer{width:calc(100% - 24px)}header{padding:8px 0}.menu{grid-template-columns:1fr;gap:10px}.panel,.tile{padding:12px}.pair{gap:6px}.counter{margin-left:0}}
+.exam-layout{grid-template-columns:minmax(0,2.2fr) minmax(215px,1fr);align-items:start}.exam-layout h2{margin-top:5px}.exam-layout textarea{display:block;width:100%;margin:.35rem 0 .9rem;padding:10px;font:inherit;color:inherit;background:#fffdf3;border:1px solid var(--border);border-radius:8px;resize:vertical}.markpoint{display:grid;grid-template-columns:22px 1fr;align-items:start;gap:8px;padding:7px 0;cursor:pointer}.markpoint input{width:19px;height:19px;min-height:0;margin:3px 0;accent-color:var(--green)}.paper-diagram{display:block;width:min(100%,300px);margin:12px auto 18px;border:1px solid var(--border);border-radius:8px;color:var(--ink);background:#fffdf3}@media(max-width:730px){.exam-layout{grid-template-columns:1fr}}
+.pair .model{aspect-ratio:1/1;max-height:none}
+@media(max-width:530px){.pair{gap:5px;margin-inline:-5px}.pair figure figcaption{font-size:.9rem}}
+.task-panel,.exam-layout,.mode-tools,.compact-topic{max-width:760px}.question-nav{margin:16px 0 0;padding-top:9px;border-top:1px solid var(--border);justify-content:space-between}.question-nav .counter{margin:0;color:var(--sub)}.model-actions{margin:8px 0 0}.mode-tools summary{min-height:26px}.compact-topic{margin-top:0}.exam-layout>.panel>h2{font-size:1.32rem}.task-panel h2{line-height:1.25}.task-panel>.muted{font-size:.94rem}.task-panel .pair{margin-block:8px 4px}.task-panel .pair .model{max-height:244px}.question-nav button:last-child{margin-left:auto}#home{min-height:44px}
+@media(max-width:730px){.group-layout>section:first-child{grid-row:2}}
+
+</style></head>
+<body><header><button id="home" aria-label="Return to main menu">Main menu</button><span>Cambridge AS Chemistry · 9701</span></header><main id="screen"></main><footer><a href="https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf#page=29">Cambridge syllabus · 2027</a><span>Independent revision resource · not a practical procedure</span></footer><script>
+'use strict';
+const O=(()=>{
+// Heavy-atom ball-and-stick models. Coordinates are schematic, not measured bond geometries.
+const groups={
+ alkane:['Alkane (no functional group)','Only single bonds in a saturated hydrocarbon.'],
+ alkene:['Alkene','Look for C=C, not simply two adjacent carbon atoms.'],
+ halo:['Halogenoalkane','Look for a halogen bonded to saturated carbon (C–X).'],
+ alcohol:['Alcohol','An –OH attached to saturated carbon. An –OH inside –COOH does not make that group an alcohol.'],
+ aldehyde:['Aldehyde','A terminal carbonyl carbon bonded to H (–CHO).'],
+ ketone:['Ketone','A carbonyl carbon bonded to two carbon groups (>C=O).'],
+ acid:['Carboxylic acid','Carbonyl and –OH attached to the same carbon (–COOH).'],
+ ester:['Ester','Look for –C(=O)–O–C. The single-bonded O connects to another carbon group.'],
+ amine:['Primary amine','Look for –NH₂ bonded to one carbon group.'],
+ nitrile:['Nitrile','Look for –C≡N. The nitrile carbon counts in the main chain.']
+};
+function mol(id,name,formula,group,atoms,bonds,sites,detail=''){
+ return {id,name,formula,group,a:atoms.map(x=>x.split(' ').map((v,i)=>i?+v:v)),b:bonds.map(x=>x.split(' ').map(Number)),sites,detail};
+}
+const C0='C 0 0 0', CL='C -1.35 .48 .12', CR='C 1.34 .58 0', D='O 0 -1.2 0';
+const molecules=[
+ mol('butane','Butane','CH₃CH₂CH₂CH₃',['alkane'],[CL,C0,CR,'C 2.63 -.14 .63'],['0 1 1','1 2 1','2 3 1'],[0,1,2,3],'The bend in a carbon chain does not indicate a double bond.'),
+ mol('ethene','Ethene','CH₂=CH₂',['alkene'],[CL,C0],['0 1 2'],[0,1]),
+ mol('propene','Propene','CH₂=CHCH₃',['alkene'],[CL,C0,'C 1.16 .85 .08'],['0 1 2','1 2 1'],[0,1]),
+ mol('cis','cis-But-2-ene','CH₃CH=CHCH₃',['alkene'],['C -.66 0 0','C .66 0 0','C -1.39 1.19 0','C 1.39 1.19 0'],['0 1 2','0 2 1','1 3 1'],[0,1],'The two CH₃ groups are on the same side of the double bond.'),
+ mol('trans','trans-But-2-ene','CH₃CH=CHCH₃',['alkene'],['C -.66 0 0','C .66 0 0','C -1.39 1.19 0','C 1.39 -1.19 0'],['0 1 2','0 2 1','1 3 1'],[0,1],'The two CH₃ groups are on opposite sides of the double bond. Rotating the whole molecule does not change this.'),
+ mol('be','Bromoethane','CH₃CH₂Br',['halo'],[CL,C0,'Br 1.68 .83 -.26'],['0 1 1','1 2 1'],[1,2],'Primary: the carbon bearing Br is bonded to one other carbon.'),
+ mol('bp','2-Bromopropane','CH₃CHBrCH₃',['halo'],[CL,C0,CR,'Br .08 -1.42 1.16'],['0 1 1','1 2 1','1 3 1'],[1,3],'Secondary: the carbon bearing Br is bonded to two other carbons.'),
+ mol('bt','2-Bromo-2-methylpropane','(CH₃)₃CBr',['halo'],[CL,C0,CR,'Br .09 -1.29 1.28','C -.05 -.69 -1.21'],['0 1 1','1 2 1','1 3 1','1 4 1'],[1,3],'Tertiary: the carbon bearing Br is bonded to three other carbons.'),
+ mol('etol','Ethanol','CH₃CH₂OH',['alcohol'],[CL,C0,'O 1.18 .65 0','H 1.94 .01 .2'],['0 1 1','1 2 1','2 3 1'],[1,2,3],'Primary: the carbon bearing OH is bonded to one other carbon.'),
+ mol('ipol','Propan-2-ol','CH₃CH(OH)CH₃',['alcohol'],[CL,C0,CR,'O .11 -1.10 .86','H -.52 -1.72 1.09'],['0 1 1','1 2 1','1 3 1','3 4 1'],[1,3,4],'Secondary: the carbon bearing OH is bonded to two other carbons.'),
+ mol('tol','2-Methylpropan-2-ol','(CH₃)₃COH',['alcohol'],[CL,C0,CR,'O -.09 -.98 1.01','C 0 -.61 -1.30','H .64 -1.23 1.58'],['0 1 1','1 2 1','1 3 1','1 4 1','3 5 1'],[1,3,5],'Tertiary: the carbon bearing OH has no C–H bond and is not oxidised under the usual AS conditions.'),
+ mol('diol','Ethane-1,2-diol','HOCH₂CH₂OH',['alcohol'],[CL,C0,'O -2.51 -.16 .25','O 1.1 .76 -.18','H -3.14 .56 .1','H 1.86 .15 -.38'],['0 1 1','0 2 1','1 3 1','2 4 1','3 5 1'],[0,1,2,3,4,5],'Two hydroxyl groups; each is on a primary carbon.'),
+ mol('etal','Ethanal','CH₃CHO',['aldehyde'],[CL,C0,D,'H .96 .48 -.06'],['0 1 1','1 2 2','1 3 1'],[1,2,3]),
+ mol('ket','Propanone','CH₃COCH₃',['ketone'],[CL,C0,D,CR],['0 1 1','1 2 2','1 3 1'],[1,2]),
+ mol('etacid','Ethanoic acid','CH₃COOH',['acid'],[CL,C0,D,'O 1.15 .67 0','H 1.94 .06 0'],['0 1 1','1 2 2','1 3 1','3 4 1'],[1,2,3,4]),
+ mol('ester','Ethyl ethanoate','CH₃COOCH₂CH₃',['ester'],[CL,C0,D,'O 1.18 .64 0','C 2.31 -.23 .16','C 3.46 .53 .68'],['0 1 1','1 2 2','1 3 1','3 4 1','4 5 1'],[1,2,3,4],'The ethyl part comes from the alcohol; ethanoate names the acid-derived part.'),
+ mol('amine','Ethylamine','CH₃CH₂NH₂',['amine'],[CL,C0,'N 1.27 .65 0','H 1.96 -.03 .35','H 1.35 1.36 .71'],['0 1 1','1 2 1','2 3 1','2 4 1'],[1,2,3,4]),
+ mol('pn','Propanenitrile','CH₃CH₂CN',['nitrile'],[CL,C0,'C 1.25 .67 0','N 2.26 1.21 0'],['0 1 1','1 2 1','2 3 3'],[2,3]),
+ mol('hn','2-Hydroxypropanenitrile','CH₃CH(OH)CN',['alcohol','nitrile'],[CL,C0,'O 0 -1.22 .64','C 1.27 .68 0','N 2.27 1.22 0','H -.70 -1.41 .90'],['0 1 1','1 2 1','1 3 1','3 4 3','2 5 1'],[1,2,3,4,5],'This molecule contains two different functional groups. The –OH is not part of –COOH.')
+];
+const rx=[
+ ['propene','propane','H₂, Ni or Pt catalyst, heat','Hydrogenation','Hydrogen adds across the double bond.'],
+ ['ethene','ethanol','Steam, H₃PO₄ catalyst','Hydration','H and OH add across C=C.'],
+ ['ethene','ethane-1,2-diol','Cold dilute acidified KMnO₄','Oxidation','The carbon chain remains intact; two hydroxyl groups form.'],
+ ['propene','ethanoic acid','Hot concentrated acidified KMnO₄','Oxidative cleavage','C=C is split; the terminal CH₂ carbon is oxidised to CO₂. Water is also formed.'],
+ ['ethene','1,2-dibromoethane','Br₂','Electrophilic addition','One Br attaches to each carbon of the former C=C.'],
+ ['propene','2-bromopropane','HBr','Electrophilic addition','2-bromopropane is the major product.'],
+ ['ethane','bromoethane','Br₂, ultraviolet light','Free-radical substitution','A hydrogen is replaced by Br; HBr is a by-product. Further substitution can occur.'],
+ ['bromoethane','ethanol','Aqueous NaOH, heat','Nucleophilic substitution','OH replaces Br; bromide is a by-product.'],
+ ['bromoethane','ethene','Ethanolic NaOH, heat','Elimination','Elimination removes H and Br from adjacent carbons overall.'],
+ ['bromoethane','propanenitrile','KCN in ethanol, heat','Nucleophilic substitution','The nitrile carbon lengthens the chain by one carbon.'],
+ ['bromoethane','ethylamine','Excess ethanolic NH₃, heat under pressure','Nucleophilic substitution','Excess NH₃ favours the primary amine; ammonium bromide also forms.'],
+ ['ethanol','bromoethane','HBr','Substitution','Br replaces OH; water is formed.'],
+ ['ethanol','ethene','Heated Al₂O₃','Dehydration','Water is removed to form a double bond.'],
+ ['ethanol','ethanal','Acidified K₂Cr₂O₇, warm and distil','Oxidation','Distil off the aldehyde to limit further oxidation.'],
+ ['ethanol','ethanoic acid','Excess acidified K₂Cr₂O₇, heat under reflux','Oxidation','Reflux allows the aldehyde formed initially to oxidise further.'],
+ ['ethanal','ethanoic acid','Acidified K₂Cr₂O₇, heat under reflux','Oxidation','The terminal aldehyde group becomes –COOH.'],
+ ['propan-2-ol','propanone','Acidified K₂Cr₂O₇, heat','Oxidation','A secondary alcohol gives a ketone.'],
+ ['ethanal','ethanol','NaBH₄','Reduction','The aldehyde gives a primary alcohol.'],
+ ['propanone','propan-2-ol','NaBH₄','Reduction','The ketone gives a secondary alcohol.'],
+ ['ethanoic acid','ethanol','LiAlH₄','Reduction','The carboxylic acid gives a primary alcohol. NaBH₄ is not the syllabus reagent for this conversion.'],
+ ['ethanal','2-hydroxypropanenitrile','HCN, KCN catalyst, heat','Nucleophilic addition','C=O becomes C–OH; a new C–C bond forms to the nitrile carbon.'],
+ ['propanone','2-hydroxy-2-methylpropanenitrile','HCN, KCN catalyst, heat','Nucleophilic addition','A ketone can also give a hydroxynitrile.'],
+ ['propanenitrile','propanoic acid','Dilute acid, heat','Hydrolysis','The nitrile carbon becomes the carbon of –COOH.'],
+ ['ethanoic acid','ethyl ethanoate','Ethanol, concentrated H₂SO₄ catalyst, heat','Esterification','Acid and alcohol form an ester and water in a reversible reaction.'],
+ ['ethyl ethanoate','ethanoic acid','Dilute acid, heat','Hydrolysis','Ethanol forms alongside the acid.'],
+ ['ethyl ethanoate','sodium ethanoate','Dilute aqueous NaOH, heat','Hydrolysis','The products are a carboxylate salt and ethanol. Acidify the salt to obtain the acid.'],
+ ['sodium ethanoate','ethanoic acid','Dilute acid','Acidification','The carboxylate ion accepts a proton.'],
+ ['ethene','poly(ethene)','Addition polymerisation','Polymerisation','C=C is replaced by C–C bonds linking repeat units; no small molecule is lost.'],
+ ['chloroethene','poly(chloroethene)','Addition polymerisation','Polymerisation','The Cl remains attached to every other carbon along the polymer backbone.'],
+ ['2-bromopropane','propan-2-ol','Aqueous NaOH, heat','Nucleophilic substitution','OH replaces Br; bromide is released.']
+];
+const routes=[
+ [[6,7,13],'From a saturated hydrocarbon to an aldehyde.'],
+ [[6,9,22],'Extend the carbon chain by one, then make an acid.'],
+ [[8,1,14],'Make an acid using an alkene intermediate.'],
+ [[1,13,20],'Make a molecule with two functional groups.'],
+ [[5,29,16],'Keep all three carbons and finish with a ketone.'],
+ [[18,16],'Turn this ketone into its matching alcohol and back again.'],
+ [[19,12,2],'Finish with a molecule carrying two –OH groups.'],
+ [[25,26,19],'Start by using alkaline hydrolysis.'],
+ [[13,15,23],'Convert the alcohol into an acid before esterifying.'],
+ [[7,12,27],'Use an alkene to make a polymer.'],
+ [[6,10],'Introduce nitrogen without extending the carbon chain.'],
+ [[17,12,4],'Make a product with two Br atoms on adjacent carbons.']
+];
+return {groups,molecules,rx,routes};
+})();
+if(typeof module!=='undefined')module.exports=O;
+
+</script>
+<script>
+'use strict';
+const ASSESS=(()=>{
+const units={
+ 13:'Foundations and isomerism',14:'Hydrocarbons',15:'Halogenoalkanes',16:'Alcohols',17:'Carbonyl compounds',18:'Acids and esters',19:'Nitrogen compounds',20:'Addition polymers',21:'Organic synthesis'
+};
+const q=(refs,title,prompt,marks,diagram)=>({refs:refs.split(' '),title,prompt,marks:marks.split('|'),diagram});
+const questions=[
+q('13.1.1 13.1.2 13.1.3','Hydrocarbon or not?','Compare CH₃CH₂CH₃, CH₂=CHCH₃ and CH₃CH₂OH. Identify the hydrocarbons, state which has no functional group and explain which one decolourises aqueous bromine.','Propane and propene are hydrocarbons: only C and H.|Propane is an alkane and has no functional group.|Propene has C=C, which reacts by addition and decolourises aqueous bromine.'),
+q('13.1.4 13.1.5 13.1.6','Read a skeletal formula','Give the systematic name and molecular formula for the skeletal structure. Determine its empirical formula. Draw its displayed formula on paper.','Butan-2-ol, numbered from the end nearer OH.|Molecular formula C₄H₁₀O; already in the simplest whole-number ratio.|The displayed structure shows four consecutively bonded C atoms, an O–H bond on carbon 2, and all C–H bonds (3, 1, 2 and 3 on the successive carbons).','skeletal'),
+q('13.1.4 13.1.5','Name an ester from its structure','Name CH₃CH₂COOCH₂CH₃. State which part comes from the alcohol and give the general molecular formula for an acyclic saturated ester with one –COO– group.','Ethyl propanoate.|–OCH₂CH₃ is the alcohol-derived side; CH₃CH₂CO– is acid-derived.|CₙH₂ₙO₂, where n is the total number of carbon atoms.'),
+q('13.1.5 19.2.1','Name a longer nitrile','Name CH₃CH₂CH₂CN and explain how many carbons the parent chain contains.','Butanenitrile.|The nitrile carbon is included, giving four carbons in the parent chain.'),
+q('13.2.1','Name the chemical changes','Classify ethanol → ethene, ethene → ethanol, ethanol + ethanoic acid → ethyl ethanoate + water, and ethyl ethanoate + water → ethanol + ethanoic acid. Explain the difference between the last two.','Elimination (dehydration); addition (hydration).|Ester formation is condensation; the reverse is hydrolysis.|Condensation releases water; hydrolysis uses water to break a bond.'),
+q('13.2.1','Two ways to break a bond','Compare homolytic cleavage of Cl₂ with heterolytic cleavage of the C–Br bond in a halogenoalkane. Show what the bonding pair does in each case.','Cl₂ gives two Cl radicals; each atom takes one electron from the bonding pair.|In heterolytic C–Br cleavage, Br takes both electrons to form Br⁻; the carbon-containing fragment is positive.'),
+q('13.2.1','Homologous series','Explain why propan-1-ol and butan-1-ol are in the same homologous series. State why but-1-ene is unsaturated.','Same alcohol functional group and general formula; successive members differ by CH₂.|But-1-ene has a carbon–carbon double bond.'),
+q('13.2.1 13.2.2','Electron-pair roles','For propene + HBr and bromoethane + OH⁻, name each mechanism, identify the attacking electron pair and say where its curly arrow ends in the first step.','Electrophilic addition: from the alkene π bond to the δ⁺ H of HBr.|Nucleophilic substitution: from a lone pair on hydroxide O to the carbon bonded to Br.|An electrophile accepts an electron pair; a nucleophile donates one.'),
+q('13.3.1 13.3.2 13.3.3 13.3.4','Three carbon geometries','Compare the local geometry and hybridisation at a carbon of ethane, ethene and at the nitrile carbon of ethanenitrile. Explain the σ/π composition of C=C and C≡N.','Ethane C: sp³, tetrahedral, approximately 109.5°; ethene C: sp², trigonal planar, approximately 120°; nitrile C: sp, linear, 180°.|C=C has one σ and one π bond; C≡N has one σ and two π bonds.|A σ bond has head-on overlap; a π bond has sideways p-orbital overlap. Ethene’s atoms are coplanar.'),
+q('13.3.1 13.4.1 13.4.6','Generate isomers','Draw and name the two acyclic alkane structures with formula C₄H₁₀. Classify their relationship. State why cyclobutane is not a third answer.','Butane: four carbons in an unbranched chain.|2-Methylpropane: a three-carbon parent chain with a methyl branch at C2. They are chain isomers.|Cyclobutane is cyclic and has formula C₄H₈, not C₄H₁₀.'),
+q('13.4.1 13.4.6','Beyond chain isomers','Draw all three acyclic saturated compounds with formula C₃H₈O. Identify which pair are positional isomers and explain how the third differs.','Propan-1-ol and propan-2-ol are positional isomers.|Methoxyethane (CH₃OCH₂CH₃) has a different functional group, so is a functional-group isomer. Ether is included here for comparison, not as a separate AS reaction family.'),
+q('13.4.2 13.4.3 13.4.5','Restricted rotation','Draw both stereoisomers of but-2-ene. Explain why but-1-ene has no cis/trans pair.','Same connectivity; the methyl groups are on the same side in cis and opposite sides in trans.|The π bond restricts rotation.|Each double-bond carbon must have two different groups; the terminal carbon in but-1-ene bears two H atoms.'),
+q('13.4.4 13.4.5','Find two chiral centres','Identify the chiral centres in CH₃CH(OH)CHBrCH₃. Explain your answer for one centre and define enantiomers.','The OH-bearing and Br-bearing carbons (the two internal carbons).|For example, the OH-bearing carbon is attached to H, OH, CH₃ and CHBrCH₃.|Enantiomers are non-superimposable mirror images.'),
+q('13.4.2 13.4.5','Cyclic stereochemistry','In two drawings of 1,2-dimethylcyclohexane, the methyl groups are both above the ring in A; one is above and one is below in B. Name the relationship and explain why turning A over does not convert it to B.','A is cis and B is trans; they have the same bonding connectivity.|Flipping the whole molecule changes both directions together, not the same-side/opposite-side relationship.'),
+q('14.1.1 14.1.4 14.2.1','Crude-oil fractions','One molecule of C₁₀H₂₂ cracks to give C₃H₆ and a second product. Deduce the second product, name the catalyst expected here and suggest a use for one of the products.','C₇H₁₆, conserving both elements.|Heat with Al₂O₃.|Propene is a feedstock for addition polymers, or the shorter alkane can be used as a fuel.'),
+q('14.1.1 14.2.2','Hydrogenation or hydration?','Predict the products of propene hydrogenation and hydration. State the reagents/conditions that distinguish the reactions.','Hydrogenation makes propane; H₂ with heated Ni or Pt catalyst.|Hydration gives propan-2-ol as the expected major product; steam with phosphoric acid catalyst.'),
+q('14.1.2 14.1.6','Combustion and engine emissions','Write balanced equations for complete combustion of propane and incomplete combustion to CO and water. State two effects of engine emissions and what a catalytic converter does.','C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.|2C₃H₈ + 7O₂ → 6CO + 8H₂O.|Examples: CO interferes with oxygen transport; NOₓ contributes to smog; unburnt hydrocarbons contribute to smog. A catalytic converter oxidises CO and unburnt hydrocarbons and reduces NOₓ.'),
+q('14.1.5','Why alkanes are unreactive','Explain why a simple alkane does not react readily with a polar reagent.','Strong C–H bonds are difficult to break.|C–H bonds have low polarity; an alkane lacks strongly electron-rich or electron-poor reaction sites.'),
+q('14.1.2 14.1.3 15.1.1','Write a radical chain','Write initiation, both propagation equations and one termination equation for chlorination of ethane. State the role of ultraviolet light.','Initiation: Cl₂ → 2Cl•; UV supplies energy for homolytic cleavage.|Propagation: Cl• + C₂H₆ → HCl + C₂H₅•; C₂H₅• + Cl₂ → C₂H₅Cl + Cl•.|Any valid termination, e.g. C₂H₅• + Cl• → C₂H₅Cl; radicals are consumed and none forms.'),
+q('14.2.2 14.2.3','Use observations to identify C=C','A hydrocarbon immediately decolourises bromine water. Explain the evidence. Predict the product when the same alkene, propene, reacts with cold dilute acidified manganate(VII).','The observation supports the presence of C=C; bromine is consumed by addition.|Propane-1,2-diol. Both former double-bond carbons gain an OH group.'),
+q('14.2.2','Read the products of oxidative cleavage','But-1-ene and but-2-ene react separately with hot concentrated acidified KMnO₄. Predict the carbon-containing products and explain the difference.','But-1-ene gives propanoic acid and CO₂.|But-2-ene gives ethanoic acid as the only organic product (two molecules per alkene).|C=C cleaves; a terminal =CH₂ is oxidised to CO₂, whereas each =CH– here gives a carboxylic acid.'),
+q('14.2.4 14.2.5','Draw electrophilic addition','On paper, draw the curly-arrow mechanism for HBr + propene to the major product. Explain the selectivity.','One arrow from C=C to H, and one from the H–Br bond to Br.|H adds to the terminal carbon; show CH₃CH⁺CH₃ and Br⁻. Arrow from Br⁻ lone pair to C⁺; product 2-bromopropane.|Alkyl groups donate electron density by the positive inductive effect; the secondary carbocation is more stable than the competing primary one.'),
+q('14.2.4','Bromine and ethene on paper','Draw the electrophilic addition of bromine to ethene using the open-carbocation representation shown in Cambridge Paper 2 (9701/22, Nov 2024, Q4a).','Show the induced dipole Brδ⁺–Brδ⁻, C=C → Brδ⁺ and Br–Br bond → Brδ⁻.|Show BrCH₂CH₂⁺ and Br⁻; draw the bromide lone-pair arrow to C⁺.|Product BrCH₂CH₂Br, 1,2-dibromoethane.'),
+q('15.1.1 15.1.3 15.1.4 16.1.1 16.1.2','The solvent changes the product','Predict the main product from bromoethane with heated aqueous NaOH and with heated ethanolic NaOH. Name both reaction types. Give a reagent that converts ethanol back to a halogenoalkane.','Aqueous: ethanol by nucleophilic substitution.|Ethanolic: ethene by elimination.|One valid example: HBr to give bromoethane.'),
+q('15.1.2 15.1.5 15.1.6','Compare two pathways','Classify bromoethane, 2-bromopropane and 2-bromo-2-methylpropane. Draw the preferred substitution pathway for the first and last with OH⁻, and explain the tendency of the middle example.','Primary, secondary and tertiary, respectively.|Primary tends to SN2: OH⁻ O lone pair → carbon, C–Br bond → Br in the same step.|Tertiary tends to SN1: C–Br cleavage first, then OH⁻ attack; alkyl groups stabilise the tertiary carbocation by their inductive effect. Secondary can follow either pathway depending on structure.'),
+q('15.1.3 15.1.7','Silver halide evidence','Bromoethane and chloroethane are tested under the same aqueous silver nitrate/ethanol conditions. Predict the precipitate colours and which appears first. Explain the difference.','Bromoethane gives cream AgBr; chloroethane gives white AgCl.|AgBr appears sooner under comparable conditions because C–Br is weaker/easier to break.|Ag⁺ detects halide ions released, not the halogen while bonded to carbon.'),
+q('16.1.1 16.1.2 16.1.3 17.1.1','Oxidation and apparatus','Predict the product if a primary alcohol ethanol is oxidised and distilled immediately, or instead oxidised under reflux with excess oxidant. Predict the products for propan-2-ol and 2-methylpropan-2-ol under normal AS acidified dichromate conditions.','Ethanal on distillation; ethanoic acid on reflux with excess oxidant.|Propan-2-ol gives propanone; 2-methylpropan-2-ol shows no oxidation under these conditions.|Orange dichromate turns green when reduced during oxidation; use acidified K₂Cr₂O₇ (or acidified KMnO₄ for the products).'),
+q('16.1.1 16.1.3','Classify a diol','Classify both –OH-bearing carbons in CH₃CH(OH)CH₂OH. Name a reagent/catalyst system that can make this diol from propene.','CH(OH) is secondary; CH₂OH is primary.|Cold dilute acidified potassium manganate(VII).'),
+q('16.1.2 16.1.5','Ethanol reacts with sodium','Write the equation for ethanol plus sodium and name the organic product. Explain why ethanol is a weaker acid than water.','2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂; sodium ethoxide forms.|The alkyl group donates electron density and makes the negative alkoxide ion less stable relative to hydroxide.'),
+q('16.1.2','Alcohol combustion','Write the balanced equation for complete combustion of ethanol.','C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O.'),
+q('16.1.4 17.1.6','Interpret a yellow precipitate','Propan-2-ol, propan-1-ol and propanone are tested separately with alkaline iodine. Identify which are positive, name the yellow solid and explain the structural requirement.','Propan-2-ol and propanone are positive; propan-1-ol is negative.|Yellow triiodomethane, CHI₃, forms.|Propanone contains CH₃CO–. Propan-2-ol contains CH₃CH(OH)– and is oxidised to a methyl ketone under the test conditions.'),
+q('16.1.1 17.1.2 17.1.3 19.2.2','One carbonyl, two outcomes','Predict the organic product from propanone with NaBH₄ and the organic product from its nucleophilic addition with HCN. For addition, draw the attack and protonation stages.','NaBH₄ gives propan-2-ol.|HCN addition gives (CH₃)₂C(OH)CN. CN⁻ attacks through its carbon; C=O π electrons go to O.|The alkoxide O accepts a proton. The nitrile carbon adds one carbon to the molecule.'),
+q('17.1.2 17.1.3 19.2.2','Draw an aldehyde mechanism','Draw the products and curly arrows for the addition of HCN to ethanal. Identify the oxygen-containing intermediate, then show how the final product forms.','A carbon lone pair on CN⁻ attacks the δ⁺ carbonyl carbon; the C=O π pair goes to oxygen.|Intermediate CH₃CH(CN)O⁻. Protonation at O gives CH₃CH(OH)CN, 2-hydroxypropanenitrile.'),
+q('17.1.4 17.1.5','Deduce a carbonyl identity','A compound gives an orange precipitate with 2,4-DNPH and a silver mirror with Tollens’ reagent. Deduce its group. Explain what a negative silver mirror but positive 2,4-DNPH would suggest for a simple aldehyde/ketone pair. Give the positive Fehling’s observation.','2,4-DNPH indicates a carbonyl of an aldehyde or ketone; Tollens’ positive result here identifies an aldehyde.|A simple ketone gives positive 2,4-DNPH but does not give a silver mirror.|An aldehyde gives a brick-red precipitate with Fehling’s solution.'),
+q('18.1.1 18.1.2','Acid reaction evidence','State the products when ethanoic acid reacts separately with Mg, NaOH and Na₂CO₃. Identify the reactions by type.','Mg gives magnesium ethanoate + H₂ (redox).|NaOH gives sodium ethanoate + water (neutralisation).|Na₂CO₃ gives sodium ethanoate + water + CO₂ (acid–base).'),
+q('16.1.1 18.1.2','Choose a reducing agent','Convert propanoic acid to a primary alcohol. Name a suitable AS reagent and the product. Explain why choosing NaBH₄ here is not equivalent.','LiAlH₄; propan-1-ol.|NaBH₄ is the usual AS carbonyl reducing agent, not the reagent for reducing a carboxylic acid.'),
+q('16.1.2 18.1.1 18.1.2 18.2.1 18.2.2','Forward and backward ester reactions','Give the starting compounds and catalyst for methyl propanoate. Predict the products with heated dilute acid, and with heated aqueous NaOH before acidification.','Methanol + propanoic acid; concentrated H₂SO₄ catalyst. Water is also formed.|Acid hydrolysis: methanol and propanoic acid.|Alkaline hydrolysis before acidification: methanol and sodium propanoate; acidification then gives propanoic acid.'),
+q('19.1.1 19.2.1 19.2.3 18.1.1','Choose a nitrogen route','Starting from 1-bromopropane, devise one route to a primary amine with the same chain length, and a different route to a four-carbon carboxylic acid. Include reagents and name the intermediate.','Amine: excess ethanolic NH₃, heat under pressure, gives propylamine (propan-1-amine).|Acid route: KCN in ethanol and heat gives butanenitrile; the nitrile carbon extends the chain.|Hydrolyse with dilute acid (or dilute alkali followed by acidification) to butanoic acid.'),
+q('14.2.2 20.1.1 20.1.2 20.1.3','Translate monomer to repeat unit','Draw one repeat unit for poly(chloroethene), including bracket-crossing continuations. Then deduce the monomer for [–CH₂–CH(CH₃)–]ₙ. Explain what happens to the C=C bond.','PVC repeat unit: [–CH₂–CHCl–]ₙ with continuation bonds.|The second polymer comes from CH₂=CHCH₃ (propene).|The π bond is lost; new single C–C bonds link monomers with no small-molecule by-product.'),
+q('20.1.1 20.1.2','From ethene to poly(ethene)','Draw three linked ethene units as the product of addition polymerisation. Label one repeat unit and explain why its displayed form differs from ethene.','Six carbons in a single-bonded chain with two H per carbon and continuation bonds at each end.|One repeat unit is [–CH₂–CH₂–]ₙ; the π bond in ethene is replaced by links to adjacent monomers.'),
+q('20.1.4','Evaluate polymer disposal','Explain one disadvantage of landfill and one hazard of uncontrolled burning for an addition polymer.', 'Many poly(alkenes) are not biodegradable, so waste persists.|Uncontrolled/incomplete burning can produce CO and smoke; some polymers give further harmful gases, e.g. HCl from PVC.'),
+q('21.1.1','Predict reactions of a multifunctional molecule','HOCH₂CH=CHCOOH is tested with Na₂CO₃, aqueous bromine and acidified dichromate under reflux (separate samples). Identify the relevant group and predict a result for each.','Carboxylic acid reacts with carbonate and releases CO₂.|C=C decolourises aqueous bromine.|Primary alcohol can oxidise to a second carboxylic acid; orange dichromate turns green.'),
+q('21.1.2 21.1.3','Devise a route without choices','Devise a route from ethene to propanoic acid. Give the structure of each intermediate, one valid reagent/condition set per step, and state which step adds a carbon atom.','Ethene + HBr → CH₃CH₂Br by electrophilic addition.|CH₃CH₂Br + ethanolic KCN, heat → CH₃CH₂CN by nucleophilic substitution; this step extends the chain.|Dilute acid and heat (or alkali then acidify) hydrolyses the nitrile to CH₃CH₂COOH. Accept another chemically valid AS route if fully justified.'),
+q('21.1.2 21.1.3','Audit a flawed route','A learner proposes bromoethane → ethene using aqueous NaOH, then ethene → ethanol using H₂/Ni. Correct both steps, name the reaction types and suggest what the original choices would mainly produce.','Use ethanolic NaOH and heat for elimination to ethene; aqueous NaOH favours substitution to ethanol.|Use steam and H₃PO₄ for addition (hydration) to ethanol; H₂/Ni instead gives ethane.|A correct route may go directly from bromoethane to ethanol if no ethene intermediate is required.'),
+q('21.1.2 21.1.3','Select the right oxidation stage','Devise a route from bromoethane to ethyl ethanoate. Your only organic starting material is bromoethane, but you may split your sample. Name the organic by-products, if any, from your final step.','Aqueous NaOH and heat give ethanol from bromoethane.|Keep some ethanol, oxidise the other portion to ethanoic acid using excess acidified dichromate or manganate(VII) under reflux.|Esterify the acid with the reserved ethanol using concentrated H₂SO₄ as catalyst. Water is a co-product, not an organic one.')
+];
+return {units,questions};
+})();
+if(typeof module!=='undefined')module.exports=ASSESS;
+
+</script>
+<script>
+'use strict';
+const {groups,molecules,rx,routes}=O;
+const names=Object.keys(groups), byId=Object.fromEntries(molecules.map(m=>[m.id,m]));
+const $=s=>document.querySelector(s), root=$('#screen');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uniq=a=>[...new Set(a)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const formula=(c,h)=>'C'+(c===1?'':c)+'H'+h;
+const sub=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const normalized=s=>s.replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).replace(/\s/g,'').toUpperCase();
+const cracks=Array.from({length:18},(_,i)=>{
+ const n=8+(i%9),m=i<9?2+i%4:3+i%4, a=formula(n,2*n+2), b=formula(m,2*m), c=formula(n-m,2*(n-m)+2), missing=i%2===0?c:b;
+ return {a,b,c,n,m,missing,shown:i%2===0?b:c,ask:i%2===0?'alkane':'alkene'};
+});
+const iso=[
+ ['How many chiral centres are in CH₃CH(OH)CH₂CH₃?',['None','One','Two'],'One','The OH-bearing carbon is attached to four different groups: H, OH, CH₃ and CH₂CH₃.'],
+ ['Is propan-2-ol, CH₃CH(OH)CH₃, chiral?',['Yes, it has an OH group','No, the OH-bearing carbon has two identical groups','Yes, it has three carbons'],'No, the OH-bearing carbon has two identical groups','The two CH₃ groups are identical. Having four bonds is not enough.'],
+ ['Can you rotate B to match A?',['Yes, all four groups can line up','No, they are mirror images that cannot line up'],'No, they are mirror images that cannot line up','The same atoms are bonded in the same order, but the mirror-image arrangements cannot be superimposed by rotation.'],
+ ['Why can but-2-ene have cis/trans isomers?',['Rotation about C=C is restricted and each double-bond carbon has two different groups','All alkenes have cis/trans isomers','Because rotation around C–C single bonds is restricted'],'Rotation about C=C is restricted and each double-bond carbon has two different groups','Restricted rotation alone is not sufficient; both double-bond carbons must each have two different substituents.'],
+ ['Why does propene, CH₂=CHCH₃, not show cis/trans isomerism?',['It has too few carbon atoms by definition','Its terminal double-bond carbon has two H atoms','Its C=C can rotate freely'],'Its terminal double-bond carbon has two H atoms','With two identical groups on one end of the double bond there are no distinct cis and trans arrangements.'],
+ ['Classify butane and 2-methylpropane.',['Chain isomers','Positional isomers','Optical isomers'],'Chain isomers','They have the same formula but different carbon skeletons.'],
+ ['Classify but-1-ene and but-2-ene.',['Functional group isomers','Positional isomers','Enantiomers'],'Positional isomers','The carbon skeleton and functional group are the same, but C=C is in a different position.'],
+ ['Classify propanal and propanone.',['Chain isomers','Geometrical isomers','Functional group isomers'],'Functional group isomers','Both have formula C₃H₆O, but one is an aldehyde and the other is a ketone.'],
+ ['How many distinct alcohols have formula C₃H₈O? Count structural isomers only.',['One','Two','Three'],'Two','Propan-1-ol and propan-2-ol. Moving OH to carbon 3 gives propan-1-ol drawn from the other end.'],
+ ['How many chiral centres are in CH₃CH(OH)CHBrCH₃?',['None','One','Two'],'Two','Both of the middle carbons have four different attachments. Identify each centre separately.']
+];
+const mirror={a:[['C',0,0,0],['C',-1.15,.72,.7],['C',1.27,.67,-.42],['C',2.56,.15,.15],['O',.07,-1.23,-.55],['H',-.08,-.18,1.08],['H',.87,-1.50,-.86]],b:[[0,1,1],[0,2,1],[2,3,1],[0,4,1],[0,5,1],[4,6,1]],sites:[0]};
+const colors={C:['#5f6870','#2f3942'],H:['#fffdfa','#d1c5b1'],O:['#df6855','#a32924'],N:['#77a3db','#2d5091'],Br:['#be875e','#733923']};
+const rad={C:13,H:8,O:13,N:13,Br:16};
+const rot={x:-.18,y:.26}, extra={x:-.18,y:.26};
+let state={}, uid=0;
+// Orthographic projection: x, y and depth share the same scale, so the
+// projected front of a sphere is curved, not a single centre-depth plane.
+function trimBond(a,b,offset,width){
+ const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z;
+ const run=Math.hypot(dx,dy), len=Math.hypot(run,dz);
+ if(run<.65)return null;
+ const contact=r=>Math.sqrt(Math.max(0,r*r-offset*offset))-Math.min(.75,width*.16);
+ const t=Math.max(0,contact(a.r))/len, u=1-Math.max(0,contact(b.r))/len;
+ if(u<=t||run*(u-t)<.6)return null;
+ const at=f=>({x:a.x+f*dx-offset*dy/run,y:a.y+f*dy+offset*dx/run,z:a.z+f*dz});
+ return [at(t),at(u)];
+}
+function sphereShadow(a,b,s,width){
+ const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+ const ux=dx/len,uy=dy/len,r=s.r+.35;
+ const along=(s.x-a.x)*ux+(s.y-a.y)*uy;
+ const across=-(s.x-a.x)*uy+(s.y-a.y)*ux;
+ if(Math.abs(across)>r+width/2 || Math.min(a.z,b.z)>s.z+r)return '';
+ const lo=Math.max(0,along-r),hi=Math.min(len,along+r);
+ if(hi<=lo)return '';
+ const steps=Math.max(2,Math.ceil((hi-lo)*2)), near=[],far=[];
+ const pt=(t,w)=>(a.x+ux*t-uy*w).toFixed(2)+','+(a.y+uy*t+ux*w).toFixed(2);
+ let intersects=false;
+ for(let i=0;i<=steps;i++){
+   const t=lo+(hi-lo)*i/steps, depth=Math.max(0,a.z+(b.z-a.z)*t/len-s.z);
+   const cap=Math.sqrt(Math.max(0,r*r-(t-along)**2-depth**2));
+   intersects ||= cap>0&&Math.abs(across)<cap+width/2;
+   near.push(pt(t,across-cap));far.push(pt(t,across+cap));
+ }
+ return intersects?'M'+near.join(' L')+' L'+far.reverse().join(' L')+' Z':'';
+}
+function svg(m,id,turn,highlight=false,flip=false,markChiral=false){
+ const center=[0,1,2].map(j=>m.a.reduce((s,a)=>s+a[j+1],0)/m.a.length);
+ const radius=Math.max(...m.a.map(a=>Math.hypot(...center.map((v,j)=>a[j+1]-v))));
+ const zoom=Math.min(54,94/Math.max(1,radius));
+ const p=m.a.map(([el,X,Y,Z])=>{
+   const x=(X-center[0])*(flip?-1:1), y=Y-center[1], z=Z-center[2];
+   const a=x*Math.cos(turn.y)+z*Math.sin(turn.y), b=-x*Math.sin(turn.y)+z*Math.cos(turn.y);
+   const v=y*Math.cos(turn.x)-b*Math.sin(turn.x), depth=y*Math.sin(turn.x)+b*Math.cos(turn.x);
+   return {el,x:200+a*zoom,y:117+v*zoom,z:depth*zoom,r:rad[el]};
+ });
+ const items=[],rods=[],rodDefs=[];
+ for(const [i,j,n] of m.b){
+  const marked=highlight&&m.sites.includes(i)&&m.sites.includes(j);
+  const width=n===1?6:3.2, colors=marked?['#82632b','#dfc477','#81622e']:['#5e5c51','#c2c1b0','#686759'];
+  for(let q=0;q<n;q++){
+   const segment=trimBond(p[i],p[j],(q-(n-1)/2)*5.3,width);
+   if(!segment)continue;
+   const [a,b]=segment, k=id+'-rod-'+i+'-'+j+'-'+q;
+   const len=Math.hypot(b.x-a.x,b.y-a.y), nx=(a.y-b.y)/len*width/2,ny=(b.x-a.x)/len*width/2;
+   const shadow=p.map(s=>sphereShadow(a,b,s,width)).filter(Boolean);
+   rodDefs.push(`<linearGradient id="${k}" gradientUnits="userSpaceOnUse" x1="${a.x+nx}" y1="${a.y+ny}" x2="${a.x-nx}" y2="${a.y-ny}"><stop stop-color="${colors[0]}"/><stop offset=".38" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient>`);
+   if(shadow.length)rodDefs.push(`<mask id="${k}-depth" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="234"><rect width="400" height="234" fill="white"/>${shadow.map(d=>`<path d="${d}" fill="black"/>`).join('')}</mask>`);
+   rods.push({z:(a.z+b.z)/2,html:`<line class="bond-rod" data-order="${n}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="url(#${k})" stroke-width="${width}" stroke-linecap="butt"${shadow.length?` mask="url(#${k}-depth)"`:''}/>`});
+  }
+ }
+ p.forEach((a,i)=>{const r=rad[a.el], hit=highlight&&m.sites.includes(i);
+  items.push({z:a.z+.12,html:(hit?'<circle cx="'+a.x+'" cy="'+a.y+'" r="'+(r+4)+'" fill="none" stroke="#a17923" stroke-dasharray="3 2"/>':'')+'<circle cx="'+a.x+'" cy="'+a.y+'" r="'+r+'" fill="url(#'+id+a.el+')" stroke="'+colors[a.el][1]+'" stroke-width="1"/>'+'<text x="'+a.x+'" y="'+(a.y+3.6)+'" text-anchor="middle" fill="'+(a.el==='H'?'#292820':'white')+'" font-size="'+(a.el==='H'?8:10)+'" font-weight="bold">'+(markChiral&&i===0?'C*':a.el)+'</text>'});
+ });
+ const defs=Object.entries(colors).map(([e,[l,d]])=>'<radialGradient id="'+id+e+'" cx="33%" cy="26%" r="76%"><stop stop-color="'+l+'"/><stop offset="1" stop-color="'+d+'"/></radialGradient>').join('');
+ const render=arr=>arr.sort((a,b)=>a.z-b.z).map(x=>x.html).join('');
+ return '<defs>'+defs+rodDefs.join('')+'</defs>'+render(items)+render(rods);
+}
+const model=(id,close=false)=>'<svg id="'+id+'" class="model" viewBox="'+(close?'86 3 228 228':'0 0 400 234')+'" role="img" aria-label="Rotatable molecular model"></svg>';
+function motion(id,m,angle,highlight,flip,star,other){
+ const el=$('#'+id);if(!el)return;
+ const draw=()=>{el.innerHTML=svg(m,id,angle,highlight,flip,star);if(other)other()};
+ draw();let anchor=null;
+ el.onpointerdown=e=>{anchor=[e.clientX,e.clientY];if(e.pointerType==='mouse')el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(!anchor || (e.pointerType==='mouse'&&!e.buttons))return;angle.y+=(e.clientX-anchor[0])*.016;angle.x+=(e.clientY-anchor[1])*.016;anchor=[e.clientX,e.clientY];draw()};
+ el.onpointerup=el.onpointercancel=el.onpointerleave=()=>{anchor=null};
+ return draw;
+}
+const btn=(text,fn)=>{let id='b'+(++uid); bindings.push([id,fn]);return '<button id="'+id+'">'+esc(text)+'</button>'};
+let bindings=[];
+const set=(contents)=>{root.innerHTML=contents;for(const [id,fn] of bindings){const control=$('#'+id);if(control)control.onclick=fn;}bindings=[]};
+const modes={groups:['Functional groups','Rotate molecules, identify their groups and connect 3D to structural formulae.','§13.1'],isomers:['Isomers','Compare a rotating mirror pair, cis/trans and structural isomers.','§13.4'],synthesis:['Synthesis','Build routes by choosing intermediates, reagents and conditions.','§14–21'],cracking:['Cracking','Conserve carbon and hydrogen and deduce missing products.','§14.1–14.2'],exam:['Exam practice','Draw, explain and plan before revealing the marking points.','§13–21']};
+function home(){state={};set('<p class="eyebrow">AS ORGANIC CHEMISTRY</p><h1>Organic Routes Lab</h1><p class="lead">See the structure. Recognise the functional group. Work out what the molecule can become.</p><div class="menu">'+Object.entries(modes).map(([id,[title,desc,ref]])=>'<button class="tile" data-mode="'+id+'"><span class="tag">'+ref+'</span><strong>'+title+'</strong><span>'+desc+'</span></button>').join('')+'</div>');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>open(b.dataset.mode));topOfActivity();}
+$('#home').onclick=home;
+const heading=k=>'<p class="eyebrow">'+modes[k][2]+'</p><h1>'+modes[k][0]+'</h1>';
+const choose=(v,fn,detail)=>{let u='b'+(++uid);bindings.push([u,fn]);return '<button id="'+u+'"'+(detail!==undefined?' aria-pressed="'+detail+'"':'')+'>'+esc(v)+'</button>'};
+function topOfActivity(){window.scrollTo(0,0);const h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+const bar=(cycle,back,next)=>'<nav aria-label="Question navigation" class="bar question-nav">'+(back?btn('Previous',back):'')+'<span class="counter">'+cycle+'</span>'+ (next?btn('Next question',next):'')+'</nav>';
+const msg=(s,good)=>s?'<div role="status" class="feedback'+(good?'':' wrong')+'">'+s+'</div>':'';
+function open(k){state={k,i:0,review:false,answers:{},mode:'explore'};if(k==='groups')groupsView();if(k==='isomers')isomers();if(k==='synthesis')routeStart(0);if(k==='cracking')cracking();if(k==='exam'){state.unit='all';state.entries={};state.coverage=false;examView();}topOfActivity();}
+function nav(n,view){return bar((state.i+1)+' of '+n,state.i>0?()=>{state.i--;view();topOfActivity()}:null,state.i<n-1?()=>{state.i++;view();topOfActivity()}:null)}
+function groupsView(){
+ const m=molecules[state.i], practice=state.mode==='test', old=state.answers[m.id]||[], done=old.length===m.group.length&&m.group.every(g=>old.includes(g));
+ set(heading('groups')+'<div class="bar">'+choose('Explore structures',()=>{state.mode='explore';groupsView()},!practice)+choose('Identify groups',()=>{state.mode='test';groupsView()},practice)+'</div><div class="split group-layout"><section class="panel"><div class="scene">'+model('gmodel')+'</div><div class="bar">'+btn('Rotate left',()=>{rot.y-=.3;groupsView()})+btn('Rotate right',()=>{rot.y+=.3;groupsView()})+'</div><small class="muted">Illustrative geometry. Most H atoms attached to C are hidden. Drag sideways or use the buttons.</small></section><section class="panel">'+
+ (!practice?'<h2>'+m.name+'</h2>':'<h2>Identify all functional groups</h2>')+'<p class="formula">'+m.formula+'</p>'+
+ (practice?'<p>Select every group present, or choose alkane if there is no functional group.</p><div class="checks">'+names.map(g=>choose(groups[g][0],()=>{state.answers[m.id]=old.includes(g)?old.filter(h=>h!==g):[...old,g];state.checked=null;groupsView()},old.includes(g))).join('')+'</div>'+btn('Check groups',()=>{state.checked=m.id;groupsView()})+(state.checked===m.id?msg(done?'Correct. '+m.group.map(g=>groups[g][1]).join(' ')+' '+m.detail:'Not quite. Correct: '+m.group.map(g=>groups[g][0]).join(' and ')+'. '+m.group.map(g=>groups[g][1]).join(' '),done):''):'<label for="spec">Molecule</label> <select id="spec">'+molecules.map((v,i)=>'<option value="'+i+'"'+(v===m?' selected':'')+'>'+v.name+'</option>').join('')+'</select>'+m.group.map(g=>'<p class="step"><strong>'+groups[g][0]+'</strong><br>'+groups[g][1]+'</p>').join('')+'<p>'+m.detail+'</p>')+'</section></div>'+nav(molecules.length,groupsView));
+ if($('#spec'))$('#spec').onchange=e=>{state.i=Number(e.target.value);groupsView()};
+ motion('gmodel',m,rot,!practice||state.checked===m.id,false,false);
+}
+function options(values,chosen,handler){return '<div class="tasks">'+values.map(v=>choose(v,()=>handler(v),chosen===v)).join('')+'</div>';}
+const isoOrder=[2,0,1,3,4,5,6,7,8,9];
+function isomers(){
+ const key=isoOrder[state.i],item=iso[key],pick=state.answers[key],cis=key===3,mirrorPair=key===2,showPair=cis||mirrorPair;
+ if(!state.opts)state.opts=iso.map(q=>shuffle(q[1]));
+ const panel=showPair?'<p class="muted">'+(cis?'Compare the two methyl groups across the C=C bond.':'These are two models of butan-2-ol. Drag B or tap Rotate B to try lining up all four groups around C*.')+'</p><div class="pair"><figure>'+model('left',true)+'<figcaption>'+(cis?'cis':'Molecule A')+'</figcaption></figure><figure>'+model('right',true)+'<figcaption>'+(cis?'trans':'Molecule B')+'</figcaption></figure></div><div class="bar model-actions">'+btn('Rotate B',()=>{extra.y+=.37;extra.x+=.12;isomers()})+btn('Reset view',()=>{Object.assign(rot,{x:-.18,y:.26});Object.assign(extra,rot);isomers()})+'</div>':'';
+ set(heading('isomers')+'<section class="panel task-panel"><h2>'+item[0]+'</h2>'+panel+options(state.opts[key],pick,v=>{state.answers[key]=v;isomers()})+msg(pick?(pick===item[2]?'Correct. ':'Not quite. ')+item[3]:'',pick===item[2])+nav(iso.length,isomers)+'</section>');
+ if(showPair){motion('left',cis?byId.cis:mirror,rot,false,false,!cis);motion('right',cis?byId.trans:mirror,extra,false,!cis,!cis);}
+}
+const products={
+  3:['Carbon dioxide and water','Terminal CH₂ is oxidised to CO₂; the substituted carbon gives the acid.'],
+  6:['Hydrogen bromide','A hydrogen atom is replaced by bromine.'],
+  7:['Bromide ions','The C–Br bonding pair leaves with Br.'],
+  10:['Ammonium bromide','A further NH₃ accepts a proton from the alkylammonium intermediate.'],
+  11:['Water','The hydroxyl group is replaced by bromine.'],
+  12:['Water','Alcohol dehydration removes the elements of water.'],
+  23:['Water','Esterification is a condensation reaction.'],
+  24:['Ethanol','Acid hydrolysis of ethyl ethanoate releases the alcohol from the ethyl group.'],
+  25:['Ethanol','Alkaline hydrolysis gives the alcohol and a carboxylate salt.'],
+  27:['No small molecule is eliminated','The monomer adds to the chain without a small-molecule by-product.'],
+  28:['No small molecule is eliminated','The C=C opens and the chlorine remains on the polymer.']
+};
+const byproductIds=Object.keys(products).map(Number);
+const reactionWrong={
+ 0:[4,6,17],1:[7,8,13],2:[3,8,0],3:[2,8,0],4:[0,1,6],5:[4,7,0],6:[4,2,7],7:[8,9,10],8:[7,9,10],9:[7,8,10],10:[7,8,9],11:[12,17,7],12:[7,8,11],13:[14,12,17],14:[12,17,2],15:[17,2,10],16:[17,8,10],17:[15,12,10],18:[16,12,10],19:[13,8,9],20:[17,15,12],21:[18,16,12],22:[9,2,11],23:[19,12,7],24:[25,12,7],25:[24,12,9],26:[13,7,9],27:[1,0,11],28:[1,0,11],29:[8,9,10]
+};
+// The route cards assess the next transformation on the stated route; valid alternative routes are not graded as errors.
+function routeStart(i){Object.assign(state,{i,si:0,phase:0,pick:null,options:null,feedback:null});synthesis();}
+function synthesis(){
+ const mode=state.sub||'routes';
+ const tools='<details class="mode-tools"><summary>Synthesis tools</summary><div class="bar">'+(mode!=='routes'?btn('Back to route',()=>{state.sub='routes';synthesis();topOfActivity()}):'')+(mode!=='byproducts'?btn('Identify by-products',()=>{state.sub='byproducts';state.bi=0;state.byOptions=null;synthesis();topOfActivity()}):'')+(mode!=='ref'?btn('Reaction reference',()=>{state.sub='ref';synthesis();topOfActivity()}):'')+'</div></details>';
+ const top=heading('synthesis')+(mode==='routes'?'':btn('Back to route',()=>{state.sub='routes';synthesis();topOfActivity()}));
+ if(mode==='ref'){set(top+'<section class="panel"><h2>Reaction reference</h2><p>Representative syllabus transformations, not lab instructions. A listed reagent is one valid option; the syllabus sometimes allows others.</p><div class="tableWrap"><table><thead><tr><th>Starting material</th><th>Product</th><th>Reagents / conditions</th><th>Reaction type</th></tr></thead><tbody>'+rx.map(r=>'<tr>'+r.slice(0,4).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>');return}
+ if(mode==='byproducts'){
+   const id=byproductIds[state.bi],v=rx[id], pair=products[id], ans=(state.by||{})[id], opts=state.byOptions??(state.byOptions=shuffle([pair[0],...shuffle(uniq(byproductIds.map(k=>products[k][0])).filter(x=>x!==pair[0])).slice(0,3)]));
+   set(top+'<section class="panel"><div class="bar">'+btn('Previous',()=>{state.bi=(state.bi+byproductIds.length-1)%byproductIds.length;state.byOptions=null;synthesis()})+btn('Next',()=>{state.bi=(state.bi+1)%byproductIds.length;state.byOptions=null;synthesis()})+'<span class="counter">'+(state.bi+1)+' of '+byproductIds.length+'</span></div><p class="formula">'+v[0]+' → '+v[1]+'</p><p>'+v[2]+'</p><h2>Identify the additional product(s).</h2>'+options(opts,ans,p=>{state.by??={};state.by[id]=p;synthesis()})+msg(ans?(ans===pair[0]?'Correct. ':'Answer: '+pair[0]+'. ')+pair[1]:'',ans===pair[0])+'</section>');return;
+ }
+ const [path]=routes[state.i], pos=state.si, complete=pos>=path.length, from=rx[path[0]][0], to=rx[path.at(-1)][1], seq=path.slice(0,pos).map(j=>rx[j]);
+ const moveRoute=offset=>{routeStart((state.i+offset+routes.length)%routes.length);topOfActivity()};
+ const routeTools='<details class="mode-tools"><summary>Other routes</summary><div class="bar">'+btn('Previous route',()=>moveRoute(-1))+btn('Next route',()=>moveRoute(1))+'</div></details>'+tools;
+ const context='<p class="muted">Route '+(state.i+1)+' of '+routes.length+' · '+from+' to '+to+'</p>';
+ const worked=seq.length?'<details><summary>Steps so far</summary>'+seq.map(r=>'<p class="step"><strong>'+r[0]+' → '+r[1]+'</strong><br>'+r[2]+' · '+r[3]+'</p>').join('')+'</details>':'';
+ let body='<section class="panel task-panel">'+context;
+ if(complete){set(top+body+'<h2>Route complete</h2><p>Try drawing each intermediate and writing the reagents and conditions on paper, with the app closed.</p><div class="bar">'+btn('Next route',()=>moveRoute(1))+btn('Replay route',()=>moveRoute(0))+'</div>'+worked+'</section>'+tools);return;}
+ const id=path[pos],r=rx[id], phase=state.phase;
+ const prompts=[pos===path.length-1?'Identify the target product.':'Identify the next intermediate.','Select the reagents and conditions.','Identify the reaction type.'];
+ const win=r[phase+1], choices=state.options??(state.options=shuffle([win,...uniq(reactionWrong[id].map(n=>rx[n][phase+1]).filter(t=>t!==win)).slice(0,3)]));
+ body+='<span class="tag">STEP '+(pos+1)+' OF '+path.length+'</span><h2>'+prompts[phase]+'</h2><p class="formula">'+r[0]+' → '+(phase===0?'?':r[1])+'</p>'+options(choices,state.pick,v=>{
+    if(state.pick===win)return;
+    state.pick=v;state.feedback=v===win?'Correct. '+(phase===2?r[4]:''):(phase===0?'That does not fit this route. Check the starting material and target.':phase===1?'Those conditions do not give this transformation. Compare the functional groups on either side.':'Compare the bonds or groups that change. Try again.');synthesis();
+ })+msg(state.feedback,state.pick===win);
+ if(state.pick===win)body+=btn(phase===2?'Continue route':'Continue',()=>{state.pick=null;state.feedback=null;state.options=null;if(phase===2){state.si++;state.phase=state.si===path.length-1?1:0}else state.phase++;synthesis();topOfActivity()});
+ set(top+body+worked+'</section>'+routeTools);
+}
+const cTheory=[
+ ['Select the syllabus conditions for catalytic cracking.',['Heat with Al₂O₃','Ultraviolet light and Br₂','Steam and H₃PO₄'],'Heat with Al₂O₃','The syllabus gives heating with aluminium oxide as an example.'],
+ ['Why is ethene a useful cracking product?',['It can make poly(ethene)','It is a saturated alkane','It contains an –OH group'],'It can make poly(ethene)','Its C=C can open during addition polymerisation.'],
+ ['Distinguish cracking from combustion.',['Cracking splits hydrocarbons into smaller molecules; combustion is reaction with oxygen','Cracking requires oxygen as a reactant','Cracking must form CO₂ and H₂O'],'Cracking splits hydrocarbons into smaller molecules; combustion is reaction with oxygen','Cracking rearranges the carbon and hydrogen into smaller molecules rather than burning the fuel.'],
+ ['Can a long-chain alkane give more than one balanced cracking equation?',['Yes, depending on which products are specified','No, every alkane gives a unique product pair','Yes, atoms need not be conserved'],'Yes, depending on which products are specified','Several product combinations can conserve the atoms. A question usually specifies enough information to deduce the missing product.']
+];
+function cracking(){
+ let theory=state.mode==='theory',list=theory?cTheory:cracks,n=list.length,c=list[state.i],old=state.answers[state.i+':'+theory];
+ let start=heading('cracking')+'<div class="bar">'+choose('Balance products',()=>{state.mode='balance';state.i=0;cracking()},!theory)+choose('Explain cracking',()=>{state.mode='theory';state.i=0;cracking()},theory)+'</div>';
+ if(theory){
+  if(!state.ct)state.ct=cTheory.map(x=>shuffle(x[1]));
+  set(start+'<section class="panel"><h2>'+c[0]+'</h2>'+options(state.ct[state.i],old,v=>{state.answers[state.i+':'+theory]=v;cracking()})+msg(old?(old===c[2]?'Correct. ':'Not quite. ')+c[3]:'',old===c[2])+nav(n,cracking)+'</section>');return;
+ }
+ const ok=old&&normalized(old.value)===c.missing;
+ set(start+'<div class="split"><section class="panel"><h2>Deduce the missing '+c.ask+'</h2><p>This longer-chain alkane cracks to give just the two products shown.</p><p class="formula">'+sub(c.a)+' → '+sub(c.shown)+' + ?</p><form id="calc"><label for="missing">Molecular formula</label><div class="bar"><input id="missing" autocomplete="off" required placeholder="e.g. C4H8" value="'+esc(old?.value||'')+'"><button class="primary" type="submit">Check formula</button></div></form>'+msg(old?(ok?'Correct. '+sub(c.a)+' → '+sub(c.b)+' + '+sub(c.c):'Not quite. Subtract the carbon and hydrogen atoms in '+sub(c.shown)+' separately from those in '+sub(c.a)+'.'):'',ok)+
+  (old?'<details><summary>Show atom counts and answer</summary><p>'+c.n+' carbon and '+(2*c.n+2)+' hydrogen atoms must be conserved.</p><p class="formula">'+sub(c.a)+' → '+sub(c.b)+' + '+sub(c.c)+'</p></details>':'')+nav(n,cracking)+'</section><section class="panel"><h2>What changes?</h2><p>One long chain becomes shorter molecules. Your atom totals must stay the same.</p><p>For these open-chain products:</p><p class="step"><strong>Alkane:</strong> C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub><br><strong>Alkene with one C=C:</strong> C<sub><i>n</i></sub>H<sub>2<i>n</i></sub></p><p>Use the formula patterns to check your answer after balancing.</p></section></div>');
+ $('#calc').onsubmit=e=>{e.preventDefault();state.answers[state.i+':'+theory]={value:$('#missing').value};cracking();$('#missing').focus()};
+}
+const memoDiagram='<svg class="paper-diagram" viewBox="0 0 290 118" role="img" aria-label="Four-carbon skeletal chain with an OH group on the second vertex"><path d="M 32 92 L 105 61 L 178 92 L 250 61 M 105 61 L 105 33" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><text x="105" y="24" text-anchor="middle" fill="currentColor" font-size="21">OH</text></svg>';
+function examView(){
+ const {units,questions}=ASSESS;
+ const pool=questions.filter(q=>state.unit==='all'||q.refs.some(r=>r.split('.')[0]===state.unit));
+ const top=heading('exam');
+ if(state.coverage){
+  set(top+btn('Back to questions',()=>{state.coverage=false;examView();topOfActivity()})+'<section class="panel"><h2>What the exam practice covers</h2><p>Labels refer to syllabus sections, not textbook chapter numbers. A question can assess more than one outcome.</p><div class="tableWrap"><table><thead><tr><th>Section</th><th>Practice</th><th>Outcome references</th></tr></thead><tbody>'+Object.entries(units).map(([u,t])=>{
+    const match=questions.filter(q=>q.refs.some(r=>r.startsWith(u+'.')));
+    const refs=uniq(match.flatMap(q=>q.refs.filter(r=>r.startsWith(u+'.')))).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    return '<tr><th scope="row">'+u+' · '+t+'</th><td>'+match.length+'</td><td>'+refs.join(', ')+'</td></tr>';
+  }).join('')+'</tbody></table></div><p class="muted">Curly arrows, displayed structures and synthesis routes are drawn on paper and self-marked with worked points. §22 spectroscopy and Paper 3 practical skills are outside this workshop.</p></section>');return;
+ }
+ const item=pool[state.i],id=questions.indexOf(item), entry=state.entries[id]??(state.entries[id]={answer:'',marked:null,revealed:false,checks:[]});
+ const tally=pool.map(q=>state.entries[questions.indexOf(q)]).filter(e=>e?.marked!==null&&e?.marked!==undefined);
+ const missed=pool.map((q,i)=>({i,e:state.entries[questions.indexOf(q)],max:q.marks.length})).filter(({e,max})=>e?.marked!=null&&e.marked<max);
+ const points=tally.reduce((s,e)=>s+e.marked,0);
+ const maxPoints=pool.reduce((s,q)=>state.entries[questions.indexOf(q)]?.marked!=null?s+q.marks.length:s,0);
+ const aside='<details class="mode-tools"><summary>Round progress · '+tally.length+' of '+pool.length+' marked</summary><p><strong>'+tally.length+' of '+pool.length+'</strong> self-marked</p><p>'+points+' / '+maxPoints+' points on marked questions</p><p>'+missed.length+' to revisit</p>'+(missed.length?btn('Go to a missed question',()=>{const next=missed.find(x=>x.i>state.i)||missed[0];state.i=next.i;examView();topOfActivity()}):'')+'<p class="muted">The app does not grade prose or drawings. Use the marking points to check your work.</p></details>';
+ let answer='<section class="panel"><span class="tag">§'+item.refs.join(' · §')+'</span><h2>'+item.title+'</h2><p>'+item.prompt+'</p>'+(item.diagram==='skeletal'?memoDiagram:'')+
+  '<label for="examAnswer">Your working (optional if you work on paper)</label><textarea minlength="1" id="examAnswer" rows="4" spellcheck="false" placeholder="Write your reasoning or draft your route.">'+esc(entry.answer)+'</textarea>';
+ if(!entry.revealed)answer+=btn('Reveal marking points',()=>{entry.revealed=true;examView()});
+ else answer+='<div class="feedback"><h3>Mark your attempt</h3><p>Tick the points you showed before revealing the answer.</p>'+item.marks.map((m,k)=>'<label class="markpoint"><input data-mark="'+k+'" type="checkbox" '+(entry.checks.includes(k)?'checked':'')+'><span>'+esc(m)+'</span></label>').join('')+'</div><div class="bar">'+btn('Save self-mark',()=>{entry.marked=entry.checks.length;examView()})+(entry.marked==null?'':'<strong role="status">Saved: '+entry.marked+' / '+item.marks.length+'</strong>')+btn('Try again without answers',()=>{entry.revealed=false;entry.answer='';entry.checks=[];examView()})+'</div>';
+ answer+='</section>';
+ set(top+'<div class="bar compact-topic"><label for="examTopic">Topic</label><select id="examTopic"><option value="all">All organic topics</option>'+Object.entries(units).map(([u,t])=>'<option value="'+u+'"'+(state.unit===u?' selected':'')+'>'+u+' · '+t+'</option>').join('')+'</select></div><div class="exam-layout">'+answer+nav(pool.length,examView)+aside+'<div class="bar">'+btn('Syllabus map',()=>{state.coverage=true;examView();topOfActivity()})+'</div></div>');
+ $('#examTopic').onchange=e=>{state.unit=e.target.value;state.i=0;examView();topOfActivity()};
+ $('#examAnswer').oninput=e=>{entry.answer=e.target.value};
+ document.querySelectorAll('[data-mark]').forEach(b=>b.onchange=()=>{const n=+b.dataset.mark;entry.checks=b.checked?[...entry.checks,n]:entry.checks.filter(k=>k!==n)});
+}
+home();
+
+</script></body></html>
