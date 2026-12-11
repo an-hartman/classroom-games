@@ -490,7 +490,7 @@ const velocityFactor=1000/(dt*100), vectorModes={
 let vectorMode='off';try{const mode=localStorage.getItem(storage+':vectors');if(Object.hasOwn(vectorModes,mode))vectorMode=mode}catch{}
 function vectorUI(){
  $('vectors').value=vectorMode;const l=$('vectorLegend');l.hidden=vectorMode==='off';
- if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+(vectorMode==='forces'&&parts.some(chargeOf)?' · pink Fₑ: electric force':'')+'. Double tip = capped.'+build;l.dataset.mode=vectorMode}
+ if(!l.hidden){const m=vectorModes[vectorMode],build=edit&&vectorMode!=='velocity'?' Run or Step for measured motion.':'';l.textContent=m.label+(vectorMode==='forces'&&dragCoefficient()>0?' · green D: air drag':'')+(vectorMode==='forces'&&parts.some(chargeOf)?' · pink Fₑ: electric force':'')+'. A slash marks shortened arrows.'+build;l.dataset.mode=vectorMode}
 }
 const instrumentNames=['ruler','protractor'];
 const metre=100;
@@ -1007,29 +1007,53 @@ function paintResultantBadge(body,magnitude){
 }
 function paintVectors(){
  const readout=$('forceReadout');
- const m=vectorModes[vectorMode];if(!m){readout.hidden=true;return;}
+ const base=vectorModes[vectorMode];if(!base){readout.hidden=true;return;}
+ const m=scene==='chargedPlates'&&vectorMode==='forces'?{...base,scale:45}:base;
+ const labels=[],heads=[],occupied=[];
  function arrow(p,x,y,spec,dashed=false,label=''){
    const mag=Math.hypot(x,y);if(!Number.isFinite(mag)||mag<.035)return;
    const ux=x/mag,uy=y/mag,desired=mag*spec.scale;
    const edge=Math.min(ux>0?(W-8-p.x)/ux:ux<0?(8-p.x)/ux:Infinity,uy>0?((label==='N'||label==='f'?H-10:FLOOR-8)-p.y)/uy:uy<0?(8-p.y)/uy:Infinity);
    const len=Math.min(desired,spec.max,edge);if(len<3)return;
-   const head=Math.min(10,len*.52), capped=len<desired-1;
+   const head=Math.min(9,len*.46), wide=Math.max(1.25,head*.46),capped=len<desired-1;
    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(y,x));
-   const drawLine=(ink,width)=>{
-     ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';
-     ctx.setLineDash(dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.stroke();ctx.setLineDash([]);
-     ctx.beginPath();
-     const tips=capped&&len>18?[len,len-7]:[len];
-     for(const t of tips){ctx.moveTo(t-head,-head*.55);ctx.lineTo(t,0);ctx.lineTo(t-head,head*.55)}
-     ctx.stroke();
+   ctx.lineCap='round';ctx.lineJoin='round';
+   const shaft=(color,width)=>{
+     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed?[4,3]:[]);
+     ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.stroke();
    };
-   drawLine('#fffef5',dashed?7.4:6);
-   drawLine(spec.ink,dashed?4.6:3.2);
-   ctx.restore();
-   if(label&&len>=15){
-    const x=clamp(p.x+ux*len*.63-uy*10,11,W-11),y=clamp(p.y+uy*len*.63+ux*10,12,FLOOR+2);
-    ctx.save();ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3.5;ctx.strokeStyle='#fffef5';ctx.fillStyle=spec.ink;ctx.strokeText(label,x,y);ctx.fillText(label,x,y);ctx.restore();
+   shaft('#fffef5',4);shaft(spec.ink,2.15);ctx.setLineDash([]);
+   ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(len-head,-wide);ctx.lineTo(len-head,wide);ctx.closePath();
+   ctx.strokeStyle='#fffef5';ctx.lineWidth=1.55;ctx.stroke();
+   ctx.fillStyle=spec.ink;ctx.fill();
+   if(capped&&len>16){
+     const slash=len-head-5;
+     ctx.beginPath();ctx.moveTo(slash-2.6,3.3);ctx.lineTo(slash+2.6,-3.3);ctx.lineWidth=1.5;ctx.strokeStyle='#fffef5';ctx.stroke();
    }
+   ctx.restore();
+   heads.push({x:p.x+ux*len,y:p.y+uy*len});
+   if(label&&len>=9)labels.push({p,ux,uy,len,label,ink:spec.ink});
+ }
+ function placeLabels(){
+   ctx.save();ctx.font='bold 13px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+   for(const {p,ux,uy,len,label,ink} of labels){
+     const w=ctx.measureText(label).width+9,h=17;
+     const points=[[.54,14],[.54,-14],[.20,18],[.20,-18],[.74,23],[.74,-23],[.35,30],[.35,-30]];
+     let best,score=Infinity;
+     for(const [s,o] of points){
+       const x=clamp(p.x+ux*(len*s)-uy*o,w/2+3,W-w/2-3);
+       const y=clamp(p.y+uy*(len*s)+ux*o,h/2+3,FLOOR+h/2-2);
+       const hits=occupied.filter(z=>Math.abs(z.x-x)<(z.w+w)/2+2&&Math.abs(z.y-y)<h+1).length;
+       const tips=heads.filter(z=>Math.abs(z.x-x)<w/2+6&&Math.abs(z.y-y)<h/2+5).length;
+       const cost=hits*100+tips*40+Math.abs(o);
+       if(cost<score){best={x,y,w};score=cost;}
+     }
+     if(!best||score>=100)continue;
+     occupied.push(best);
+     ctx.beginPath();ctx.roundRect(best.x-w/2,best.y-h/2,w,h,4);ctx.fillStyle='#fffef4';ctx.fill();
+     ctx.fillStyle=ink;ctx.fillText(label,best.x,best.y+.5);
+   }
+   ctx.restore();
  }
  for(let i=0;i<bodies.length;i++){
    const b=bodies[i];if(b.isStatic)continue;
@@ -1059,6 +1083,7 @@ function paintVectors(){
      }
    }
  }
+ placeLabels();
  if(vectorMode==='forces'&&!edit&&time>0){
    const free=bodies.filter(b=>!b.isStatic), chosen=bodies[selected];
    const b=chosen&&!chosen.isStatic?chosen:free.length===1?free[0]:null;
