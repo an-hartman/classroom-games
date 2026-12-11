@@ -51,6 +51,10 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 #forceReadout{display:block;flex-basis:100%;margin-top:1px;color:#334750;font-weight:bold;line-height:1.35}
 .inspect-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;margin:6px 0 3px;border-radius:9px;background:#eaf7fa;border:1px solid #a2c5cc;color:#174a5d;font-size:.88rem;font-weight:bold}
 .inspect-bar button{min-height:40px;padding:4px 9px;font-size:.83rem}
+
+.run.playback{display:flex;justify-content:center;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid var(--line)}
+.playback button{width:48px;min-height:44px;display:grid;place-items:center;padding:0}
+.playback svg{width:22px;height:22px;fill:currentColor;pointer-events:none}
 </style></head>
 <body><main>
 <header><div class="brand"><span class="mark" aria-hidden="true">◫</span><div><h1>Motion Bench</h1><p>Build it. Run it. Change one thing.</p></div></div><button id="scenes" class="scenes-back" hidden>All scenes</button></header>
@@ -69,10 +73,14 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 <div id="workspace" hidden><h2 id="sceneTitle" tabindex="-1">Sandbox</h2>
 <section class="bench" aria-label="Physics workbench">
  <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span></div>
+ <div class="run playback" role="group" aria-label="Simulation controls">
+  <button id="play" class="primary" type="button" aria-label="Run" title="Run"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
+  <button id="reset" type="button" aria-label="Stop and reset" title="Stop and reset"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+  <button id="step" type="button" aria-label="Step forward 0.10 seconds" title="Step forward 0.10 seconds"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></svg></button>
+ </div>
  <canvas id="board" width="600" height="460" tabindex="0" aria-label="Physics scene. Tap an object to select it. In Build, choose a shape to draw or place. While running, drag a free object to tug it."></canvas>
  <div id="inspectBar" class="inspect-bar" hidden><span id="inspectName" role="status"></span><button id="inspectEdit" type="button" hidden>Reset to edit</button></div>
  <div class="vector-controls"><label for="vectors">Vector arrows</label><select id="vectors"><option value="off">Off</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="forces">Forces</option></select><span id="vectorLegend" hidden></span><output id="forceReadout" hidden></output></div>
- <div class="run"><button id="play" class="primary">Run</button><button id="step">Step</button><button id="reset">Reset run</button></div>
  <div class="instruments" role="group" aria-label="Measurements">
   <button type="button" id="ruler" aria-pressed="false">Ruler</button>
   <button type="button" id="protractor" aria-pressed="false">Protractor</button>
@@ -609,7 +617,9 @@ function syncSelectionBar(p){
 }
 function sync(){
  $('mode').textContent=running?'RUNNING':edit?'BUILD':'PAUSED';
- $('play').textContent=running?'Pause':edit?'Run':'Resume';
+ const playback=running?'Pause':edit?'Run':'Resume';
+ $('play').setAttribute('aria-label',playback);$('play').title=playback;
+ $('playIcon').setAttribute('d',running?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5v14l11-7z');
  $('sceneTitle').textContent=titles[scene];fieldUI();syncSpring();syncMotor();vectorUI();refreshMeasure();watchUI();
  $('undo').disabled=!history().past.length;$('redo').disabled=!history().future.length;
  const n=(data().links||[]).filter(x=>x.kind==='pivot'||x.kind==='spring'||x.kind==='rope').length;
