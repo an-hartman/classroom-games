@@ -70,6 +70,15 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 .icon-key .tool-icon{width:19px;height:19px}
 .air-setting{margin:8px 0 2px;padding-top:8px;border-top:1px solid #9cb2bc6b}
 .air-setting small{grid-column:1/-1;color:#34535b}
+
+.top-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;padding:5px 7px;border-bottom:1px solid var(--line);background:rgba(244,253,255,.36)}
+.top-toolbar .playback,.top-toolbar .edit-toolbar{display:flex;align-items:center;gap:4px;padding:0;margin:0;border:0;background:none}
+.top-toolbar .edit-toolbar{margin-inline-start:auto}
+.top-toolbar button{width:44px;min-width:44px;min-height:44px;padding:0}
+@media(max-width:365px){
+ .top-toolbar .playback{margin-inline-end:auto}
+ .top-toolbar .edit-toolbar{margin-inline-start:auto}
+}
 </style></head>
 <body><main>
 <header><div class="brand"><span class="mark" aria-hidden="true">◫</span><div><h1>Motion Bench</h1><p>Build it. Run it. Change one thing.</p></div></div><button id="scenes" class="scenes-back" hidden aria-label="All scenes" type="button" title="All scenes"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></header>
@@ -89,10 +98,13 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 <div id="workspace" hidden><h2 id="sceneTitle" tabindex="-1">Sandbox</h2>
 <section class="bench" aria-label="Physics workbench">
  <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span></div>
+ <div class="top-toolbar">
  <div class="run playback" role="group" aria-label="Simulation controls">
   <button id="play" class="primary" type="button" aria-label="Run" title="Run"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
   <button id="reset" type="button" aria-label="Stop and reset" title="Stop and reset"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
   <button id="step" type="button" aria-label="Step forward 0.10 seconds" title="Step forward 0.10 seconds"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></svg></button>
+ </div>
+ <div class="history edit-toolbar" role="group" aria-label="Edit commands"><button id="undo" aria-label="Undo" type="button" title="Undo"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6m-6-6h10a7 7 0 0 1 7 7v2"/></svg></button><button id="redo" aria-label="Redo" type="button" title="Redo"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m6-6H11a7 7 0 0 0-7 7v2"/></svg></button><button id="clone" aria-label="Clone" type="button" title="Clone"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1m-5 9h6m-3-3v6"/></svg></button><button id="remove" aria-label="Delete" type="button" title="Delete"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg></button></div>
  </div>
  <canvas id="board" width="600" height="460" tabindex="0" aria-label="Physics scene. Tap an object to select it. In Build, choose a shape to draw or place. While running, drag a free object to tug it."></canvas>
  <div id="inspectBar" class="inspect-bar" hidden><span id="inspectName" role="status"></span><button id="inspectEdit" type="button" hidden aria-label="Reset to edit" title="Reset to edit"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 8h6V2M3.5 8A9 9 0 1 1 5 18m6-1 1-4 6-6 3 3-6 6z"/></svg></button></div>
@@ -131,7 +143,7 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
  <div class="edit" id="edit" hidden><span id="selection">Selected object</span><div><button id="left" aria-label="Rotate left 15 degrees" type="button" title="Rotate left 15 degrees"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M10 5H4v6m0-6 4 4a7 7 0 1 1-1 9"/></svg></button><button id="right" aria-label="Rotate right 15 degrees" type="button" title="Rotate right 15 degrees"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 5h6v6m0-6-4 4a7 7 0 1 0 1 9"/></svg></button></div></div>
  <div class="material-row angle-setting" id="angleSetting" hidden><label for="angle">Angle (clockwise)</label><output id="angleValue" for="angle"></output><input id="angle" type="range" min="-180" max="180" step="1" value="0"></div>
  <div class="material-row angle-setting" id="massSetting" hidden><label for="mass">Mass</label><output id="massValue" for="mass"></output><input id="mass" type="range" min="0.1" max="20" step="0.1"></div>
- <div class="history" aria-label="Edit commands"><button id="undo" aria-label="Undo" type="button" title="Undo"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6m-6-6h10a7 7 0 0 1 7 7v2"/></svg></button><button id="redo" aria-label="Redo" type="button" title="Redo"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m6-6H11a7 7 0 0 0-7 7v2"/></svg></button><button id="clone" aria-label="Clone" type="button" title="Clone"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1m-5 9h6m-3-3v6"/></svg></button><button id="remove" aria-label="Delete" type="button" title="Delete"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg></button></div>
+ 
  <div id="motorSettings" class="motor-settings" hidden><label class="check"><input id="motorOn" type="checkbox"> Motorise this pivot</label><div id="motorControls" hidden>
   <div class="material-row"><label for="motorSpeed">Target speed</label><output id="motorSpeedValue" for="motorSpeed"></output><input type="range" id="motorSpeed" min="-60" max="60" step="1" value="20"></div>
   <div class="material-row"><label for="motorTorque">Maximum torque</label><output id="motorTorqueValue" for="motorTorque"></output><input type="range" id="motorTorque" min="0.1" max="20" step="0.1" value="8"></div>
