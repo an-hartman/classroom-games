@@ -317,7 +317,7 @@ const defaults={
  ramp:{mass:8,friction:.48,restitution:.10,fixed:true}
 };
 const attributes=['mass','friction','restitution'];
-let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null, pinch=null;
+let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null, pinch=null, lastTap=null;
 const pinchPointers=new Set();
 let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMeasure=true;
 let watchOpen=false, watchOn=false, watchTime=0;
@@ -628,11 +628,11 @@ function sync(){
  }
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
- $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. Use two fingers: pinch to resize, twist to rotate.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+ $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':'Drag to move. Pinch to resize, twist to rotate, or double-tap to pin or free.'):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap a free piece where you want its hinge.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
- closeMeasurement();pinch=null;pinchPointers.clear();watchOn=false;watchTime=0;activeJoint=(data().links||[]).findIndex(x=>x.kind==='spring');slideEdit=null;pointerBefore=null;parts=clone(data().parts).map(p=>({...p,restitution:p.restitution??(scene==='bounce'&&p.kind==='ball'?.86:defaults[p.kind].restitution)}));data().parts=parts;selected=-1;jointStart=null;running=false;edit=true;tool='select';drag=null;
+ closeMeasurement();pinch=null;lastTap=null;pinchPointers.clear();watchOn=false;watchTime=0;activeJoint=(data().links||[]).findIndex(x=>x.kind==='spring');slideEdit=null;pointerBefore=null;parts=clone(data().parts).map(p=>({...p,restitution:p.restitution??(scene==='bounce'&&p.kind==='ball'?.86:defaults[p.kind].restitution)}));data().parts=parts;selected=-1;jointStart=null;running=false;edit=true;tool='select';drag=null;
  store();rebuild();sync();draw()
 }
 function paintBody(body,p,i){
@@ -980,7 +980,7 @@ function startPinch(e){
   gap, scale:1, bearing:Math.atan2(second.y-first.y,second.x-first.x), turn:0, turning:false, points:new Map([[drag.id,first],[e.pointerId,second]]),
   lo:Math.min(1,limits[0]),hi:Math.max(1,limits[1])
  };
- pinchPointers.add(drag.id);pinchPointers.add(e.pointerId);
+ lastTap=null;pinchPointers.add(drag.id);pinchPointers.add(e.pointerId);
  canvas.setPointerCapture(e.pointerId);drag=null;pointerBefore=null;
  return true;
 }
@@ -1029,6 +1029,18 @@ function finishPinch(cancelled=false){
  }
  applyBuild();
 }
+function checkDoubleTap(p,e){
+ if(!edit||running||measuring||tool!=='select'||selected<0||p.moved||p.background||parts[selected].kind==='fixture'||!Number.isFinite(p.t)||!Number.isFinite(e.timeStamp)||
+    e.timeStamp-p.t>350||Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>8){lastTap=null;return;}
+ const tap={i:selected,t:e.timeStamp,x:e.clientX,y:e.clientY,type:e.pointerType};
+ const prev=lastTap;
+ if(prev&&prev.i===tap.i&&tap.type===prev.type&&tap.t>prev.t&&tap.t-prev.t<=360&&distance(prev,tap)<=26){
+   lastTap=null;
+   const pinned=!material(parts[selected]).fixed;
+   remember();parts[selected].fixed=pinned;applyBuild();
+   $('hint').textContent=pinned?'Pinned in place. Double-tap again to free it.':'Free to move. Double-tap again to pin it.';
+ }else lastTap=tap;
+}
 canvas.onpointerdown=e=>{
  if(startPinch(e))return;
  if(pinchPointers.size&&e.pointerType==='touch')return;
@@ -1053,7 +1065,7 @@ canvas.onpointerdown=e=>{
  if(nearSelected)selected=beforeSelect;
  if(selected>=0){
    const d=parts[selected];pointerBefore=clone(data());
-   drag={id:e.pointerId,x:p.x-d.x,y:p.y-d.y,sx:e.clientX,sy:e.clientY,moved:false,background:nearSelected,touch:e.pointerType==='touch'?{x:e.clientX,y:e.clientY}:null};
+   drag={id:e.pointerId,x:p.x-d.x,y:p.y-d.y,sx:e.clientX,sy:e.clientY,t:e.timeStamp,moved:false,background:nearSelected,touch:e.pointerType==='touch'?{x:e.clientX,y:e.clientY}:null};
    canvas.setPointerCapture(e.pointerId);
  }
  sync();draw();
@@ -1082,7 +1094,7 @@ canvas.onpointerup=e=>{
  if(tug?.id===e.pointerId){stopTug();draw();return}
  if(drag?.id!==e.pointerId)return;
  const p=drag;drag=null;
- if(p.kind)place(p.kind,p.start,point(e));else{if(p.background)selected=-1;finishMove();draw()}
+ if(p.kind)place(p.kind,p.start,point(e));else{if(p.background)selected=-1;finishMove();checkDoubleTap(p,e);draw()}
 };
 function finishMove(){
  if(pointerBefore&&JSON.stringify(pointerBefore.parts)!==JSON.stringify(parts))remember(pointerBefore);
@@ -1093,7 +1105,7 @@ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  if(measureDrag?.id===e.pointerId){measureDrag=null;return}
  if(runTouch?.id===e.pointerId){runTouch=null;return}
  if(tug?.id===e.pointerId){stopTug();draw();return}
- if(drag?.id===e.pointerId){const drawing=!!drag.kind;drag=null;if(!drawing)finishMove();draw()}
+ if(drag?.id===e.pointerId){lastTap=null;const drawing=!!drag.kind;drag=null;if(!drawing)finishMove();draw()}
 };
 canvas.onkeydown=e=>{
  if(measuring){measureKeys(e);return}
@@ -1119,7 +1131,7 @@ function rotate(n){
  if(edit&&p&&p.kind!=='fixture'){remember();setRotation(normalAngle(p.a+n*Math.PI/12))}
 }
 function backToBuild(){
- finishPinch();closeMeasurement();
+ finishPinch();lastTap=null;closeMeasurement();
  if(edit)return;running=false;edit=true;drag=null;rebuild();
 }
 toolButtons.forEach(b=>b.onclick=()=>{
@@ -1163,10 +1175,10 @@ document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>showScene(b.d
 $('scenes').onclick=()=>{finishPinch();
  closeMeasurement();watchOn=false;running=false;entered=false;stopTug();$('workspace').hidden=true;$('scenes').hidden=true;$('menu').hidden=false;window.scrollTo(0,0);$('menu').querySelector('button').focus();
 };
-$('play').onclick=()=>{finishPinch();closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
-$('step').onclick=()=>{finishPinch();drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
+$('play').onclick=()=>{finishPinch();lastTap=null;closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
+$('step').onclick=()=>{finishPinch();lastTap=null;drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
 $('inspectEdit').onclick=()=>{tool='select';$('reset').click();};
-$('reset').onclick=()=>{finishPinch();closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
+$('reset').onclick=()=>{finishPinch();lastTap=null;closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
 function trackSlider(id,apply){
  const el=$(id);
  el.oninput=e=>{if(slideEdit!==id){remember();slideEdit=id}apply(+e.target.value);sync();draw()};
