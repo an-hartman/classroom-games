@@ -107,6 +107,7 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 3h8m-4 0 6 12M6 17a11 11 0 0 0 12 2"/><circle cx="19" cy="16" r="2.5"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Swinging pendulum</strong><span>Time a full swing of a bob on a light string.</span></div><button type="button" class="scene-action" data-scene="swinging" aria-label="Swinging pendulum" title="Swinging pendulum"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 3h18M6 3v3L4 8l4 2-4 2 4 2-2 2v4m8-17v3l-2 2 4 2-4 2 2 2v6m5-17v3l-2 2 4 2-4 2 2 2v6M4 20h4m4 0h9"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Springs in series and parallel</strong><span>Compare how far equal loads stretch two spring arrangements.</span></div><button type="button" class="scene-action" data-scene="springPairs" aria-label="Springs in series and parallel" title="Springs in series and parallel"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="9" rx="2"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Trolley on a ramp</strong><span>Roll a ready-built trolley with working wheel axles.</span></div><button type="button" class="scene-action" data-scene="trolley" aria-label="Trolley on a ramp" title="Trolley on a ramp"></button></div>
+<div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5v14m14-14v14M2 2h6m-3-2v4m11-2h6m-11 10h5m-2-2 2 2-2 2"/><circle cx="11" cy="6" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Charge between parallel plates</strong><span>Watch a falling positive charge bend toward the negative plate.</span></div><button type="button" class="scene-action" data-scene="chargedPlates" aria-label="Charge between parallel plates" title="Charge between parallel plates"></button></div>
 <div class="scene-tile sandbox"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5m-7 3v7m-3-3.5h6"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Sandbox</strong><span>Start on an empty bench and build your own experiment.</span></div><button type="button" class="scene-action" data-scene="blank" aria-label="Sandbox" title="Sandbox"></button></div>
 </div><details class="extra-scenes"><summary>More scenes</summary><div class="scene-grid">
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 11l8-4m2 5 8 4M3 20h18"/><circle cx="8" cy="5" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Ramp bench</strong><span>Watch a ball roll off the ramp and land.</span></div><button type="button" class="scene-action" data-scene="ramps" aria-label="Ramp bench" title="Ramp bench"></button></div>
@@ -356,7 +357,7 @@ if(!window.Matter){document.querySelector('#hint').textContent='The physics engi
 const {Engine,Bodies,Body,Composite,Query,Constraint}=Matter;
 const $=id=>document.getElementById(id), canvas=$('board'), ctx=canvas.getContext('2d'), W=600,H=460,FLOOR=415, dt=1000/60;
 const toolButtons=[...document.querySelectorAll('[data-tool]')], storage='motion-bench:v1';
-const titles={incline:'Block on an inclined plane',mobile:'Three masses, two pivots',hanging:'Hanging spring',blank:'Sandbox',springPairs:'Springs in series and parallel',trolley:'Trolley on a ramp',swinging:'Swinging pendulum',ramps:'Ramp bench',bounce:'Bounce test'};
+const titles={chargedPlates:'Charge between parallel plates',incline:'Block on an inclined plane',mobile:'Three masses, two pivots',hanging:'Hanging spring',blank:'Sandbox',springPairs:'Springs in series and parallel',trolley:'Trolley on a ramp',swinging:'Swinging pendulum',ramps:'Ramp bench',bounce:'Bounce test'};
 function springComparison(){
  const link=(a,b,length)=>({kind:'spring',a,b,length,stiffness:40,hooke:true});
  return {parts:[
@@ -381,6 +382,11 @@ function trolleyPreset(){
 }
 const presets={
  springPairs:springComparison(),trolley:trolleyPreset(),
+ chargedPlates:{parts:[
+  {kind:'ramp',plate:'a',x:191,y:204,w:210,h:16,a:Math.PI/2,charge:6,fixed:true},
+  {kind:'ramp',plate:'b',x:409,y:204,w:210,h:16,a:Math.PI/2,charge:-6,fixed:true},
+  {kind:'ball',x:300,y:47,r:13,a:0,mass:.10,charge:1,trace:true,restitution:0}
+ ],g:9.8,on:true,prompt:'Predict the path of the +1 μC ball. Run it, then reset and set its charge to 0 μC to compare. Gravity acts throughout. The plate model uses a uniform field inside the gap and ignores fringing at the edges.'},
  incline:{parts:[{kind:'ramp',x:300,y:277,a:.48,w:360,friction:.7},{kind:'block',x:209,y:192,a:.48,w:57,h:47,friction:.18,mass:2}],g:9.8,on:true,prompt:'Predict whether the block will slide. Run it, then reset and change just the block’s friction.'},
  mobile:{parts:[{kind:'ramp',x:299,y:105,w:254,h:14,a:0,fixed:false,mass:.4},{kind:'ramp',x:391,y:210,w:188,h:14,a:0,fixed:false,mass:.4},{kind:'block',x:198,y:178,a:0,w:47,h:41,mass:3.2,tag:'mass'},{kind:'block',x:341,y:285,a:0,w:42,h:37,mass:2,tag:'mass'},{kind:'block',x:462,y:285,a:0,w:42,h:37,mass:1,tag:'mass'}],links:[
    {kind:'pivot',end:{i:0,x:0,y:0},anchor:{x:299,y:105}},
@@ -1094,6 +1100,7 @@ function draw(){
    ctx.fillText('SERIES',155,36);ctx.fillText('PARALLEL',440,36);ctx.restore();
  }
  ctx.beginPath();ctx.moveTo(478,FLOOR+14);ctx.lineTo(578,FLOOR+14);ctx.stroke();ctx.fillText('1 m',515,FLOOR+33);
+ paintPlateField();
  ctx.fillStyle='#ab5434';
  ctx.save();
  traces.forEach(points=>points.forEach(({x,y,t})=>{
@@ -1148,10 +1155,41 @@ function coulombPair(a,b,qa,qb){
  const factor=-Math.sign(qa*qb)*magnitude/r;
  return {x:dx*factor,y:dy*factor};
 }
+function parallelPlateField(){
+ if(scene!=='chargedPlates')return null;
+ const ai=parts.findIndex(p=>p.plate==='a'),bi=parts.findIndex(p=>p.plate==='b');
+ const a=bodies[ai],b=bodies[bi];
+ if(!a?.isStatic||!b?.isStatic||Math.abs(Math.sin(a.angle-b.angle))>.08)return null;
+ const l=shape(parts[ai]),r=shape(parts[bi]),tx=Math.cos(a.angle),ty=Math.sin(a.angle);
+ const side=(b.position.x-a.position.x)*ty-(b.position.y-a.position.y)*tx;
+ const sign=Math.sign(side),nx=ty*sign,ny=-tx*sign;
+ const dot=(p,x,y)=>p.x*x+p.y*y;
+ const near=dot(a.position,nx,ny)+l.h/2,far=dot(b.position,nx,ny)-r.h/2;
+ const alongA=dot(a.position,tx,ty),alongB=dot(b.position,tx,ty);
+ const top=Math.max(alongA-l.w/2,alongB-r.w/2),bottom=Math.min(alongA+l.w/2,alongB+r.w/2);
+ if(far-near<8||bottom-top<8)return null;
+ // Ideal sheets, using one metre depth and the net plate charge spread over each plate.
+ const eps0=8.8541878128e-12;
+ const field=(chargeOf(parts[ai])*1e-6/(l.w/metre)-chargeOf(parts[bi])*1e-6/(r.w/metre))/(2*eps0);
+ return {a,b,tx,ty,nx,ny,near,far,top,bottom,field};
+}
+function paintPlateField(){
+ const p=parallelPlateField();if(!p||Math.abs(p.field)<1)return;
+ const {nx,ny,tx,ty,near,far,top,bottom,field}=p;
+ const at=(n,t)=>({x:n*nx+t*tx,y:n*ny+t*ty}),d=Math.sign(field);
+ const outer=(far-near)*.10,from=d>0?near+outer:far-outer,to=d>0?far-outer:near+outer;
+ ctx.save();ctx.strokeStyle='#9c5d86';ctx.lineWidth=1.7;ctx.globalAlpha=.48;
+ for(const f of [.19,.39,.59,.79]){
+  const t=top+(bottom-top)*f,u=at(from,t),v=at(to,t),h1=at(to-d*8,t-5),h2=at(to-d*8,t+5);
+  ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(v.x,v.y);ctx.moveTo(h1.x,h1.y);ctx.lineTo(v.x,v.y);ctx.lineTo(h2.x,h2.y);ctx.stroke();
+ }
+ const c=at((near+far)/2,top+15);ctx.globalAlpha=1;ctx.fillStyle='#803961';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText('E = '+(Math.abs(field)/1000).toFixed(0)+' kN/C',c.x,c.y);ctx.restore();
+}
 function applyElectricForces(){
  electricForces.clear();
  const charged=parts.map((p,i)=>({b:bodies[i],q:chargeOf(p)})).filter(p=>p.q);
  if(charged.length<2)return;
+ const plates=parallelPlateField();
  const add=(b,x,y)=>{
   const prev=electricForces.get(b)||{x:0,y:0};
   electricForces.set(b,{x:prev.x+x,y:prev.y+y});
@@ -1159,8 +1197,19 @@ function applyElectricForces(){
  for(let i=0;i<charged.length;i++)for(let j=i+1;j<charged.length;j++){
   const {b:a,q:qa}=charged[i],{b,q:qb}=charged[j];
   if(a.isStatic&&b.isStatic)continue;
+  if(plates&&[plates.a,plates.b].some(p=>p===a||p===b))continue;
   const f=coulombPair({x:a.position.x/metre,y:a.position.y/metre},{x:b.position.x/metre,y:b.position.y/metre},qa,qb);
   add(a,f.x,f.y);add(b,-f.x,-f.y);
+ }
+ if(plates){
+  const {nx,ny,tx,ty,near,far,top,bottom,field}=plates;
+  for(const {b,q} of charged){
+   if(b.isStatic)continue;
+   const {x,y}=b.position,n=x*nx+y*ny,t=x*tx+y*ty;
+   if(n<near||n>far||t<top||t>bottom)continue;
+   const f=clamp(q*1e-6*field,-30,30);
+   if(f)add(b,f*nx,f*ny);
+  }
  }
  for(const [b,{x,y}] of electricForces)if(!b.isStatic)Body.applyForce(b,b.position,{x:x*metre/1e6,y:y*metre/1e6});
 }
