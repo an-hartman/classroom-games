@@ -69,7 +69,7 @@ details .fixed{display:flex;width:max-content;padding:0}.material-row:last-child
 <section class="bench" aria-label="Physics workbench">
  <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span></div>
  <canvas id="board" width="600" height="460" tabindex="0" aria-label="Physics scene. In build mode, drag to draw, tap to place a default piece, or press Enter to place one in the centre."></canvas>
- <div class="vector-controls"><label for="vectors">Vector arrows</label><select id="vectors"><option value="off">Off</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="forces">Forces: weight and resultant</option></select><span id="vectorLegend" hidden></span></div>
+ <div class="vector-controls"><label for="vectors">Vector arrows</label><select id="vectors"><option value="off">Off</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option><option value="forces">Forces: weight, normal and resultant</option></select><span id="vectorLegend" hidden></span></div>
  <div class="run"><button id="play" class="primary">Run</button><button id="step">Step</button><button id="reset">Reset run</button></div>
  <div class="instruments" role="group" aria-label="Measurements">
   <button type="button" id="ruler" aria-pressed="false">Ruler</button>
@@ -318,10 +318,57 @@ let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null;
 let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMeasure=true;
 let watchOpen=false, watchOn=false, watchTime=0;
 let traces=[],traceTicks=0, velocityHistory=[], accelerations=[];
+let solvingContacts=null, normalSamples=new Map(), contactForces=new Map();
+const normalInk='#18589b';
+// Matter applies contact impulses by adjusting positionPrev. Measure the normal
+// component for each pair, including warm-start corrections and bounce impulses.
+function observeContactSolvers(){
+ const resolver=Matter.Resolver;
+ for(const name of ['preSolveVelocity','solveVelocity']){
+  const solve=resolver[name];
+  resolver[name]=function(pairs,...args){
+   if(!solvingContacts)return solve.call(this,pairs,...args);
+   for(const pair of pairs){
+    if(!pair.isActive||pair.isSensor||!pair.contactCount)continue;
+    const {parentA:a,parentB:b,normal}=pair.collision;
+    const useA=!a.isStatic&&!a.isSleeping, sample=useA?a:b;
+    const {x,y}=sample.positionPrev;
+    solve.call(this,[pair],...args);
+    if(sample.isStatic||sample.isSleeping)continue;
+    const sign=useA?1:-1;
+    const impulse=sign*sample.mass*((x-sample.positionPrev.x)*normal.x+(y-sample.positionPrev.y)*normal.y);
+    solvingContacts.set(pair,(solvingContacts.get(pair)||0)+impulse);
+   }
+  };
+ }
+}
+observeContactSolvers();
+function updateNormalForces(){
+ const next=new Map();contactForces=new Map();
+ const add=(body,x,y,point)=>{
+   if(body.isStatic)return;
+   const list=contactForces.get(body)||[];list.push({x,y,point});contactForces.set(body,list);
+ };
+ for(const [pair,impulse] of solvingContacts){
+   if(!pair.isActive)continue;
+   const {normal,parentA:a,parentB:b}=pair.collision;
+   const samples=normalSamples.get(pair)||[];
+   samples.push(Math.max(0,impulse)*velocityFactor/(dt/1000));
+   if(samples.length>6)samples.shift();
+   next.set(pair,samples);
+   const force=samples.reduce((n,m)=>n+m,0)/samples.length;
+   if(force<.035)continue;
+   let px=0,py=0;
+   for(let i=0;i<pair.contactCount;i++){const {vertex}=pair.contacts[i];px+=vertex.x;py+=vertex.y;}
+   const point={x:px/pair.contactCount,y:py/pair.contactCount};
+   add(a,normal.x*force,normal.y*force,point);add(b,-normal.x*force,-normal.y*force,point);
+ }
+ normalSamples=next;
+}
 const velocityFactor=1000/(dt*100), vectorModes={
  velocity:{scale:17,max:78,ink:'#164f97',u:'m/s',label:'Velocity · same scale on every object'},
  acceleration:{scale:7,max:78,ink:'#8e316a',u:'m/s²',label:'Acceleration · averaged over up to 0.10 s'},
- forces:{scale:3,max:78,ink:'#a44015',u:'N',label:'Solid: resultant m × a · dashed: weight. Contact and spring forces are not drawn separately'}
+ forces:{scale:3,max:78,ink:'#a44015',u:'N',label:'Blue N: normal contact force · dashed: weight · orange: resultant'}
 };
 let vectorMode='off';try{const mode=localStorage.getItem(storage+':vectors');if(Object.hasOwn(vectorModes,mode))vectorMode=mode}catch{}
 function vectorUI(){
@@ -525,7 +572,7 @@ function rebuild(){
  Composite.add(engine.world,bodies);
  joints=(data().links||[]).map(toJoint).filter(Boolean);
  Composite.add(engine.world,joints);time=0;accum=0;traceTicks=0;
- velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));
+ velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();
  traces=bodies.map((b,i)=>!b.isStatic&&parts[i].trace?[{x:b.position.x,y:b.position.y}]:[]);
 }
 function toJoint(link){
@@ -670,7 +717,7 @@ function drawInstruments(){
 }
 function paintVectors(){
  const m=vectorModes[vectorMode];if(!m)return;
- function arrow(p,x,y,spec,dashed=false){
+ function arrow(p,x,y,spec,dashed=false,label=''){
    const mag=Math.hypot(x,y);if(!Number.isFinite(mag)||mag<.035)return;
    const ux=x/mag,uy=y/mag,desired=mag*spec.scale;
    const edge=Math.min(ux>0?(W-8-p.x)/ux:ux<0?(8-p.x)/ux:Infinity,uy>0?(FLOOR-8-p.y)/uy:uy<0?(8-p.y)/uy:Infinity);
@@ -688,6 +735,10 @@ function paintVectors(){
    drawLine('#fffef5',dashed?7.4:6);
    drawLine(spec.ink,dashed?4.6:3.2);
    ctx.restore();
+   if(label&&len>=15){
+    const x=clamp(p.x+ux*len*.63-uy*10,11,W-11),y=clamp(p.y+uy*len*.63+ux*10,12,FLOOR+2);
+    ctx.save();ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3.5;ctx.strokeStyle='#fffef5';ctx.fillStyle=spec.ink;ctx.strokeText(label,x,y);ctx.fillText(label,x,y);ctx.restore();
+   }
  }
  for(let i=0;i<bodies.length;i++){
    const b=bodies[i];if(b.isStatic)continue;
@@ -698,7 +749,10 @@ function paintVectors(){
      const weight=data().on?data().g*b.mass:0;
      const dx=b.mass*a.x,dy=b.mass*a.y, coincident=Math.hypot(dx,dy-weight)<Math.max(.05,weight*.025);
      if(weight>0&&!coincident)arrow(b.position,0,weight,{...m,ink:'#185b67'},true);
-     if(!edit)arrow(b.position,dx,dy,m);
+     if(!edit){
+      arrow(b.position,dx,dy,m);
+      for(const n of contactForces.get(b)||[])arrow(n.point,n.x,n.y,{...m,ink:normalInk},false,'N');
+     }
    }
  }
 }
@@ -753,7 +807,8 @@ function tick(){
    j.stiffness=taut?.95:0;j.damping=taut?.025:0;
  }
  for(const j of joints)if(j.label==='Pivot')applyMotor(j);
- Engine.update(engine,dt);
+ solvingContacts=new Map();
+ try{Engine.update(engine,dt);updateNormalForces();}finally{solvingContacts=null;}
  bodies.forEach((b,i)=>{
    if(b.isStatic){velocityHistory[i]=[{x:0,y:0}];accelerations[i]={x:0,y:0};return}
    const v=Body.getVelocity(b), series=velocityHistory[i];
