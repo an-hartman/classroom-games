@@ -77,9 +77,10 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2v4M4 6h16M6 6v8m6-8v4m6 0H9m1 0v9m6-9v9"/><circle cx="6" cy="16" r="2"/><circle cx="10" cy="21" r="2"/><circle cx="16" cy="21" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Three masses, two pivots</strong><span>Two connected beams. Which way will each turn?</span></div><button type="button" class="scene-action" data-scene="mobile" aria-label="Three masses, two pivots" title="Three masses, two pivots"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 3h8m-4 0v3l-3 2 6 2-6 2 3 2v2"/><rect x="8" y="16" width="8" height="5" rx="1"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Hanging spring</strong><span>Compare the motion with a softer or stiffer spring.</span></div><button type="button" class="scene-action" data-scene="hanging" aria-label="Hanging spring" title="Hanging spring"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 3h8m-4 0 6 12M6 17a11 11 0 0 0 12 2"/><circle cx="19" cy="16" r="2.5"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Swinging pendulum</strong><span>Time a full swing of a bob on a light string.</span></div><button type="button" class="scene-action" data-scene="swinging" aria-label="Swinging pendulum" title="Swinging pendulum"></button></div>
+<div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 3h18M6 3v3L4 8l4 2-4 2 4 2-2 2v4m8-17v3l-2 2 4 2-4 2 2 2v6m5-17v3l-2 2 4 2-4 2 2 2v6M4 20h4m4 0h9"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Springs in series and parallel</strong><span>Compare how far equal loads stretch two spring arrangements.</span></div><button type="button" class="scene-action" data-scene="springPairs" aria-label="Springs in series and parallel" title="Springs in series and parallel"></button></div>
+<div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="9" rx="2"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Trolley on a ramp</strong><span>Roll a ready-built trolley with working wheel axles.</span></div><button type="button" class="scene-action" data-scene="trolley" aria-label="Trolley on a ramp" title="Trolley on a ramp"></button></div>
 <div class="scene-tile sandbox"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5m-7 3v7m-3-3.5h6"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Sandbox</strong><span>Start on an empty bench and build your own experiment.</span></div><button type="button" class="scene-action" data-scene="blank" aria-label="Sandbox" title="Sandbox"></button></div>
 </div><details class="extra-scenes"><summary>More scenes</summary><div class="scene-grid">
-<div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7 3h10m-5 0v12"/><circle cx="12" cy="18" r="3"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Original pendulum</strong><span>Watch how changing gravity affects each swing.</span></div><button type="button" class="scene-action" data-scene="pendulum" aria-label="Original pendulum" title="Original pendulum"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 11l8-4m2 5 8 4M3 20h18"/><circle cx="8" cy="5" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Ramp bench</strong><span>Watch a ball roll off the ramp and land.</span></div><button type="button" class="scene-action" data-scene="ramps" aria-label="Ramp bench" title="Ramp bench"></button></div>
 <div class="scene-tile"><div class="scene-glyph"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 20h18M4 9c4 0 4 9 7 9 3 0 3-8 8-8"/><circle cx="19" cy="7" r="2"/></svg></div><div class="scene-caption" aria-hidden="true"><strong>Bounce test</strong><span>Drop a ball and change its restitution.</span></div><button type="button" class="scene-action" data-scene="bounce" aria-label="Bounce test" title="Bounce test"></button></div>
 </div></details></section>
@@ -309,8 +310,31 @@ if(!window.Matter){document.querySelector('#hint').textContent='The physics engi
 const {Engine,Bodies,Body,Composite,Query,Constraint}=Matter;
 const $=id=>document.getElementById(id), canvas=$('board'), ctx=canvas.getContext('2d'), W=600,H=460,FLOOR=415, dt=1000/60;
 const toolButtons=[...document.querySelectorAll('[data-tool]')], storage='motion-bench:v1';
-const titles={incline:'Block on an inclined plane',mobile:'Three masses, two pivots',hanging:'Hanging spring',blank:'Sandbox',pendulum:'Original pendulum',swinging:'Swinging pendulum',ramps:'Ramp bench',bounce:'Bounce test'};
+const titles={incline:'Block on an inclined plane',mobile:'Three masses, two pivots',hanging:'Hanging spring',blank:'Sandbox',springPairs:'Springs in series and parallel',trolley:'Trolley on a ramp',swinging:'Swinging pendulum',ramps:'Ramp bench',bounce:'Bounce test'};
+function springComparison(){
+ const link=(a,b,length)=>({kind:'spring',a,b,length,stiffness:40,hooke:true});
+ return {parts:[
+  {kind:'fixture',x:155,y:69,a:0},
+  {kind:'block',x:155,y:157,w:12,h:7,a:0,mass:.05},
+  {kind:'block',x:155,y:245,w:74,h:44,a:0,mass:1,tag:'mass'},
+  {kind:'fixture',x:412,y:69,a:0},{kind:'fixture',x:468,y:69,a:0},
+  {kind:'block',x:440,y:245,w:80,h:44,a:0,mass:1,tag:'mass'}
+ ],links:[
+   link({i:0,x:0,y:0},{i:1,x:0,y:0},88),
+   link({i:1,x:0,y:0},{i:2,x:0,y:-22},66),
+   link({i:3,x:0,y:0},{i:5,x:-28,y:-22},154),
+   link({i:4,x:0,y:0},{i:5,x:28,y:-22},154)
+ ],g:9.8,on:true,prompt:'Both loads are 1 kg. Every spring has the same stiffness. Predict which load drops farther, then run and compare the change from each starting height. The small connector in the series pair has a mass of 0.05 kg.'};
+}
+function trolleyPreset(){
+ const a=.23,base={x:300,y:350},centre=toWorld(-103,-37,base,a);
+ const wheelX=[-45,45],wheelY=10;
+ const parts=[{kind:'ramp',...base,a,w:385,h:16,friction:.7},{kind:'block',...centre,a,w:126,h:30,mass:2},
+  ...wheelX.map(u=>({kind:'ball',...toWorld(u,wheelY,centre,a),a,r:19,mass:.5,friction:.7,restitution:.12}))];
+ return {parts,links:wheelX.map((x,i)=>({kind:'pivot',a:{i:1,x,y:wheelY},end:{i:i+2,x:0,y:0},noContact:true})),g:9.8,on:true,prompt:'Run the trolley and watch the wheels turn. Reset it to inspect the axles or change the ramp angle. Try turning on a motor at one axle.'};
+}
 const presets={
+ springPairs:springComparison(),trolley:trolleyPreset(),
  incline:{parts:[{kind:'ramp',x:300,y:277,a:.48,w:360,friction:.7},{kind:'block',x:209,y:192,a:.48,w:57,h:47,friction:.18,mass:2}],g:9.8,on:true,prompt:'Predict whether the block will slide. Run it, then reset and change just the block’s friction.'},
  mobile:{parts:[{kind:'ramp',x:299,y:105,w:254,h:14,a:0,fixed:false,mass:.4},{kind:'ramp',x:391,y:210,w:188,h:14,a:0,fixed:false,mass:.4},{kind:'block',x:198,y:178,a:0,w:47,h:41,mass:3.2,tag:'mass'},{kind:'block',x:341,y:285,a:0,w:42,h:37,mass:2,tag:'mass'},{kind:'block',x:462,y:285,a:0,w:42,h:37,mass:1,tag:'mass'}],links:[
    {kind:'pivot',end:{i:0,x:0,y:0},anchor:{x:299,y:105}},
@@ -321,7 +345,6 @@ const presets={
  ],g:9.8,on:true,prompt:'Predict which way the lower beam will turn. Reset and change one mass. Can you get the lower beam close to level?'},
  ramps:{parts:[{kind:'ramp',x:267,y:251,a:.35},{kind:'ball',x:170,y:109,a:0},{kind:'block',x:467,y:382,a:0}],g:9.8,on:true,b:.52,prompt:'Try this: rotate the ramp. How does its angle change where the ball lands?'},
  bounce:{parts:[{kind:'ball',x:300,y:125,a:0}],g:9.8,on:true,b:.86,prompt:'Predict how high the ball will bounce. Reset, tap the ball and change its restitution, then compare.'},
- pendulum:{parts:[{kind:'fixture',x:258,y:120,a:0},{kind:'ball',x:415,y:255,a:0}],links:[{kind:'rope',a:{i:0,x:0,y:0},b:{i:1,x:0,y:0},length:Math.hypot(157,135)}],g:9.8,on:true,prompt:'Run the pendulum. Reset, lower the gravity, and compare the time for a swing.'},
  swinging:{parts:[{kind:'fixture',x:295,y:100,a:0},{kind:'ball',x:395,y:100+Math.sqrt(30000),a:0,mass:1}],links:[{kind:'rope',a:{i:0,x:0,y:0},b:{i:1,x:0,y:0},length:200}],g:9.8,on:true,prompt:'The bob starts 30° from vertical on a 2.00 m string. Time several full swings, then divide by the number of swings to estimate the period.'},
  hanging:{parts:[{kind:'fixture',x:300,y:82,a:0},{kind:'block',x:300,y:241,a:0}],links:[{kind:'spring',a:{i:0,x:0,y:0},b:{i:1,x:0,y:-28},length:100}],g:9.8,on:true,prompt:'Run the spring, tug the hanging block, then release. Reset and try a different mass.'},
  blank:{parts:[],g:9.8,on:true,b:.52,prompt:'Add a ramp and a ball. What changes if you double the angle but keep the starting height the same?'}
@@ -551,7 +574,7 @@ const springK=v=>.001+.00032*(v??25);
 const springLink=()=>{const l=(data().links||[])[activeJoint];return l?.kind==='spring'?l:null};
 function syncSpring(){
  const link=springLink();$('springSetting').hidden=!link;
- if(link){const v=link.stiffness??25;$('stiffness').value=v;$('stiffnessValue').textContent=v+' / 100';$('stiffness').setAttribute('aria-valuetext',v+' of 100')}
+ if(link){const v=link.stiffness??25;$('stiffness').value=v;$('stiffnessValue').textContent=v+(link.hooke?' N/m':' / 100');$('stiffness').setAttribute('aria-valuetext',v+(link.hooke?' newtons per metre':' of 100'))}
 }
 const pivotLink=()=>{const l=(data().links||[])[activeJoint];return l?.kind==='pivot'?l:null};
 function syncMotor(){
@@ -651,9 +674,26 @@ function toJoint(link){
    const a=end(link.a,'A'),b=end(link.b,'B');
    if(a&&b){
      const j=Constraint.create({...a,...b,length:link.length,stiffness:link.kind==='spring'?springK(link.stiffness):.95,damping:.025,label:link.kind==='spring'?'Spring':link.kind==='rope'?'Rope':'Hanger'});
+     if(link.hooke&&link.kind==='spring'){j.hooke=link;j.stiffness=0;j.damping=0;}
      return j;
    }
  }
+}
+
+function applyHooke(j){
+ const a=Constraint.pointAWorld(j),b=Constraint.pointBWorld(j),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+ if(len<1e-4)return;
+ const u=dx/len,v=dy/len;
+ const pointRate=(body,anchor)=>{
+   if(!body||body.isStatic)return 0;
+   const vel=Body.getVelocity(body),w=Body.getAngularVelocity(body),rx=anchor.x-body.position.x,ry=anchor.y-body.position.y;
+   return ((vel.x-w*ry)*u+(vel.y+w*rx)*v)*velocityFactor;
+ };
+ const speed=pointRate(j.bodyB,b)-pointRate(j.bodyA,a);
+ const magnitude=((j.hooke.stiffness??40)*(len-j.length)/metre+1.4*speed)*metre/1e6;
+ const fx=magnitude*u, fy=magnitude*v;
+ if(j.bodyA&&!j.bodyA.isStatic)Body.applyForce(j.bodyA,a,{x:fx,y:fy});
+ if(j.bodyB&&!j.bodyB.isStatic)Body.applyForce(j.bodyB,b,{x:-fx,y:-fy});
 }
 
 function syncSelectionBar(p){
@@ -893,6 +933,10 @@ function draw(){
  ctx.fillStyle='#e2e9d9';ctx.fillRect(0,FLOOR,W,H-FLOOR);
  ctx.strokeStyle='#426555';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,FLOOR);ctx.lineTo(W,FLOOR);ctx.stroke();
  ctx.fillStyle='#546b61';ctx.font='bold 13px Arial';ctx.fillText('FLOOR',16,FLOOR+27);
+ if(scene==='springPairs'){
+   ctx.save();ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillStyle='#234955';
+   ctx.fillText('SERIES',155,36);ctx.fillText('PARALLEL',440,36);ctx.restore();
+ }
  ctx.beginPath();ctx.moveTo(478,FLOOR+14);ctx.lineTo(578,FLOOR+14);ctx.stroke();ctx.fillText('1 m',515,FLOOR+33);
  ctx.fillStyle='#ab5434';
  traces.forEach(points=>points.forEach(({x,y})=>{ctx.beginPath();ctx.arc(x,y,3.2,0,2*Math.PI);ctx.fill()}));
@@ -926,7 +970,7 @@ function tick(){
    const taut=Math.hypot(b.x-a.x,b.y-a.y)>=j.length-.4;
    j.stiffness=taut?.95:0;j.damping=taut?.025:0;
  }
- for(const j of joints)if(j.label==='Pivot')applyMotor(j);
+ for(const j of joints){if(j.label==='Pivot')applyMotor(j);else if(j.hooke)applyHooke(j);}
  solvingContacts=new Map();
  try{Engine.update(engine,dt);updateNormalForces();}finally{solvingContacts=null;}
  bodies.forEach((b,i)=>{
@@ -1361,7 +1405,7 @@ trackSlider('motorTorque',v=>{const l=edit?pivotLink():null;if(l){l.motorTorque=
 $('gravityOn').onchange=e=>{remember();data().on=e.target.checked;field();store();sync()};
 trackSlider('angle',v=>setRotation(v*Math.PI/180));
 trackSlider('gravity',v=>{data().g=v;field();store()});
-trackSlider('stiffness',v=>{const l=springLink();if(l){l.stiffness=v;joints[activeJoint].stiffness=springK(v);store()}});
+trackSlider('stiffness',v=>{const l=springLink();if(l){l.stiffness=v;if(!l.hooke)joints[activeJoint].stiffness=springK(v);store()}});
 for(const key of attributes)trackSlider(key,v=>{if(edit&&parts[selected]){parts[selected][key]=v;data().parts=parts;store();rebuild()}});
 instrumentNames.forEach(id=>$(id).onclick=()=>chooseMeasurement(id));
 $('measureClear').onclick=()=>{measurePoints=[];measureCursor=null;refreshMeasure();draw()};
