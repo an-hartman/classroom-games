@@ -84,6 +84,10 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 .connection-tools select{width:100%;min-width:0;text-overflow:ellipsis;font-size:.88rem}
 .connection-tools .connection-length,.connection-tools .hint{grid-column:1/-1}
 .connection-tools .hint{margin:0}
+.board-top{height:auto;min-height:48px;gap:9px;padding:2px 6px 2px 10px;flex-wrap:nowrap}
+.board-top #count{margin-inline-start:auto;text-align:right}
+.board-top #resetScene{flex:none;width:44px;min-width:44px;min-height:44px;padding:0}
+@media(max-width:400px){.board-top{font-size:.78rem;gap:6px}}
 </style></head>
 <body><main>
 <header><div class="brand"><span class="mark" aria-hidden="true">◫</span><div><h1>Motion Bench</h1><p>Build it. Run it. Change one thing.</p></div></div><button id="scenes" class="scenes-back" hidden aria-label="All scenes" type="button" title="All scenes"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></header>
@@ -102,7 +106,7 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
 </div></details></section>
 <div id="workspace" hidden><h2 id="sceneTitle" tabindex="-1">Sandbox</h2>
 <section class="bench" aria-label="Physics workbench">
- <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span></div>
+ <div class="board-top"><span id="mode">BUILD</span><span id="time">0.00 s</span><span id="count">0 objects</span><button type="button" id="resetScene" aria-label="Reset scene to starting layout" title="Reset scene to starting layout"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/><rect x="10" y="8" width="7" height="7" rx="1"/></svg></button></div>
  <div class="top-toolbar">
  <div class="run playback" role="group" aria-label="Simulation controls">
   <button id="play" class="primary" type="button" aria-label="Run" title="Run"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
@@ -124,7 +128,7 @@ button:has(>.tool-icon){min-width:44px;min-height:44px;display:grid;place-items:
   <button type="button" id="protractor" aria-pressed="false" aria-label="Protractor" title="Protractor"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0H3Zm9-9v3m-6-1 2 2m10-2-2 2m-4 5 5-5"/></svg></button>
   <button type="button" id="stopwatch" aria-pressed="false" aria-label="Stopwatch" title="Stopwatch"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 0v3m6 2 2-2m-8 3v5l3 2"/></svg></button><button type="button" id="trace" aria-describedby="traceTip" aria-pressed="false" aria-label="Trace centre of mass" disabled title="Trace centre of mass"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m18 4 2 1-1 2M4 18h.01m4-5h.01m5-3h.01m5 0h.01"/><circle cx="20" cy="5" r="2"/></svg></button><button type="button" id="results" aria-expanded="false" aria-controls="resultsPanel" aria-label="Results" title="Results"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 2 4-6"/><circle cx="8" cy="9" r=".5"/><circle cx="17" cy="15" r=".5"/></svg></button>
  </div>
- <p class="trace-tip" id="traceTip">Select a free object in Build to trace its path.</p>
+ <p class="trace-tip" id="traceTip">Select a free object to trace its path.</p>
  <div id="measurePanel" class="measure-panel" hidden>
   <div><p id="measureHelp" class="hint"></p><output id="measureValue" aria-label="Measurement"></output><label class="check snap-check"><input type="checkbox" id="measureSnap" checked> Snap to objects</label><p id="snapStatus" class="snap-status" hidden></p></div>
   <button id="measureClear" type="button" aria-label="Clear points" title="Clear points"><svg class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m4 13 9-9 7 7-7 7H9zM9 9l7 7m-3 2h8"/></svg></button>
@@ -393,7 +397,7 @@ let entered=false, activeJoint=-1, slideEdit=null, pointerBefore=null, pinch=nul
 const pinchPointers=new Set();
 let measuring='', measurePoints=[], measureDrag=null, measureCursor=null, snapMeasure=true;
 let watchOpen=false, watchOn=false, watchTime=0;
-let traces=[],traceTicks=0, velocityHistory=[], accelerations=[],airForces=new Map();
+let traces=[],traceTicks=0,traceStarts=[], velocityHistory=[], accelerations=[],airForces=new Map();
 let solvingContacts=null, normalSamples=new Map(), contactForces=new Map();
 const normalInk='#18589b', frictionInk='#7b286f';
 // Matter applies contact impulses by adjusting positionPrev. Measure both the normal
@@ -689,6 +693,7 @@ function rebuild(){
  if(linked.size)axlePairs.set(engine.detector,linked);
  Composite.add(engine.world,joints);time=0;accum=0;traceTicks=0;
  velocityHistory=bodies.map(()=>[{x:0,y:0}]);accelerations=bodies.map(()=>({x:0,y:0}));normalSamples=new Map();contactForces=new Map();airForces=new Map();
+ traceStarts=bodies.map(()=>0);
  traces=bodies.map((b,i)=>!b.isStatic&&parts[i].trace?[{x:b.position.x,y:b.position.y}]:[]);
 }
 function toJoint(link){
@@ -785,10 +790,7 @@ function sync(){
  const p=parts[selected];syncConnections();syncSelectionBar(p);$('edit').hidden=!edit||!p;
  const rotation=edit&&p&&p.kind!=='fixture';
  $('angleSetting').hidden=!rotation;
- const free=!!(p&&!material(p).fixed), tracing=free&&!!p.trace;
- $('trace').disabled=!edit||!free;$('trace').setAttribute('aria-pressed',String(tracing));
- const traceTip=!edit?'Trace dots mark the centre of mass every 0.10 s.':!free?'Select a free object in Build to trace its path.':tracing?'Tracer on · one dot every 0.10 s.':'Tap the dotted-path icon to trace this object.';
- if($('traceTip').textContent!==traceTip)$('traceTip').textContent=traceTip;
+ syncTracer();
  $('left').hidden=$('right').hidden=!rotation;
  if(p)$('selection').textContent=pieceSize(p);
  if(rotation){
@@ -798,6 +800,31 @@ function sync(){
  syncMaterial();
  $('prompt').textContent=presets[scene].prompt;
  $('hint').textContent=running?'Tap to select. Drag a free piece to tug it.':!edit?'Tap a piece to inspect it. Reset the run to edit.':tool==='select'?(p?(p.kind==='fixture'?'Drag the fixture to move it.':(p.kind==='ball'||p.kind==='block'?'Drag white dots to stretch. Pinch to resize, twist to rotate, double-tap to pin or free.':'Drag to move. Pinch to resize, twist to rotate, or double-tap to pin or free.')):(data().links||[])[activeJoint]?.kind==='rope'?'String selected. Delete removes the string, not the pieces.':'Drag a piece, or choose a shape and tap the grid.'):(tool==='spring'||tool==='rope')?(jointStart?'Tap a second piece to attach the '+(tool==='rope'?'string.':'spring.'):'Tap a fixture or piece to place the first '+(tool==='rope'?'string end.':'spring end.')):tool==='pivot'?'Tap where two objects overlap to join them. Tap one free object to anchor it to the background.':tool==='fixture'?'Tap to place a fixed anchor.':'Drag to draw, or tap to place a default '+spec[tool].name.toLowerCase()+'.';
+}
+function tracerTarget(){
+ if(parts[selected]&&!material(parts[selected]).fixed)return selected;
+ let only=-1;
+ for(let i=0;i<parts.length;i++){
+   if(material(parts[i]).fixed)continue;
+   if(only!==-1)return -1;
+   only=i;
+ }
+ return only;
+}
+function syncTracer(){
+ const i=tracerTarget(),p=parts[i],tracing=!!p?.trace;
+ const name=scene==='swinging'&&p?.kind==='ball'?'bob':p?(shape(p).ellipse?'ellipse':spec[p.kind].name.toLowerCase()):'';
+ $('trace').disabled=i<0;$('trace').setAttribute('aria-pressed',String(tracing));
+ const tip=i<0?'Select a free object to trace its path.':tracing?'Tracing the '+name+' · a dot every 0.10 s.':'Tap the dotted-path icon to trace the '+name+'.';
+ if($('traceTip').textContent!==tip)$('traceTip').textContent=tip;
+}
+function toggleTracer(){
+ const i=tracerTarget();if(i<0)return;
+ const p=parts[i],b=bodies[i];
+ remember();p.trace=!p.trace;
+ traceStarts[i]=traceTicks;
+ traces[i]=p.trace?[{x:b.position.x,y:b.position.y}]:[];
+ store();sync();draw();
 }
 function applyBuild(){data().parts=parts;store();rebuild();sync();draw()}
 function load(){
@@ -1075,8 +1102,9 @@ function tick(){
    accelerations[i]={x:(after.x-before.x)/h,y:(after.y-before.y)/h};
  });
  time+=dt/1000;if(watchOn)watchTime+=dt/1000;
- if(++traceTicks%6===0)bodies.forEach((body,i)=>{
-   if(body.isStatic||!parts[i].trace)return;
+ traceTicks++;
+ bodies.forEach((body,i)=>{
+   if(body.isStatic||!parts[i].trace||(traceTicks-traceStarts[i])%6!==0)return;
    const trail=traces[i],{x,y}=body.position;
    trail.push({x,y});if(trail.length>320)trail.shift();
  });
@@ -1497,6 +1525,14 @@ $('scenes').onclick=()=>{if(drag?.resize)finishResize();finishPinch();
 };
 $('play').onclick=()=>{if(drag?.resize)finishResize();finishPinch();lastTap=null;closeMeasurement();drag=null;jointStart=null;stopTug();running=!running;edit=false;accum=0;sync();draw()};
 $('step').onclick=()=>{if(drag?.resize)finishResize();finishPinch();lastTap=null;drag=null;jointStart=null;stopTug();running=false;edit=false;for(let i=0;i<6;i++)tick();sync();draw()};
+$('resetScene').onclick=()=>{
+ if(drag?.resize)finishResize();finishPinch();stopTug();
+ const starting=clone(presets[scene]);
+ const normalise=d=>({g:d.g,on:d.on,airDrag:d.airDrag??0,links:d.links??[],parts:d.parts.map(p=>({...p,restitution:p.restitution??(scene==='bounce'&&p.kind==='ball'?.86:defaults[p.kind].restitution)}))});
+ if(JSON.stringify(normalise(data()))!==JSON.stringify(normalise(starting)))remember();
+ builds[scene]=starting;load();
+ $('hint').textContent='Starting layout restored. Undo brings back your edits.';
+};
 $('inspectEdit').onclick=()=>{tool='select';$('reset').click();};
 $('reset').onclick=()=>{if(drag?.resize)finishResize();finishPinch();lastTap=null;closeMeasurement();watchOn=false;running=false;edit=true;drag=null;rebuild();sync();draw()};
 function trackSlider(id,apply){
@@ -1526,7 +1562,7 @@ $('measureSnap').onchange=e=>{
 $('stopwatch').onclick=()=>{watchOpen=!watchOpen;watchUI()};
 $('watchToggle').onclick=()=>{watchOn=!watchOn;watchUI()};
 $('watchZero').onclick=()=>{watchTime=0;watchOn=false;watchUI()};
-$('trace').onclick=()=>{if(edit&&parts[selected]&&!material(parts[selected]).fixed){remember();parts[selected].trace=!parts[selected].trace;applyBuild()}};
+$('trace').onclick=toggleTracer;
 $('pin').onchange=e=>{if(edit&&parts[selected]){remember();parts[selected].fixed=e.target.checked;applyBuild()}};
 document.addEventListener('keydown',e=>{
  if(!entered||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;
